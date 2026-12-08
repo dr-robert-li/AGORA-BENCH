@@ -1,0 +1,91 @@
+---
+gsd_state_version: '1.0'
+status: planning
+progress:
+  total_phases: 6
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
+---
+
+# Project State
+
+## Project Reference
+
+See: .planning/PROJECT.md (updated 2026-12-08)
+
+**Core value:** Each of H1-H5 resolves to a pre-registered outcome (supported, falsified or inconclusive) from confirmatory runs, with the harness, simulator and analysis reproducible from the repo.
+**Current focus:** Phase 1 - De-risking Spikes and Setup
+
+## Current Position
+
+Phase: 1 of 6 (De-risking Spikes and Setup)
+Plan: 0 of TBD in current phase
+Status: Ready to plan
+Last activity: 2026-12-08 - Roadmap, requirements and state created from the spec (103 v1 requirements mapped to 6 phases)
+
+Progress: [░░░░░░░░░░] 0%
+
+## Performance Metrics
+
+**Velocity:**
+- Total plans completed: 0
+- Average duration: - min
+- Total execution time: 0.0 hours
+
+**By Phase:**
+
+| Phase | Plans | Total | Avg/Plan |
+|-------|-------|-------|----------|
+| - | - | - | - |
+
+**Recent Trend:**
+- Last 5 plans: -
+- Trend: -
+
+*Updated after each plan completion*
+
+## Accumulated Context
+
+### Decisions
+
+Decisions are logged in PROJECT.md Key Decisions (D1-D9). Recent:
+
+- Kickoff: de-risking phase first, then the spec's five phases in written order (D7)
+- Kickoff: Phase 1 router code is the start of the real `router/` package (D8)
+- Spec 7: N=500 on 7B-9B, in-context Tier-3, score voting with shadow QV, typed-JSON DSL, Austin primary with Brisbane held out (D1-D6)
+- Conditional work (14B gate, Arms 4e/4f, full-QV, optional Brisbane Arms 1/2) stays unscheduled until triggered (D9)
+
+### Pending Todos
+
+None yet.
+
+### Blockers/Concerns
+
+Spec gaps and judgment calls made while deriving the roadmap, to confirm at plan time:
+
+- [Roadmap] Numbering is offset: roadmap Phase N+1 = spec Phase N. Intel text saying "Phase 3 licence checks" means roadmap Phase 4. No `.planning/config.json` exists; sequential IDs and standard granularity were assumed.
+- [Phase 1] Pilot go/no-go threshold is not in the spec. Proposed: DCR_social reduction of at least 20% (the H1 falsification floor), EUR not degraded, FECR no worse. Twenty scenarios give a wide CI, so this is a screen, not H1 evidence. Write it down before the run.
+- [Phase 1] The spec says Tier-1 and Tier-2 compose additively at serve time, but multi-LoRA servers usually apply one adapter per request. SPIKE-03 forces this to be settled early; the number of distinct adapter variants (including soups) may be large.
+- [Phase 1] Toy router: only the graph channel (scoped weights, asymmetric scoring, deferred settlement) is in Phase 1. If it alone cannot admit the harmed households, pull the petition or instrumentation channel forward.
+- [Phase 3] Qualitative thresholds in H1 and the gate (variance collapse, "refuse to update", transitivity and faithfulness gate values, deadlock definition) need numbers before any read (PREREG-01). Primary endpoints for H2, H4 and H5 and the "indistinguishable" / "matches" margins are also unspecified (PREREG-02).
+- [Phase 3] Suite D needs logged guild votes but the guild engine does not exist until Phase 4; Phase 3 uses a minimal vote harness. Suite A's "knowledge graph" for A3 is a per-scenario fact base distinct from CivisSim's Legislative and Statutory KGs.
+- [Phase 4] Guild engine, arm runners and metrics are not assigned to a phase in the spec; they are in Phase 4, which is the heaviest (33 requirements). Plan it in waves.
+- [Phase 4] "Default" base family (SETUP-01) and "default moral baseline" (PREREG-01) for Arms 2, 3, 3b and 4b are not named in the spec.
+- [Phase 5] The primary four arms behind "4 arms x 3 scenarios x 10 seeds" are read as Arms 1, 2, 3 and 4a. Confirm.
+- [Phase 6] "Strategic misreporting" (ADV-06) is named in the spec without a protocol; it needs a definition at plan time.
+
+## Deferred Items
+
+Items acknowledged and deferred at milestone close, most recent first:
+
+| Category | Item | Status | Deferred At | Milestone |
+|----------|------|--------|-------------|-----------|
+| *(none)* | | | | |
+
+## Session Continuity
+
+Last session: 2026-12-08
+Stopped at: Roadmap created; awaiting orchestrator presentation and approval
+Resume file: None

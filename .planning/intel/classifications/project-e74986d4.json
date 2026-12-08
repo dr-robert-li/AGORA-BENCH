@@ -1,0 +1,13 @@
+{
+  "source_path": "/home/rli/Desktop/projects/AGORA-BENCH/PROJECT.md",
+  "type": "SPEC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "AGORA-BENCH: Comprehensive Research & Engineering Project Plan",
+  "summary": "Research and engineering plan for AGORA-BENCH: hypotheses, LoRA tiers, eval harness, anti-capture router, guild convergence engine, CivisSim benchmark, and execution roadmap.",
+  "scope": ["AGORA-BENCH", "open-weights base models", "Tier-1 sycophancy unlearning LoRA", "Tier-2 moral baseline LoRAs", "agora-eval harness", "federated N-order causal router", "guild convergence engine", "CivisSim synthetic municipality", "Austin TX", "Brisbane replication", "execution roadmap"],
+  "cross_refs": [],
+  "locked": false,
+  "precedence": null,
+  "notes": "Type SPEC set by MANIFEST_TYPE at the discovery gate. Output filename uses the placeholder suffix 'nohash' because the SHA-256 of the source path could not be computed (no shell tool available to this classifier). Rename to project-<first 8 hex of sha256('/home/rli/Desktop/projects/AGORA-BENCH/PROJECT.md')>.json before synthesis."
+}
