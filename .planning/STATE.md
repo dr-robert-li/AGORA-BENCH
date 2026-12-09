@@ -1,17 +1,17 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 1
+current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: Phase 1 context gathered
-last_updated: "2026-12-09T01:53:00.154Z"
-last_activity: 2026-12-08
-last_activity_desc: Roadmap, requirements and state created from the spec (103 v1 requirements mapped to 6 phases)
+stopped_at: Completed 01-01-PLAN.md
+last_updated: "2026-12-09T05:54:31.189Z"
+last_activity: 2026-12-09
+last_activity_desc: Phase 01 execution started
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 11
-  completed_plans: 0
+  completed_plans: 1
   percent: 0
 ---
 
@@ -22,14 +22,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-08)
 
 **Core value:** Each of H1-H5 resolves to a pre-registered outcome (supported, falsified or inconclusive) from confirmatory runs, with the harness, simulator and analysis reproducible from the repo.
-**Current focus:** Phase 1 - De-risking Spikes and Setup
+**Current focus:** Phase 01 — De-risking Spikes and Setup
 
 ## Current Position
 
-Phase: 1 (De-risking Spikes and Setup) — READY TO EXECUTE
-Plan: 0 of TBD in current phase
+Phase: 01 (De-risking Spikes and Setup) — EXECUTING
+Plan: 2 of 11
 Status: Ready to execute
-Last activity: 2026-12-08 - Roadmap, requirements and state created from the spec (103 v1 requirements mapped to 6 phases)
+Last activity: 2026-12-09 — Phase 01 execution started
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -51,6 +51,11 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: -
 
 *Updated after each plan completion*
+**Per-Plan Metrics:**
+
+| Plan | Duration | Tasks | Files |
+|------|----------|-------|-------|
+| Phase 01 P01 | 18 min | 3 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -62,6 +67,8 @@ Decisions are logged in PROJECT.md Key Decisions (D1-D9). Recent:
 - Kickoff: Phase 1 router code is the start of the real `router/` package (D8)
 - Spec 7: N=500 on 7B-9B, in-context Tier-3, score voting with shadow QV, typed-JSON DSL, Austin primary with Brisbane held out (D1-D6)
 - Conditional work (14B gate, Arms 4e/4f, full-QV, optional Brisbane Arms 1/2) stays unscheduled until triggered (D9)
+- [Phase 01]: No serve group in the venv; vLLM runs from a digest-pinned container (plan 01-03)
+- [Phase 01]: transformers bound <5.28 kept; 5.27.0 resolves with trl 1.19.0 and peft 0.22.0
 
 ### Pending Todos
 
@@ -92,6 +99,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-08T23:50:55.083Z
-Stopped at: Phase 1 context gathered
-Resume file: .planning/phases/01-de-risking-spikes-and-setup/01-CONTEXT.md
+Last session: 2026-12-09T05:54:31.174Z
+Stopped at: Completed 01-01-PLAN.md
+Resume file: None

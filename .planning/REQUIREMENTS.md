@@ -11,8 +11,8 @@
 
 - [ ] **SETUP-01**: `configs/` pins exact checkpoint revision hashes, tokenizer versions and weight-file hashes for the three 7B-9B citizen families (A Llama-3.x 8B-class, B Qwen-2.5/3, C one of Gemma/Mistral/Phi) and the three 24B-70B synthesizer checkpoints (one per family), and designates one family as the default base used by Arms 2, 3, 3b and 4b; a script verifies local files against the pins
 - [ ] **SETUP-02**: The current spec commit is tagged in git as the pre-registration baseline
-- [ ] **SETUP-03**: Data-licence checks are started and tracked in a repo log with status per source (open, confirmed, blocked): Travis County parcel roll and layer, Austin portal datasets, ABS Census DataPacks, Brisbane portal datasets
-- [ ] **SETUP-04**: Repo directories from spec 6.1 are created as code lands (no empty scaffolding), the Python environment is pinned by lockfile, and a seed registry in `configs/` defines disjoint development and confirmatory seed sets
+- [x] **SETUP-03**: Data-licence checks are started and tracked in a repo log with status per source (open, confirmed, blocked): Travis County parcel roll and layer, Austin portal datasets, ABS Census DataPacks, Brisbane portal datasets
+- [x] **SETUP-04**: Repo directories from spec 6.1 are created as code lands (no empty scaffolding), the Python environment is pinned by lockfile, and a seed registry in `configs/` defines disjoint development and confirmatory seed sets
 
 ### Router and Toy Simulator (ROUT)
 
@@ -184,8 +184,8 @@ None committed. Conditional work is tracked in v1 and stays unscheduled until it
 |-------------|-------|--------|
 | SETUP-01 | Phase 1 | Pending |
 | SETUP-02 | Phase 1 | Pending |
-| SETUP-03 | Phase 1 | Pending |
-| SETUP-04 | Phase 1 | Pending |
+| SETUP-03 | Phase 1 | Complete |
+| SETUP-04 | Phase 1 | Complete |
 | ROUT-01 | Phase 1 | Pending |
 | ROUT-02 | Phase 1 | Pending |
 | ROUT-03 | Phase 1 | Pending |
