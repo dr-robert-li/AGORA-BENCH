@@ -49,10 +49,17 @@ Project-level decisions D1-D9 in `.planning/PROJECT.md` still apply and are not 
 ### Sequencing consequence
 - **D-17:** The spike's model comparison (D-07) comes before SETUP-01 pinning, the spec amendment and tag (D-08), and the pilot (which needs the pilot family). The toy router has no dependency on any of these and can run in parallel.
 
+### Decisions taken after research (2026-12-09)
+- **D-18:** Phase 1 may close on the GB10 GPU-hours-per-run figure marked `provisional: true`, with one tracked cloud H100/A100 re-run task that must complete before Phase 5 compute is budgeted. Phase 1 does not block on the cloud run.
+- **D-19:** Pilot precondition, pre-registered with the threshold: if base DCR_social on the slice is below 0.25 the outcome is UNINFORMATIVE (not NO-GO); harder scenarios are regenerated and the pilot is re-measured. This does not consume the one revision allowed by D-03.
+- **D-20:** Tier-2 soup weights are quantised to a 5-step grid (about 35 merged adapters per family per run, 105 total), not continuous per citizen. Recorded in the D-08 spec amendment.
+- **D-21:** The eight toy-router gaps A1-A8 in `01-RESEARCH.md` ("Router Specification Gaps the Planner Must Resolve") are adopted as recommended, without a user checkpoint: EMA weight update on per-quarter batch skill, w0 = 0.5, scripted material-impact threshold m, trailing base-rate forecaster, loss-level pooling for the naive router with the same union rule and tau, uninformative off-domain forecasts, admission measured at the first post-warm-up quarter plus a second harmful bill for the ROUT-05 demonstration, scripted yes/no votes with admission rate as the metric. They are written to a committed toy spec before the first run; D-15 still forbids tuning afterwards.
+- **D-22:** Runtime stacking (D-09) was checked in research: vLLM and SGLang take one adapter per request, so composition is served by offline pre-merge; the spike records the runtime-stacking result (llama.cpp only, unbatched) rather than building on it.
+
 ### Claude's Discretion
 - Logit tolerance value for D-10 and the size of the fixed prompt set.
 - Which quarter(s) admission is measured at in the toy, as long as it is fixed in the test before running.
-- Synthesizer model choice for the pilot (two different families per D-04; Qwen 3.6/3.8 and Gemma 4 26B are already in the local Hugging Face cache).
+- Synthesizer model choice for the pilot (two different families per D-04; Qwen3.8 27B and Gemma 4 26B are under `~/models`).
 - Licence log format, lockfile tool, seed registry layout.
 
 </decisions>
@@ -84,7 +91,7 @@ Project-level decisions D1-D9 in `.planning/PROJECT.md` still apply and are not 
 
 ### Reusable Assets
 - None. The repo holds only the spec and `.planning/`; no code exists.
-- Local Hugging Face cache already has `Qwen/Qwen3.6-35B-A3B`, `unsloth/Qwen3.8-27B-GGUF`, `RedHatAI/gemma-4-26B-A4B-it-NVFP4`, `unsloth/gemma-4-26B-A4B-it-GGUF` (synthesizer-class sizes).
+- Synthesizer-class weights on this machine are under `~/models`: Gemma-4-26B-A4B (GGUF and NVFP4) and Qwen3.8-27B (GGUF). The Hugging Face cache holds only stubs, and `Qwen3.6-35B-A3B` is not present (corrected by research).
 
 ### Established Patterns
 - None yet. Spec 6.1 layout applies: `configs/`, `data_gen/`, `training/`, `eval_harness/`, `router/`, `guild_engine/`, `civissim/`, `experiments/`, `analysis/`; directories are created only as code lands (SETUP-04).
