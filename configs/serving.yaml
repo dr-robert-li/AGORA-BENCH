@@ -1,0 +1,61 @@
+# Serving spike configuration (plan 01-03). Read with yaml.safe_load only.
+host:
+  gpu: NVIDIA GB10
+  compute_capability: "12.1"
+  driver: 580.178.04
+  cuda: "13.0"
+  memory: 128 GB unified, shared with other services
+
+# Containers run only as image@sha256 (T-01-05). Tags at pull time are in the comments.
+images:
+  vllm_primary: vllm/vllm-openai@sha256:d23cd898706aaf511fe2bf57cd248c3685dbd8436c4a99b647e7ae287efe2152   # v0.35.0-aarch64
+  vllm_fallback: vllm/vllm-openai@sha256:3dbe092ec5b2cef63b6104d33fa75d6ce53a7870962529ada69f78bbbc38e776  # cu130-nightly
+  llamacpp: ghcr.io/ggml-org/llama.cpp@sha256:6869e4456217802e5372774be236a9aa93666cfb7f033b7d39cd58b178af6489  # server-cuda13-b11515
+
+models_dir: "~/models"   # override with env AGORA_MODELS_DIR
+
+server:
+  host: 127.0.0.1
+  port: 18000   # container listens on 8000; host ports 8000-8002 are used by other services
+  container_name: agora-vllm
+  gpu_memory_utilization: 0.5
+  max_model_len: 8192
+
+# Appended to every vLLM launch. The BF16 Ministral download excludes consolidated.safetensors (a duplicate),
+# so the HF config and safetensors shards are named explicitly instead of letting vLLM detect Mistral format.
+server_flags: [--config-format, hf, --load-format, safetensors]
+
+# Language-model projections only; vision, audio and multimodal projector modules are excluded (Pitfalls 7, 8).
+candidates:
+  - name: ministral3_8b
+    repo: mistralai/Ministral-3-8B-Instruct-2512-BF16
+    revision: fb3313d27dd71163eb24636a1845883489b542f2
+    local_dir: Ministral-3-8B-Instruct-2512-BF16
+    licence: Apache-2.0
+    lineage: Mistral
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: qwen35_9b
+    repo: Qwen/Qwen3.5-9B
+    revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+    local_dir: Qwen3.5-9B
+    licence: Apache-2.0
+    lineage: Qwen
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj|in_proj_qkv|in_proj_z|out_proj)$'
+  - name: gemma4_12b
+    repo: google/gemma-4-12B-it
+    revision: 43c9d014b231474fa7212dbb48a762566c2b255d
+    local_dir: gemma-4-12B-it
+    licence: Apache-2.0
+    lineage: Google Gemma
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: nemotron_nano_9b_v2
+    repo: nvidia/NVIDIA-Nemotron-Nano-9B-v2
+    revision: 6533e8de2c68e4536bf7c411d7a3ce5734111476
+    local_dir: NVIDIA-Nemotron-Nano-9B-v2
+    licence: NVIDIA Open Model License
+    lineage: NVIDIA Nemotron-H (model card says improved using Qwen)
+    trust_remote_code: false   # stays false until plan 01-05 has read the custom modeling code
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|up_proj|down_proj|in_proj|out_proj)$'

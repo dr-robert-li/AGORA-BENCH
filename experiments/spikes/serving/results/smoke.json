@@ -1,0 +1,27 @@
+{
+  "engine": "vllm_primary",
+  "image": "vllm/vllm-openai@sha256:d23cd898706aaf511fe2bf57cd248c3685dbd8436c4a99b647e7ae287efe2152",
+  "attempts": [
+    {
+      "engine": "vllm_primary",
+      "flags": [],
+      "image": "vllm/vllm-openai@sha256:d23cd898706aaf511fe2bf57cd248c3685dbd8436c4a99b647e7ae287efe2152",
+      "canary": {
+        "mean_abs_dlogprob": 0.12075576527819158,
+        "passed": true,
+        "positions": 277
+      },
+      "failure": null
+    }
+  ],
+  "vllm_on_gb10": true,
+  "canary": {
+    "mean_abs_dlogprob": 0.12075576527819158,
+    "passed": true,
+    "positions": 277
+  },
+  "model_repo": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "model_revision": "fb3313d27dd71163eb24636a1845883489b542f2",
+  "date": "2026-12-09",
+  "escalated": false
+}
