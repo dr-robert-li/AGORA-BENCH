@@ -3,15 +3,15 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-12-09T05:54:31.189Z"
+stopped_at: Completed 01-02-PLAN.md
+last_updated: "2026-12-09T05:58:38.570Z"
 last_activity: 2026-12-09
 last_activity_desc: Phase 01 execution started
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 11
-  completed_plans: 1
+  completed_plans: 2
   percent: 0
 ---
 
@@ -27,7 +27,7 @@ See: .planning/PROJECT.md (updated 2026-12-08)
 ## Current Position
 
 Phase: 01 (De-risking Spikes and Setup) — EXECUTING
-Plan: 2 of 11
+Plan: 3 of 11
 Status: Ready to execute
 Last activity: 2026-12-09 — Phase 01 execution started
 
@@ -56,6 +56,7 @@ Progress: [░░░░░░░░░░] 0%
 | Plan | Duration | Tasks | Files |
 |------|----------|-------|-------|
 | Phase 01 P01 | 18 min | 3 tasks | 7 files |
+| Phase 01 P02 | 15 min | 3 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -69,6 +70,7 @@ Decisions are logged in PROJECT.md Key Decisions (D1-D9). Recent:
 - Conditional work (14B gate, Arms 4e/4f, full-QV, optional Brisbane Arms 1/2) stays unscheduled until triggered (D9)
 - [Phase 01]: No serve group in the venv; vLLM runs from a digest-pinned container (plan 01-03)
 - [Phase 01]: transformers bound <5.28 kept; 5.27.0 resolves with trl 1.19.0 and peft 0.22.0
+- [Phase 01]: Router core is stdlib-only; WeightBook and BaseRate keys are caller-supplied so the naive router can pool; batch_skill uses fsum
 
 ### Pending Todos
 
@@ -99,6 +101,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-09T05:54:31.174Z
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-12-09T05:58:38.554Z
+Stopped at: Completed 01-02-PLAN.md
 Resume file: None
