@@ -3,15 +3,15 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: Completed 01-03-PLAN.md
-last_updated: "2026-12-09T07:04:21.601Z"
+stopped_at: Completed 01-04-PLAN.md
+last_updated: "2026-12-09T07:08:07.994Z"
 last_activity: 2026-12-09
 last_activity_desc: Phase 01 execution started
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 11
-  completed_plans: 3
+  completed_plans: 4
   percent: 0
 ---
 
@@ -27,7 +27,7 @@ See: .planning/PROJECT.md (updated 2026-12-08)
 ## Current Position
 
 Phase: 01 (De-risking Spikes and Setup) — EXECUTING
-Plan: 4 of 11
+Plan: 5 of 11
 Status: Ready to execute
 Last activity: 2026-12-09 — Phase 01 execution started
 
@@ -58,6 +58,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P01 | 18 min | 3 tasks | 7 files |
 | Phase 01 P02 | 15 min | 3 tasks | 8 files |
 | Phase 01 P03 | 65 min | 2 tasks | 5 files |
+| Phase 01 P04 | 2 min | 3 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -73,6 +74,7 @@ Decisions are logged in PROJECT.md Key Decisions (D1-D9). Recent:
 - [Phase 01]: transformers bound <5.28 kept; 5.27.0 resolves with trl 1.19.0 and peft 0.22.0
 - [Phase 01]: Router core is stdlib-only; WeightBook and BaseRate keys are caller-supplied so the naive router can pool; batch_skill uses fsum
 - [Phase 01]: vLLM v0.35.0-aarch64 (digest-pinned) serves LoRA on the GB10; host port 18000 because 8000-8002 are used by other services; cat composition exact against PEFT
+- [Phase 01]: Router is one class; naive() is exactly r=1, scoped=False, fixed_horizon=1 with no Arm 4d branch; BaseRate observes each distinct (bill, citizen, domain) outcome once after all groups are scored; warm-start stream is SeedSequence([seed, 0]) and takes no router
 
 ### Pending Todos
 
@@ -103,6 +105,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-09T07:04:21.584Z
-Stopped at: Completed 01-03-PLAN.md
+Last session: 2026-12-09T07:08:07.977Z
+Stopped at: Completed 01-04-PLAN.md
 Resume file: None
