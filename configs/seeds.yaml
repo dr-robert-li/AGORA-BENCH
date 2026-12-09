@@ -1,0 +1,4 @@
+# Seed registry. Read with yaml.safe_load and keep file order; do not sort or set-convert.
+# Seeds 10-99 are reserved for later development use.
+dev: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+confirmatory: [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010]
