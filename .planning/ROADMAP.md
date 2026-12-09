@@ -42,7 +42,20 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. The serving spike reports tokens/s and p50/p95 latency for 500 concurrent persona prompts on one base model with several dummy adapters, a GPU-hours-per-run figure with its stated assumptions that replaces the 5-7.8 estimate, a practical / not-practical verdict for 500 distinct adapters in one run, and the mechanism that serves Tier-1 plus Tier-2 additive composition.
   4. The Tier-1 pilot (1-2k dialogues, one adapter, one family) reports DCR_social, EUR_evidence and FECR on a 20-scenario held-out Suite A slice, base vs adapter, against a go/no-go threshold written down before the run, and a GO or NO-GO decision for the full dataset build is on record.
   5. `configs/` pins exact hashes and tokenizer versions for 3 citizen families and 3 synthesizers (verified by a script), the spec commit is tagged as the pre-registration baseline, and the licence log shows a status for each of the four data sources.
-**Plans**: TBD
+**Plans:** 11 plans in 8 waves (router track W2-W4 runs alongside the GPU track; GPU jobs are sequential)
+
+Plans:
+- [ ] 01-01-PLAN.md — Lockfile (reviewed before install), seed registry, data-licence log (W1)
+- [ ] 01-02-PLAN.md — Router core: Graph Protocol, Beta(1,r) proper scoring, scoped decaying weights, escrow settlement, union admission (W2)
+- [ ] 01-03-PLAN.md — GB10 serving smoke test from a digest-pinned vLLM container; dummy adapters; exact cat-merge composition (W2)
+- [ ] 01-04-PLAN.md — Anti-capture and naive routers; scripted 4-quarter warm start (W3)
+- [ ] 01-05-PLAN.md — SPIKE-01 500-concurrent bench and GPU-hours/run (provisional); D-07 four-candidate comparison (W3)
+- [ ] 01-06-PLAN.md — Pre-registered toy Scenario 2; 10-seed 64/36 admission test; D-15 fallback (W4)
+- [ ] 01-07-PLAN.md — SPIKE-03 D-10 logit equivalence and variant count; SPIKE-02 500 distinct adapters, D-11 verdict (W4)
+- [ ] 01-08-PLAN.md — D-08 family decision (checkpoint), model pins, spec amendment, prereg-baseline tag (W5)
+- [ ] 01-09-PLAN.md — Pilot topics, 1-2k preference pairs, held-out 20-scenario Suite A slice (W6)
+- [ ] 01-10-PLAN.md — Tier-1 pilot adapter (DPO, r=32/alpha=64) (W7)
+- [ ] 01-11-PLAN.md — Threshold committed first; Suite A pilot run; GO/NO-GO with D-19/D-03 branches (W8)
 **Notes**: The `router/` code written here is the first version of the real package, not throwaway; Phase 4 extends it. A NO-GO from the pilot blocks Phase 2 until the Tier-1 recipe is revised. The pilot slice becomes a development set once the recipe is tuned on it, so the Phase 3 Suite A either excludes those 20 scenarios or adds 20 fresh ones. Novelty lane, petition override and instrumentation are Phase 4 (ROUT-09 to ROUT-11); if the graph channel alone cannot admit the harmed households in the toy, pull the minimal petition or instrumentation channel into this phase rather than weakening criterion 1.
 
 ### Phase 2: Data and Finetuning
@@ -115,7 +128,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 (decimal insert
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. De-risking Spikes and Setup | 0/TBD | Not started | - |
+| 1. De-risking Spikes and Setup | 0/11 | Planned | - |
 | 2. Data and Finetuning | 0/TBD | Not started | - |
 | 3. Eval-Harness Validation | 0/TBD | Not started | - |
 | 4. Simulator, Router and Guild Engine Build | 0/TBD | Not started | - |
