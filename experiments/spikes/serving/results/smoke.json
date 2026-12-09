@@ -23,5 +23,20 @@
   "model_repo": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
   "model_revision": "fb3313d27dd71163eb24636a1845883489b542f2",
   "date": "2026-12-09",
-  "escalated": false
+  "escalated": false,
+  "host_port": 18000,
+  "rank96_load": {
+    "adapter": "artifacts/spike/adapters/ministral3_8b/variants/v_soup_0_1_50",
+    "rank": 96,
+    "max_lora_rank": 128,
+    "engine": "vllm_primary",
+    "image": "vllm/vllm-openai@sha256:d23cd898706aaf511fe2bf57cd248c3685dbd8436c4a99b647e7ae287efe2152",
+    "canary": {
+      "mean_abs_dlogprob": 0.17641262876900377,
+      "passed": true,
+      "positions": 277
+    },
+    "loaded": true,
+    "passed": true
+  }
 }

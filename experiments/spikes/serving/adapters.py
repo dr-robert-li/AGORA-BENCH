@@ -1,7 +1,7 @@
 """Dummy LoRA adapters with the planned shapes (D-12), exact offline composition (D-22) and the D-20 variant set.
 
 Train group (torch, peft, safetensors). PEFT is used to read the real adapter key names and shapes, and as the
-test oracle for cat composition (tests/test_compose.py); nothing here calls add_weighted_adapter.
+test oracle for cat composition (tests/test_compose.py); this module never calls PEFT's merge.
 safetensors only: no torch.load of pickles (T-01-07).
 """
 import argparse
