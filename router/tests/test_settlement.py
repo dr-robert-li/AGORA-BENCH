@@ -1,7 +1,9 @@
+import random
+
 import pytest
 
 from router.admission import admit, tau_for
-from router.graphs import Bill, Prediction
+from router.graphs import HORIZONS, Bill, Prediction
 from router.scoring import BaseRate, batch_skill, loss
 from router.weights import Escrow, WeightBook
 
@@ -39,3 +41,52 @@ def test_prediction_lifecycle():
     assert book.get("G", "fiscal") == pytest.approx(0.5374909802, abs=1e-9)
     assert admit(bill, [pred], book.get, tau) == frozenset({7})
     assert escrow.due(9) == []  # popped: it cannot settle twice
+
+
+def _pred(graph="G", domain="fiscal", citizen=1, bill="b0", horizon=4, issued=3):
+    return Prediction(graph, domain, citizen, 0.2, horizon, bill, issued)
+
+
+@pytest.mark.parametrize("h", HORIZONS)
+@pytest.mark.parametrize("offset", [-1, 0, 1])
+def test_prediction_matures_exactly_at_t_plus_h(h, offset):
+    t = 3
+    escrow = Escrow()
+    pred = _pred(horizon=h, issued=t)
+    escrow.add(pred, matures_at=t + h)
+    assert escrow.due(t + h + offset) == ([pred] if offset == 0 else [])
+
+
+def test_quarter_with_nothing_maturing_returns_empty_and_leaves_weights_alone():
+    escrow, book = Escrow(), WeightBook()
+    escrow.add(_pred(), matures_at=7)
+    book.update("G", "fiscal", 0.9)
+    before = book.snapshot()
+    assert escrow.due(6) == []
+    assert book.snapshot() == before
+    assert Escrow().due(0) == []
+
+
+def test_due_is_sorted_and_insertion_order_does_not_change_the_batch_skill():
+    preds = [
+        _pred("B", "fiscal", 2, "b1"),
+        _pred("A", "labor", 9, "b0"),
+        _pred("A", "fiscal", 5, "b2"),
+        _pred("A", "fiscal", 5, "b1"),
+        _pred("A", "fiscal", 1, "b9"),
+    ]
+    want = sorted(preds, key=lambda p: (p.graph, p.domain, p.citizen_id, p.bill_id))
+    outcome = {id(p): i % 2 for i, p in enumerate(want)}
+    skills = set()
+    rng = random.Random(0)
+    for _ in range(20):
+        rng.shuffle(preds)
+        escrow = Escrow()
+        for p in preds:
+            escrow.add(p, matures_at=9)
+        got = escrow.due(9)
+        assert got == want
+        g = [loss(p.y_hat, outcome[id(p)], R) for p in got]
+        b = [loss(0.1, outcome[id(p)], R) for p in got]
+        skills.add(batch_skill(g, b))
+    assert len(skills) == 1
