@@ -1,0 +1,15 @@
+  "max_output_tokens_per_s": 448.0,
+  "max_concurrent_requests": 67,
+  "rtfx": 0.0,
+  "mean_ttft_ms": 7056.205534483752,
+  "median_ttft_ms": 3370.503625999845,
+  "std_ttft_ms": 8750.297302575143,
+  "p50_ttft_ms": 3370.503625999845,
+  "p95_ttft_ms": 30283.759147743694,
+  "mean_e2el_ms": 90278.96721074547,
+  "median_e2el_ms": 92781.43953199469,
+  "std_e2el_ms": 15485.777638457783,
+  "p50_e2el_ms": 92781.43953199469,
+  "p95_e2el_ms": 119491.91591524504
+}
+done rc=0
