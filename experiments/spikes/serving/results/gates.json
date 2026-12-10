@@ -91,6 +91,13 @@
       "error": null,
       "licence": "Apache-2.0",
       "source": "configs/serving.yaml candidate entry, 01-RESEARCH candidate table"
+    },
+    "canary": {
+      "passed": true,
+      "error": null,
+      "mean_abs_dlogprob": 1.2666152784845743,
+      "positions": 251,
+      "threshold": 0.01
     }
   }
 }
