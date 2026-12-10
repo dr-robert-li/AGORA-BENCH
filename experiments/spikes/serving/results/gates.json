@@ -22,6 +22,18 @@
       "licence": "Apache-2.0",
       "source": "pinned HF model card, 01-RESEARCH candidate table"
     },
-    "module_list_used": "attention + MLP (language model only)"
+    "module_list_used": "attention + MLP (language model only)",
+    "tok_s_c64_8a": 238.20424390490945,
+    "c64_8a_run": {
+      "num_prompts": 256,
+      "completed": 256,
+      "failed": 0,
+      "request_throughput": 0.7940141463496981,
+      "e2el_p50_ms": 82025.0,
+      "e2el_p95_ms": 106759.2,
+      "adapters": 8,
+      "rank": 32,
+      "date": "2026-12-10"
+    }
   }
 }
