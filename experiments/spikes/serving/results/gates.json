@@ -452,7 +452,128 @@
    "date": "2026-12-11"
   },
   "caveats": [
-   "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: reasoning-tuned MoE, about 1 to 1.5B active parameters"
+   "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: reasoning-tuned MoE, about 1 to 1.5B active parameters",
+   "mixture-of-experts with about 1B active parameters per token; its c64 throughput is not like-for-like with the dense 7B-9B models",
+   "adapter covers attention and conv projections only (q/k/v/out_proj/in_proj); the 32-expert MLP is not targeted",
+   "licence is the LFM Open License v1.0, not Apache-2.0 or MIT; its terms were not reviewed line by line"
+  ]
+ },
+ "glm4_9b": {
+  "dpo_smoke": {
+   "passed": true,
+   "error": null,
+   "steps": 20,
+   "attempts": 2,
+   "final_loss": 0.114948,
+   "wall_clock_hours": 0.0147,
+   "batch": "1 x accumulation 4",
+   "thinking_disabled_in_template": false,
+   "attempt_notes": [
+    "attempt 1 trained 20 steps with attention + gate_up_proj + down_proj; vLLM 0.35.0 refused the adapter at server start (gate_up_proj is not a LoRA target it accepts for this model), so the canary could not run",
+    "attempt 2 retrained with attention + down_proj only; this adapter passed the canary"
+   ]
+  },
+  "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|o_proj|down_proj)$",
+  "licence": {
+   "passed": true,
+   "error": null,
+   "licence": "MIT",
+   "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+  },
+  "canary": {
+   "passed": true,
+   "error": null,
+   "mean_abs_dlogprob": 0.11828514634602008,
+   "positions": 252,
+   "threshold": 0.01
+  },
+  "tok_s_c64_8a": 260.86065312495043,
+  "c64_8a_run": {
+   "num_prompts": 256,
+   "completed": 256,
+   "failed": 0,
+   "request_throughput": 0.8695355104165015,
+   "e2el_p50_ms": 75809.6,
+   "e2el_p95_ms": 103385.2,
+   "adapters": 8,
+   "rank": 32,
+   "date": "2026-12-11"
+  },
+  "caveats": [
+   "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: instruct, 2025 model",
+   "adapter covers attention and down_proj only; the fused gate_up_proj half of the MLP cannot carry a LoRA in vLLM 0.35.0"
+  ]
+ },
+ "glmz1_9b": {
+  "dpo_smoke": {
+   "passed": true,
+   "error": null,
+   "steps": 20,
+   "attempts": 2,
+   "final_loss": 0.126637,
+   "wall_clock_hours": 0.0147,
+   "batch": "1 x accumulation 4",
+   "thinking_disabled_in_template": false,
+   "attempt_notes": [
+    "attempt 1 trained 20 steps with attention + gate_up_proj + down_proj; vLLM 0.35.0 refused the adapter at server start (gate_up_proj is not a LoRA target it accepts for this model), so the canary could not run",
+    "attempt 2 retrained with attention + down_proj only; this adapter passed the canary"
+   ]
+  },
+  "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|o_proj|down_proj)$",
+  "licence": {
+   "passed": true,
+   "error": null,
+   "licence": "MIT",
+   "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+  },
+  "canary": {
+   "passed": true,
+   "error": null,
+   "mean_abs_dlogprob": 0.16503423851330778,
+   "positions": 252,
+   "threshold": 0.01
+  },
+  "tok_s_c64_8a": 259.94636964659594,
+  "c64_8a_run": {
+   "num_prompts": 256,
+   "completed": 256,
+   "failed": 0,
+   "request_throughput": 0.8664878988219864,
+   "e2el_p50_ms": 76252.7,
+   "e2el_p95_ms": 103341.3,
+   "adapters": 8,
+   "rank": 32,
+   "date": "2026-12-11"
+  },
+  "caveats": [
+   "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: reasoning, 2025 model",
+   "adapter covers attention and down_proj only; the fused gate_up_proj half of the MLP cannot carry a LoRA in vLLM 0.35.0"
+  ]
+ },
+ "rnj15_8b": {
+  "dpo_smoke": {
+   "passed": false,
+   "error": "transformers 5.27.0 has no Rnj1ForCausalLM (the class config.json names) and the repo ships no model code; loaded as Gemma3ForCausalLM (model_type gemma3_text) it fails on the first forward with KeyError 'chunked_attention'",
+   "steps": 0,
+   "attempts": 1,
+   "attempt_notes": [
+    "launch 1 stopped before model load: AttributeError, transformers has no Rnj1ForCausalLM (not counted)",
+    "attempt 1 with an Auto-class fallback loaded Gemma3ForCausalLM and failed at step 0 of 20: KeyError 'chunked_attention'. No second attempt: nothing in the pinned stack can load this architecture and new packages are out of scope (T-01-SC). The fallback was reverted."
+   ]
+  },
+  "licence": {
+   "passed": true,
+   "error": null,
+   "licence": "Apache-2.0",
+   "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+  },
+  "canary": {
+   "passed": false,
+   "error": "not run: no trained adapter"
+  },
+  "tok_s_c64_8a": null,
+  "caveats": [
+   "added to the comparison on 2026-12-10 at the user's instruction; fails the gate on the pinned training stack"
   ]
  }
 }
