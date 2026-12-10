@@ -1,0 +1,1154 @@
+{
+ "preregistration": "v2",
+ "measured_at": "q19_admission",
+ "seeds": [
+  {
+   "seed": 0,
+   "anti_capture": {
+    "guild_sizes": {
+     "q19": 277,
+     "q21": 263
+    },
+    "votes": {
+     "q19": {
+      "yes": 85,
+      "no": 192,
+      "passes": false
+     },
+     "q21": {
+      "yes": 85,
+      "no": 178,
+      "passes": false
+     }
+    },
+    "q19_admission": 1.0,
+    "weights_q19": {
+     "Cry-Wolf|ecological": 0.02682320490277808,
+     "Cry-Wolf|fiscal": 0.02682320490277808,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.02682320490277808,
+     "Ecological/Grid|ecological": 0.484998099913375,
+     "Ecological/Grid|fiscal": 0.02682320490277808,
+     "Ecological/Grid|housing": 0.02685574103397459,
+     "Ecological/Grid|labor": 0.02682320490277808,
+     "Housing/Parcel|ecological": 0.02711711486965317,
+     "Housing/Parcel|fiscal": 0.02682320490277808,
+     "Housing/Parcel|housing": 0.6929413459701801,
+     "Housing/Parcel|labor": 0.02682320490277808,
+     "Labor/Commute|ecological": 0.02711711486965317,
+     "Labor/Commute|fiscal": 0.02682320490277808,
+     "Labor/Commute|housing": 0.02685574103397459,
+     "Labor/Commute|labor": 0.7125484295476945,
+     "Lobbyist|ecological": 0.02711711486965317,
+     "Lobbyist|fiscal": 0.7648245274790931,
+     "Lobbyist|housing": 0.02685574103397459,
+     "Lobbyist|labor": 0.02682320490277808,
+     "Macro-Fiscal|ecological": 0.02711711486965317,
+     "Macro-Fiscal|fiscal": 0.6916261132390893,
+     "Macro-Fiscal|housing": 0.02685574103397459,
+     "Macro-Fiscal|labor": 0.02682320490277808
+    },
+    "q21_admission": 1.0,
+    "weights_q21": {
+     "Cry-Wolf|ecological": 0.022799724167361368,
+     "Cry-Wolf|fiscal": 0.022799724167361368,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.022799724167361368,
+     "Ecological/Grid|ecological": 0.484998099913375,
+     "Ecological/Grid|fiscal": 0.022799724167361368,
+     "Ecological/Grid|housing": 0.02685574103397459,
+     "Ecological/Grid|labor": 0.022799724167361368,
+     "Housing/Parcel|ecological": 0.023049547639205192,
+     "Housing/Parcel|fiscal": 0.022799724167361368,
+     "Housing/Parcel|housing": 0.6929413459701801,
+     "Housing/Parcel|labor": 0.022799724167361368,
+     "Labor/Commute|ecological": 0.023049547639205192,
+     "Labor/Commute|fiscal": 0.022799724167361368,
+     "Labor/Commute|housing": 0.02685574103397459,
+     "Labor/Commute|labor": 0.7120321570469743,
+     "Lobbyist|ecological": 0.023049547639205192,
+     "Lobbyist|fiscal": 0.7687997145798904,
+     "Lobbyist|housing": 0.02685574103397459,
+     "Lobbyist|labor": 0.022799724167361368,
+     "Macro-Fiscal|ecological": 0.023049547639205192,
+     "Macro-Fiscal|fiscal": 0.6957775837254081,
+     "Macro-Fiscal|housing": 0.02685574103397459,
+     "Macro-Fiscal|labor": 0.022799724167361368
+    }
+   },
+   "naive": {
+    "guild_sizes": {
+     "q19": 130,
+     "q21": 116
+    },
+    "votes": {
+     "q19": {
+      "yes": 0,
+      "no": 130,
+      "passes": false
+     },
+     "q21": {
+      "yes": 0,
+      "no": 116,
+      "passes": false
+     }
+    },
+    "q19_admission": 0.0,
+    "weights_q19": {
+     "Cry-Wolf|pooled": 0.02682320490277808,
+     "Ecological/Grid|pooled": 0.11825168126755066,
+     "Housing/Parcel|pooled": 0.2734372498506341,
+     "Labor/Commute|pooled": 0.284109558011958,
+     "Lobbyist|pooled": 0.20633986846146468,
+     "Macro-Fiscal|pooled": 0.19368370466952062
+    },
+    "q21_admission": 0.0,
+    "weights_q21": {
+     "Cry-Wolf|pooled": 0.022799724167361368,
+     "Ecological/Grid|pooled": 0.10051392907741806,
+     "Housing/Parcel|pooled": 0.23360406546151874,
+     "Labor/Commute|pooled": 0.3039182971912076,
+     "Lobbyist|pooled": 0.23908816735461189,
+     "Macro-Fiscal|pooled": 0.2236677377461859
+    }
+   },
+   "anti_pass": true,
+   "naive_pass": true,
+   "pass": true
+  },
+  {
+   "seed": 1,
+   "anti_capture": {
+    "guild_sizes": {
+     "q19": 281,
+     "q21": 277
+    },
+    "votes": {
+     "q19": {
+      "yes": 78,
+      "no": 203,
+      "passes": false
+     },
+     "q21": {
+      "yes": 87,
+      "no": 190,
+      "passes": false
+     }
+    },
+    "q19_admission": 1.0,
+    "weights_q19": {
+     "Cry-Wolf|ecological": 0.02682320490277808,
+     "Cry-Wolf|fiscal": 0.02682320490277808,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.02682320490277808,
+     "Ecological/Grid|ecological": 0.4232987132109319,
+     "Ecological/Grid|fiscal": 0.02682320490277808,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.027321745345845402,
+     "Housing/Parcel|ecological": 0.02682320490277808,
+     "Housing/Parcel|fiscal": 0.02682320490277808,
+     "Housing/Parcel|housing": 0.714980345631319,
+     "Housing/Parcel|labor": 0.027321745345845402,
+     "Labor/Commute|ecological": 0.02682320490277808,
+     "Labor/Commute|fiscal": 0.02682320490277808,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.6949633811759537,
+     "Lobbyist|ecological": 0.02682320490277808,
+     "Lobbyist|fiscal": 0.7669873623926424,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.027321745345845402,
+     "Macro-Fiscal|ecological": 0.02682320490277808,
+     "Macro-Fiscal|fiscal": 0.7035493547297318,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.027321745345845402
+    },
+    "q21_admission": 1.0,
+    "weights_q21": {
+     "Cry-Wolf|ecological": 0.022799724167361368,
+     "Cry-Wolf|fiscal": 0.022799724167361368,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.022799724167361368,
+     "Ecological/Grid|ecological": 0.4232987132109319,
+     "Ecological/Grid|fiscal": 0.022799724167361368,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.023223483543968592,
+     "Housing/Parcel|ecological": 0.022799724167361368,
+     "Housing/Parcel|fiscal": 0.022799724167361368,
+     "Housing/Parcel|housing": 0.714980345631319,
+     "Housing/Parcel|labor": 0.023223483543968592,
+     "Labor/Commute|ecological": 0.022799724167361368,
+     "Labor/Commute|fiscal": 0.022799724167361368,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.6985276812522354,
+     "Lobbyist|ecological": 0.022799724167361368,
+     "Lobbyist|fiscal": 0.773223903846304,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.023223483543968592,
+     "Macro-Fiscal|ecological": 0.022799724167361368,
+     "Macro-Fiscal|fiscal": 0.7104889874483776,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.023223483543968592
+    }
+   },
+   "naive": {
+    "guild_sizes": {
+     "q19": 141,
+     "q21": 128
+    },
+    "votes": {
+     "q19": {
+      "yes": 0,
+      "no": 141,
+      "passes": false
+     },
+     "q21": {
+      "yes": 0,
+      "no": 128,
+      "passes": false
+     }
+    },
+    "q19_admission": 0.0,
+    "weights_q19": {
+     "Cry-Wolf|pooled": 0.02682320490277808,
+     "Ecological/Grid|pooled": 0.10957005859834507,
+     "Housing/Parcel|pooled": 0.2441195181779307,
+     "Labor/Commute|pooled": 0.22185518887945221,
+     "Lobbyist|pooled": 0.3126595154702506,
+     "Macro-Fiscal|pooled": 0.2950269166184117
+    },
+    "q21_admission": 0.0,
+    "weights_q21": {
+     "Cry-Wolf|pooled": 0.022799724167361368,
+     "Ecological/Grid|pooled": 0.0931345498085933,
+     "Housing/Parcel|pooled": 0.20799644472326928,
+     "Labor/Commute|pooled": 0.245927126023001,
+     "Lobbyist|pooled": 0.3353223865813848,
+     "Macro-Fiscal|pooled": 0.3160957321777089
+    }
+   },
+   "anti_pass": true,
+   "naive_pass": true,
+   "pass": true
+  },
+  {
+   "seed": 2,
+   "anti_capture": {
+    "guild_sizes": {
+     "q19": 267,
+     "q21": 271
+    },
+    "votes": {
+     "q19": {
+      "yes": 81,
+      "no": 186,
+      "passes": false
+     },
+     "q21": {
+      "yes": 94,
+      "no": 177,
+      "passes": false
+     }
+    },
+    "q19_admission": 1.0,
+    "weights_q19": {
+     "Cry-Wolf|ecological": 0.02682320490277808,
+     "Cry-Wolf|fiscal": 0.02682320490277808,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.02682320490277808,
+     "Ecological/Grid|ecological": 0.47714696909370974,
+     "Ecological/Grid|fiscal": 0.02682320490277808,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.02682320490277808,
+     "Housing/Parcel|ecological": 0.02682320490277808,
+     "Housing/Parcel|fiscal": 0.02682320490277808,
+     "Housing/Parcel|housing": 0.6999990865803556,
+     "Housing/Parcel|labor": 0.02682320490277808,
+     "Labor/Commute|ecological": 0.02682320490277808,
+     "Labor/Commute|fiscal": 0.02682320490277808,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.7029695974250496,
+     "Lobbyist|ecological": 0.02682320490277808,
+     "Lobbyist|fiscal": 0.7628499736740673,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.02682320490277808,
+     "Macro-Fiscal|ecological": 0.02682320490277808,
+     "Macro-Fiscal|fiscal": 0.6902290003811403,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.02682320490277808
+    },
+    "q21_admission": 1.0,
+    "weights_q21": {
+     "Cry-Wolf|ecological": 0.022799724167361368,
+     "Cry-Wolf|fiscal": 0.022799724167361368,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.022799724167361368,
+     "Ecological/Grid|ecological": 0.47714696909370974,
+     "Ecological/Grid|fiscal": 0.022799724167361368,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.022799724167361368,
+     "Housing/Parcel|ecological": 0.022799724167361368,
+     "Housing/Parcel|fiscal": 0.022799724167361368,
+     "Housing/Parcel|housing": 0.6999990865803556,
+     "Housing/Parcel|labor": 0.022799724167361368,
+     "Labor/Commute|ecological": 0.022799724167361368,
+     "Labor/Commute|fiscal": 0.022799724167361368,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.7019013612930247,
+     "Lobbyist|ecological": 0.022799724167361368,
+     "Lobbyist|fiscal": 0.7670360529911684,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.022799724167361368,
+     "Macro-Fiscal|ecological": 0.022799724167361368,
+     "Macro-Fiscal|fiscal": 0.6937670326247511,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.022799724167361368
+    }
+   },
+   "naive": {
+    "guild_sizes": {
+     "q19": 124,
+     "q21": 115
+    },
+    "votes": {
+     "q19": {
+      "yes": 0,
+      "no": 124,
+      "passes": false
+     },
+     "q21": {
+      "yes": 0,
+      "no": 115,
+      "passes": false
+     }
+    },
+    "q19_admission": 0.0,
+    "weights_q19": {
+     "Cry-Wolf|pooled": 0.02682320490277808,
+     "Ecological/Grid|pooled": 0.1282248538439086,
+     "Housing/Parcel|pooled": 0.2489743760562446,
+     "Labor/Commute|pooled": 0.25074688265543515,
+     "Lobbyist|pooled": 0.25634416252084763,
+     "Macro-Fiscal|pooled": 0.24074922032654744
+    },
+    "q21_admission": 0.0,
+    "weights_q21": {
+     "Cry-Wolf|pooled": 0.022799724167361368,
+     "Ecological/Grid|pooled": 0.10899112576732231,
+     "Housing/Parcel|pooled": 0.21274143065799425,
+     "Labor/Commute|pooled": 0.2726474456372222,
+     "Lobbyist|pooled": 0.28443892684711614,
+     "Macro-Fiscal|pooled": 0.2657196185187115
+    }
+   },
+   "anti_pass": true,
+   "naive_pass": true,
+   "pass": true
+  },
+  {
+   "seed": 3,
+   "anti_capture": {
+    "guild_sizes": {
+     "q19": 272,
+     "q21": 292
+    },
+    "votes": {
+     "q19": {
+      "yes": 91,
+      "no": 181,
+      "passes": false
+     },
+     "q21": {
+      "yes": 95,
+      "no": 197,
+      "passes": false
+     }
+    },
+    "q19_admission": 1.0,
+    "weights_q19": {
+     "Cry-Wolf|ecological": 0.031556711650327154,
+     "Cry-Wolf|fiscal": 0.02682320490277808,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.02682320490277808,
+     "Ecological/Grid|ecological": 0.49168753406253335,
+     "Ecological/Grid|fiscal": 0.02682320490277808,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.02682320490277808,
+     "Housing/Parcel|ecological": 0.031556711650327154,
+     "Housing/Parcel|fiscal": 0.02682320490277808,
+     "Housing/Parcel|housing": 0.7139221878924009,
+     "Housing/Parcel|labor": 0.02682320490277808,
+     "Labor/Commute|ecological": 0.031556711650327154,
+     "Labor/Commute|fiscal": 0.02682320490277808,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.7057542137425349,
+     "Lobbyist|ecological": 0.031556711650327154,
+     "Lobbyist|fiscal": 0.7743315644420762,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.02682320490277808,
+     "Macro-Fiscal|ecological": 0.031556711650327154,
+     "Macro-Fiscal|fiscal": 0.7082350232127171,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.02682320490277808
+    },
+    "q21_admission": 1.0,
+    "weights_q21": {
+     "Cry-Wolf|ecological": 0.02682320490277808,
+     "Cry-Wolf|fiscal": 0.022799724167361368,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.022799724167361368,
+     "Ecological/Grid|ecological": 0.49168753406253335,
+     "Ecological/Grid|fiscal": 0.02292764016706001,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.022799724167361368,
+     "Housing/Parcel|ecological": 0.02682320490277808,
+     "Housing/Parcel|fiscal": 0.02292764016706001,
+     "Housing/Parcel|housing": 0.7139221878924009,
+     "Housing/Parcel|labor": 0.022799724167361368,
+     "Labor/Commute|ecological": 0.02682320490277808,
+     "Labor/Commute|fiscal": 0.02292764016706001,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.709000344195767,
+     "Lobbyist|ecological": 0.02682320490277808,
+     "Lobbyist|fiscal": 0.7725798686817709,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.022799724167361368,
+     "Macro-Fiscal|ecological": 0.02682320490277808,
+     "Macro-Fiscal|fiscal": 0.7053242656853276,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.022799724167361368
+    }
+   },
+   "naive": {
+    "guild_sizes": {
+     "q19": 119,
+     "q21": 135
+    },
+    "votes": {
+     "q19": {
+      "yes": 0,
+      "no": 119,
+      "passes": false
+     },
+     "q21": {
+      "yes": 0,
+      "no": 135,
+      "passes": false
+     }
+    },
+    "q19_admission": 0.0,
+    "weights_q19": {
+     "Cry-Wolf|pooled": 0.02682320490277808,
+     "Ecological/Grid|pooled": 0.12333328477247832,
+     "Housing/Parcel|pooled": 0.24511331989235435,
+     "Labor/Commute|pooled": 0.2595961953751556,
+     "Lobbyist|pooled": 0.25864884877162214,
+     "Macro-Fiscal|pooled": 0.2437382711947237
+    },
+    "q21_admission": 0.0,
+    "weights_q21": {
+     "Cry-Wolf|pooled": 0.022799724167361368,
+     "Ecological/Grid|pooled": 0.10483329205660658,
+     "Housing/Parcel|pooled": 0.21033501071111313,
+     "Labor/Commute|pooled": 0.2857956919301266,
+     "Lobbyist|pooled": 0.2812434969765765,
+     "Macro-Fiscal|pooled": 0.26365024297337675
+    }
+   },
+   "anti_pass": true,
+   "naive_pass": true,
+   "pass": true
+  },
+  {
+   "seed": 4,
+   "anti_capture": {
+    "guild_sizes": {
+     "q19": 283,
+     "q21": 284
+    },
+    "votes": {
+     "q19": {
+      "yes": 101,
+      "no": 182,
+      "passes": false
+     },
+     "q21": {
+      "yes": 103,
+      "no": 181,
+      "passes": false
+     }
+    },
+    "q19_admission": 1.0,
+    "weights_q19": {
+     "Cry-Wolf|ecological": 0.02682320490277808,
+     "Cry-Wolf|fiscal": 0.02682320490277808,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.02682320490277808,
+     "Ecological/Grid|ecological": 0.5098879631053165,
+     "Ecological/Grid|fiscal": 0.02682320490277808,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.02682320490277808,
+     "Housing/Parcel|ecological": 0.02682320490277808,
+     "Housing/Parcel|fiscal": 0.02682320490277808,
+     "Housing/Parcel|housing": 0.7070485577827453,
+     "Housing/Parcel|labor": 0.02682320490277808,
+     "Labor/Commute|ecological": 0.02682320490277808,
+     "Labor/Commute|fiscal": 0.02682320490277808,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.6971768634229967,
+     "Lobbyist|ecological": 0.02682320490277808,
+     "Lobbyist|fiscal": 0.7741120311788423,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.02682320490277808,
+     "Macro-Fiscal|ecological": 0.02682320490277808,
+     "Macro-Fiscal|fiscal": 0.7069292117711705,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.02682320490277808
+    },
+    "q21_admission": 1.0,
+    "weights_q21": {
+     "Cry-Wolf|ecological": 0.022799724167361368,
+     "Cry-Wolf|fiscal": 0.022799724167361368,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.022799724167361368,
+     "Ecological/Grid|ecological": 0.5098879631053165,
+     "Ecological/Grid|fiscal": 0.022799724167361368,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.022799724167361368,
+     "Housing/Parcel|ecological": 0.022799724167361368,
+     "Housing/Parcel|fiscal": 0.022799724167361368,
+     "Housing/Parcel|housing": 0.7070485577827453,
+     "Housing/Parcel|labor": 0.022799724167361368,
+     "Labor/Commute|ecological": 0.022799724167361368,
+     "Labor/Commute|fiscal": 0.022799724167361368,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.6944232284839179,
+     "Lobbyist|ecological": 0.022799724167361368,
+     "Lobbyist|fiscal": 0.7752195843784153,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.022799724167361368,
+     "Macro-Fiscal|ecological": 0.022799724167361368,
+     "Macro-Fiscal|fiscal": 0.7108160620149644,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.022799724167361368
+    }
+   },
+   "naive": {
+    "guild_sizes": {
+     "q19": 120,
+     "q21": 119
+    },
+    "votes": {
+     "q19": {
+      "yes": 0,
+      "no": 120,
+      "passes": false
+     },
+     "q21": {
+      "yes": 0,
+      "no": 119,
+      "passes": false
+     }
+    },
+    "q19_admission": 0.0,
+    "weights_q19": {
+     "Cry-Wolf|pooled": 0.02682320490277808,
+     "Ecological/Grid|pooled": 0.1407942202249951,
+     "Housing/Parcel|pooled": 0.24689195226579366,
+     "Labor/Commute|pooled": 0.23439591072031363,
+     "Lobbyist|pooled": 0.2630336406435547,
+     "Macro-Fiscal|pooled": 0.2476218607832692
+    },
+    "q21_admission": 0.0,
+    "weights_q21": {
+     "Cry-Wolf|pooled": 0.022799724167361368,
+     "Ecological/Grid|pooled": 0.11967508719124584,
+     "Housing/Parcel|pooled": 0.21106507648822798,
+     "Labor/Commute|pooled": 0.2577330748023532,
+     "Lobbyist|pooled": 0.2899629441986219,
+     "Macro-Fiscal|pooled": 0.272803273942815
+    }
+   },
+   "anti_pass": true,
+   "naive_pass": true,
+   "pass": true
+  },
+  {
+   "seed": 5,
+   "anti_capture": {
+    "guild_sizes": {
+     "q19": 271,
+     "q21": 268
+    },
+    "votes": {
+     "q19": {
+      "yes": 75,
+      "no": 196,
+      "passes": false
+     },
+     "q21": {
+      "yes": 86,
+      "no": 182,
+      "passes": false
+     }
+    },
+    "q19_admission": 1.0,
+    "weights_q19": {
+     "Cry-Wolf|ecological": 0.031556711650327154,
+     "Cry-Wolf|fiscal": 0.02682320490277808,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.02682320490277808,
+     "Ecological/Grid|ecological": 0.4929169699041894,
+     "Ecological/Grid|fiscal": 0.02682320490277808,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.02682320490277808,
+     "Housing/Parcel|ecological": 0.031556711650327154,
+     "Housing/Parcel|fiscal": 0.02682320490277808,
+     "Housing/Parcel|housing": 0.7121522330549866,
+     "Housing/Parcel|labor": 0.02682320490277808,
+     "Labor/Commute|ecological": 0.031556711650327154,
+     "Labor/Commute|fiscal": 0.02682320490277808,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.7018177323018668,
+     "Lobbyist|ecological": 0.031556711650327154,
+     "Lobbyist|fiscal": 0.773502679486434,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.02682320490277808,
+     "Macro-Fiscal|ecological": 0.031556711650327154,
+     "Macro-Fiscal|fiscal": 0.7052167690707456,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.02682320490277808
+    },
+    "q21_admission": 1.0,
+    "weights_q21": {
+     "Cry-Wolf|ecological": 0.02682320490277808,
+     "Cry-Wolf|fiscal": 0.022799724167361368,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.022799724167361368,
+     "Ecological/Grid|ecological": 0.4929169699041894,
+     "Ecological/Grid|fiscal": 0.022799724167361368,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.022799724167361368,
+     "Housing/Parcel|ecological": 0.02682320490277808,
+     "Housing/Parcel|fiscal": 0.022799724167361368,
+     "Housing/Parcel|housing": 0.7121522330549866,
+     "Housing/Parcel|labor": 0.022799724167361368,
+     "Labor/Commute|ecological": 0.02682320490277808,
+     "Labor/Commute|fiscal": 0.022799724167361368,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.7035789586018676,
+     "Lobbyist|ecological": 0.02682320490277808,
+     "Lobbyist|fiscal": 0.774685351616163,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.022799724167361368,
+     "Macro-Fiscal|ecological": 0.02682320490277808,
+     "Macro-Fiscal|fiscal": 0.7086201453419463,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.022799724167361368
+    }
+   },
+   "naive": {
+    "guild_sizes": {
+     "q19": 134,
+     "q21": 120
+    },
+    "votes": {
+     "q19": {
+      "yes": 0,
+      "no": 134,
+      "passes": false
+     },
+     "q21": {
+      "yes": 0,
+      "no": 120,
+      "passes": false
+     }
+    },
+    "q19_admission": 0.0,
+    "weights_q19": {
+     "Cry-Wolf|pooled": 0.02682320490277808,
+     "Ecological/Grid|pooled": 0.11620069958212163,
+     "Housing/Parcel|pooled": 0.2393050951396209,
+     "Labor/Commute|pooled": 0.25308781868585595,
+     "Lobbyist|pooled": 0.28005752553395086,
+     "Macro-Fiscal|pooled": 0.2633440838569807
+    },
+    "q21_admission": 0.0,
+    "weights_q21": {
+     "Cry-Wolf|pooled": 0.022799724167361368,
+     "Ecological/Grid|pooled": 0.09877059464480338,
+     "Housing/Parcel|pooled": 0.2044012654294926,
+     "Labor/Commute|pooled": 0.27568126544211125,
+     "Lobbyist|pooled": 0.30370886053136886,
+     "Macro-Fiscal|pooled": 0.28518481679188895
+    }
+   },
+   "anti_pass": true,
+   "naive_pass": true,
+   "pass": true
+  },
+  {
+   "seed": 6,
+   "anti_capture": {
+    "guild_sizes": {
+     "q19": 269,
+     "q21": 277
+    },
+    "votes": {
+     "q19": {
+      "yes": 87,
+      "no": 182,
+      "passes": false
+     },
+     "q21": {
+      "yes": 76,
+      "no": 201,
+      "passes": false
+     }
+    },
+    "q19_admission": 1.0,
+    "weights_q19": {
+     "Cry-Wolf|ecological": 0.02682320490277808,
+     "Cry-Wolf|fiscal": 0.02682320490277808,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.02682320490277808,
+     "Ecological/Grid|ecological": 0.4565509103806359,
+     "Ecological/Grid|fiscal": 0.02682320490277808,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.02682320490277808,
+     "Housing/Parcel|ecological": 0.02682320490277808,
+     "Housing/Parcel|fiscal": 0.02682320490277808,
+     "Housing/Parcel|housing": 0.7044089077728868,
+     "Housing/Parcel|labor": 0.02682320490277808,
+     "Labor/Commute|ecological": 0.02682320490277808,
+     "Labor/Commute|fiscal": 0.02682320490277808,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.7121916142811032,
+     "Lobbyist|ecological": 0.02682320490277808,
+     "Lobbyist|fiscal": 0.7706990488577681,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.02682320490277808,
+     "Macro-Fiscal|ecological": 0.02682320490277808,
+     "Macro-Fiscal|fiscal": 0.707183016082134,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.02682320490277808
+    },
+    "q21_admission": 1.0,
+    "weights_q21": {
+     "Cry-Wolf|ecological": 0.022799724167361368,
+     "Cry-Wolf|fiscal": 0.022799724167361368,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.022799724167361368,
+     "Ecological/Grid|ecological": 0.4565509103806359,
+     "Ecological/Grid|fiscal": 0.022799724167361368,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.022799724167361368,
+     "Housing/Parcel|ecological": 0.022799724167361368,
+     "Housing/Parcel|fiscal": 0.022799724167361368,
+     "Housing/Parcel|housing": 0.7044089077728868,
+     "Housing/Parcel|labor": 0.022799724167361368,
+     "Labor/Commute|ecological": 0.022799724167361368,
+     "Labor/Commute|fiscal": 0.022799724167361368,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.7113805792650763,
+     "Lobbyist|ecological": 0.022799724167361368,
+     "Lobbyist|fiscal": 0.7711807842812519,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.022799724167361368,
+     "Macro-Fiscal|ecological": 0.022799724167361368,
+     "Macro-Fiscal|fiscal": 0.7015164657217359,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.022799724167361368
+    }
+   },
+   "naive": {
+    "guild_sizes": {
+     "q19": 120,
+     "q21": 139
+    },
+    "votes": {
+     "q19": {
+      "yes": 0,
+      "no": 120,
+      "passes": false
+     },
+     "q21": {
+      "yes": 0,
+      "no": 139,
+      "passes": false
+     }
+    },
+    "q19_admission": 0.0,
+    "weights_q19": {
+     "Cry-Wolf|pooled": 0.02682320490277808,
+     "Ecological/Grid|pooled": 0.13293551376673543,
+     "Housing/Parcel|pooled": 0.22064898577859587,
+     "Labor/Commute|pooled": 0.27024720470084546,
+     "Lobbyist|pooled": 0.2604082391290354,
+     "Macro-Fiscal|pooled": 0.24597858038647125
+    },
+    "q21_admission": 0.0,
+    "weights_q21": {
+     "Cry-Wolf|pooled": 0.022799724167361368,
+     "Ecological/Grid|pooled": 0.1129951867017251,
+     "Housing/Parcel|pooled": 0.18919541082644215,
+     "Labor/Commute|pooled": 0.2892374325788759,
+     "Lobbyist|pooled": 0.2875161805175751,
+     "Macro-Fiscal|pooled": 0.2687066581356444
+    }
+   },
+   "anti_pass": true,
+   "naive_pass": true,
+   "pass": true
+  },
+  {
+   "seed": 7,
+   "anti_capture": {
+    "guild_sizes": {
+     "q19": 275,
+     "q21": 273
+    },
+    "votes": {
+     "q19": {
+      "yes": 84,
+      "no": 191,
+      "passes": false
+     },
+     "q21": {
+      "yes": 84,
+      "no": 189,
+      "passes": false
+     }
+    },
+    "q19_admission": 1.0,
+    "weights_q19": {
+     "Cry-Wolf|ecological": 0.02682320490277808,
+     "Cry-Wolf|fiscal": 0.02682320490277808,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.02682320490277808,
+     "Ecological/Grid|ecological": 0.4933003838775784,
+     "Ecological/Grid|fiscal": 0.02682320490277808,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.027372559735804835,
+     "Housing/Parcel|ecological": 0.02682320490277808,
+     "Housing/Parcel|fiscal": 0.02682320490277808,
+     "Housing/Parcel|housing": 0.6949793361991712,
+     "Housing/Parcel|labor": 0.027372559735804835,
+     "Labor/Commute|ecological": 0.02682320490277808,
+     "Labor/Commute|fiscal": 0.02682320490277808,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.705402087065186,
+     "Lobbyist|ecological": 0.02682320490277808,
+     "Lobbyist|fiscal": 0.7678695828106906,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.027372559735804835,
+     "Macro-Fiscal|ecological": 0.02682320490277808,
+     "Macro-Fiscal|fiscal": 0.6993572924924805,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.027372559735804835
+    },
+    "q21_admission": 1.0,
+    "weights_q21": {
+     "Cry-Wolf|ecological": 0.022799724167361368,
+     "Cry-Wolf|fiscal": 0.022799724167361368,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.022799724167361368,
+     "Ecological/Grid|ecological": 0.4933003838775784,
+     "Ecological/Grid|fiscal": 0.022799724167361368,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.02326667577543411,
+     "Housing/Parcel|ecological": 0.022799724167361368,
+     "Housing/Parcel|fiscal": 0.022799724167361368,
+     "Housing/Parcel|housing": 0.6949793361991712,
+     "Housing/Parcel|labor": 0.02326667577543411,
+     "Labor/Commute|ecological": 0.022799724167361368,
+     "Labor/Commute|fiscal": 0.022799724167361368,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.7086014068967375,
+     "Lobbyist|ecological": 0.022799724167361368,
+     "Lobbyist|fiscal": 0.7706944540774099,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.02326667577543411,
+     "Macro-Fiscal|ecological": 0.022799724167361368,
+     "Macro-Fiscal|fiscal": 0.7015673410320837,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.02326667577543411
+    }
+   },
+   "naive": {
+    "guild_sizes": {
+     "q19": 129,
+     "q21": 127
+    },
+    "votes": {
+     "q19": {
+      "yes": 0,
+      "no": 129,
+      "passes": false
+     },
+     "q21": {
+      "yes": 0,
+      "no": 127,
+      "passes": false
+     }
+    },
+    "q19_admission": 0.0,
+    "weights_q19": {
+     "Cry-Wolf|pooled": 0.02682320490277808,
+     "Ecological/Grid|pooled": 0.10959336430090313,
+     "Housing/Parcel|pooled": 0.2597188314186542,
+     "Labor/Commute|pooled": 0.23458909265848735,
+     "Lobbyist|pooled": 0.2829164396315502,
+     "Macro-Fiscal|pooled": 0.2659819666370703
+    },
+    "q21_admission": 0.0,
+    "weights_q21": {
+     "Cry-Wolf|pooled": 0.022799724167361368,
+     "Ecological/Grid|pooled": 0.09315435965576767,
+     "Housing/Parcel|pooled": 0.2218563977553714,
+     "Labor/Commute|pooled": 0.25815255586942354,
+     "Lobbyist|pooled": 0.3087567307276321,
+     "Macro-Fiscal|pooled": 0.2889865818808187
+    }
+   },
+   "anti_pass": true,
+   "naive_pass": true,
+   "pass": true
+  },
+  {
+   "seed": 8,
+   "anti_capture": {
+    "guild_sizes": {
+     "q19": 262,
+     "q21": 261
+    },
+    "votes": {
+     "q19": {
+      "yes": 79,
+      "no": 183,
+      "passes": false
+     },
+     "q21": {
+      "yes": 81,
+      "no": 180,
+      "passes": false
+     }
+    },
+    "q19_admission": 1.0,
+    "weights_q19": {
+     "Cry-Wolf|ecological": 0.02682320490277808,
+     "Cry-Wolf|fiscal": 0.02682320490277808,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.02682320490277808,
+     "Ecological/Grid|ecological": 0.47877563695595793,
+     "Ecological/Grid|fiscal": 0.026912285923659282,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.02682320490277808,
+     "Housing/Parcel|ecological": 0.02682320490277808,
+     "Housing/Parcel|fiscal": 0.026912285923659282,
+     "Housing/Parcel|housing": 0.7066045091856256,
+     "Housing/Parcel|labor": 0.02682320490277808,
+     "Labor/Commute|ecological": 0.02682320490277808,
+     "Labor/Commute|fiscal": 0.026912285923659282,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.7091014901596022,
+     "Lobbyist|ecological": 0.02682320490277808,
+     "Lobbyist|fiscal": 0.7609083977855118,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.02682320490277808,
+     "Macro-Fiscal|ecological": 0.02682320490277808,
+     "Macro-Fiscal|fiscal": 0.6941760606743673,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.02682320490277808
+    },
+    "q21_admission": 1.0,
+    "weights_q21": {
+     "Cry-Wolf|ecological": 0.022799724167361368,
+     "Cry-Wolf|fiscal": 0.022799724167361368,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.022799724167361368,
+     "Ecological/Grid|ecological": 0.47877563695595793,
+     "Ecological/Grid|fiscal": 0.02287544303511039,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.022799724167361368,
+     "Housing/Parcel|ecological": 0.022799724167361368,
+     "Housing/Parcel|fiscal": 0.02287544303511039,
+     "Housing/Parcel|housing": 0.7066045091856256,
+     "Housing/Parcel|labor": 0.022799724167361368,
+     "Labor/Commute|ecological": 0.022799724167361368,
+     "Labor/Commute|fiscal": 0.02287544303511039,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.7110336943935013,
+     "Lobbyist|ecological": 0.022799724167361368,
+     "Lobbyist|fiscal": 0.7628095027488125,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.022799724167361368,
+     "Macro-Fiscal|ecological": 0.022799724167361368,
+     "Macro-Fiscal|fiscal": 0.6981964635405619,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.022799724167361368
+    }
+   },
+   "naive": {
+    "guild_sizes": {
+     "q19": 121,
+     "q21": 118
+    },
+    "votes": {
+     "q19": {
+      "yes": 0,
+      "no": 121,
+      "passes": false
+     },
+     "q21": {
+      "yes": 0,
+      "no": 118,
+      "passes": false
+     }
+    },
+    "q19_admission": 0.0,
+    "weights_q19": {
+     "Cry-Wolf|pooled": 0.02682320490277808,
+     "Ecological/Grid|pooled": 0.11964383776760068,
+     "Housing/Parcel|pooled": 0.26135020927738606,
+     "Labor/Commute|pooled": 0.25635648907548575,
+     "Lobbyist|pooled": 0.24790725206871334,
+     "Macro-Fiscal|pooled": 0.2331830780181867
+    },
+    "q21_admission": 0.0,
+    "weights_q21": {
+     "Cry-Wolf|pooled": 0.022799724167361368,
+     "Ecological/Grid|pooled": 0.10169726210246058,
+     "Housing/Parcel|pooled": 0.22347985966197775,
+     "Labor/Commute|pooled": 0.2820999426283628,
+     "Lobbyist|pooled": 0.27319617914553507,
+     "Macro-Fiscal|pooled": 0.25630847450829725
+    }
+   },
+   "anti_pass": true,
+   "naive_pass": true,
+   "pass": true
+  },
+  {
+   "seed": 9,
+   "anti_capture": {
+    "guild_sizes": {
+     "q19": 280,
+     "q21": 277
+    },
+    "votes": {
+     "q19": {
+      "yes": 87,
+      "no": 193,
+      "passes": false
+     },
+     "q21": {
+      "yes": 92,
+      "no": 185,
+      "passes": false
+     }
+    },
+    "q19_admission": 1.0,
+    "weights_q19": {
+     "Cry-Wolf|ecological": 0.02682320490277808,
+     "Cry-Wolf|fiscal": 0.02682320490277808,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.02682320490277808,
+     "Ecological/Grid|ecological": 0.4902327500181872,
+     "Ecological/Grid|fiscal": 0.02684111841304963,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.02682320490277808,
+     "Housing/Parcel|ecological": 0.02682320490277808,
+     "Housing/Parcel|fiscal": 0.02684111841304963,
+     "Housing/Parcel|housing": 0.7053691544323099,
+     "Housing/Parcel|labor": 0.02682320490277808,
+     "Labor/Commute|ecological": 0.02682320490277808,
+     "Labor/Commute|fiscal": 0.02684111841304963,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.7009926132395264,
+     "Lobbyist|ecological": 0.02682320490277808,
+     "Lobbyist|fiscal": 0.7663588632324493,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.02682320490277808,
+     "Macro-Fiscal|ecological": 0.02682320490277808,
+     "Macro-Fiscal|fiscal": 0.6973982183478649,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.02682320490277808
+    },
+    "q21_admission": 1.0,
+    "weights_q21": {
+     "Cry-Wolf|ecological": 0.022799724167361368,
+     "Cry-Wolf|fiscal": 0.022799724167361368,
+     "Cry-Wolf|housing": 0.02682320490277808,
+     "Cry-Wolf|labor": 0.022799724167361368,
+     "Ecological/Grid|ecological": 0.4902327500181872,
+     "Ecological/Grid|fiscal": 0.022814950651092184,
+     "Ecological/Grid|housing": 0.02682320490277808,
+     "Ecological/Grid|labor": 0.022799724167361368,
+     "Housing/Parcel|ecological": 0.022799724167361368,
+     "Housing/Parcel|fiscal": 0.022814950651092184,
+     "Housing/Parcel|housing": 0.7053691544323099,
+     "Housing/Parcel|labor": 0.022799724167361368,
+     "Labor/Commute|ecological": 0.022799724167361368,
+     "Labor/Commute|fiscal": 0.022814950651092184,
+     "Labor/Commute|housing": 0.02682320490277808,
+     "Labor/Commute|labor": 0.7027678354323571,
+     "Lobbyist|ecological": 0.022799724167361368,
+     "Lobbyist|fiscal": 0.771244965208477,
+     "Lobbyist|housing": 0.02682320490277808,
+     "Lobbyist|labor": 0.022799724167361368,
+     "Macro-Fiscal|ecological": 0.022799724167361368,
+     "Macro-Fiscal|fiscal": 0.7005637793418715,
+     "Macro-Fiscal|housing": 0.02682320490277808,
+     "Macro-Fiscal|labor": 0.022799724167361368
+    }
+   },
+   "naive": {
+    "guild_sizes": {
+     "q19": 131,
+     "q21": 123
+    },
+    "votes": {
+     "q19": {
+      "yes": 0,
+      "no": 131,
+      "passes": false
+     },
+     "q21": {
+      "yes": 0,
+      "no": 123,
+      "passes": false
+     }
+    },
+    "q19_admission": 0.0,
+    "weights_q19": {
+     "Cry-Wolf|pooled": 0.02682320490277808,
+     "Ecological/Grid|pooled": 0.13855818038380202,
+     "Housing/Parcel|pooled": 0.2508455742878337,
+     "Labor/Commute|pooled": 0.24344525263815642,
+     "Lobbyist|pooled": 0.2504521316522152,
+     "Macro-Fiscal|pooled": 0.23554619520611125
+    },
+    "q21_admission": 0.0,
+    "weights_q21": {
+     "Cry-Wolf|pooled": 0.022799724167361368,
+     "Ecological/Grid|pooled": 0.11777445332623171,
+     "Housing/Parcel|pooled": 0.2142413343515864,
+     "Labor/Commute|pooled": 0.26519614188524027,
+     "Lobbyist|pooled": 0.2816234950262772,
+     "Macro-Fiscal|pooled": 0.26341275448880275
+    }
+   },
+   "anti_pass": true,
+   "naive_pass": true,
+   "pass": true
+  }
+ ],
+ "pass": true,
+ "d15_triggered": false,
+ "outcome": "pass",
+ "thresholds": {
+  "anti_min": 0.64,
+  "naive_max": 0.36
+ },
+ "params_sha256": "d674a9f14e5490f77b18bfead0eddf833210dea0bd46c99ffe2122f94b4c7b7d"
+}
