@@ -171,8 +171,8 @@ candidates:
     lineage: Zhipu GLM
     variant: instruct, 2025 model
     trust_remote_code: false
-    # checked against the checkpoint: the MLP is gate_up_proj + down_proj
-    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_up_proj|down_proj)$'
+    # the MLP is gate_up_proj + down_proj; vLLM 0.35.0 refuses a LoRA on gate_up_proj (canary try 1, 2026-12-11), so it is not targeted
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|down_proj)$'
   - name: glmz1_9b
     params: 9400279040   # Hub safetensors total, read 2026-12-10
     repo: zai-org/GLM-Z1-9B-0414
@@ -182,8 +182,8 @@ candidates:
     lineage: Zhipu GLM
     variant: reasoning, 2025 model
     trust_remote_code: false
-    # checked against the checkpoint: the MLP is gate_up_proj + down_proj
-    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_up_proj|down_proj)$'
+    # the MLP is gate_up_proj + down_proj; vLLM 0.35.0 refuses a LoRA on gate_up_proj (canary try 1, 2026-12-11), so it is not targeted
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|down_proj)$'
 
 # SPIKE-01 GPU-hours-per-run inputs (plan 01-05). The GB10 figures built from these are provisional (D-05, D-18).
 assumptions:
