@@ -78,6 +78,109 @@ candidates:
       modeling_nemotron_h.py: 9c831864760ab5d62787040fbd05039e6dfec4b6239d1fcc96ec635efc114734
       configuration_nemotron_h.py: 18186204622431c336a7c2813a80f0d37937dde962b8aebddf24caf5bffa03f7
     target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|up_proj|down_proj)$'   # attention + MLP only: PEFT 0.22.0 refuses LoRA on Mamba out_proj (Pitfall 8, A13 fallback)
+  # Added 2026-12-10 on the user's instruction after the candidate research (.planning/reports/vLLM recipes for 7B to 9B models.md):
+  # six further lineages, with their reasoning variants. Same gate and rubric (29bad69) as the first four.
+  # target_modules below is the default attention + MLP regex and must be checked against each model's module names before its smoke.
+  - name: granite41_8b
+    params: 8791592960   # Hub safetensors total, read 2026-12-10
+    repo: ibm-granite/granite-4.1-8b
+    revision: 1504002f650e656a0a3789d99574df12e3e94ed0
+    local_dir: granite-4.1-8b
+    licence: Apache-2.0
+    lineage: IBM Granite
+    variant: instruct
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: granite42_8b
+    params: 8791592960   # Hub safetensors total, read 2026-12-10
+    repo: ibm-granite/granite-4.2-8b
+    revision: a7042144125ce5ae64f89610e8289647fc000b9a
+    local_dir: granite-4.2-8b
+    licence: Apache-2.0
+    lineage: IBM Granite
+    variant: reasoning
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: olmo3_7b_instruct
+    params: 7298011136   # Hub safetensors total, read 2026-12-10
+    repo: allenai/Olmo-3-7B-Instruct
+    revision: 6e5971d9eba42665f5bd5a0fcf047f299ce1dccc
+    local_dir: Olmo-3-7B-Instruct
+    licence: Apache-2.0
+    lineage: Ai2 Olmo
+    variant: instruct
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: olmo3_7b_think
+    params: 7298011136   # Hub safetensors total, read 2026-12-10
+    repo: allenai/Olmo-3-7B-Think
+    revision: d97e442d7cc678210054dbcc9b440894d62c89a4
+    local_dir: Olmo-3-7B-Think
+    licence: Apache-2.0
+    lineage: Ai2 Olmo
+    variant: reasoning
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: llmjp4_8b_instruct
+    params: 8590200832   # Hub safetensors total, read 2026-12-10
+    repo: llm-jp/llm-jp-4-8b-instruct
+    revision: 098f2b2cf33021eba19a6d3582aa3d071ccc0aff
+    local_dir: llm-jp-4-8b-instruct
+    licence: Apache-2.0
+    lineage: NII llm-jp
+    variant: instruct
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: llmjp41_8b_thinking
+    params: 8590200832   # Hub safetensors total, read 2026-12-10
+    repo: llm-jp/llm-jp-4.1-8b-thinking
+    revision: 7c19bc90e49b717381e4f474ee95964c05217a28
+    local_dir: llm-jp-4.1-8b-thinking
+    licence: Apache-2.0
+    lineage: NII llm-jp
+    variant: reasoning
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: rnj15_8b
+    params: 8310501376   # Hub safetensors total, read 2026-12-10
+    repo: EssentialAI/rnj-1.5-instruct
+    revision: 126e2fbce5670bbca6a0212a5c293b2e2a397bdf
+    local_dir: rnj-1.5-instruct
+    licence: Apache-2.0
+    lineage: Essential AI Rnj (own weights, Gemma 3 text architecture class)
+    variant: instruct
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: lfm25_8b_a1b
+    params: 8467856832   # Hub safetensors total, read 2026-12-10
+    repo: LiquidAI/LFM2.5-8B-A1B
+    revision: dd83f5cb02aa2938b66bba9a9998d38d0517c1f3
+    local_dir: LFM2.5-8B-A1B
+    licence: LFM Open License v1.0
+    lineage: Liquid LFM
+    variant: reasoning-tuned MoE, about 1 to 1.5B active parameters
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: glm4_9b
+    params: 9400279040   # Hub safetensors total, read 2026-12-10
+    repo: zai-org/GLM-4-9B-0414
+    revision: 645b8482494e31b6b752272bf7f7f273ef0f3caf
+    local_dir: GLM-4-9B-0414
+    licence: MIT
+    lineage: Zhipu GLM
+    variant: instruct, 2025 model
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: glmz1_9b
+    params: 9400279040   # Hub safetensors total, read 2026-12-10
+    repo: zai-org/GLM-Z1-9B-0414
+    revision: b221b06fefb23ca320922cf6e68ab5f2fb82de81
+    local_dir: GLM-Z1-9B-0414
+    licence: MIT
+    lineage: Zhipu GLM
+    variant: reasoning, 2025 model
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
 
 # SPIKE-01 GPU-hours-per-run inputs (plan 01-05). The GB10 figures built from these are provisional (D-05, D-18).
 assumptions:
