@@ -74,12 +74,12 @@ def bench(candidate, adapter_names, concurrency, num_prompts, out_name, in_token
     return json.loads((ART / "bench_out" / f"{out_name}.json").read_text())
 
 
-def _host_low_point(t0):
-    """Lowest MemAvailable, highest temperature and GPU clock in the watchdog samples since t0, and any kill line."""
+def _host_low_point(t0, t1=float("inf")):
+    """Lowest MemAvailable, highest temperature and GPU clock in the watchdog samples from t0 to t1, and any kill line."""
     rows, killed = [], None
     for line in (ART / "bench_out" / "watchdog.log").read_text().splitlines():
         ts, _, rest = line.partition(" ")
-        if datetime.datetime.fromisoformat(ts).timestamp() < t0:
+        if not t0 <= datetime.datetime.fromisoformat(ts).timestamp() <= t1:
             continue
         if rest.startswith("killed"):
             killed = line
