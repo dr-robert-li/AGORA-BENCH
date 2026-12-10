@@ -18,7 +18,18 @@ server:
   host: 127.0.0.1
   port: 18000   # container listens on 8000; host ports 8000-8002 are used by other services
   container_name: agora-vllm
-  gpu_memory_utilization: 0.5
+  # Memory safety on GB10 unified memory. The host hard-crashed on 2026-12-09 (gpu_memory_utilization 0.5,
+  # --max-num-seqs 512, concurrency 500). CUDA allocations are reported not to be charged to the container cgroup,
+  # so memory_limit bounds host-side memory only and the watchdog is the real guard.
+  gpu_memory_utilization: 0.35         # of 121 GiB; still needed, vLLM checks it against free memory at startup
+  kv_cache_memory_bytes: 25769803776   # 24 GiB, set explicitly rather than inferred from the fraction. Ministral-3-8B
+                                       # needs ~139 KB per token, so ~75 sequences of 2300 tokens run at once.
+  max_num_seqs: 128                    # upper bound on running sequences and CUDA graph capture size; clients queue
+  memory_limit: 90g                    # docker cgroup cap, swap excluded
+  min_available_gb: 16                 # watchdog kills the container when MemAvailable falls below this
+  max_temp_c: 95                       # or when any thermal zone reaches this; the critical trip is 104.8 C
+  drop_caches: true                    # NVIDIA's documented workaround: free page cache before the server allocates
+  quantization: fp8_per_tensor         # vLLM load-time FP8 of the BF16 checkpoint (1 byte per parameter); null = BF16
   max_model_len: 8192
 
 # Appended to every vLLM launch. The BF16 Ministral download excludes consolidated.safetensors (a duplicate),
@@ -28,6 +39,7 @@ server_flags: [--config-format, hf, --load-format, safetensors]
 # Language-model projections only; vision, audio and multimodal projector modules are excluded (Pitfalls 7, 8).
 candidates:
   - name: ministral3_8b
+    params: 8918026240   # total parameters incl. vision, 01-RESEARCH.md candidate table
     repo: mistralai/Ministral-3-8B-Instruct-2512-BF16
     revision: fb3313d27dd71163eb24636a1845883489b542f2
     local_dir: Ministral-3-8B-Instruct-2512-BF16
@@ -36,6 +48,7 @@ candidates:
     trust_remote_code: false
     target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
   - name: qwen35_9b
+    params: 9653104368   # total parameters incl. vision, 01-RESEARCH.md candidate table
     repo: Qwen/Qwen3.5-9B
     revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
     local_dir: Qwen3.5-9B
@@ -44,6 +57,7 @@ candidates:
     trust_remote_code: false
     target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj|in_proj_qkv|in_proj_z|out_proj)$'
   - name: gemma4_12b
+    params: 11959730224   # total parameters incl. vision, 01-RESEARCH.md candidate table
     repo: google/gemma-4-12B-it
     revision: 43c9d014b231474fa7212dbb48a762566c2b255d
     local_dir: gemma-4-12B-it
@@ -52,6 +66,7 @@ candidates:
     trust_remote_code: false
     target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
   - name: nemotron_nano_9b_v2
+    params: 8888227328   # total parameters incl. vision, 01-RESEARCH.md candidate table
     repo: nvidia/NVIDIA-Nemotron-Nano-9B-v2
     revision: 6533e8de2c68e4536bf7c411d7a3ce5734111476
     local_dir: NVIDIA-Nemotron-Nano-9B-v2
@@ -59,3 +74,17 @@ candidates:
     lineage: NVIDIA Nemotron-H (model card says improved using Qwen)
     trust_remote_code: false   # stays false until plan 01-05 has read the custom modeling code
     target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|up_proj|down_proj|in_proj|out_proj)$'
+
+# SPIKE-01 GPU-hours-per-run inputs (plan 01-05). The GB10 figures built from these are provisional (D-05, D-18).
+assumptions:
+  n_citizens: 500                      # spec 7.1
+  quarters: 16                         # spec 7.1
+  guilds_per_quarter: 6                # W, spec 4.1
+  guild_size: 60                       # assumed; the spec gives no value
+  guild_size_sensitivity: [30, 60, 120]  # assumed range around guild_size
+  screens_per_citizen_per_quarter: 8   # assumed bills screened for risk flags per quarter
+  calls_per_guild_member: 5            # anchor 1 + critique 3 + vote 1, spec 4.2
+  panel_depth: 1                       # assumed: 1 message per round; multiplies calls_per_guild_member
+  prefill_tokens_per_call: 2000        # assumed
+  decode_tokens_per_call: 300          # assumed
+  excludes: "synthesizer and civic-auditor calls (24-70B models, not served by this spike)"

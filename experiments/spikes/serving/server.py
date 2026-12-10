@@ -61,6 +61,37 @@ def stop():
     _docker("stop", name, check=False)  # only our own container; --rm removes it
 
 
+WATCHDOG = r"""
+log="$4"; i=0
+while docker inspect "$1" >/dev/null 2>&1; do
+  a=$(awk '/^MemAvailable:/{print $2}' /proc/meminfo)
+  t=$(cat /sys/class/thermal/thermal_zone*/temp | sort -n | tail -1)
+  why=""
+  [ "$a" -lt "$2" ] && why="MemAvailable ${a} kB below $2"
+  [ "$t" -ge "$3" ] && why="temperature ${t} mC at or above $3"
+  if [ -n "$why" ]; then
+    docker kill "$1"; echo "$(date -Is) killed $1: $why" >> "$log"; sync "$log"; break
+  fi
+  if [ $((i % 5)) -eq 0 ]; then  # fsynced every 5 s so the last sample survives a hard power-off
+    f=$(awk '/^MemFree:/{print $2}' /proc/meminfo)
+    w=$(nvidia-smi --query-gpu=power.draw --format=csv,noheader,nounits 2>/dev/null)
+    echo "$(date -Is) avail_kb=$a free_kb=$f max_temp_mc=$t gpu_w=$w" >> "$log"; sync "$log"
+  fi
+  i=$((i + 1)); sleep 1
+done
+"""
+
+
+def watchdog(name, min_available_gb, max_temp_c):
+    """Detached loop that kills container `name` when host MemAvailable drops below the floor or a thermal zone
+    reaches the ceiling, and exits with the container. It outlives this process, so the CLI `start` is covered too.
+    Samples and kills go to bench_out/watchdog.log."""
+    subprocess.Popen(["sh", "-c", WATCHDOG, "watchdog", name, str(int(min_available_gb * 1024 * 1024)),
+                      str(int(max_temp_c * 1000)), str(ART / "bench_out" / "watchdog.log")],
+                     start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                     stderr=subprocess.DEVNULL)
+
+
 def start(engine, candidate, adapters, max_lora_rank=32, max_loras=2, max_cpu_loras=4, extra=(), timeout=900):
     """adapters: {served_name: host path under artifacts/spike}. Returns the image used."""
     cfg = load_config()
@@ -69,8 +100,14 @@ def start(engine, candidate, adapters, max_lora_rank=32, max_loras=2, max_cpu_lo
     models = Path(os.environ.get("AGORA_MODELS_DIR", cfg["models_dir"])).expanduser()
     (ART / "bench_out").mkdir(parents=True, exist_ok=True)  # created as the user, not as root by docker
     stop()
+    if srv.get("drop_caches"):  # needs root; a privileged throwaway container stands in for sudo
+        _docker("run", "--rm", "--privileged", "--entrypoint", "sh", image, "-c",
+                "sync; echo 3 > /proc/sys/vm/drop_caches", check=False)
     mods = [f"{n}=/work/{Path(p).resolve().relative_to(ART)}" for n, p in adapters.items()]
     cmd = ["run", "-d", "--rm", "--name", srv["container_name"], "--device", "nvidia.com/gpu=all", "--ipc=host",
+           # Unified memory: --gpu-memory-utilization does not bound host-side allocations, and the GB10 hard-crashes
+           # when it runs out. Equal values give the container no swap.
+           "--memory", srv["memory_limit"], "--memory-swap", srv["memory_limit"],
            "-p", PORT_MAP,
            "-e", "HF_HUB_OFFLINE=1",
            "-v", f"{models / cand['local_dir']}:/models/{cand['local_dir']}:ro",
@@ -81,11 +118,15 @@ def start(engine, candidate, adapters, max_lora_rank=32, max_loras=2, max_cpu_lo
            "--enable-lora", "--max-lora-rank", str(max_lora_rank), "--max-loras", str(max_loras),
            "--max-cpu-loras", str(max_cpu_loras),
            "--gpu-memory-utilization", str(srv["gpu_memory_utilization"]),
+           "--kv-cache-memory-bytes", str(srv["kv_cache_memory_bytes"]),
+           "--max-num-seqs", str(srv["max_num_seqs"]),
+           *(["--quantization", srv["quantization"]] if srv.get("quantization") else []),
            "--max-model-len", str(srv["max_model_len"]),
            *cfg.get("server_flags", []), *extra]
     if mods:
         cmd += ["--lora-modules", *mods]
     _docker(*cmd)
+    watchdog(srv["container_name"], srv["min_available_gb"], srv["max_temp_c"])
     last_log, deadline = "", time.time() + timeout
     while time.time() < deadline:
         logs = _docker("logs", "--tail", "40", srv["container_name"], check=False)
