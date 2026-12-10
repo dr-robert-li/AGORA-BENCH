@@ -5,8 +5,8 @@ dpo:
   beta: 0.1
   learning_rate: 1.0e-5
   max_length: 1024
-  per_device_batch_size: 2
-  gradient_accumulation_steps: 2
+  per_device_batch_size: 1
+  gradient_accumulation_steps: 4
 max_steps: 20
 seed: 0
 data: smoke

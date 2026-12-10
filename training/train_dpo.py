@@ -14,6 +14,9 @@ from pathlib import Path
 import numpy as np
 import yaml
 
+# transformers would fetch unpinned kernel code from the Hub and run it (and needs Python.h to build triton launchers).
+os.environ.setdefault("USE_HUB_KERNELS", "NO")
+
 ROOT = Path(__file__).resolve().parents[1]
 SERVING = ROOT / "configs" / "serving.yaml"
 

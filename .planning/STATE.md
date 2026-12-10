@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: Completed 01-04-PLAN.md
+stopped_at: Plan 01-05 mid-execution (Task 1 done, Task 2 rubric and smoke run pending)
 last_updated: "2026-12-09T07:08:07.994Z"
 last_activity: 2026-12-09
 last_activity_desc: Phase 01 execution started
@@ -105,6 +105,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-09T07:08:07.977Z
-Stopped at: Completed 01-04-PLAN.md
+Last session: 2026-12-10
+Stopped at: Plan 01-05: rubric committed (29bad69), ministral3_8b DPO smoke passed, canary running; Task 3 not started. See .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
 Resume file: None
