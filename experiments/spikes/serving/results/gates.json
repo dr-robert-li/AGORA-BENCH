@@ -73,5 +73,24 @@
       "rank": 32,
       "date": "2026-12-10"
     }
+  },
+  "gemma4_12b": {
+    "dpo_smoke": {
+      "passed": true,
+      "error": null,
+      "steps": 20,
+      "attempts": 1,
+      "final_loss": 0.000588,
+      "wall_clock_hours": 0.0212,
+      "batch": "1 x accumulation 4",
+      "thinking_disabled_in_template": true
+    },
+    "module_list_used": "attention + MLP (language model only)",
+    "licence": {
+      "passed": true,
+      "error": null,
+      "licence": "Apache-2.0",
+      "source": "configs/serving.yaml candidate entry, 01-RESEARCH candidate table"
+    }
   }
 }
