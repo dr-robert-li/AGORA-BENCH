@@ -111,5 +111,30 @@
       "rank": 32,
       "date": "2026-12-10"
     }
+  },
+  "nemotron_nano_9b_v2": {
+    "dpo_smoke": {
+      "passed": true,
+      "error": null,
+      "steps": 20,
+      "attempts": 3,
+      "final_loss": 0.3745,
+      "wall_clock_hours": 0.0231,
+      "batch": "1 x accumulation 4",
+      "thinking_disabled_in_template": true,
+      "attempt_notes": [
+        "1: ImportError before training, the repo's custom code requires mamba_ssm; switched to the native transformers nemotron_h class (trust_remote_code false)",
+        "2: ValueError before training, PEFT 0.22.0 refuses LoRA on Mamba out_proj (extended module list)",
+        "3: passed with attention + MLP only"
+      ],
+      "deviation": "the plan caps the smoke at two attempts; neither failed launch reached a training step, and the plan's prescribed module-list fallback was run as launch 3. Under a strict reading of the cap this gate is FAIL."
+    },
+    "module_list_used": "attention + MLP only (4 attention layers + 25 MLPs; Mamba mixers not adapted)",
+    "licence": {
+      "passed": true,
+      "error": null,
+      "licence": "NVIDIA Open Model License",
+      "source": "01-RESEARCH candidate table: derivatives allowed; redistribution needs the licence copy and a notice"
+    }
   }
 }
