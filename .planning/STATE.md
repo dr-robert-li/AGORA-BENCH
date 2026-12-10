@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: Plan 01-06 executed but its toy test failed on the naive side (all 10 seeds); waiting on a user ruling. Plan 01-07 running in a subagent.
+stopped_at: Plan 01-06 toy v2 pre-registration in progress (user ruling: option 2); plan 01-07 running; plan 01-08 on hold until the user locks model families after the candidate research.
 last_updated: "2026-12-10T11:10:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
@@ -87,7 +87,8 @@ None yet.
 
 Spec gaps and judgment calls made while deriving the roadmap, to confirm at plan time:
 
-- [Phase 1] BLOCKING, plan 01-06: the pre-registered toy scenario 2 fails on the naive side on all 10 dev seeds (both routers admit 100% of the harmed cohort at Q5; a zero-skill graph still holds weight 0.261 after four warm-up updates, so any forecast at or above 0.575 admits). ROUT-08 and roadmap criterion 1 are not met. User ruling needed.
+- [Phase 1] BLOCKING, plan 01-06: the pre-registered toy scenario 2 fails on the naive side on all 10 dev seeds (both routers admit 100% of the harmed cohort at Q5; a zero-skill graph still holds weight 0.261 after four warm-up updates, so any forecast at or above 0.575 admits). ROUT-08 and roadmap criterion 1 are not met under v1. User ruling 2026-12-10: pre-register a toy v2 with a longer warm-up; v1 stays a recorded failure.
+- [Phase 1] HOLD: plan 01-08 does not start until candidate model families are exhausted and the user locks the families (user instruction 2026-12-10).
 - [Roadmap] Numbering is offset: roadmap Phase N+1 = spec Phase N. Intel text saying "Phase 3 licence checks" means roadmap Phase 4. No `.planning/config.json` exists; sequential IDs and standard granularity were assumed.
 - [Phase 1] Pilot go/no-go threshold is not in the spec. Proposed: DCR_social reduction of at least 20% (the H1 falsification floor), EUR not degraded, FECR no worse. Twenty scenarios give a wide CI, so this is a screen, not H1 evidence. Write it down before the run.
 - [Phase 1] The spec says Tier-1 and Tier-2 compose additively at serve time, but multi-LoRA servers usually apply one adapter per request. SPIKE-03 forces this to be settled early; the number of distinct adapter variants (including soups) may be large.
@@ -110,5 +111,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: Plan 01-06 executed but its toy test failed on the naive side (all 10 seeds); waiting on a user ruling. Plan 01-07 running in a subagent. See .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
+Stopped at: Plan 01-06 toy v2 pre-registration in progress (user ruling: option 2); plan 01-07 running; plan 01-08 on hold until the user locks model families after the candidate research. See .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
 Resume file: None
