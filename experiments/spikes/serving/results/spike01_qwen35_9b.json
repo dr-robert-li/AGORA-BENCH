@@ -1,0 +1,80 @@
+{
+  "provisional": true,
+  "candidate": "qwen35_9b",
+  "hardware": {
+    "gpu": "NVIDIA GB10",
+    "compute_capability": "12.1",
+    "driver": "580.178.04",
+    "cuda": "13.0",
+    "memory": "128 GB unified, shared with other services",
+    "gpu_clock_cap": "2200 MHz (sudo nvidia-smi -lgc 300,2200), applied 2026-12-10 for thermal headroom; cleared by a reboot"
+  },
+  "n_gpus": 1,
+  "image": "vllm/vllm-openai@sha256:d23cd898706aaf511fe2bf57cd248c3685dbd8436c4a99b647e7ae287efe2152",
+  "concurrency": 500,
+  "num_prompts": 2000,
+  "completed": 2000,
+  "failed": 0,
+  "adapters": {
+    "count": 35,
+    "ranks": {
+      "64": 5,
+      "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 20
+  },
+  "tokens_per_s": {
+    "output": 173.7733663148082,
+    "total": 1332.262475080196
+  },
+  "request_throughput": 0.579244554382694,
+  "latency_ms": {
+    "e2el_p50": 623394.5835230043,
+    "e2el_p95": 1549077.642675405,
+    "ttft_p50": 419308.52856599813,
+    "ttft_p95": 1310611.2206697995
+  },
+  "measured_tokens_per_call": {
+    "input": 2000.0,
+    "output": 300.0
+  },
+  "workload": {
+    "dataset": "random",
+    "persona_prompts_used": false,
+    "substitution": "custom dataset needs pandas, absent from the pinned image; random token prompts of the assumed input and output length were used instead"
+  },
+  "assumptions": {
+    "n_citizens": 500,
+    "quarters": 16,
+    "guilds_per_quarter": 6,
+    "guild_size": 60,
+    "guild_size_sensitivity": [
+      30,
+      60,
+      120
+    ],
+    "screens_per_citizen_per_quarter": 8,
+    "calls_per_guild_member": 5,
+    "panel_depth": 1,
+    "prefill_tokens_per_call": 2000,
+    "decode_tokens_per_call": 300,
+    "excludes": "synthesizer and civic-auditor calls (24-70B models, not served by this spike)"
+  },
+  "excludes": "synthesizer and civic-auditor calls (24-70B models, not served by this spike)",
+  "quantization": "fp8_per_tensor",
+  "sanity": {
+    "decode_bound_tok_s": 14140.528766320698,
+    "within_bound": true
+  },
+  "calls_per_run": {
+    "guild_size_30": 78400,
+    "guild_size_60": 92800,
+    "guild_size_120": 121600
+  },
+  "gpu_hours_per_run": {
+    "guild_size_30": 37.6,
+    "guild_size_60": 44.5,
+    "guild_size_120": 58.31
+  }
+}
