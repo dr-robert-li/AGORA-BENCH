@@ -160,6 +160,15 @@ def spike02_verdict(adapters_dir):
     res.update(best_max_loras=best["max_loras"], ratio=ratio,
                verdict="practical" if ratio <= 2.0 else "user_ruling_required",
                ratio_definition="request throughput of the shared run / request throughput of the best distinct run",
+               notes=[
+                   "Shared and distinct runs use the same server settings (500 rank-4 adapters served, --max-lora-rank "
+                   "8, --max-cpu-loras 512); only max_loras and the benched adapter list differ.",
+                   "The shared baseline is not the SPIKE-01 figure: SPIKE-01 served 35 composed rank-64/96 adapters "
+                   "in rank-128 slots.",
+                   "passes are two short runs (500 requests, 256 tokens in / 16 out, concurrency 64) before the main "
+                   "bench; their difference is the cold load/swap cost.",
+                   "host.min_mem_available_gb is the memory figure to use; container_memory is the docker cgroup "
+                   "reading, which does not include CUDA allocations on this host."],
                composed_per_citizen_note=(
                    f"Not run. With D-22 pre-merge an Arm 4e citizen adapter would be T1 + T2 + delta at about rank 68: "
                    f"{gb:.2f} GB each for this candidate (17 x the measured rank-4 file), about {gb * 500:.0f} GB for "
