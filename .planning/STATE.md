@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: Plan 01-05 complete (SUMMARY written); plans 01-06 onward not started and wait for the user
+stopped_at: Plan 01-05 complete (SUMMARY written); user said continue; starting plan 01-06
 last_updated: "2026-12-10T11:10:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
@@ -76,7 +76,7 @@ Decisions are logged in PROJECT.md Key Decisions (D1-D9). Recent:
 - [Phase 01]: Router core is stdlib-only; WeightBook and BaseRate keys are caller-supplied so the naive router can pool; batch_skill uses fsum
 - [Phase 01]: vLLM v0.35.0-aarch64 (digest-pinned) serves LoRA on the GB10; host port 18000 because 8000-8002 are used by other services; cat composition exact against PEFT
 - [Phase 01]: Router is one class; naive() is exactly r=1, scoped=False, fixed_horizon=1 with no Arm 4d branch; BaseRate observes each distinct (bill, citizen, domain) outcome once after all groups are scored; warm-start stream is SeedSequence([seed, 0]) and takes no router
-- [Phase 01]: Plan 01-05 proposes qwen35_9b as default base and pilot family; families qwen35_9b, ministral3_8b, gemma4_12b; Nemotron recorded as smoke FAIL under the two-attempt rubric (completed on launch 3), user to rule at the 01-08 gate
+- [Phase 01]: Plan 01-05 proposes qwen35_9b as default base and pilot family; families qwen35_9b, ministral3_8b, nemotron_nano_9b_v2; Nemotron's smoke completed on launch 3 and the user ruled (2026-12-10) the two failed launches were programming errors, so it passes with the deviation on record
 - [Phase 01]: GB10 serving always runs FP8 with the 24 GiB KV cache, watchdog and 2200 MHz clock cap; GPU adapter slots are lowered (never the safety settings) when memory is short
 
 ### Pending Todos
@@ -109,5 +109,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: Plan 01-05 complete (SUMMARY written); plans 01-06 onward not started and wait for the user. Open decision for the 01-08 gate: Nemotron smoke attempt count (see 01-05-SUMMARY.md)
+Stopped at: Plan 01-05 complete (SUMMARY written); user said continue; starting plan 01-06
 Resume file: None

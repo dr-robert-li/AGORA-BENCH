@@ -43,7 +43,7 @@ key-files:
 
 key-decisions:
   - "Proposed default base and pilot family: qwen35_9b (rank 1, 308.8 output tok/s at concurrency 64 with 8 adapters). The user confirms at the plan 01-08 gate."
-  - "Nemotron's DPO smoke is recorded as gate FAIL: the committed rubric allows two attempts and it completed on the third launch. The user decides at 01-08 whether launch 1 (an environment import error) counts."
+  - "Nemotron's DPO smoke completed on the third launch. User ruling 2026-12-10: the two failed launches were programming errors and do not count as attempts, so the gate passes and the deviation stays on record."
   - "Nemotron loads through the native transformers and vLLM nemotron_h classes; trust_remote_code stays false because the repo's custom code hard-requires mamba_ssm."
   - "LoRA module lists: Qwen extended (attention + MLP + GDN projections); Ministral and Gemma attention + MLP; Nemotron attention + MLP only (PEFT 0.22.0 refuses Mamba out_proj)."
   - "All serving runs use FP8 load-time quantization, a 24 GiB KV cache, gpu_memory_utilization 0.35, max_num_seqs 128, the memory and temperature watchdog and the 2200 MHz GPU clock cap."
@@ -65,10 +65,10 @@ re-run is tracked in `.planning/todos/pending/cloud-rerun-serving-spike.md` (D-1
 |---|---|---|---|---|---|
 | qwen35_9b | pass (1 attempt) | pass (0.0763) | Apache-2.0 | 308.8 | 1 |
 | ministral3_8b | pass (1 attempt) | pass (0.0845) | Apache-2.0 | 238.2 | 2 |
-| gemma4_12b | pass (1 attempt) | pass (1.2666) | Apache-2.0 | 186.9 | 3 |
-| nemotron_nano_9b_v2 | FAIL under the rubric (completed on launch 3) | pass (0.0784) | NVIDIA Open Model License | 237.7 | not ranked |
+| nemotron_nano_9b_v2 | pass (launch 3; deviation 1) | pass (0.0784) | NVIDIA Open Model License | 237.7 | 3 |
+| gemma4_12b | pass (1 attempt) | pass (1.2666) | Apache-2.0 | 186.9 | 4 |
 
-Proposed families: qwen35_9b, ministral3_8b, gemma4_12b. Proposed default base
+Proposed families: qwen35_9b, ministral3_8b, nemotron_nano_9b_v2. Proposed default base
 and pilot family: qwen35_9b.
 
 ## SPIKE-01 records (concurrency 500, 2000 prompts, 35 composed adapters, 1 GPU, provisional)
@@ -90,11 +90,9 @@ rank metric (concurrency 64, 8 adapters, 8 slots) is.
    repo's custom code requires `mamba_ssm`; no new packages are allowed). Launch
    2 failed before training (PEFT refuses LoRA on Mamba `out_proj`). Launch 3,
    the plan's prescribed attention + MLP fallback, completed 20 steps. The plan
-   and the rubric cap the smoke at two attempts, so `gates.json` records FAIL
-   with the detail in `dpo_smoke.deviation`. If the user rules that launch 1 is
-   not an attempt, Nemotron passes, ranks 3rd and replaces gemma4_12b in the
-   proposed families. Its canary, c64 and c500 were run so the numbers exist for
-   either reading.
+   and the rubric cap the smoke at two attempts. The user ruled on 2026-12-10
+   that launches 1 and 2 were programming errors, not attempts, so the gate
+   passes; the ruling is recorded in `gates.json` under `dpo_smoke.deviation`.
 2. **GPU adapter slots lowered for memory.** Qwen at 35 slots and Gemma at 20
    slots were killed by the watchdog (MemAvailable below 16 GiB). The retries
    used 20 (Qwen) and 4 (Gemma) slots; Nemotron ran at 20 from the start. All 35
@@ -119,6 +117,6 @@ rank metric (concurrency 64, 8 adapters, 8 slots) is.
 ## For the plan 01-08 gate
 
 - Confirm qwen35_9b as default base and pilot family.
-- Rule on the Nemotron smoke attempt count (third family: gemma4_12b or nemotron_nano_9b_v2).
+- Nemotron is the third family; its lineage caveat (model card: improved using Qwen) and NVIDIA Open Model License go with it.
 - Gemma 4 12B is 11.96B parameters, above the 7B-9B band (D1).
 - Gemma's canary shift (1.27) is about 15 times the other candidates'; not investigated.

@@ -110,14 +110,14 @@
         "11.96B parameters, above the 7B-9B band (D1); if selected, its own GPU-hours figure is used",
         "c500 ran with 4 GPU adapter slots (20 was killed by the memory watchdog at server start); its c500 throughput is not comparable with the 20- and 35-slot runs"
       ],
-      "rank": 3
+      "rank": 4
     },
     {
       "name": "nemotron_nano_9b_v2",
       "gate": {
         "dpo_smoke": {
-          "passed": false,
-          "error": "rubric allows at most two attempts; the 20-step smoke completed only on the third launch (1: ImportError, custom code requires mamba_ssm; 2: PEFT ValueError, LoRA on Mamba out_proj refused; 3: completed with attention + MLP only)",
+          "passed": true,
+          "error": null,
           "steps": 20,
           "attempts": 3,
           "final_loss": 0.3745,
@@ -129,7 +129,7 @@
             "2: ValueError before training, PEFT 0.22.0 refuses LoRA on Mamba out_proj (extended module list)",
             "3: passed with attention + MLP only"
           ],
-          "deviation": "launch 3 went past the two-attempt cap in the plan and the rubric. Neither failed launch reached a training step. Recorded as FAIL under the committed rubric; the user decides at the plan 01-08 gate whether launch 1 (environment import error) counts as an attempt. If it does not, this gate passes and nemotron ranks 3rd (237.7 tok/s), replacing gemma4_12b in the proposed families.",
+          "deviation": "completed on the third launch; the plan and rubric cap the smoke at two attempts. User ruling 2026-12-10: launches 1 and 2 were programming errors (mamba_ssm import in the repo's custom code; PEFT refusing LoRA on Mamba out_proj), neither reached a training step, so they do not count as attempts and the gate passes.",
           "completed_on_launch": 3
         },
         "canary": {
@@ -146,7 +146,7 @@
           "source": "01-RESEARCH candidate table: derivatives allowed; redistribution needs the licence copy and a notice"
         }
       },
-      "passed": false,
+      "passed": true,
       "tok_s_c64_8a": 237.7018505223534,
       "licence": "NVIDIA Open Model License",
       "lineage": "NVIDIA Nemotron-H (model card says improved using Qwen)",
@@ -154,20 +154,21 @@
       "module_list_used": "attention + MLP only (4 attention layers + 25 MLPs; Mamba mixers not adapted)",
       "caveats": [
         "model card: improved using Qwen (lineage independence caveat)",
-        "launch 3 went past the two-attempt cap in the plan and the rubric. Neither failed launch reached a training step. Recorded as FAIL under the committed rubric; the user decides at the plan 01-08 gate whether launch 1 (environment import error) counts as an attempt. If it does not, this gate passes and nemotron ranks 3rd (237.7 tok/s), replacing gemma4_12b in the proposed families.",
-        "canary, c64 and c500 were still run so the numbers exist for either reading"
-      ]
+        "completed on the third launch; the plan and rubric cap the smoke at two attempts. User ruling 2026-12-10: launches 1 and 2 were programming errors (mamba_ssm import in the repo's custom code; PEFT refusing LoRA on Mamba out_proj), neither reached a training step, so they do not count as attempts and the gate passes."
+      ],
+      "rank": 3
     }
   ],
   "ranking": [
     "qwen35_9b",
     "ministral3_8b",
+    "nemotron_nano_9b_v2",
     "gemma4_12b"
   ],
   "proposed_families": [
     "qwen35_9b",
     "ministral3_8b",
-    "gemma4_12b"
+    "nemotron_nano_9b_v2"
   ],
   "proposed_default_base": "qwen35_9b",
   "proposed_pilot_family": "qwen35_9b",
