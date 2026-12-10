@@ -72,7 +72,10 @@
       "adapters": 8,
       "rank": 32,
       "date": "2026-12-10"
-    }
+    },
+    "caveats": [
+      "c500 ran with 20 GPU adapter slots (35 was killed by the memory watchdog)"
+    ]
   },
   "gemma4_12b": {
     "dpo_smoke": {
@@ -110,7 +113,11 @@
       "adapters": 8,
       "rank": 32,
       "date": "2026-12-10"
-    }
+    },
+    "caveats": [
+      "11.96B parameters, above the 7B-9B band (D1); if selected, its own GPU-hours figure is used",
+      "c500 ran with 4 GPU adapter slots (20 was killed by the memory watchdog at server start); its c500 throughput is not comparable with the 20- and 35-slot runs"
+    ]
   },
   "nemotron_nano_9b_v2": {
     "dpo_smoke": {
