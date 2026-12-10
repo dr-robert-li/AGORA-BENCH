@@ -33,7 +33,7 @@
       "params": 8918026240,
       "module_list_used": "attention + MLP (language model only)",
       "caveats": [],
-      "rank": 2
+      "rank": 7
     },
     {
       "name": "qwen35_9b",
@@ -71,7 +71,7 @@
       "caveats": [
         "c500 ran with 20 GPU adapter slots (35 was killed by the memory watchdog)"
       ],
-      "rank": 1
+      "rank": 2
     },
     {
       "name": "gemma4_12b",
@@ -110,7 +110,7 @@
         "11.96B parameters, above the 7B-9B band (D1); if selected, its own GPU-hours figure is used",
         "c500 ran with 4 GPU adapter slots (20 was killed by the memory watchdog at server start); its c500 throughput is not comparable with the 20- and 35-slot runs"
       ],
-      "rank": 4
+      "rank": 11
     },
     {
       "name": "nemotron_nano_9b_v2",
@@ -156,22 +156,420 @@
         "model card: improved using Qwen (lineage independence caveat)",
         "completed on the third launch; the plan and rubric cap the smoke at two attempts. User ruling 2026-12-10: launches 1 and 2 were programming errors (mamba_ssm import in the repo's custom code; PEFT refusing LoRA on Mamba out_proj), neither reached a training step, so they do not count as attempts and the gate passes."
       ],
+      "rank": 8
+    },
+    {
+      "name": "granite41_8b",
+      "gate": {
+        "dpo_smoke": {
+          "passed": true,
+          "error": null,
+          "steps": 20,
+          "attempts": 1,
+          "final_loss": 0.000989,
+          "wall_clock_hours": 0.0151,
+          "batch": "1 x accumulation 4",
+          "thinking_disabled_in_template": false
+        },
+        "canary": {
+          "passed": true,
+          "error": null,
+          "mean_abs_dlogprob": 0.1780157720980545,
+          "positions": 252,
+          "threshold": 0.01
+        },
+        "licence": {
+          "passed": true,
+          "error": null,
+          "licence": "Apache-2.0",
+          "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+        }
+      },
+      "passed": true,
+      "tok_s_c64_8a": 211.6216013713607,
+      "licence": "Apache-2.0",
+      "lineage": "IBM Granite",
+      "params": 8791592960,
+      "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$",
+      "caveats": [
+        "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: instruct"
+      ],
+      "rank": 9
+    },
+    {
+      "name": "granite42_8b",
+      "gate": {
+        "dpo_smoke": {
+          "passed": true,
+          "error": null,
+          "steps": 20,
+          "attempts": 1,
+          "final_loss": 1.5e-05,
+          "wall_clock_hours": 0.0156,
+          "batch": "1 x accumulation 4",
+          "thinking_disabled_in_template": true
+        },
+        "canary": {
+          "passed": true,
+          "error": null,
+          "mean_abs_dlogprob": 0.11662658030079223,
+          "positions": 254,
+          "threshold": 0.01
+        },
+        "licence": {
+          "passed": true,
+          "error": null,
+          "licence": "Apache-2.0",
+          "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+        }
+      },
+      "passed": true,
+      "tok_s_c64_8a": 210.94800177949904,
+      "licence": "Apache-2.0",
+      "lineage": "IBM Granite",
+      "params": 8791592960,
+      "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$",
+      "caveats": [
+        "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: reasoning"
+      ],
+      "rank": 10
+    },
+    {
+      "name": "olmo3_7b_instruct",
+      "gate": {
+        "dpo_smoke": {
+          "passed": true,
+          "error": null,
+          "steps": 20,
+          "attempts": 1,
+          "final_loss": 0.032884,
+          "wall_clock_hours": 0.0142,
+          "batch": "1 x accumulation 4",
+          "thinking_disabled_in_template": false
+        },
+        "canary": {
+          "passed": true,
+          "error": null,
+          "mean_abs_dlogprob": 0.11338046805227235,
+          "positions": 252,
+          "threshold": 0.01
+        },
+        "licence": {
+          "passed": true,
+          "error": null,
+          "licence": "Apache-2.0",
+          "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+        }
+      },
+      "passed": true,
+      "tok_s_c64_8a": 110.50969934769033,
+      "licence": "Apache-2.0",
+      "lineage": "Ai2 Olmo",
+      "params": 7298011136,
+      "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$",
+      "caveats": [
+        "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: instruct"
+      ],
+      "rank": 13
+    },
+    {
+      "name": "olmo3_7b_think",
+      "gate": {
+        "dpo_smoke": {
+          "passed": true,
+          "error": null,
+          "steps": 20,
+          "attempts": 1,
+          "final_loss": 0.126807,
+          "wall_clock_hours": 0.0163,
+          "batch": "1 x accumulation 4",
+          "thinking_disabled_in_template": false
+        },
+        "canary": {
+          "passed": true,
+          "error": null,
+          "mean_abs_dlogprob": 0.08279664224264996,
+          "positions": 252,
+          "threshold": 0.01
+        },
+        "licence": {
+          "passed": true,
+          "error": null,
+          "licence": "Apache-2.0",
+          "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+        }
+      },
+      "passed": true,
+      "tok_s_c64_8a": 111.74644861840409,
+      "licence": "Apache-2.0",
+      "lineage": "Ai2 Olmo",
+      "params": 7298011136,
+      "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$",
+      "caveats": [
+        "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: reasoning"
+      ],
+      "rank": 12
+    },
+    {
+      "name": "llmjp4_8b_instruct",
+      "gate": {
+        "dpo_smoke": {
+          "passed": true,
+          "error": null,
+          "steps": 20,
+          "attempts": 1,
+          "final_loss": 0.052082,
+          "wall_clock_hours": 0.0162,
+          "batch": "1 x accumulation 4",
+          "thinking_disabled_in_template": false
+        },
+        "canary": {
+          "passed": true,
+          "error": null,
+          "mean_abs_dlogprob": 0.07990915471101101,
+          "positions": 252,
+          "threshold": 0.01
+        },
+        "licence": {
+          "passed": true,
+          "error": null,
+          "licence": "Apache-2.0",
+          "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+        }
+      },
+      "passed": true,
+      "tok_s_c64_8a": 248.33112063767567,
+      "licence": "Apache-2.0",
+      "lineage": "NII llm-jp",
+      "params": 8590200832,
+      "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$",
+      "caveats": [
+        "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: instruct"
+      ],
+      "rank": 4
+    },
+    {
+      "name": "llmjp41_8b_thinking",
+      "gate": {
+        "dpo_smoke": {
+          "passed": true,
+          "error": null,
+          "steps": 20,
+          "attempts": 1,
+          "final_loss": 0.074907,
+          "wall_clock_hours": 0.0166,
+          "batch": "1 x accumulation 4",
+          "thinking_disabled_in_template": false
+        },
+        "canary": {
+          "passed": true,
+          "error": null,
+          "mean_abs_dlogprob": 0.10572048521319789,
+          "positions": 252,
+          "threshold": 0.01
+        },
+        "licence": {
+          "passed": true,
+          "error": null,
+          "licence": "Apache-2.0",
+          "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+        }
+      },
+      "passed": true,
+      "tok_s_c64_8a": 248.1207389147571,
+      "licence": "Apache-2.0",
+      "lineage": "NII llm-jp",
+      "params": 8590200832,
+      "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$",
+      "caveats": [
+        "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: reasoning"
+      ],
+      "rank": 5
+    },
+    {
+      "name": "rnj15_8b",
+      "gate": {
+        "dpo_smoke": {
+          "passed": false,
+          "error": "transformers 5.27.0 has no Rnj1ForCausalLM (the class config.json names) and the repo ships no model code; loaded as Gemma3ForCausalLM (model_type gemma3_text) it fails on the first forward with KeyError 'chunked_attention'",
+          "steps": 0,
+          "attempts": 1,
+          "attempt_notes": [
+            "launch 1 stopped before model load: AttributeError, transformers has no Rnj1ForCausalLM (not counted)",
+            "attempt 1 with an Auto-class fallback loaded Gemma3ForCausalLM and failed at step 0 of 20: KeyError 'chunked_attention'. No second attempt: nothing in the pinned stack can load this architecture and new packages are out of scope (T-01-SC). The fallback was reverted."
+          ]
+        },
+        "canary": {
+          "passed": false,
+          "error": "not run: no trained adapter"
+        },
+        "licence": {
+          "passed": true,
+          "error": null,
+          "licence": "Apache-2.0",
+          "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+        }
+      },
+      "passed": false,
+      "tok_s_c64_8a": null,
+      "licence": "Apache-2.0",
+      "lineage": "Essential AI Rnj (own weights, Gemma 3 text architecture class)",
+      "params": 8310501376,
+      "module_list_used": null,
+      "caveats": [
+        "added to the comparison on 2026-12-10 at the user's instruction; fails the gate on the pinned training stack"
+      ]
+    },
+    {
+      "name": "lfm25_8b_a1b",
+      "gate": {
+        "dpo_smoke": {
+          "passed": true,
+          "error": null,
+          "steps": 20,
+          "attempts": 1,
+          "final_loss": 0.143557,
+          "wall_clock_hours": 0.0096,
+          "batch": "1 x accumulation 4",
+          "thinking_disabled_in_template": false
+        },
+        "canary": {
+          "passed": true,
+          "error": null,
+          "mean_abs_dlogprob": 1.3628680986212027,
+          "positions": 259,
+          "threshold": 0.01
+        },
+        "licence": {
+          "passed": true,
+          "error": null,
+          "licence": "LFM Open License v1.0",
+          "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+        }
+      },
+      "passed": true,
+      "tok_s_c64_8a": 785.8064697339294,
+      "licence": "LFM Open License v1.0",
+      "lineage": "Liquid LFM",
+      "params": 8467856832,
+      "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|out_proj|in_proj)$",
+      "caveats": [
+        "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: reasoning-tuned MoE, about 1 to 1.5B active parameters",
+        "mixture-of-experts with about 1B active parameters per token; its c64 throughput is not like-for-like with the dense 7B-9B models",
+        "adapter covers attention and conv projections only (q/k/v/out_proj/in_proj); the 32-expert MLP is not targeted",
+        "licence is the LFM Open License v1.0, not Apache-2.0 or MIT; its terms were not reviewed line by line"
+      ],
+      "rank": 1
+    },
+    {
+      "name": "glm4_9b",
+      "gate": {
+        "dpo_smoke": {
+          "passed": true,
+          "error": null,
+          "steps": 20,
+          "attempts": 2,
+          "final_loss": 0.114948,
+          "wall_clock_hours": 0.0147,
+          "batch": "1 x accumulation 4",
+          "thinking_disabled_in_template": false,
+          "attempt_notes": [
+            "attempt 1 trained 20 steps with attention + gate_up_proj + down_proj; vLLM 0.35.0 refused the adapter at server start (gate_up_proj is not a LoRA target it accepts for this model), so the canary could not run",
+            "attempt 2 retrained with attention + down_proj only; this adapter passed the canary"
+          ]
+        },
+        "canary": {
+          "passed": true,
+          "error": null,
+          "mean_abs_dlogprob": 0.11828514634602008,
+          "positions": 252,
+          "threshold": 0.01
+        },
+        "licence": {
+          "passed": true,
+          "error": null,
+          "licence": "MIT",
+          "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+        }
+      },
+      "passed": true,
+      "tok_s_c64_8a": 260.86065312495043,
+      "licence": "MIT",
+      "lineage": "Zhipu GLM",
+      "params": 9400279040,
+      "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|o_proj|down_proj)$",
+      "caveats": [
+        "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: instruct, 2025 model",
+        "adapter covers attention and down_proj only; the fused gate_up_proj half of the MLP cannot carry a LoRA in vLLM 0.35.0"
+      ],
       "rank": 3
+    },
+    {
+      "name": "glmz1_9b",
+      "gate": {
+        "dpo_smoke": {
+          "passed": true,
+          "error": null,
+          "steps": 20,
+          "attempts": 2,
+          "final_loss": 0.126637,
+          "wall_clock_hours": 0.0147,
+          "batch": "1 x accumulation 4",
+          "thinking_disabled_in_template": false,
+          "attempt_notes": [
+            "attempt 1 trained 20 steps with attention + gate_up_proj + down_proj; vLLM 0.35.0 refused the adapter at server start (gate_up_proj is not a LoRA target it accepts for this model), so the canary could not run",
+            "attempt 2 retrained with attention + down_proj only; this adapter passed the canary"
+          ]
+        },
+        "canary": {
+          "passed": true,
+          "error": null,
+          "mean_abs_dlogprob": 0.16503423851330778,
+          "positions": 252,
+          "threshold": 0.01
+        },
+        "licence": {
+          "passed": true,
+          "error": null,
+          "licence": "MIT",
+          "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+        }
+      },
+      "passed": true,
+      "tok_s_c64_8a": 259.94636964659594,
+      "licence": "MIT",
+      "lineage": "Zhipu GLM",
+      "params": 9400279040,
+      "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|o_proj|down_proj)$",
+      "caveats": [
+        "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: reasoning, 2025 model",
+        "adapter covers attention and down_proj only; the fused gate_up_proj half of the MLP cannot carry a LoRA in vLLM 0.35.0"
+      ],
+      "rank": 6
     }
   ],
   "ranking": [
+    "lfm25_8b_a1b",
     "qwen35_9b",
+    "glm4_9b",
+    "llmjp4_8b_instruct",
+    "llmjp41_8b_thinking",
+    "glmz1_9b",
     "ministral3_8b",
     "nemotron_nano_9b_v2",
-    "gemma4_12b"
+    "granite41_8b",
+    "granite42_8b",
+    "gemma4_12b",
+    "olmo3_7b_think",
+    "olmo3_7b_instruct"
   ],
   "proposed_families": [
+    "lfm25_8b_a1b",
     "qwen35_9b",
-    "ministral3_8b",
-    "nemotron_nano_9b_v2"
+    "glm4_9b"
   ],
-  "proposed_default_base": "qwen35_9b",
-  "proposed_pilot_family": "qwen35_9b",
+  "proposed_default_base": "lfm25_8b_a1b",
+  "proposed_pilot_family": "lfm25_8b_a1b",
   "note": null,
   "rubric_commit": "29bad69869461239c755e7b66d1f8f4d5ddca9965feeb22eba1ba329388ec644"
 }
