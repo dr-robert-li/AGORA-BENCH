@@ -23,7 +23,7 @@
 - [x] **ROUT-05**: Multi-horizon deferred settlement: each prediction declares h in {1,4,8,16} quarters; unmatured predictions are escrowed and scored only at t+h
 - [x] **ROUT-06**: A 4-quarter warm start on a scripted routine-bill stream (uniform initial weights, no hidden externality, no agent deliberation) is identical across arms for a given seed, each arm's router applies its own scoring rule to it, and warm-up quarters are excluded from the T=16 outcome metrics
 - [x] **ROUT-07**: Naive router with Arm 4d logic: one global weight per graph pooled over domains, symmetric short-horizon scoring at t+1, no domain scoping, no asymmetry, no novelty lane, no petition override
-- [ ] **ROUT-08**: A CPU-only toy Scenario 2 with scripted citizens who vote directly from their utility functions shows the naive router fails to admit the harmed peripheral households and the anti-capture router admits them; this is a repeatable test, not a one-off script
+- [x] **ROUT-08**: A CPU-only toy Scenario 2 with scripted citizens who vote directly from their utility functions shows the naive router fails to admit the harmed peripheral households and the anti-capture router admits them; this is a repeatable test, not a one-off script
 - [ ] **ROUT-09**: Novelty lane: a bill is high-novelty when its maximum cosine similarity to historical statutes falls below the 10th percentile of that statistic over the warm-start stream; novelty-lane bills fill up to 10% extra guild seats from the highest predictions of graphs below tau_blast and inherit mandatory reversibility (automatic sunset plus lowered reversal threshold)
 - [ ] **ROUT-10**: Citizen petition override: each agent screens the bill summary against its own Tier-3 stake vector (no graph input) to set one risk flag; a petition fires when 25% of a zone x tenure cluster flags (about 8 of 31 at N=500), capped at 2 petitions per cluster per quarter, and forces self-admission into G(L)
 - [ ] **ROUT-11**: Adversarial metric instrumentation: simulated civic auditors can register newly observed harm variables mid-simulation, which triggers retroactive penalty audits on graphs that omitted them
@@ -193,7 +193,7 @@ None committed. Conditional work is tracked in v1 and stays unscheduled until it
 | ROUT-05 | Phase 1 | Complete |
 | ROUT-06 | Phase 1 | Complete |
 | ROUT-07 | Phase 1 | Complete |
-| ROUT-08 | Phase 1 | Pending |
+| ROUT-08 | Phase 1 | Complete (toy v2, 18-quarter warm start) |
 | SPIKE-01 | Phase 1 | Pending |
 | SPIKE-02 | Phase 1 | Pending |
 | SPIKE-03 | Phase 1 | Pending |

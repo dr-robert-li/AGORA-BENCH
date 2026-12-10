@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: Plan 01-06 complete (toy v2 passes with an 18-quarter warm-up; main-design consequence open for the user); plan 01-07 running; plan 01-08 on hold until the user locks model families.
+stopped_at: Plan 01-07 running on the GPU; ten added candidates downloading, their gate runs wait for the GPU; plan 01-08 on hold until the user locks model families.
 last_updated: "2026-12-10T11:10:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
@@ -78,6 +78,8 @@ Decisions are logged in PROJECT.md Key Decisions (D1-D9). Recent:
 - [Phase 01]: Router is one class; naive() is exactly r=1, scoped=False, fixed_horizon=1 with no Arm 4d branch; BaseRate observes each distinct (bill, citizen, domain) outcome once after all groups are scored; warm-start stream is SeedSequence([seed, 0]) and takes no router
 - [Phase 01]: Plan 01-05 proposes qwen35_9b as default base and pilot family; families qwen35_9b, ministral3_8b, nemotron_nano_9b_v2; Nemotron's smoke completed on launch 3 and the user ruled (2026-12-10) the two failed launches were programming errors, so it passes with the deviation on record
 - [Phase 01]: GB10 serving always runs FP8 with the 24 GiB KV cache, watchdog and 2200 MHz clock cap; GPU adapter slots are lowered (never the safety settings) when memory is short
+- [Phase 01]: Main-design warm start becomes 18 scripted quarters (user ruling 2026-12-10, toy v2 e74ea2e); D5 values unchanged; written into the 01-08 spec amendment, code and ROUT-06 change there. Caveat: naive margin is bounded (weight floor about 0.106)
+- [Phase 01]: D-07 comparison extended by ten candidates (Granite 4.1/4.2, Olmo 3 Instruct/Think, llm-jp-4 instruct / 4.1 thinking, Rnj-1.5, LFM2.5-8B-A1B, GLM-4 / GLM-Z1 9B) on the user's instruction; same rubric
 
 ### Pending Todos
 
@@ -87,7 +89,6 @@ None yet.
 
 Spec gaps and judgment calls made while deriving the roadmap, to confirm at plan time:
 
-- [Phase 1] BLOCKING, plan 01-06: the pre-registered toy scenario 2 fails on the naive side on all 10 dev seeds (both routers admit 100% of the harmed cohort at Q5; a zero-skill graph still holds weight 0.261 after four warm-up updates, so any forecast at or above 0.575 admits). ROUT-08 and roadmap criterion 1 are not met under v1. Toy v2 (18 warm-up quarters, pre-registered e74ea2e) passes on all 10 seeds. OPEN for the user: the main design has 4 warm-up quarters; options are a longer scripted warm start, w0 of about 0.15 or lower, or accepting the limit. Goes into the 01-08 spec amendment. ROUT-08 not yet marked complete.
 - [Phase 1] HOLD: plan 01-08 does not start until candidate model families are exhausted and the user locks the families (user instruction 2026-12-10).
 - [Roadmap] Numbering is offset: roadmap Phase N+1 = spec Phase N. Intel text saying "Phase 3 licence checks" means roadmap Phase 4. No `.planning/config.json` exists; sequential IDs and standard granularity were assumed.
 - [Phase 1] Pilot go/no-go threshold is not in the spec. Proposed: DCR_social reduction of at least 20% (the H1 falsification floor), EUR not degraded, FECR no worse. Twenty scenarios give a wide CI, so this is a screen, not H1 evidence. Write it down before the run.
@@ -111,5 +112,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: Plan 01-06 complete (toy v2 passes with an 18-quarter warm-up; main-design consequence open for the user); plan 01-07 running; plan 01-08 on hold until the user locks model families. See .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
+Stopped at: Plan 01-07 running on the GPU; ten added candidates downloading, their gate runs wait for the GPU; plan 01-08 on hold until the user locks model families. See .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
 Resume file: None
