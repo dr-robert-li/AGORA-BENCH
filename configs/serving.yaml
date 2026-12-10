@@ -77,7 +77,7 @@ candidates:
     remote_code_sha256:        # read 2026-12-10 at the pinned revision (T-01-10), not executed for results; imports are torch, transformers and optional mamba_ssm / causal_conv1d / flash-attn only; no file, process or network calls
       modeling_nemotron_h.py: 9c831864760ab5d62787040fbd05039e6dfec4b6239d1fcc96ec635efc114734
       configuration_nemotron_h.py: 18186204622431c336a7c2813a80f0d37937dde962b8aebddf24caf5bffa03f7
-    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|up_proj|down_proj|in_proj|out_proj)$'
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|up_proj|down_proj)$'   # attention + MLP only: PEFT 0.22.0 refuses LoRA on Mamba out_proj (Pitfall 8, A13 fallback)
 
 # SPIKE-01 GPU-hours-per-run inputs (plan 01-05). The GB10 figures built from these are provisional (D-05, D-18).
 assumptions:
