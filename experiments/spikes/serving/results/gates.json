@@ -135,6 +135,13 @@
       "error": null,
       "licence": "NVIDIA Open Model License",
       "source": "01-RESEARCH candidate table: derivatives allowed; redistribution needs the licence copy and a notice"
+    },
+    "canary": {
+      "passed": true,
+      "error": null,
+      "mean_abs_dlogprob": 0.07840478907583873,
+      "positions": 277,
+      "threshold": 0.01
     }
   }
 }
