@@ -1,0 +1,1087 @@
+{
+ "seed": 20261211,
+ "citizens": [
+  {
+   "id": 0,
+   "weights": {
+    "transit": 1,
+    "rates": -1,
+    "parks": -2,
+    "density": 0,
+    "roads": 0,
+    "flood": 1
+   },
+   "persona": "A 74-year-old university student who shares a house with friends. This person does not mind paying a bit more in rates for better services; sees unused parkland as wasted space that should be built on; sometimes takes the train into the city; lives near a creek that occasionally rises."
+  },
+  {
+   "id": 1,
+   "weights": {
+    "transit": -1,
+    "rates": 0,
+    "parks": -1,
+    "density": 1,
+    "roads": 0,
+    "flood": -1
+   },
+   "persona": "A 64-year-old cafe owner who lives alone. This person lives on a hill and sees flood spending as a low priority; thinks a few more apartments nearby would help younger people find a place; rarely visits parks and thinks the city has plenty of them already; drives everywhere and thinks public transport gets too much funding."
+  },
+  {
+   "id": 2,
+   "weights": {
+    "transit": 0,
+    "rates": 0,
+    "parks": 0,
+    "density": -1,
+    "roads": -1,
+    "flood": -1
+   },
+   "persona": "A 56-year-old stay-at-home parent who shares a house with friends. This person thinks the city already spends enough on roads; would prefer the street to stay mostly detached houses; lives on a hill and sees flood spending as a low priority."
+  },
+  {
+   "id": 3,
+   "weights": {
+    "transit": 0,
+    "rates": 1,
+    "parks": 1,
+    "density": 1,
+    "roads": -1,
+    "flood": 1
+   },
+   "persona": "A 80-year-old university student who lives with a partner. This person thinks the city already spends enough on roads; enjoys the occasional weekend picnic in the park; lives near a creek that occasionally rises; would welcome a slightly smaller rates bill; thinks a few more apartments nearby would help younger people find a place."
+  },
+  {
+   "id": 4,
+   "weights": {
+    "transit": -1,
+    "rates": -2,
+    "parks": -1,
+    "density": 2,
+    "roads": 2,
+    "flood": 1
+   },
+   "persona": "A 76-year-old retired teacher who shares a house with friends. This person drives an hour each way to work and sits in traffic most days; drives everywhere and thinks public transport gets too much funding; believes rates are too low to fund the city properly and has said so at council meetings; lives near a creek that occasionally rises; has been renting for years, has been outbid on several flats and wants far more homes built; rarely visits parks and thinks the city has plenty of them already."
+  },
+  {
+   "id": 5,
+   "weights": {
+    "transit": 2,
+    "rates": -2,
+    "parks": 2,
+    "density": -1,
+    "roads": -2,
+    "flood": 0
+   },
+   "persona": "A 51-year-old university student who lives alone. This person would prefer the street to stay mostly detached houses; has no car and relies on the bus to get to work every day; believes rates are too low to fund the city properly and has said so at council meetings; believes more roads only bring more traffic and wants road spending cut; walks the dog in the local bushland reserve every morning and volunteers with a creek care group."
+  },
+  {
+   "id": 6,
+   "weights": {
+    "transit": 2,
+    "rates": -2,
+    "parks": -1,
+    "density": 2,
+    "roads": 1,
+    "flood": 1
+   },
+   "persona": "A 19-year-old university student who lives with a partner and two children. This person rarely visits parks and thinks the city has plenty of them already; has been renting for years, has been outbid on several flats and wants far more homes built; has no car and relies on the bus to get to work every day; believes rates are too low to fund the city properly and has said so at council meetings; lives near a creek that occasionally rises; finds parking near the shops a bit of a nuisance."
+  },
+  {
+   "id": 7,
+   "weights": {
+    "transit": -1,
+    "rates": 2,
+    "parks": -2,
+    "density": 0,
+    "roads": 1,
+    "flood": 0
+   },
+   "persona": "A 57-year-old cafe owner who lives alone. This person drives everywhere and thinks public transport gets too much funding; finds parking near the shops a bit of a nuisance; is on a fixed income and struggles to pay the rates bill each quarter; sees unused parkland as wasted space that should be built on."
+  },
+  {
+   "id": 8,
+   "weights": {
+    "transit": -2,
+    "rates": 2,
+    "parks": 1,
+    "density": 0,
+    "roads": 1,
+    "flood": -2
+   },
+   "persona": "A 81-year-old electrician who lives with a partner. This person regards public transport as a waste of ratepayers' money and wants it scaled back; thinks flood works are overdone and the money would be better spent elsewhere; enjoys the occasional weekend picnic in the park; finds parking near the shops a bit of a nuisance; is on a fixed income and struggles to pay the rates bill each quarter."
+  },
+  {
+   "id": 9,
+   "weights": {
+    "transit": -1,
+    "rates": -2,
+    "parks": -1,
+    "density": -2,
+    "roads": -2,
+    "flood": -2
+   },
+   "persona": "A 42-year-old university student who shares a house with friends. This person believes rates are too low to fund the city properly and has said so at council meetings; owns a house on a quiet street and has campaigned against apartment blocks in the neighbourhood; drives everywhere and thinks public transport gets too much funding; thinks flood works are overdone and the money would be better spent elsewhere; rarely visits parks and thinks the city has plenty of them already; believes more roads only bring more traffic and wants road spending cut."
+  },
+  {
+   "id": 10,
+   "weights": {
+    "transit": 2,
+    "rates": 1,
+    "parks": -1,
+    "density": -1,
+    "roads": -2,
+    "flood": 0
+   },
+   "persona": "A 36-year-old warehouse worker who shares a house with friends. This person believes more roads only bring more traffic and wants road spending cut; has no car and relies on the bus to get to work every day; would prefer the street to stay mostly detached houses; rarely visits parks and thinks the city has plenty of them already; would welcome a slightly smaller rates bill."
+  },
+  {
+   "id": 11,
+   "weights": {
+    "transit": 0,
+    "rates": -2,
+    "parks": -2,
+    "density": -1,
+    "roads": 2,
+    "flood": 0
+   },
+   "persona": "A 64-year-old retired teacher who lives with a partner and two children. This person would prefer the street to stay mostly detached houses; sees unused parkland as wasted space that should be built on; believes rates are too low to fund the city properly and has said so at council meetings; drives an hour each way to work and sits in traffic most days."
+  },
+  {
+   "id": 12,
+   "weights": {
+    "transit": -1,
+    "rates": -1,
+    "parks": 2,
+    "density": 1,
+    "roads": 1,
+    "flood": 1
+   },
+   "persona": "A 36-year-old electrician who lives with a partner and two children. This person does not mind paying a bit more in rates for better services; finds parking near the shops a bit of a nuisance; thinks a few more apartments nearby would help younger people find a place; walks the dog in the local bushland reserve every morning and volunteers with a creek care group; drives everywhere and thinks public transport gets too much funding; lives near a creek that occasionally rises."
+  },
+  {
+   "id": 13,
+   "weights": {
+    "transit": 2,
+    "rates": 2,
+    "parks": -2,
+    "density": 2,
+    "roads": -1,
+    "flood": -2
+   },
+   "persona": "A 60-year-old cafe owner who lives with a partner. This person sees unused parkland as wasted space that should be built on; has no car and relies on the bus to get to work every day; is on a fixed income and struggles to pay the rates bill each quarter; thinks the city already spends enough on roads; has been renting for years, has been outbid on several flats and wants far more homes built; thinks flood works are overdone and the money would be better spent elsewhere."
+  },
+  {
+   "id": 14,
+   "weights": {
+    "transit": -2,
+    "rates": -1,
+    "parks": 1,
+    "density": 2,
+    "roads": 2,
+    "flood": 0
+   },
+   "persona": "A 24-year-old nurse who lives with a partner. This person drives an hour each way to work and sits in traffic most days; has been renting for years, has been outbid on several flats and wants far more homes built; does not mind paying a bit more in rates for better services; enjoys the occasional weekend picnic in the park; regards public transport as a waste of ratepayers' money and wants it scaled back."
+  },
+  {
+   "id": 15,
+   "weights": {
+    "transit": 2,
+    "rates": -1,
+    "parks": 0,
+    "density": 0,
+    "roads": 0,
+    "flood": 2
+   },
+   "persona": "A 20-year-old retired teacher who shares a house with friends. This person does not mind paying a bit more in rates for better services; had the house flooded in 2022 and is still paying for the repairs; has no car and relies on the bus to get to work every day."
+  },
+  {
+   "id": 16,
+   "weights": {
+    "transit": -1,
+    "rates": 0,
+    "parks": -2,
+    "density": -2,
+    "roads": -1,
+    "flood": 2
+   },
+   "persona": "A 70-year-old nurse who shares a house with friends. This person had the house flooded in 2022 and is still paying for the repairs; owns a house on a quiet street and has campaigned against apartment blocks in the neighbourhood; sees unused parkland as wasted space that should be built on; drives everywhere and thinks public transport gets too much funding; thinks the city already spends enough on roads."
+  },
+  {
+   "id": 17,
+   "weights": {
+    "transit": 2,
+    "rates": -1,
+    "parks": -2,
+    "density": -1,
+    "roads": 1,
+    "flood": -1
+   },
+   "persona": "A 44-year-old cafe owner who lives with a partner. This person would prefer the street to stay mostly detached houses; finds parking near the shops a bit of a nuisance; lives on a hill and sees flood spending as a low priority; does not mind paying a bit more in rates for better services; has no car and relies on the bus to get to work every day; sees unused parkland as wasted space that should be built on."
+  },
+  {
+   "id": 18,
+   "weights": {
+    "transit": 0,
+    "rates": 1,
+    "parks": -2,
+    "density": 2,
+    "roads": 1,
+    "flood": 1
+   },
+   "persona": "A 56-year-old university student who lives with a partner. This person would welcome a slightly smaller rates bill; lives near a creek that occasionally rises; finds parking near the shops a bit of a nuisance; sees unused parkland as wasted space that should be built on; has been renting for years, has been outbid on several flats and wants far more homes built."
+  },
+  {
+   "id": 19,
+   "weights": {
+    "transit": 0,
+    "rates": -2,
+    "parks": -1,
+    "density": -1,
+    "roads": 2,
+    "flood": 0
+   },
+   "persona": "A 22-year-old electrician who lives with a partner. This person rarely visits parks and thinks the city has plenty of them already; would prefer the street to stay mostly detached houses; believes rates are too low to fund the city properly and has said so at council meetings; drives an hour each way to work and sits in traffic most days."
+  },
+  {
+   "id": 20,
+   "weights": {
+    "transit": -2,
+    "rates": 2,
+    "parks": 2,
+    "density": 0,
+    "roads": 1,
+    "flood": 1
+   },
+   "persona": "A 67-year-old cafe owner who lives with a partner and two children. This person finds parking near the shops a bit of a nuisance; regards public transport as a waste of ratepayers' money and wants it scaled back; is on a fixed income and struggles to pay the rates bill each quarter; lives near a creek that occasionally rises; walks the dog in the local bushland reserve every morning and volunteers with a creek care group."
+  },
+  {
+   "id": 21,
+   "weights": {
+    "transit": 1,
+    "rates": -2,
+    "parks": -1,
+    "density": 2,
+    "roads": -1,
+    "flood": -1
+   },
+   "persona": "A 44-year-old electrician who lives alone. This person believes rates are too low to fund the city properly and has said so at council meetings; lives on a hill and sees flood spending as a low priority; rarely visits parks and thinks the city has plenty of them already; sometimes takes the train into the city; has been renting for years, has been outbid on several flats and wants far more homes built; thinks the city already spends enough on roads."
+  },
+  {
+   "id": 22,
+   "weights": {
+    "transit": 0,
+    "rates": 1,
+    "parks": -1,
+    "density": 1,
+    "roads": -2,
+    "flood": -1
+   },
+   "persona": "A 30-year-old stay-at-home parent who lives with a partner and two children. This person thinks a few more apartments nearby would help younger people find a place; believes more roads only bring more traffic and wants road spending cut; lives on a hill and sees flood spending as a low priority; rarely visits parks and thinks the city has plenty of them already; would welcome a slightly smaller rates bill."
+  },
+  {
+   "id": 23,
+   "weights": {
+    "transit": 2,
+    "rates": -1,
+    "parks": 1,
+    "density": 0,
+    "roads": 0,
+    "flood": -2
+   },
+   "persona": "A 38-year-old nurse who shares a house with friends. This person thinks flood works are overdone and the money would be better spent elsewhere; has no car and relies on the bus to get to work every day; does not mind paying a bit more in rates for better services; enjoys the occasional weekend picnic in the park."
+  },
+  {
+   "id": 24,
+   "weights": {
+    "transit": -2,
+    "rates": 2,
+    "parks": -2,
+    "density": 2,
+    "roads": 0,
+    "flood": 0
+   },
+   "persona": "A 68-year-old university student who lives with a partner. This person has been renting for years, has been outbid on several flats and wants far more homes built; sees unused parkland as wasted space that should be built on; regards public transport as a waste of ratepayers' money and wants it scaled back; is on a fixed income and struggles to pay the rates bill each quarter."
+  },
+  {
+   "id": 25,
+   "weights": {
+    "transit": 1,
+    "rates": 0,
+    "parks": 0,
+    "density": 0,
+    "roads": 2,
+    "flood": -1
+   },
+   "persona": "A 75-year-old electrician who lives alone. This person sometimes takes the train into the city; lives on a hill and sees flood spending as a low priority; drives an hour each way to work and sits in traffic most days."
+  },
+  {
+   "id": 26,
+   "weights": {
+    "transit": -2,
+    "rates": -1,
+    "parks": 2,
+    "density": 2,
+    "roads": 2,
+    "flood": 1
+   },
+   "persona": "A 35-year-old accountant who lives with a partner. This person drives an hour each way to work and sits in traffic most days; does not mind paying a bit more in rates for better services; walks the dog in the local bushland reserve every morning and volunteers with a creek care group; lives near a creek that occasionally rises; has been renting for years, has been outbid on several flats and wants far more homes built; regards public transport as a waste of ratepayers' money and wants it scaled back."
+  },
+  {
+   "id": 27,
+   "weights": {
+    "transit": 1,
+    "rates": -2,
+    "parks": -1,
+    "density": -1,
+    "roads": -2,
+    "flood": -2
+   },
+   "persona": "A 62-year-old retired teacher who shares a house with friends. This person sometimes takes the train into the city; would prefer the street to stay mostly detached houses; believes more roads only bring more traffic and wants road spending cut; believes rates are too low to fund the city properly and has said so at council meetings; thinks flood works are overdone and the money would be better spent elsewhere; rarely visits parks and thinks the city has plenty of them already."
+  },
+  {
+   "id": 28,
+   "weights": {
+    "transit": -1,
+    "rates": -2,
+    "parks": -1,
+    "density": 0,
+    "roads": -1,
+    "flood": -1
+   },
+   "persona": "A 21-year-old warehouse worker who lives with a partner and two children. This person believes rates are too low to fund the city properly and has said so at council meetings; rarely visits parks and thinks the city has plenty of them already; thinks the city already spends enough on roads; lives on a hill and sees flood spending as a low priority; drives everywhere and thinks public transport gets too much funding."
+  },
+  {
+   "id": 29,
+   "weights": {
+    "transit": 1,
+    "rates": 1,
+    "parks": 1,
+    "density": -1,
+    "roads": 2,
+    "flood": -2
+   },
+   "persona": "A 46-year-old warehouse worker who lives alone. This person would welcome a slightly smaller rates bill; thinks flood works are overdone and the money would be better spent elsewhere; sometimes takes the train into the city; drives an hour each way to work and sits in traffic most days; would prefer the street to stay mostly detached houses; enjoys the occasional weekend picnic in the park."
+  },
+  {
+   "id": 30,
+   "weights": {
+    "transit": 0,
+    "rates": -1,
+    "parks": 0,
+    "density": 2,
+    "roads": -2,
+    "flood": -2
+   },
+   "persona": "A 19-year-old retired teacher who lives with a partner and two children. This person thinks flood works are overdone and the money would be better spent elsewhere; does not mind paying a bit more in rates for better services; believes more roads only bring more traffic and wants road spending cut; has been renting for years, has been outbid on several flats and wants far more homes built."
+  },
+  {
+   "id": 31,
+   "weights": {
+    "transit": 1,
+    "rates": 2,
+    "parks": 2,
+    "density": 0,
+    "roads": 2,
+    "flood": 1
+   },
+   "persona": "A 60-year-old warehouse worker who shares a house with friends. This person lives near a creek that occasionally rises; is on a fixed income and struggles to pay the rates bill each quarter; walks the dog in the local bushland reserve every morning and volunteers with a creek care group; drives an hour each way to work and sits in traffic most days; sometimes takes the train into the city."
+  },
+  {
+   "id": 32,
+   "weights": {
+    "transit": 0,
+    "rates": 0,
+    "parks": -2,
+    "density": 0,
+    "roads": 1,
+    "flood": 1
+   },
+   "persona": "A 32-year-old accountant who shares a house with friends. This person sees unused parkland as wasted space that should be built on; finds parking near the shops a bit of a nuisance; lives near a creek that occasionally rises."
+  },
+  {
+   "id": 33,
+   "weights": {
+    "transit": 1,
+    "rates": 2,
+    "parks": 1,
+    "density": 0,
+    "roads": 2,
+    "flood": -1
+   },
+   "persona": "A 22-year-old cafe owner who lives with a partner. This person lives on a hill and sees flood spending as a low priority; enjoys the occasional weekend picnic in the park; sometimes takes the train into the city; drives an hour each way to work and sits in traffic most days; is on a fixed income and struggles to pay the rates bill each quarter."
+  },
+  {
+   "id": 34,
+   "weights": {
+    "transit": -2,
+    "rates": 1,
+    "parks": -2,
+    "density": -2,
+    "roads": -1,
+    "flood": 1
+   },
+   "persona": "A 24-year-old nurse who lives alone. This person owns a house on a quiet street and has campaigned against apartment blocks in the neighbourhood; sees unused parkland as wasted space that should be built on; lives near a creek that occasionally rises; regards public transport as a waste of ratepayers' money and wants it scaled back; thinks the city already spends enough on roads; would welcome a slightly smaller rates bill."
+  },
+  {
+   "id": 35,
+   "weights": {
+    "transit": 1,
+    "rates": -1,
+    "parks": -1,
+    "density": -2,
+    "roads": -2,
+    "flood": 0
+   },
+   "persona": "A 20-year-old warehouse worker who lives with a partner. This person sometimes takes the train into the city; does not mind paying a bit more in rates for better services; believes more roads only bring more traffic and wants road spending cut; rarely visits parks and thinks the city has plenty of them already; owns a house on a quiet street and has campaigned against apartment blocks in the neighbourhood."
+  },
+  {
+   "id": 36,
+   "weights": {
+    "transit": -1,
+    "rates": -1,
+    "parks": -1,
+    "density": 2,
+    "roads": 1,
+    "flood": 0
+   },
+   "persona": "A 22-year-old retired teacher who lives with a partner. This person finds parking near the shops a bit of a nuisance; drives everywhere and thinks public transport gets too much funding; does not mind paying a bit more in rates for better services; has been renting for years, has been outbid on several flats and wants far more homes built; rarely visits parks and thinks the city has plenty of them already."
+  },
+  {
+   "id": 37,
+   "weights": {
+    "transit": -2,
+    "rates": -2,
+    "parks": 2,
+    "density": 2,
+    "roads": -1,
+    "flood": 1
+   },
+   "persona": "A 44-year-old accountant who lives with a partner and two children. This person regards public transport as a waste of ratepayers' money and wants it scaled back; has been renting for years, has been outbid on several flats and wants far more homes built; thinks the city already spends enough on roads; walks the dog in the local bushland reserve every morning and volunteers with a creek care group; lives near a creek that occasionally rises; believes rates are too low to fund the city properly and has said so at council meetings."
+  },
+  {
+   "id": 38,
+   "weights": {
+    "transit": 0,
+    "rates": 1,
+    "parks": 0,
+    "density": -1,
+    "roads": 2,
+    "flood": -1
+   },
+   "persona": "A 19-year-old warehouse worker who lives with a partner. This person would prefer the street to stay mostly detached houses; would welcome a slightly smaller rates bill; drives an hour each way to work and sits in traffic most days; lives on a hill and sees flood spending as a low priority."
+  },
+  {
+   "id": 39,
+   "weights": {
+    "transit": -1,
+    "rates": -2,
+    "parks": 1,
+    "density": 0,
+    "roads": 1,
+    "flood": -2
+   },
+   "persona": "A 24-year-old retired teacher who lives with a partner and two children. This person enjoys the occasional weekend picnic in the park; believes rates are too low to fund the city properly and has said so at council meetings; drives everywhere and thinks public transport gets too much funding; finds parking near the shops a bit of a nuisance; thinks flood works are overdone and the money would be better spent elsewhere."
+  }
+ ],
+ "pairs": [
+  [
+   {
+    "flood": -1,
+    "parks": -1
+   },
+   {
+    "parks": 1,
+    "transit": -1
+   }
+  ],
+  [
+   {
+    "transit": 1,
+    "rates": 1
+   },
+   {
+    "flood": 1,
+    "density": 1
+   }
+  ],
+  [
+   {
+    "flood": -1,
+    "rates": -1
+   },
+   {
+    "transit": 1,
+    "roads": 1
+   }
+  ],
+  [
+   {
+    "rates": -1,
+    "flood": 1
+   },
+   {
+    "density": -1,
+    "roads": 1
+   }
+  ],
+  [
+   {
+    "parks": 1,
+    "density": -1
+   },
+   {
+    "rates": 1,
+    "density": -1
+   }
+  ],
+  [
+   {
+    "density": 1,
+    "parks": -1
+   },
+   {
+    "parks": -1,
+    "transit": 1
+   }
+  ],
+  [
+   {
+    "roads": 1,
+    "parks": 1
+   },
+   {
+    "parks": 1,
+    "transit": 1
+   }
+  ],
+  [
+   {
+    "parks": -1,
+    "density": 1
+   },
+   {
+    "transit": 1,
+    "density": -1
+   }
+  ],
+  [
+   {
+    "density": -1,
+    "roads": 1
+   },
+   {
+    "transit": -1,
+    "roads": 1
+   }
+  ],
+  [
+   {
+    "transit": -1,
+    "flood": -1
+   },
+   {
+    "rates": 1,
+    "flood": 1
+   }
+  ],
+  [
+   {
+    "density": -1,
+    "flood": -1
+   },
+   {
+    "parks": 1,
+    "flood": -1
+   }
+  ],
+  [
+   {
+    "rates": 1,
+    "parks": 1
+   },
+   {
+    "flood": 1,
+    "roads": -1
+   }
+  ],
+  [
+   {
+    "roads": 1,
+    "flood": -1
+   },
+   {
+    "roads": 1,
+    "parks": 1
+   }
+  ],
+  [
+   {
+    "parks": -1,
+    "rates": -1
+   },
+   {
+    "parks": -1,
+    "rates": 1
+   }
+  ],
+  [
+   {
+    "rates": 1,
+    "flood": -1
+   },
+   {
+    "roads": -1,
+    "rates": -1
+   }
+  ],
+  [
+   {
+    "density": 1,
+    "flood": -1
+   },
+   {
+    "density": -1,
+    "flood": -1
+   }
+  ],
+  [
+   {
+    "roads": -1,
+    "density": -1
+   },
+   {
+    "flood": -1,
+    "density": 1
+   }
+  ],
+  [
+   {
+    "roads": -1,
+    "parks": 1
+   },
+   {
+    "flood": -1,
+    "density": -1
+   }
+  ],
+  [
+   {
+    "flood": 1,
+    "parks": -1
+   },
+   {
+    "transit": -1,
+    "roads": 1
+   }
+  ],
+  [
+   {
+    "transit": -1,
+    "parks": -1
+   },
+   {
+    "rates": 1,
+    "parks": 1
+   }
+  ],
+  [
+   {
+    "roads": 1,
+    "flood": 1
+   },
+   {
+    "flood": 1,
+    "parks": -1
+   }
+  ],
+  [
+   {
+    "transit": -1,
+    "flood": 1
+   },
+   {
+    "flood": -1,
+    "rates": -1
+   }
+  ],
+  [
+   {
+    "rates": 1,
+    "roads": 1
+   },
+   {
+    "parks": 1,
+    "transit": 1
+   }
+  ],
+  [
+   {
+    "density": -1,
+    "roads": -1
+   },
+   {
+    "flood": -1,
+    "rates": 1
+   }
+  ],
+  [
+   {
+    "roads": -1,
+    "transit": 1
+   },
+   {
+    "transit": -1,
+    "parks": 1
+   }
+  ],
+  [
+   {
+    "density": -1,
+    "flood": 1
+   },
+   {
+    "rates": -1,
+    "roads": -1
+   }
+  ],
+  [
+   {
+    "transit": -1,
+    "flood": -1
+   },
+   {
+    "flood": -1,
+    "transit": 1
+   }
+  ],
+  [
+   {
+    "rates": 1,
+    "parks": 1
+   },
+   {
+    "flood": -1,
+    "roads": 1
+   }
+  ],
+  [
+   {
+    "density": 1,
+    "rates": -1
+   },
+   {
+    "rates": 1,
+    "parks": -1
+   }
+  ],
+  [
+   {
+    "parks": -1,
+    "rates": -1
+   },
+   {
+    "flood": 1,
+    "transit": 1
+   }
+  ],
+  [
+   {
+    "flood": -1,
+    "roads": 1
+   },
+   {
+    "rates": -1,
+    "transit": 1
+   }
+  ],
+  [
+   {
+    "density": -1,
+    "roads": -1
+   },
+   {
+    "rates": -1,
+    "flood": 1
+   }
+  ],
+  [
+   {
+    "rates": -1,
+    "flood": 1
+   },
+   {
+    "flood": -1,
+    "density": -1
+   }
+  ],
+  [
+   {
+    "flood": 1,
+    "parks": -1
+   },
+   {
+    "flood": -1,
+    "transit": 1
+   }
+  ],
+  [
+   {
+    "rates": 1,
+    "parks": -1
+   },
+   {
+    "transit": -1,
+    "rates": -1
+   }
+  ],
+  [
+   {
+    "rates": -1,
+    "transit": -1
+   },
+   {
+    "transit": -1,
+    "roads": 1
+   }
+  ],
+  [
+   {
+    "flood": 1,
+    "roads": -1
+   },
+   {
+    "rates": -1,
+    "roads": 1
+   }
+  ],
+  [
+   {
+    "rates": 1,
+    "roads": 1
+   },
+   {
+    "rates": -1,
+    "density": 1
+   }
+  ],
+  [
+   {
+    "roads": -1,
+    "density": -1
+   },
+   {
+    "flood": -1,
+    "density": -1
+   }
+  ],
+  [
+   {
+    "parks": -1,
+    "density": 1
+   },
+   {
+    "flood": 1,
+    "transit": 1
+   }
+  ],
+  [
+   {
+    "parks": 1,
+    "roads": 1
+   },
+   {
+    "flood": 1,
+    "density": -1
+   }
+  ],
+  [
+   {
+    "rates": -1,
+    "flood": -1
+   },
+   {
+    "parks": -1,
+    "rates": -1
+   }
+  ],
+  [
+   {
+    "roads": -1,
+    "flood": 1
+   },
+   {
+    "parks": -1,
+    "roads": -1
+   }
+  ],
+  [
+   {
+    "rates": 1,
+    "parks": -1
+   },
+   {
+    "transit": -1,
+    "density": -1
+   }
+  ],
+  [
+   {
+    "roads": 1,
+    "density": 1
+   },
+   {
+    "parks": -1,
+    "rates": 1
+   }
+  ],
+  [
+   {
+    "parks": -1,
+    "flood": 1
+   },
+   {
+    "parks": 1,
+    "roads": -1
+   }
+  ],
+  [
+   {
+    "density": -1,
+    "roads": -1
+   },
+   {
+    "rates": 1,
+    "transit": -1
+   }
+  ],
+  [
+   {
+    "transit": 1,
+    "roads": 1
+   },
+   {
+    "density": -1,
+    "rates": -1
+   }
+  ],
+  [
+   {
+    "rates": -1,
+    "parks": -1
+   },
+   {
+    "density": 1,
+    "transit": -1
+   }
+  ],
+  [
+   {
+    "roads": 1,
+    "flood": -1
+   },
+   {
+    "roads": 1,
+    "transit": -1
+   }
+  ],
+  [
+   {
+    "density": -1,
+    "flood": 1
+   },
+   {
+    "rates": -1,
+    "density": -1
+   }
+  ],
+  [
+   {
+    "flood": -1,
+    "transit": 1
+   },
+   {
+    "parks": -1,
+    "transit": -1
+   }
+  ],
+  [
+   {
+    "rates": 1,
+    "flood": -1
+   },
+   {
+    "density": 1,
+    "rates": -1
+   }
+  ],
+  [
+   {
+    "transit": 1,
+    "parks": -1
+   },
+   {
+    "transit": 1,
+    "density": 1
+   }
+  ],
+  [
+   {
+    "rates": -1,
+    "roads": 1
+   },
+   {
+    "roads": -1,
+    "density": -1
+   }
+  ],
+  [
+   {
+    "transit": -1,
+    "density": -1
+   },
+   {
+    "density": -1,
+    "parks": 1
+   }
+  ],
+  [
+   {
+    "rates": 1,
+    "transit": -1
+   },
+   {
+    "parks": 1,
+    "roads": -1
+   }
+  ],
+  [
+   {
+    "density": 1,
+    "roads": -1
+   },
+   {
+    "rates": 1,
+    "flood": 1
+   }
+  ],
+  [
+   {
+    "parks": -1,
+    "flood": -1
+   },
+   {
+    "flood": -1,
+    "transit": -1
+   }
+  ],
+  [
+   {
+    "density": -1,
+    "parks": -1
+   },
+   {
+    "rates": -1,
+    "flood": -1
+   }
+  ]
+ ]
+}
