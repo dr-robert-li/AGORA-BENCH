@@ -1,171 +1,212 @@
 {
-  "ministral3_8b": {
-    "dpo_smoke": {
-      "passed": true,
-      "error": null,
-      "steps": 20,
-      "attempts": 1,
-      "final_loss": 3.23e-05,
-      "wall_clock_hours": 0.0506,
-      "batch": "1 x accumulation 4"
-    },
-    "canary": {
-      "passed": true,
-      "error": null,
-      "mean_abs_dlogprob": 0.08445125254142578,
-      "positions": 277,
-      "threshold": 0.01
-    },
-    "licence": {
-      "passed": true,
-      "error": null,
-      "licence": "Apache-2.0",
-      "source": "pinned HF model card, 01-RESEARCH candidate table"
-    },
-    "module_list_used": "attention + MLP (language model only)",
-    "tok_s_c64_8a": 238.20424390490945,
-    "c64_8a_run": {
-      "num_prompts": 256,
-      "completed": 256,
-      "failed": 0,
-      "request_throughput": 0.7940141463496981,
-      "e2el_p50_ms": 82025.0,
-      "e2el_p95_ms": 106759.2,
-      "adapters": 8,
-      "rank": 32,
-      "date": "2026-12-10"
-    }
+ "ministral3_8b": {
+  "dpo_smoke": {
+   "passed": true,
+   "error": null,
+   "steps": 20,
+   "attempts": 1,
+   "final_loss": 3.23e-05,
+   "wall_clock_hours": 0.0506,
+   "batch": "1 x accumulation 4"
   },
-  "qwen35_9b": {
-    "dpo_smoke": {
-      "passed": true,
-      "error": null,
-      "steps": 20,
-      "attempts": 1,
-      "final_loss": 0.00317,
-      "wall_clock_hours": 0.0191,
-      "batch": "1 x accumulation 4",
-      "thinking_disabled_in_template": true
-    },
-    "module_list_used": "extended: attention + MLP + GDN in_proj_qkv, in_proj_z, out_proj",
-    "licence": {
-      "passed": true,
-      "error": null,
-      "licence": "Apache-2.0",
-      "source": "pinned HF model card (license: apache-2.0)"
-    },
-    "canary": {
-      "passed": true,
-      "error": null,
-      "mean_abs_dlogprob": 0.07628348139705994,
-      "positions": 252,
-      "threshold": 0.01
-    },
-    "tok_s_c64_8a": 308.7720928739319,
-    "c64_8a_run": {
-      "num_prompts": 256,
-      "completed": 256,
-      "failed": 0,
-      "request_throughput": 1.029240309579773,
-      "e2el_p50_ms": 61810.2,
-      "e2el_p95_ms": 78819.2,
-      "adapters": 8,
-      "rank": 32,
-      "date": "2026-12-10"
-    },
-    "caveats": [
-      "c500 ran with 20 GPU adapter slots (35 was killed by the memory watchdog)"
-    ]
+  "canary": {
+   "passed": true,
+   "error": null,
+   "mean_abs_dlogprob": 0.08445125254142578,
+   "positions": 277,
+   "threshold": 0.01
   },
-  "gemma4_12b": {
-    "dpo_smoke": {
-      "passed": true,
-      "error": null,
-      "steps": 20,
-      "attempts": 1,
-      "final_loss": 0.000588,
-      "wall_clock_hours": 0.0212,
-      "batch": "1 x accumulation 4",
-      "thinking_disabled_in_template": true
-    },
-    "module_list_used": "attention + MLP (language model only)",
-    "licence": {
-      "passed": true,
-      "error": null,
-      "licence": "Apache-2.0",
-      "source": "configs/serving.yaml candidate entry, 01-RESEARCH candidate table"
-    },
-    "canary": {
-      "passed": true,
-      "error": null,
-      "mean_abs_dlogprob": 1.2666152784845743,
-      "positions": 251,
-      "threshold": 0.01
-    },
-    "tok_s_c64_8a": 186.87385830060163,
-    "c64_8a_run": {
-      "num_prompts": 256,
-      "completed": 256,
-      "failed": 0,
-      "request_throughput": 0.6229128610020054,
-      "e2el_p50_ms": 101806.2,
-      "e2el_p95_ms": 137099.5,
-      "adapters": 8,
-      "rank": 32,
-      "date": "2026-12-10"
-    },
-    "caveats": [
-      "11.96B parameters, above the 7B-9B band (D1); if selected, its own GPU-hours figure is used",
-      "c500 ran with 4 GPU adapter slots (20 was killed by the memory watchdog at server start); its c500 throughput is not comparable with the 20- and 35-slot runs"
-    ]
+  "licence": {
+   "passed": true,
+   "error": null,
+   "licence": "Apache-2.0",
+   "source": "pinned HF model card, 01-RESEARCH candidate table"
   },
-  "nemotron_nano_9b_v2": {
-    "dpo_smoke": {
-      "passed": true,
-      "error": null,
-      "steps": 20,
-      "attempts": 3,
-      "final_loss": 0.3745,
-      "wall_clock_hours": 0.0231,
-      "batch": "1 x accumulation 4",
-      "thinking_disabled_in_template": true,
-      "attempt_notes": [
-        "1: ImportError before training, the repo's custom code requires mamba_ssm; switched to the native transformers nemotron_h class (trust_remote_code false)",
-        "2: ValueError before training, PEFT 0.22.0 refuses LoRA on Mamba out_proj (extended module list)",
-        "3: passed with attention + MLP only"
-      ],
-      "deviation": "completed on the third launch; the plan and rubric cap the smoke at two attempts. User ruling 2026-12-10: launches 1 and 2 were programming errors (mamba_ssm import in the repo's custom code; PEFT refusing LoRA on Mamba out_proj), neither reached a training step, so they do not count as attempts and the gate passes.",
-      "completed_on_launch": 3
-    },
-    "module_list_used": "attention + MLP only (4 attention layers + 25 MLPs; Mamba mixers not adapted)",
-    "licence": {
-      "passed": true,
-      "error": null,
-      "licence": "NVIDIA Open Model License",
-      "source": "01-RESEARCH candidate table: derivatives allowed; redistribution needs the licence copy and a notice"
-    },
-    "canary": {
-      "passed": true,
-      "error": null,
-      "mean_abs_dlogprob": 0.07840478907583873,
-      "positions": 277,
-      "threshold": 0.01
-    },
-    "tok_s_c64_8a": 237.7018505223534,
-    "c64_8a_run": {
-      "num_prompts": 256,
-      "completed": 256,
-      "failed": 0,
-      "request_throughput": 0.792339501741178,
-      "e2el_p50_ms": 81757.0,
-      "e2el_p95_ms": 98768.3,
-      "adapters": 8,
-      "rank": 32,
-      "date": "2026-12-10"
-    },
-    "caveats": [
-      "model card: improved using Qwen (lineage independence caveat)",
-      "completed on the third launch; the plan and rubric cap the smoke at two attempts. User ruling 2026-12-10: launches 1 and 2 were programming errors (mamba_ssm import in the repo's custom code; PEFT refusing LoRA on Mamba out_proj), neither reached a training step, so they do not count as attempts and the gate passes."
-    ]
+  "module_list_used": "attention + MLP (language model only)",
+  "tok_s_c64_8a": 238.20424390490945,
+  "c64_8a_run": {
+   "num_prompts": 256,
+   "completed": 256,
+   "failed": 0,
+   "request_throughput": 0.7940141463496981,
+   "e2el_p50_ms": 82025.0,
+   "e2el_p95_ms": 106759.2,
+   "adapters": 8,
+   "rank": 32,
+   "date": "2026-12-10"
   }
+ },
+ "qwen35_9b": {
+  "dpo_smoke": {
+   "passed": true,
+   "error": null,
+   "steps": 20,
+   "attempts": 1,
+   "final_loss": 0.00317,
+   "wall_clock_hours": 0.0191,
+   "batch": "1 x accumulation 4",
+   "thinking_disabled_in_template": true
+  },
+  "module_list_used": "extended: attention + MLP + GDN in_proj_qkv, in_proj_z, out_proj",
+  "licence": {
+   "passed": true,
+   "error": null,
+   "licence": "Apache-2.0",
+   "source": "pinned HF model card (license: apache-2.0)"
+  },
+  "canary": {
+   "passed": true,
+   "error": null,
+   "mean_abs_dlogprob": 0.07628348139705994,
+   "positions": 252,
+   "threshold": 0.01
+  },
+  "tok_s_c64_8a": 308.7720928739319,
+  "c64_8a_run": {
+   "num_prompts": 256,
+   "completed": 256,
+   "failed": 0,
+   "request_throughput": 1.029240309579773,
+   "e2el_p50_ms": 61810.2,
+   "e2el_p95_ms": 78819.2,
+   "adapters": 8,
+   "rank": 32,
+   "date": "2026-12-10"
+  },
+  "caveats": [
+   "c500 ran with 20 GPU adapter slots (35 was killed by the memory watchdog)"
+  ]
+ },
+ "gemma4_12b": {
+  "dpo_smoke": {
+   "passed": true,
+   "error": null,
+   "steps": 20,
+   "attempts": 1,
+   "final_loss": 0.000588,
+   "wall_clock_hours": 0.0212,
+   "batch": "1 x accumulation 4",
+   "thinking_disabled_in_template": true
+  },
+  "module_list_used": "attention + MLP (language model only)",
+  "licence": {
+   "passed": true,
+   "error": null,
+   "licence": "Apache-2.0",
+   "source": "configs/serving.yaml candidate entry, 01-RESEARCH candidate table"
+  },
+  "canary": {
+   "passed": true,
+   "error": null,
+   "mean_abs_dlogprob": 1.2666152784845743,
+   "positions": 251,
+   "threshold": 0.01
+  },
+  "tok_s_c64_8a": 186.87385830060163,
+  "c64_8a_run": {
+   "num_prompts": 256,
+   "completed": 256,
+   "failed": 0,
+   "request_throughput": 0.6229128610020054,
+   "e2el_p50_ms": 101806.2,
+   "e2el_p95_ms": 137099.5,
+   "adapters": 8,
+   "rank": 32,
+   "date": "2026-12-10"
+  },
+  "caveats": [
+   "11.96B parameters, above the 7B-9B band (D1); if selected, its own GPU-hours figure is used",
+   "c500 ran with 4 GPU adapter slots (20 was killed by the memory watchdog at server start); its c500 throughput is not comparable with the 20- and 35-slot runs"
+  ]
+ },
+ "nemotron_nano_9b_v2": {
+  "dpo_smoke": {
+   "passed": true,
+   "error": null,
+   "steps": 20,
+   "attempts": 3,
+   "final_loss": 0.3745,
+   "wall_clock_hours": 0.0231,
+   "batch": "1 x accumulation 4",
+   "thinking_disabled_in_template": true,
+   "attempt_notes": [
+    "1: ImportError before training, the repo's custom code requires mamba_ssm; switched to the native transformers nemotron_h class (trust_remote_code false)",
+    "2: ValueError before training, PEFT 0.22.0 refuses LoRA on Mamba out_proj (extended module list)",
+    "3: passed with attention + MLP only"
+   ],
+   "deviation": "completed on the third launch; the plan and rubric cap the smoke at two attempts. User ruling 2026-12-10: launches 1 and 2 were programming errors (mamba_ssm import in the repo's custom code; PEFT refusing LoRA on Mamba out_proj), neither reached a training step, so they do not count as attempts and the gate passes.",
+   "completed_on_launch": 3
+  },
+  "module_list_used": "attention + MLP only (4 attention layers + 25 MLPs; Mamba mixers not adapted)",
+  "licence": {
+   "passed": true,
+   "error": null,
+   "licence": "NVIDIA Open Model License",
+   "source": "01-RESEARCH candidate table: derivatives allowed; redistribution needs the licence copy and a notice"
+  },
+  "canary": {
+   "passed": true,
+   "error": null,
+   "mean_abs_dlogprob": 0.07840478907583873,
+   "positions": 277,
+   "threshold": 0.01
+  },
+  "tok_s_c64_8a": 237.7018505223534,
+  "c64_8a_run": {
+   "num_prompts": 256,
+   "completed": 256,
+   "failed": 0,
+   "request_throughput": 0.792339501741178,
+   "e2el_p50_ms": 81757.0,
+   "e2el_p95_ms": 98768.3,
+   "adapters": 8,
+   "rank": 32,
+   "date": "2026-12-10"
+  },
+  "caveats": [
+   "model card: improved using Qwen (lineage independence caveat)",
+   "completed on the third launch; the plan and rubric cap the smoke at two attempts. User ruling 2026-12-10: launches 1 and 2 were programming errors (mamba_ssm import in the repo's custom code; PEFT refusing LoRA on Mamba out_proj), neither reached a training step, so they do not count as attempts and the gate passes."
+  ]
+ },
+ "granite41_8b": {
+  "dpo_smoke": {
+   "passed": true,
+   "error": null,
+   "steps": 20,
+   "attempts": 1,
+   "final_loss": 0.000989,
+   "wall_clock_hours": 0.0151,
+   "batch": "1 x accumulation 4",
+   "thinking_disabled_in_template": false
+  },
+  "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$",
+  "licence": {
+   "passed": true,
+   "error": null,
+   "licence": "Apache-2.0",
+   "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+  },
+  "canary": {
+   "passed": true,
+   "error": null,
+   "mean_abs_dlogprob": 0.1780157720980545,
+   "positions": 252,
+   "threshold": 0.01
+  },
+  "tok_s_c64_8a": 211.6216013713607,
+  "c64_8a_run": {
+   "num_prompts": 256,
+   "completed": 256,
+   "failed": 0,
+   "request_throughput": 0.7054053379045356,
+   "e2el_p50_ms": 92434.2,
+   "e2el_p95_ms": 119180.8,
+   "adapters": 8,
+   "rank": 32,
+   "date": "2026-12-11"
+  },
+  "caveats": [
+   "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: instruct"
+  ]
+ }
 }
