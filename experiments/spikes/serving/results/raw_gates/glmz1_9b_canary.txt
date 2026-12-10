@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/rli/Desktop/projects/AGORA-BENCH/experiments/spikes/serving/server.py", line 233, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/rli/Desktop/projects/AGORA-BENCH/experiments/spikes/serving/server.py", line 221, in main
+    print(start(a.engine, a.candidate, dict(x.split("=", 1) for x in a.adapter), a.max_lora_rank,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rli/Desktop/projects/AGORA-BENCH/experiments/spikes/serving/server.py", line 134, in start
+    raise RuntimeError(f"container exited before /health: {last_log}")
+RuntimeError: container exited before /health: _proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj', 'gate_proj'} but received ['model.layers.0.mlp.gate_up_proj', 'model.layers.0.mlp.gate_up_proj', 'model.layers.1.mlp.gate_up_proj', 'model.layers.1.mlp.gate_up_proj', 'model.layers.10.mlp.gate_up_proj', 'model.layers.10.mlp.gate_up_proj', 'model.layers.11.mlp.gate_up_proj', 'model.layers.11.mlp.gate_up_proj', 'model.layers.12.mlp.gate_up_proj', 'model.layers.12.mlp.gate_up_proj', 'model.layers.13.mlp.gate_up_proj', 'model.layers.13.mlp.gate_up_proj', 'model.layers.14.mlp.gate_up_proj', 'model.layers.14.mlp.gate_up_proj', 'model.layers.15.mlp.gate_up_proj', 'model.layers.15.mlp.gate_up_proj', 'model.layers.16.mlp.gate_up_proj', 'model.layers.16.mlp.gate_up_proj', 'model.layers.17.mlp.gate_up_proj', 'model.layers.17.mlp.gate_up_proj', 'model.layers.18.mlp.gate_up_proj', 'model.layers.18.mlp.gate_up_proj', 'model.layers.19.mlp.gate_up_proj', 'model.layers.19.mlp.gate_up_proj', 'model.layers.2.mlp.gate_up_proj', 'model.layers.2.mlp.gate_up_proj', 'model.layers.20.mlp.gate_up_proj', 'model.layers.20.mlp.gate_up_proj', 'model.layers.21.mlp.gate_up_proj', 'model.layers.21.mlp.gate_up_proj', 'model.layers.22.mlp.gate_up_proj', 'model.layers.22.mlp.gate_up_proj', 'model.layers.23.mlp.gate_up_proj', 'model.layers.23.mlp.gate_up_proj', 'model.layers.24.mlp.gate_up_proj', 'model.layers.24.mlp.gate_up_proj', 'model.layers.25.mlp.gate_up_proj', 'model.layers.25.mlp.gate_up_proj', 'model.layers.26.mlp.gate_up_proj', 'model.layers.26.mlp.gate_up_proj', 'model.layers.27.mlp.gate_up_proj', 'model.layers.27.mlp.gate_up_proj', 'model.layers.28.mlp.gate_up_proj', 'model.layers.28.mlp.gate_up_proj', 'model.layers.29.mlp.gate_up_proj', 'model.layers.29.mlp.gate_up_proj', 'model.layers.3.mlp.gate_up_proj', 'model.layers.3.mlp.gate_up_proj', 'model.layers.30.mlp.gate_up_proj', 'model.layers.30.mlp.gate_up_proj', 'model.layers.31.mlp.gate_up_proj', 'model.layers.31.mlp.gate_up_proj', 'mo
+
+done rc=1
