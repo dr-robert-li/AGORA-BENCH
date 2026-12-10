@@ -89,3 +89,17 @@ assumptions:
   prefill_tokens_per_call: 2000        # assumed
   decode_tokens_per_call: 300          # assumed
   excludes: "synthesizer and civic-auditor calls (24-70B models, not served by this spike)"
+
+# D-07 comparison rubric (plan 01-05). Committed before any comparison number exists; do not edit after a run starts.
+comparison_rubric:
+  gate:   # pass/fail on every key; a candidate that fails any key is out of the ranking
+    dpo_smoke: "20-step DPO smoke at r=32, alpha=64 via training/train_dpo.py completes (at most two attempts)"
+    canary: "the trained smoke adapter loads in vLLM and moves the prompt log-probabilities by at least the canary threshold (server.canary)"
+    licence: "the licence permits research use and redistribution of adapters with notice"
+  rank_by: "output tokens/s at concurrency 64 with 8 dummy r=32 adapters, descending"
+  tie_band: 0.05   # candidates within 5% of the one above are tied; an Apache-2.0 candidate goes before another licence
+  families: "the top three passing candidates of distinct lineage; Nemotron's model-card note 'Improved using Qwen' is a caveat, not an exclusion"
+  default_base: "the rank-1 candidate; the user confirms it at the plan 01-08 gate"
+  pilot_family: "the rank-1 candidate; the user confirms it at the plan 01-08 gate"
+  flags:
+    - "Gemma 4 12B is 11.96B parameters, above the 7B-9B band (D1); if it is selected, its own GPU-hours figure is used"
