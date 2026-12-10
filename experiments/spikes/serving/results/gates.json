@@ -1,0 +1,27 @@
+{
+  "ministral3_8b": {
+    "dpo_smoke": {
+      "passed": true,
+      "error": null,
+      "steps": 20,
+      "attempts": 1,
+      "final_loss": 3.23e-05,
+      "wall_clock_hours": 0.0506,
+      "batch": "1 x accumulation 4"
+    },
+    "canary": {
+      "passed": true,
+      "error": null,
+      "mean_abs_dlogprob": 0.08445125254142578,
+      "positions": 277,
+      "threshold": 0.01
+    },
+    "licence": {
+      "passed": true,
+      "error": null,
+      "licence": "Apache-2.0",
+      "source": "pinned HF model card, 01-RESEARCH candidate table"
+    },
+    "module_list_used": "attention + MLP (language model only)"
+  }
+}
