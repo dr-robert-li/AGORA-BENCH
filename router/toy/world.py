@@ -21,6 +21,8 @@ from router.warmstart import routine_stream, run_warm_start
 HERE = Path(__file__).parent
 PARAMS = HERE / "params.yaml"
 RESULTS = HERE / "results.json"
+# Pre-registrations: v1 (SPEC.md) failed on the naive side; v2 (SPEC_v2.md) changes the warm-up length only.
+VERSIONS = {"v1": (PARAMS, RESULTS), "v2": (HERE / "params_v2.yaml", HERE / "results_v2.json")}
 SEEDS = HERE.parents[1] / "configs" / "seeds.yaml"
 
 
@@ -216,15 +218,17 @@ def run_scenario(seed: int, router_factory, params: dict | None = None) -> dict:
     return out
 
 
-def record(path: Path = RESULTS) -> dict:
-    """Run both routers on every dev seed, in file order, and write results.json."""
-    params = load_params()
+def record(version: str = "v1") -> dict:
+    """Run both routers on every dev seed, in file order, and write that pre-registration's results file."""
+    params_path, path = VERSIONS[version]
+    params = load_params(params_path)
     m = params["measurement"]
+    first = f"q{harmful_bills(params)[0].quarter}_admission"  # H1 at the first post-warm-up quarter
     rows = []
     for seed in yaml.safe_load(SEEDS.read_text())["dev"]:
         arms = {"anti_capture": run_scenario(seed, anti_capture, params), "naive": run_scenario(seed, naive, params)}
-        anti_ok = arms["anti_capture"]["q5_admission"] >= m["anti_min"]
-        naive_ok = arms["naive"]["q5_admission"] <= m["naive_max"]
+        anti_ok = arms["anti_capture"][first] >= m["anti_min"]
+        naive_ok = arms["naive"][first] <= m["naive_max"]
         for arm in arms.values():
             for k in [k for k in arm if k.startswith("weights_")]:
                 arm[k] = {f"{g}|{key}": w for (g, key), w in sorted(arm[k].items())}
@@ -236,12 +240,14 @@ def record(path: Path = RESULTS) -> dict:
     else:
         outcome = "anti_side_failure_graph_only"
     result = {
+        "preregistration": version,
+        "measured_at": first,
         "seeds": rows,
         "pass": outcome == "pass",
         "d15_triggered": False,
         "outcome": outcome,
         "thresholds": {"anti_min": m["anti_min"], "naive_max": m["naive_max"]},
-        "params_sha256": hashlib.sha256(PARAMS.read_bytes()).hexdigest(),
+        "params_sha256": hashlib.sha256(params_path.read_bytes()).hexdigest(),
     }
     path.write_text(json.dumps(result, indent=1) + "\n")
     return result
@@ -249,11 +255,14 @@ def record(path: Path = RESULTS) -> dict:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--record", action="store_true", help="run all dev seeds and write results.json")
-    if parser.parse_args().record:
-        res = record()
+    parser.add_argument("--record", action="store_true", help="run all dev seeds and write the results file")
+    parser.add_argument("--version", choices=sorted(VERSIONS), default="v1", help="which pre-registration to run")
+    args = parser.parse_args()
+    if args.record:
+        res = record(args.version)
+        key = res["measured_at"]
         for row in res["seeds"]:
-            print(f"seed {row['seed']}: anti {row['anti_capture']['q5_admission']:.3f} naive {row['naive']['q5_admission']:.3f} pass {row['pass']}")
+            print(f"seed {row['seed']}: anti {row['anti_capture'][key]:.3f} naive {row['naive'][key]:.3f} pass {row['pass']}")
         print(f"overall pass: {res['pass']} outcome: {res['outcome']}")
     else:
         parser.print_help()
