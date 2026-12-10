@@ -59,7 +59,7 @@ Plans:
 - [x] 01-05-PLAN.md — SPIKE-01 500-concurrent bench and GPU-hours/run (provisional); D-07 four-candidate comparison (W3)
 
 **Wave 4** *(blocked on Wave 3 completion)*
-- [ ] 01-06-PLAN.md — Pre-registered toy Scenario 2; 10-seed 64/36 admission test; D-15 fallback (W4)
+- [x] 01-06-PLAN.md — Pre-registered toy Scenario 2; 10-seed 64/36 admission test; D-15 fallback (W4)
 - [ ] 01-07-PLAN.md — SPIKE-03 D-10 logit equivalence and variant count; SPIKE-02 500 distinct adapters, D-11 verdict (W4)
 
 **Wave 5** *(blocked on Wave 4 completion)*
