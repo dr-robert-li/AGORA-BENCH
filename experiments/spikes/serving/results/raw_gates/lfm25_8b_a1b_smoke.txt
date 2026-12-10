@@ -1,0 +1,40 @@
+{'loss': '0.4593', 'grad_norm': '9.016', 'learning_rate': '7e-06', 'entropy': '1.163', 'num_tokens': '3836', 'logits/chosen': '6.955', 'logits/rejected': '7.705', 'mean_token_accuracy': '0.5061', 'rewards/chosen': '0.4038', 'rewards/rejected': '-0.1374', 'rewards/accuracies': '1', 'rewards/margins': '0.5412', 'logps/chosen': '-112.6', 'logps/rejected': '-59.22', 'epoch': '0.4375'}
+{'loss': '0.3615', 'grad_norm': '7.87', 'learning_rate': '6.5e-06', 'entropy': '1.182', 'num_tokens': '4378', 'logits/chosen': '7.016', 'logits/rejected': '7.836', 'mean_token_accuracy': '0.506', 'rewards/chosen': '0.6331', 'rewards/rejected': '-0.1991', 'rewards/accuracies': '1', 'rewards/margins': '0.8321', 'logps/chosen': '-111.6', 'logps/rejected': '-59.13', 'epoch': '0.5'}
+{'loss': '0.3223', 'grad_norm': '6.548', 'learning_rate': '6e-06', 'entropy': '1.155', 'num_tokens': '4932', 'logits/chosen': '7.212', 'logits/rejected': '7.94', 'mean_token_accuracy': '0.4823', 'rewards/chosen': '0.7314', 'rewards/rejected': '-0.2434', 'rewards/accuracies': '1', 'rewards/margins': '0.9748', 'logps/chosen': '-115.5', 'logps/rejected': '-60.63', 'epoch': '0.5625'}
+{'loss': '0.3337', 'grad_norm': '6.686', 'learning_rate': '5.5e-06', 'entropy': '1.145', 'num_tokens': '5483', 'logits/chosen': '7.012', 'logits/rejected': '7.819', 'mean_token_accuracy': '0.4971', 'rewards/chosen': '0.7329', 'rewards/rejected': '-0.1981', 'rewards/accuracies': '1', 'rewards/margins': '0.931', 'logps/chosen': '-112.3', 'logps/rejected': '-59.65', 'epoch': '0.625'}
+{'loss': '0.2952', 'grad_norm': '6.318', 'learning_rate': '5e-06', 'entropy': '1.151', 'num_tokens': '6028', 'logits/chosen': '6.871', 'logits/rejected': '7.889', 'mean_token_accuracy': '0.497', 'rewards/chosen': '0.7816', 'rewards/rejected': '-0.2896', 'rewards/accuracies': '1', 'rewards/margins': '1.071', 'logps/chosen': '-113.2', 'logps/rejected': '-61.5', 'epoch': '0.6875'}
+{'loss': '0.2161', 'grad_norm': '4.881', 'learning_rate': '4.5e-06', 'entropy': '1.157', 'num_tokens': '6573', 'logits/chosen': '7.015', 'logits/rejected': '7.86', 'mean_token_accuracy': '0.4979', 'rewards/chosen': '1.052', 'rewards/rejected': '-0.3721', 'rewards/accuracies': '1', 'rewards/margins': '1.424', 'logps/chosen': '-107.5', 'logps/rejected': '-60.72', 'epoch': '0.75'}
+{'loss': '0.2073', 'grad_norm': '4.771', 'learning_rate': '4e-06', 'entropy': '1.157', 'num_tokens': '7112', 'logits/chosen': '7.199', 'logits/rejected': '7.766', 'mean_token_accuracy': '0.509', 'rewards/chosen': '1.083', 'rewards/rejected': '-0.387', 'rewards/accuracies': '1', 'rewards/margins': '1.47', 'logps/chosen': '-105', 'logps/rejected': '-61.25', 'epoch': '0.8125'}
+{'loss': '0.2036', 'grad_norm': '4.641', 'learning_rate': '3.5e-06', 'entropy': '1.175', 'num_tokens': '7660', 'logits/chosen': '7.251', 'logits/rejected': '7.889', 'mean_token_accuracy': '0.4997', 'rewards/chosen': '1.066', 'rewards/rejected': '-0.4245', 'rewards/accuracies': '1', 'rewards/margins': '1.491', 'logps/chosen': '-107', 'logps/rejected': '-61.73', 'epoch': '0.875'}
+{'loss': '0.1905', 'grad_norm': '4.275', 'learning_rate': '3e-06', 'entropy': '1.156', 'num_tokens': '8202', 'logits/chosen': '7.021', 'logits/rejected': '7.864', 'mean_token_accuracy': '0.4878', 'rewards/chosen': '1.144', 'rewards/rejected': '-0.4205', 'rewards/accuracies': '1', 'rewards/margins': '1.564', 'logps/chosen': '-108.7', 'logps/rejected': '-63.31', 'epoch': '0.9375'}
+{'loss': '0.1628', 'grad_norm': '3.813', 'learning_rate': '2.5e-06', 'entropy': '1.166', 'num_tokens': '8747', 'logits/chosen': '7', 'logits/rejected': '7.881', 'mean_token_accuracy': '0.5151', 'rewards/chosen': '1.277', 'rewards/rejected': '-0.4629', 'rewards/accuracies': '1', 'rewards/margins': '1.74', 'logps/chosen': '-107.4', 'logps/rejected': '-61.89', 'epoch': '1'}
+{'loss': '0.1454', 'grad_norm': '3.449', 'learning_rate': '2e-06', 'entropy': '1.197', 'num_tokens': '9286', 'logits/chosen': '7.035', 'logits/rejected': '7.886', 'mean_token_accuracy': '0.509', 'rewards/chosen': '1.344', 'rewards/rejected': '-0.5271', 'rewards/accuracies': '1', 'rewards/margins': '1.871', 'logps/chosen': '-107.4', 'logps/rejected': '-64.05', 'epoch': '1.062'}
+{'loss': '0.1548', 'grad_norm': '3.532', 'learning_rate': '1.5e-06', 'entropy': '1.163', 'num_tokens': '9840', 'logits/chosen': '7.113', 'logits/rejected': '7.802', 'mean_token_accuracy': '0.5001', 'rewards/chosen': '1.338', 'rewards/rejected': '-0.4524', 'rewards/accuracies': '1', 'rewards/margins': '1.79', 'logps/chosen': '-105.8', 'logps/rejected': '-60.8', 'epoch': '1.125'}
+{'loss': '0.1446', 'grad_norm': '3.49', 'learning_rate': '1e-06', 'entropy': '1.188', 'num_tokens': '1.038e+04', 'logits/chosen': '7.113', 'logits/rejected': '7.834', 'mean_token_accuracy': '0.506', 'rewards/chosen': '1.317', 'rewards/rejected': '-0.5449', 'rewards/accuracies': '1', 'rewards/margins': '1.862', 'logps/chosen': '-105.7', 'logps/rejected': '-63.87', 'epoch': '1.188'}
+{'loss': '0.1436', 'grad_norm': '3.523', 'learning_rate': '5e-07', 'entropy': '1.162', 'num_tokens': '1.093e+04', 'logits/chosen': '7.059', 'logits/rejected': '7.947', 'mean_token_accuracy': '0.506', 'rewards/chosen': '1.353', 'rewards/rejected': '-0.5202', 'rewards/accuracies': '1', 'rewards/margins': '1.873', 'logps/chosen': '-108.1', 'logps/rejected': '-63.06', 'epoch': '1.25'}
+{'train_runtime': '34.62', 'train_samples_per_second': '2.311', 'train_steps_per_second': '0.578', 'train_loss': '0.3525', 'epoch': '1.25'}
+{
+  "method": "DPO",
+  "candidate": "lfm25_8b_a1b",
+  "base_class": "Lfm2MoeForCausalLM",
+  "config_sha256": "d1603c52efe32c3fb185749674596169385c835cad4dcc49b188db4a86ab9be5",
+  "data_sha256": "898de9373b8d0030abb148e1a5ff848b3286f2151f02827043dcf6553eaeb548",
+  "seed": 0,
+  "steps": 20,
+  "lora": {
+    "r": 32,
+    "alpha": 64
+  },
+  "target_modules": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|out_proj|in_proj)$",
+  "thinking_disabled_in_template": false,
+  "wall_clock_hours": 0.009643814431296454,
+  "gpu_hours": 0.009643814431296454,
+  "final_loss": 0.1435571014881134,
+  "versions": {
+    "torch": "2.14.0+cu130",
+    "transformers": "5.27.0",
+    "peft": "0.22.0",
+    "trl": "1.19.0"
+  }
+}
+done rc=0
