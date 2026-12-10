@@ -1,4 +1,4 @@
-"""Schema checks for the SPIKE-01 result files, and the GPU-hours formula against a hand-computed value."""
+"""Schema checks for the SPIKE-01, SPIKE-02 and SPIKE-03 result files, and the GPU-hours formula by hand."""
 import json
 from pathlib import Path
 
@@ -42,3 +42,28 @@ def test_gpu_hours_hand_computed():
     assert bench.calls_per_run(a, 60) == 92800
     assert bench.gpu_hours({"n_gpus": 1, "request_throughput": 10.0}, a, 60) == pytest.approx(92800 / 10 / 3600)
     assert round(bench.gpu_hours({"n_gpus": 1, "request_throughput": 10.0}, a, 60), 2) == 2.58
+
+
+def test_spike03_schema():
+    s = json.loads((RESULTS / "spike03.json").read_text())
+    assert {"provisional", "candidate", "images", "mechanism", "vllm_sglang_one_adapter_per_request", "d10_summary",
+            "variant_count", "runtime_stacking", "rank_slot_cost", "option_b"} <= set(s)
+    assert s["provisional"] is True and s["vllm_sglang_one_adapter_per_request"] is True
+    assert set(s["d10_summary"]) == {"t1t2", "t2_only", "t1_soup"}
+    assert all(v["pass"] is True for v in s["d10_summary"].values())  # SPIKE-03 needs all three (D-10)
+    vc = s["variant_count"]
+    assert (vc["per_family_per_tier1_setting"], vc["per_run"], vc["project_wide"]) == (35, 105, 210)
+    assert s["runtime_stacking"]["engine"] == "llama.cpp" and s["runtime_stacking"]["batched"] is False
+
+
+def test_spike02_schema():
+    s = json.loads((RESULTS / "spike02.json").read_text())
+    assert {"provisional", "candidate", "image", "runs", "best_max_loras", "ratio", "verdict",
+            "composed_per_citizen_note"} <= set(s)
+    assert s["provisional"] is True
+    assert [r["max_loras"] for r in s["runs"] if r["mode"] == "shared"] == [8]
+    assert {r["max_loras"] for r in s["runs"] if r["mode"] == "distinct"} == {16, 32, 64, 128, 256}
+    assert all(r["failed"] and r["error"] or r["completed"] == r["num_prompts"] for r in s["runs"])
+    # D-11: practical only at <= 2x the shared run's GPU-hours; above that there is no automatic label
+    assert s["verdict"] in {"practical", "user_ruling_required"}
+    assert (s["verdict"] == "practical") == (s["ratio"] <= 2.0)

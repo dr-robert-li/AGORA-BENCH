@@ -5,9 +5,12 @@ harness works on the GB10 and on cloud GPUs (D-05). Every GB10 figure it writes 
 Run as `uv run python -m experiments.spikes.serving.bench <cmd>`.
 """
 import argparse
+import datetime
 import json
+import re
 import subprocess
 import sys
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -69,6 +72,100 @@ def bench(candidate, adapter_names, concurrency, num_prompts, out_name, in_token
     if r.returncode:
         raise RuntimeError(f"vllm bench serve failed ({r.returncode}): {(r.stdout + r.stderr)[-3000:]}")
     return json.loads((ART / "bench_out" / f"{out_name}.json").read_text())
+
+
+def _host_low_point(t0):
+    """Lowest MemAvailable, highest temperature and GPU clock in the watchdog samples since t0, and any kill line."""
+    rows, killed = [], None
+    for line in (ART / "bench_out" / "watchdog.log").read_text().splitlines():
+        ts, _, rest = line.partition(" ")
+        if datetime.datetime.fromisoformat(ts).timestamp() < t0:
+            continue
+        if rest.startswith("killed"):
+            killed = line
+        else:
+            rows.append(dict(kv.split("=") for kv in rest.split()))
+    num = lambda k, f: f(float(r[k]) for r in rows if r.get(k)) if rows else None  # noqa: E731
+    return {"min_mem_available_gb": num("avail_kb", min) and num("avail_kb", min) / 2**20,
+            "max_temp_c": num("max_temp_mc", max) and num("max_temp_mc", max) / 1000,
+            "max_gpu_mhz": num("gpu_mhz", max), "watchdog_kill": killed}
+
+
+def spike02(candidate, adapters_dir, mode, max_loras):
+    """One SPIKE-02 run. Every adapter under adapters_dir is served at --max-lora-rank 8 with --max-cpu-loras 512;
+    `distinct` round-robins the requests over all of them, `shared` over the first 8. Two short passes over the benched
+    adapters come first (cold load/swap cost), then the SPIKE-01 workload. The record, or the failure text, is merged
+    into results/spike02.json under (mode, max_loras)."""
+    cfg = server.load_config()
+    a, name = cfg["assumptions"], cfg["server"]["container_name"]
+    adapters = {d.name: d for d in sorted(Path(adapters_dir).iterdir()) if d.is_dir()}
+    names = list(adapters) if mode == "distinct" else list(adapters)[:8]
+    key = f"{mode}_{max_loras}"
+    rec = {"mode": mode, "max_loras": max_loras, "max_lora_rank": 8, "max_cpu_loras": 512,
+           "adapters_served": len(adapters), "adapters_benched": len(names), "concurrency": 500, "num_prompts": 2000,
+           "failed": False, "started": datetime.datetime.now().astimezone().isoformat(timespec="seconds")}
+    t0 = time.time()
+    try:
+        server.start("vllm_primary", candidate, adapters, 8, max_loras, 512, timeout=1800)
+        rec["startup_s"] = round(time.time() - t0, 1)
+        # ponytail: the cold cost is two short passes (256 tokens in, 16 out, concurrency 64), not a second full bench
+        passes = [bench(candidate, names, 64, 500, f"spike02_{key}_pass{i}", 256, 16) for i in (1, 2)]
+        rec["passes"] = [{"request_throughput": r["request_throughput"], "duration_s": r["duration"],
+                          "completed": r["completed"], "failed": r["failed"]} for r in passes]
+        rec["cold_cost_s_per_request"] = (passes[0]["duration"] - passes[1]["duration"]) / 500
+        raw = bench(candidate, names, 500, 2000, f"spike02_{key}", a["prefill_tokens_per_call"], a["decode_tokens_per_call"])
+        rec.update(completed=raw["completed"], failed_requests=raw["failed"], duration_s=raw["duration"],
+                   request_throughput=raw["request_throughput"], output_tok_s=raw["output_throughput"],
+                   e2el_p50_ms=raw["p50_e2el_ms"], e2el_p95_ms=raw["p95_e2el_ms"],
+                   gpu_hours_per_run={f"guild_size_{g}": round(gpu_hours(dict(raw, n_gpus=1), a, g), 2)
+                                      for g in a["guild_size_sensitivity"]})
+        rec["container_memory"] = subprocess.run(["docker", "stats", "--no-stream", "--format", "{{.MemUsage}}", name],
+                                                 capture_output=True, text=True).stdout.strip()
+    except Exception as e:  # noqa: BLE001 - the failure text is the record
+        rec.update(failed=True, error=str(e)[-2000:])
+    finally:
+        logs = subprocess.run(["docker", "logs", name], capture_output=True, text=True)
+        log = logs.stdout + logs.stderr
+        server.stop()
+    (ART / "logs" / f"spike02_{key}_server.log").write_text(log)
+    loads = re.findall(r"(\d\d-\d\d \d\d:\d\d:\d\d) \[\S+\] Loaded new LoRA adapter", log)
+    if loads:
+        secs = lambda s: datetime.datetime.strptime(s, "%m-%d %H:%M:%S").timestamp()  # noqa: E731
+        rec["adapter_load"] = {"count": len(loads), "seconds": secs(loads[-1]) - secs(loads[0]), "source": "server log"}
+    rec["kv_cache_line"] = next(iter(re.findall(r"GPU KV cache size: [^\n]*", log)), None)
+    rec["host"] = _host_low_point(t0)
+    path = RESULTS / "spike02.json"
+    res = json.loads(path.read_text()) if path.exists() else {
+        "provisional": True, "candidate": candidate, "image": cfg["images"]["vllm_primary"], "hardware": cfg["host"],
+        "quantization": cfg["server"]["quantization"], "runs": [],
+        "workload": "SPIKE-01: random-token prompts, 2000 in / 300 out, 2000 prompts at concurrency 500"}
+    old = [r for r in res["runs"] if (r["mode"], r["max_loras"]) == (mode, max_loras)]
+    rec["earlier_failed_attempts"] = [x for r in old for x in r.get("earlier_failed_attempts", []) + [r.get("error")] if x]
+    res["runs"] = [r for r in res["runs"] if r not in old] + [rec]
+    path.write_text(json.dumps(res, indent=2) + "\n")
+    return rec
+
+
+def spike02_verdict(adapters_dir):
+    """D-11: ratio = GPU-hours(distinct, best max_loras) / GPU-hours(shared). Practical only when ratio <= 2.0;
+    above that there is no automatic label and the numbers go to the user."""
+    path = RESULTS / "spike02.json"
+    res = json.loads(path.read_text())
+    ok = [r for r in res["runs"] if not r["failed"]]
+    shared = next(r for r in ok if r["mode"] == "shared")
+    best = max((r for r in ok if r["mode"] == "distinct"), key=lambda r: r["request_throughput"])
+    ratio = shared["request_throughput"] / best["request_throughput"]  # same calls per run, so the hours ratio
+    r4 = next(d for d in sorted(Path(adapters_dir).iterdir()) if d.is_dir()) / "adapter_model.safetensors"
+    gb = r4.stat().st_size * 68 / 4 / 1e9  # a rank-68 file is 17 rank-4 files
+    res.update(best_max_loras=best["max_loras"], ratio=ratio,
+               verdict="practical" if ratio <= 2.0 else "user_ruling_required",
+               ratio_definition="request throughput of the shared run / request throughput of the best distinct run",
+               composed_per_citizen_note=(
+                   f"Not run. With D-22 pre-merge an Arm 4e citizen adapter would be T1 + T2 + delta at about rank 68: "
+                   f"{gb:.2f} GB each for this candidate (17 x the measured rank-4 file), about {gb * 500:.0f} GB for "
+                   f"500, which exceeds host memory."))
+    path.write_text(json.dumps(res, indent=2) + "\n")
+    return res
 
 
 def calls_per_run(a, guild_size):
@@ -209,6 +306,12 @@ def main():
     g.add_argument("--candidate", required=True)
     g.add_argument("--field", required=True)
     g.add_argument("--value", required=True, help="JSON")
+    s = sub.add_parser("spike02")
+    s.add_argument("--candidate", required=True)
+    s.add_argument("--adapters-dir", required=True)
+    s.add_argument("--mode", choices=["distinct", "shared"])
+    s.add_argument("--max-loras", type=int)
+    s.add_argument("--verdict", action="store_true", help="compute ratio and verdict from the recorded runs")
     r = sub.add_parser("rank")
     r.add_argument("--rubric-commit", required=True)
     a = ap.parse_args()
@@ -219,6 +322,9 @@ def main():
         print(json.dumps(out, indent=2))
     elif a.cmd == "estimate":
         print(json.dumps(estimate(a.families, a.out), indent=2))
+    elif a.cmd == "spike02":
+        out = spike02_verdict(a.adapters_dir) if a.verdict else spike02(a.candidate, a.adapters_dir, a.mode, a.max_loras)
+        print(json.dumps(out, indent=2))
     elif a.cmd == "gate":
         record_gate(a.candidate, a.field, json.loads(a.value))
     else:

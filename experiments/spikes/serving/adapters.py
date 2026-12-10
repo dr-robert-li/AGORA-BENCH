@@ -5,6 +5,7 @@ test oracle for cat composition (tests/test_compose.py); this module never calls
 safetensors only: no torch.load of pickles (T-01-07).
 """
 import argparse
+import functools
 import itertools
 import json
 import os
@@ -27,8 +28,9 @@ def candidate(name):
     return c, models / c["local_dir"]
 
 
-def make_dummy(cand, out_dir, rank=32, alpha=64, seed=0, b_std=0.002):
-    """Write a random adapter with the key names and shapes PEFT would train for this candidate."""
+@functools.lru_cache
+def _shapes(cand, rank, alpha):
+    """({key: shape}, LoraConfig) PEFT would train for this candidate. Cached: a batch builds the model once."""
     from peft import LoraConfig, get_peft_model, get_peft_model_state_dict
     import transformers
 
@@ -42,11 +44,16 @@ def make_dummy(cand, out_dir, rank=32, alpha=64, seed=0, b_std=0.002):
         model = cls._from_config(cfg) if hasattr(cls, "_from_config") else cls.from_config(cfg, trust_remote_code=trc)
     lc = LoraConfig(r=rank, lora_alpha=alpha, target_modules=cand["target_modules"], lora_dropout=0.0,
                     bias="none", use_rslora=False, base_model_name_or_path=str(path))
-    shapes = {k: v.shape for k, v in get_peft_model_state_dict(get_peft_model(model, lc)).items()}
+    return {k: tuple(v.shape) for k, v in get_peft_model_state_dict(get_peft_model(model, lc)).items()}, lc
+
+
+def make_dummy(cand, out_dir, rank=32, alpha=64, seed=0, b_std=0.002):
+    """Write a random adapter with the key names and shapes PEFT would train for this candidate."""
+    shapes, lc = _shapes(cand, rank, alpha)
     tensors = {}
     for k, name in enumerate(sorted(shapes)):
         rng = np.random.default_rng(np.random.SeedSequence([seed, k]))
-        shape = tuple(shapes[name])
+        shape = shapes[name]
         std = 1 / np.sqrt(shape[1]) if ".lora_A." in name else b_std  # A: (r, in)  B: (out, r)
         tensors[name] = torch.from_numpy(rng.normal(0, std, shape).astype(np.float32)).to(torch.bfloat16)
     out = Path(out_dir)
@@ -124,7 +131,8 @@ def main():
     m.add_argument("--count", type=int, default=1)
     m.add_argument("--seed", type=int, default=0)
     m.add_argument("--b-std", type=float, default=0.002)
-    m.add_argument("--out", required=True, help="directory; adapters are written as <out>/a<k>")
+    m.add_argument("--out", required=True, help="directory; adapters are written as <out>/<name>")
+    m.add_argument("--name", default="a{k}", help="per-adapter directory name; 'r4_{k:03d}' gives r4_000..r4_499")
     g = sub.add_parser("merge")
     g.add_argument("--part", action="append", required=True, help="dir:weight")
     g.add_argument("--out", required=True)
@@ -135,7 +143,7 @@ def main():
     a = ap.parse_args()
     if a.cmd == "make":
         for k in range(a.count):
-            print(make_dummy(a.candidate, Path(a.out) / f"a{k}", a.rank, a.alpha, a.seed + k, a.b_std))
+            print(make_dummy(a.candidate, Path(a.out) / a.name.format(k=k), a.rank, a.alpha, a.seed + k, a.b_std))
     elif a.cmd == "merge":
         print(cat_merge([(p.rsplit(":", 1)[0], float(p.rsplit(":", 1)[1])) for p in a.part], a.out))
     else:
