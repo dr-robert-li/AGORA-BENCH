@@ -183,5 +183,72 @@
       "floor": 0.9971061093247588,
       "composed": 0.9985315712187959
     }
+  },
+  "t1_soup": {
+    "provisional": true,
+    "candidate": "qwen35_9b",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "image": "vllm/vllm-openai@sha256:d23cd898706aaf511fe2bf57cd248c3685dbd8436c4a99b647e7ae287efe2152",
+    "served_quantization": "fp8_per_tensor",
+    "reference": "transformers fp32, deltas added in fp32",
+    "parts": {
+      "t1": 1.0,
+      "t2a": 0.25,
+      "t2b": 0.75
+    },
+    "served_adapter": "t1_soup",
+    "served_rank": 96,
+    "max_lora_rank": 128,
+    "b_std": 0.0177,
+    "n_prompts": 64,
+    "positions_per_prompt": 128,
+    "floor": {
+      "mean_abs": 0.11590348531586288,
+      "p99_abs": 0.8494962215423575,
+      "max_abs": 9.000757217407227,
+      "top1_agreement": 0.9708496732026144,
+      "top1_positions": 7650,
+      "positions": 8128
+    },
+    "tolerance": {
+      "mean_abs": 0.23180697063172576,
+      "p99_abs": 1.698992443084715,
+      "top1_agreement": 0.99,
+      "top1_margin": 0.1
+    },
+    "metrics": {
+      "mean_abs": 0.2674744076542291,
+      "p99_abs": 1.487803897857666,
+      "max_abs": 2.872072219848633,
+      "top1_agreement": 0.8942307692307693,
+      "top1_positions": 7592,
+      "positions": 8128
+    },
+    "pass": false,
+    "power": {
+      "effect_mean_abs": 1.229988309685945,
+      "required": 1.1590348531586288,
+      "ok": true
+    },
+    "canary": true,
+    "canary_mean_abs": 1.2389605661732621,
+    "negative_control": {
+      "served": "t1",
+      "expected": false,
+      "passed": false,
+      "metrics": {
+        "mean_abs": 0.819094238063973,
+        "p99_abs": 4.4305451679229675,
+        "max_abs": 8.552298545837402,
+        "top1_agreement": 0.7467070600632244,
+        "top1_positions": 7592,
+        "positions": 8128
+      }
+    },
+    "diagnostic_top1_wide_margin": {
+      "margin": 1.698992443084715,
+      "floor": 0.9971061093247588,
+      "composed": 0.9980135081446166
+    }
   }
 }
