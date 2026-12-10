@@ -13,7 +13,7 @@
     "served_adapter": "t1t2",
     "served_rank": 64,
     "max_lora_rank": 128,
-    "b_std": 0.01,
+    "b_std": 0.03,
     "n_prompts": 64,
     "positions_per_prompt": 128,
     "floor": {
@@ -31,38 +31,66 @@
       "top1_margin": 0.1
     },
     "metrics": {
-      "mean_abs": 0.14633173285217774,
-      "p99_abs": 1.2646872591972291,
-      "max_abs": 11.063418865203857,
-      "top1_agreement": 0.9655574258707756,
-      "top1_positions": 7723,
+      "mean_abs": 1.9402682925611148,
+      "p99_abs": 6.99222332477569,
+      "max_abs": 10.862988233566284,
+      "top1_agreement": 0.12720156555772993,
+      "top1_positions": 7154,
       "positions": 8128
     },
     "pass": false,
     "power": {
-      "effect_mean_abs": 0.6416198644080976,
+      "effect_mean_abs": 6.028516165730825,
       "required": 1.1590348531586288,
-      "ok": false
+      "ok": true
     },
     "canary": true,
-    "canary_mean_abs": 0.6311358213065961,
+    "canary_mean_abs": 6.059062909811864,
     "negative_control": {
       "served": "t1",
       "expected": false,
       "passed": false,
       "metrics": {
-        "mean_abs": 0.46077829693308736,
-        "p99_abs": 3.1746170425415037,
-        "max_abs": 17.813697338104248,
-        "top1_agreement": 0.8583452026414605,
-        "top1_positions": 7723,
+        "mean_abs": 3.662019928310921,
+        "p99_abs": 10.598257004022592,
+        "max_abs": 15.06772494316101,
+        "top1_agreement": 0.057729941291585124,
+        "top1_positions": 7154,
         "positions": 8128
       }
     },
     "diagnostic_top1_wide_margin": {
       "margin": 1.698992443084715,
       "floor": 0.9971061093247588,
-      "composed": 0.9944220638363805
-    }
+      "composed": 0.21
+    },
+    "earlier_attempts": [
+      {
+        "b_std": 0.01,
+        "floor": {
+          "mean_abs": 0.11590348531586288,
+          "p99_abs": 0.8494962215423575,
+          "max_abs": 9.000757217407227,
+          "top1_agreement": 0.9708496732026144,
+          "top1_positions": 7650,
+          "positions": 8128
+        },
+        "power": {
+          "effect_mean_abs": 0.6416198644080976,
+          "required": 1.1590348531586288,
+          "ok": false
+        },
+        "metrics": {
+          "mean_abs": 0.14633173285217774,
+          "p99_abs": 1.2646872591972291,
+          "max_abs": 11.063418865203857,
+          "top1_agreement": 0.9655574258707756,
+          "top1_positions": 7723,
+          "positions": 8128
+        },
+        "pass": false,
+        "canary_mean_abs": 0.6311358213065961
+      }
+    ]
   }
 }

@@ -159,9 +159,9 @@ def run(candidate, variant, n_prompts=None, b_std=None, write=True, skip_served=
         out_path = RESULTS / "d10.json"
         res = json.loads(out_path.read_text()) if out_path.exists() else {}
         old = res.get(variant)
-        if old and not old["power"]["ok"]:  # the plan raises b_std after a failed power check; keep every attempt
-            rec["power_attempts"] = old.get("power_attempts", []) + [{"b_std": old["b_std"], "power": old["power"],
-                                                                      "floor_mean_abs": old["floor"]["mean_abs"]}]
+        if old:  # every earlier attempt stays on record: the plan raises b_std after a failed power check
+            rec["earlier_attempts"] = old.get("earlier_attempts", []) + [
+                {k: old[k] for k in ("b_std", "floor", "power", "metrics", "pass", "canary_mean_abs")}]
         res[variant] = rec
         out_path.write_text(json.dumps(res, indent=2) + "\n")
     return rec

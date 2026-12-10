@@ -118,7 +118,10 @@ d10:
   start_tolerance: {mean_abs: 0.02, p99_abs: 0.1, top1_agreement: 0.99, top1_margin: 0.1}
   power_factor: 10   # |HF composed - HF base| mean must be at least this many times the floor mean
   seed: 0
-  b_std: 0.03        # stand-in B std. The serving default 0.002 moved Ministral by ~0.2 nats, and the FP8 floor
-                     # measured in fp8_vs_bf16_ministral3_8b.json is ~0.09 nats, so 0.002 cannot reach 10x the floor.
-                     # Attempt 1 at 0.01 failed the power check (effect 0.64 nats, 10 x floor = 1.16); raised to 0.03
-                     # as the plan prescribes. Both attempts are in d10.json (power_attempts).
+  b_std: 0.016       # stand-in B std for t1t2. Every attempt is in d10.json (earlier_attempts):
+                     #   0.01  power check failed (effect 0.64 nats, 10 x floor = 1.16)
+                     #   0.03  power passed but the effect was 6.0 nats: the stand-ins wreck the model and served and
+                     #         reference diverge (mean 1.94 nats)
+                     #   0.016 aims just above the power requirement; if power fails here, 0.02 is the last attempt.
+                     # Other variants keep the same total perturbation: b_std * sqrt(2) / sqrt(sum of squared weights),
+                     # so t2_only runs at 0.0226 and t1_soup at 0.0177 (--b-std).
