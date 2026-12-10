@@ -56,7 +56,7 @@ Plans:
 
 **Wave 3** *(blocked on Wave 2 completion)*
 - [x] 01-04-PLAN.md — Anti-capture and naive routers; scripted 4-quarter warm start (W3)
-- [ ] 01-05-PLAN.md — SPIKE-01 500-concurrent bench and GPU-hours/run (provisional); D-07 four-candidate comparison (W3)
+- [x] 01-05-PLAN.md — SPIKE-01 500-concurrent bench and GPU-hours/run (provisional); D-07 four-candidate comparison (W3)
 
 **Wave 4** *(blocked on Wave 3 completion)*
 - [ ] 01-06-PLAN.md — Pre-registered toy Scenario 2; 10-seed 64/36 admission test; D-15 fallback (W4)
