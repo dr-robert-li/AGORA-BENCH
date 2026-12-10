@@ -142,6 +142,18 @@
       "mean_abs_dlogprob": 0.07840478907583873,
       "positions": 277,
       "threshold": 0.01
+    },
+    "tok_s_c64_8a": 237.7018505223534,
+    "c64_8a_run": {
+      "num_prompts": 256,
+      "completed": 256,
+      "failed": 0,
+      "request_throughput": 0.792339501741178,
+      "e2el_p50_ms": 81757.0,
+      "e2el_p95_ms": 98768.3,
+      "adapters": 8,
+      "rank": 32,
+      "date": "2026-12-10"
     }
   }
 }
