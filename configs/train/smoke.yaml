@@ -1,0 +1,13 @@
+# 20-step DPO smoke (plan 01-05): proves a candidate trains and its adapter serves. Not a result.
+# Base fields come from configs/serving.yaml via --candidate; a config may carry its own `base` mapping instead.
+lora: {r: 32, alpha: 64}
+dpo:
+  beta: 0.1
+  learning_rate: 1.0e-5
+  max_length: 1024
+  per_device_batch_size: 2
+  gradient_accumulation_steps: 2
+max_steps: 20
+seed: 0
+data: smoke
+output_dir: artifacts/spike/smoke_adapters/{candidate}
