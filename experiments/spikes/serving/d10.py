@@ -10,6 +10,7 @@ Run: uv run --group train python -m experiments.spikes.serving.d10 --candidate q
 import argparse
 import json
 import os
+import re
 import sys
 
 import numpy as np
@@ -79,11 +80,10 @@ def served(cand, mods, texts, cfg):
     return image, out
 
 
-def reference(cand, ids, deltas):
-    """fp32 HF rows {"gold", "top1", "margin"} for the base, then for the base with every delta added in fp32."""
+def load(cand):
+    """The fp32 HF model and a scorer giving rows {"gold", "top1", "margin"} for token-id sequences."""
     import torch
     import transformers
-    from safetensors.torch import load_file
 
     from experiments.spikes.serving import adapters
 
@@ -96,7 +96,7 @@ def reference(cand, ids, deltas):
     model = cls.from_pretrained(path, dtype=torch.float32, device_map="cuda").eval()
 
     @torch.no_grad()
-    def score():
+    def score(ids):
         rows = []
         for seq in ids:
             lp = torch.log_softmax(model(input_ids=torch.tensor([seq], device="cuda")).logits[0, :-1].float(), -1)
@@ -105,16 +105,60 @@ def reference(cand, ids, deltas):
                          "top1": top.indices[:, 0].tolist(), "margin": (top.values[:, 0] - top.values[:, 1]).tolist()})
         return rows
 
-    base = score()
+    return model, score
+
+
+def add_deltas(model, deltas, sign=1.0, only=None):
+    """weight += sign * w * (alpha / r) * B @ A in fp32 for every (adapter dir, w); `only` is a module-name regex."""
+    import torch
+    from safetensors.torch import load_file
+
     with torch.no_grad():
         for d, w in deltas:
             sd, c = load_file(d / "adapter_model.safetensors"), json.loads((d / "adapter_config.json").read_text())
             for k in (k for k in sd if ".lora_A." in k):
-                weight = model.get_submodule(k.removeprefix("base_model.model.").split(".lora_A.")[0]).weight
+                module = k.removeprefix("base_model.model.").split(".lora_A.")[0]
+                if only and not re.search(only, module):
+                    continue
+                weight = model.get_submodule(module).weight
                 delta = sd[k.replace(".lora_A.", ".lora_B.")].to("cuda", torch.float32) @ sd[k].to("cuda", torch.float32)
                 assert weight.dtype == torch.float32 and weight.shape == delta.shape, k
-                weight += w * c["lora_alpha"] / c["r"] * delta
-    return base, score()
+                weight += sign * w * c["lora_alpha"] / c["r"] * delta
+
+
+def reference(cand, ids, deltas):
+    """fp32 HF rows for the base, then for the base with every delta added in fp32 (never rounded to bf16)."""
+    model, score = load(cand)
+    base = score(ids)
+    add_deltas(model, deltas)
+    return base, score(ids)
+
+
+GROUPS = {"attention": r"\.(q_proj|k_proj|v_proj|o_proj)$", "mlp": r"\.(gate_proj|up_proj|down_proj)$",
+          "gdn_in_proj_qkv": r"\.in_proj_qkv$", "gdn_in_proj_z": r"\.in_proj_z$", "gdn_out_proj": r"\.out_proj$"}
+
+
+def diagnose(candidate, variant, b_std):
+    """Not part of the pass rule. Reads the cached served rows and asks whether the server skipped a module group:
+    a reference that leaves the skipped group out would sit closer to the served adapter than the full reference.
+    Also compares the served Tier-1-only adapter with a Tier-1-only reference (no composition involved)."""
+    cfg = server.load_config()["d10"]
+    s = json.loads((ART / "d10" / f"{variant}_b{b_std}_n{cfg['n_prompts']}_served.json").read_text())["out"]
+    parts, root, margin = VARIANTS[variant], ART / "adapters" / candidate / f"d10_b{b_std}", cfg["start_tolerance"]["top1_margin"]
+    name = variant if len(parts) > 1 else next(iter(parts))
+    deltas, ids = [(root / p, w) for p, w in parts.items()], [r["ids"] for r in s["base"]]
+    model, score = load(candidate)
+    add_deltas(model, deltas)
+    out = {"candidate": candidate, "variant": variant, "b_std": b_std, "served_vs_full_reference": metrics(s[name], score(ids), margin),
+           "served_vs_reference_without": {}}
+    for g, rx in GROUPS.items():
+        add_deltas(model, deltas, -1.0, rx)
+        out["served_vs_reference_without"][g] = metrics(s[name], score(ids), margin)
+        add_deltas(model, deltas, 1.0, rx)
+    add_deltas(model, [d for d in deltas if d[0].name != "t1"], -1.0)
+    out["served_t1_vs_t1_only_reference"] = metrics(s["t1"], score(ids), margin)
+    (ART / "d10" / f"diagnose_{variant}_b{b_std}.json").write_text(json.dumps(out, indent=2) + "\n")
+    return out
 
 
 def run(candidate, variant, n_prompts=None, b_std=None, write=True, skip_served=False):
@@ -174,7 +218,11 @@ def main():
     ap.add_argument("--n-prompts", type=int)
     ap.add_argument("--b-std", type=float, help="overrides d10.b_std after a failed power check")
     ap.add_argument("--skip-served", action="store_true", help="reuse the cached served log-probabilities")
+    ap.add_argument("--diagnose", action="store_true", help="leave-one-module-group-out references; no server, no result file")
     a = ap.parse_args()
+    if a.diagnose:
+        print(json.dumps(diagnose(a.candidate, a.variant, a.b_std or server.load_config()["d10"]["b_std"]), indent=2))
+        return 0
     print(json.dumps(run(a.candidate, a.variant, a.n_prompts, a.b_std, skip_served=a.skip_served), indent=2))
     return 0
 
