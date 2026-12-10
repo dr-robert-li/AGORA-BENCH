@@ -18,7 +18,7 @@ affects: [01-06, 01-08, serving, training]
 
 actuals:
   tasks: 3
-  commits: 46
+  commits: 30
 plan_head_before: e838269c723a602fd4f7c343e47ecc120f613e316c3d71205819ee1d77fb0405
 plan_head_after: c41309c120d9e930e89dff8176274dfb8f1644ed2c247413d238151a559ffcff
 
