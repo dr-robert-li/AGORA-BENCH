@@ -96,7 +96,7 @@ def main():
 
     # The class named in config.json keeps PEFT's key prefixes the ones vLLM maps (Pitfall 6); remote code uses Auto.
     arch = AutoConfig.from_pretrained(path, trust_remote_code=trc).architectures[0]
-    cls = AutoModelForCausalLM if trc else getattr(transformers, arch, AutoModelForCausalLM)  # a fine-tune may name a class transformers lacks (rnj: gemma3_text)
+    cls = AutoModelForCausalLM if trc else getattr(transformers, arch)
     model = cls.from_pretrained(path, dtype=torch.bfloat16, trust_remote_code=trc)  # TRL would default to float32
 
     lc = peft.LoraConfig(r=cfg["lora"]["r"], lora_alpha=cfg["lora"]["alpha"], target_modules=base["target_modules"],
