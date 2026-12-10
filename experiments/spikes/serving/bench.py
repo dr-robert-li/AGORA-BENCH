@@ -201,6 +201,7 @@ def main():
     b.add_argument("--out-name", required=True)
     b.add_argument("--max-lora-rank", type=int, default=32)
     b.add_argument("--spike01", action="store_true")
+    b.add_argument("--max-loras", type=int, help="GPU adapter slots; default is one per adapter (unified memory: lower it, never raise it)")
     e = sub.add_parser("estimate")
     e.add_argument("--families", nargs="+", required=True)
     e.add_argument("--out", required=True)
@@ -214,7 +215,7 @@ def main():
     if a.cmd == "prompts":
         print(prompts(0, a.n, a.in_tokens))
     elif a.cmd == "bench":
-        out = run(a.candidate, a.adapters_dir, a.concurrency, a.num_prompts, a.out_name, a.max_lora_rank, a.spike01)
+        out = run(a.candidate, a.adapters_dir, a.concurrency, a.num_prompts, a.out_name, a.max_lora_rank, a.spike01, a.max_loras)
         print(json.dumps(out, indent=2))
     elif a.cmd == "estimate":
         print(json.dumps(estimate(a.families, a.out), indent=2))

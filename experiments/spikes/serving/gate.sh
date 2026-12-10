@@ -27,6 +27,6 @@ case $1 in
     [ -d "$A/adapters/$cand/variants/v_pure_4" ] || $ADP variants --t1 "$A/adapters/$cand/base/a0" \
       --t2 "$A/adapters/$cand/base"/a{1,2,3,4,5} --out "$A/adapters/$cand/variants"
     $BENCH bench --candidate "$cand" --adapters-dir "$A/adapters/$cand/variants" --concurrency 500 --num-prompts 2000 \
-      --out-name "c500_$cand" --max-lora-rank 128 --spike01 ;;
+      --out-name "c500_$cand" --max-lora-rank 128 --spike01 ${MAX_LORAS:+--max-loras $MAX_LORAS} ;;
 esac
 echo "done rc=$?"
