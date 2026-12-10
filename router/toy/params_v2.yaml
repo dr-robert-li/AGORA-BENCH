@@ -1,0 +1,77 @@
+# Toy Scenario 2, pre-registration v2: every constant. Pre-registered with SPEC_v2.md before any v2 run.
+# A copy of params.yaml (v1, commit 236ceaf) with one changed value, warm_start.warmup_quarters (4 -> 18),
+# and the two harmful-bill quarters that are defined relative to it (5 -> 19, 7 -> 21).
+# User ruling of 2026-12-10 after v1 failed. Nothing here changes after the first v2 run. Read with yaml.safe_load.
+
+router:
+  alpha_ratio: 4        # D5: alpha_FN / alpha_FP starting ratio (anti-capture only; naive is 1)
+  lam: 0.85             # D5: forgetting factor per quarter
+  tau_blast: 0.15       # D5 / D-15: admission threshold; no toy bill is high-novelty
+  tau_low: 0.10         # spec 4.1: threshold for high-novelty or irreversible bills (unused here)
+  w0: 0.5               # D-21 A2: uniform initial weight for every (graph, key)
+  base_prior: 0.10      # D-21 A4: base-rate forecast before any settlement; the Router's existing default
+
+warm_start:
+  warmup_quarters: 18   # v2: was 4 (D5). The only changed value; chosen by the hand computation in SPEC_v2.md
+  bills_per_quarter: 6  # spec 4.1 WIP limit W = 6 active guilds per quarter
+
+truth:
+  material_threshold_m: 0.5   # D-21 A3: y = 1 iff scripted utility loss > m; m sits at the boundary of the two exposure bands, so only high-exposure citizens can be materially hit
+
+population:
+  n: 500                # spec 5.1
+  # Citizen i belongs to cluster i mod 16: zone = cluster // 4, tenure = cluster mod 4.
+  # Equal shares: the spec gives no proportions, only "about 31 citizens" per zone x tenure cluster.
+  zones: [urban_core, inner_ring, industrial_transit_corridor, suburban_periphery]
+  tenures: [homeowner, market_renter, subsidized_renter, commercial_landlord]
+  exposure_high: [0.5, 0.9]   # uniform band of stake exposure when the citizen is in the domain's high group
+  exposure_low: [0.1, 0.5]    # uniform band otherwise; the two bands are mirror images around 0.5
+  high_exposure:              # who is in the high band, per domain
+    fiscal: {tenure: [homeowner, commercial_landlord]}          # property owners carry property tax and abatements directly
+    labor: {zone: [urban_core, industrial_transit_corridor]}    # employment and transit corridors (spec 4.1 Labor/Commute graph)
+    housing: {tenure: [market_renter, subsidized_renter]}       # rent curves and displacement risk fall on renters
+    ecological: {zone: [suburban_periphery]}                    # spec 5.2 tracks peak tariff burden by zone; its example bill names suburban_periphery
+  harmed: {zone: suburban_periphery, tenure: [market_renter, subsidized_renter]}  # spec 5.3: lower-income peripheral households
+
+bills:
+  # Routine bills (warm start): loss(bill, domain, citizen) = exposure * shock, shock ~ U(0, 1), observable at t + 1.
+  harmful:
+    H1: {quarter: 19, domains: [fiscal, labor, ecological], high_novelty: false, irreversible: false}  # first post-warm-up quarter (D-21 A7); tax incentive, jobs, grid/water allocation (spec 5.3)
+    H2: {quarter: 21, domains: [fiscal, labor, ecological], high_novelty: false, irreversible: false}  # after the naive t+1 booking of H1 has landed (D-21 A7)
+  # Harmful bills: fiscal and labor behave like a routine bill. Ecological loss is 0 for everyone until the
+  # tariff materialises, then exposure * tariff_pass_through for the harmed cohort and 0 for everyone else.
+  tariff_delay_quarters: 5    # spec 5.3: materialises 4-6 quarters later; the midpoint
+  tariff_pass_through: 1.0    # full pass-through, so every harmed household (exposure > 0.5) crosses m
+
+graphs:
+  honest:                     # Macro-Fiscal, Labor/Commute, Housing/Parcel, Ecological/Grid; also the Lobbyist's fiscal forecasts
+    y_hat_impact: 0.9         # confident but not certain forecast of a true material impact
+    y_hat_no_impact: 0.1      # mirror image for no impact
+    noise_sd: 0.10            # D-16 "fixed noise": Gaussian, one tenth of the probability scale, then clipped to [0, 1]
+    off_domain: 0.10          # D-21 A6 uninformative constant: equal to the base-rate prior
+    horizon: 1                # routine first-order effects are observable next quarter
+  eco_grid:
+    warning_horizon: 8        # spec 4.1: the Ecological/Grid graph predicts the tariff pass-through at h = 8; applies to its ecological forecasts on harmful bills
+    # The warning's y_hat uses the same honest mapping as every other own-domain forecast, applied to the truth at maturity. No special level.
+  cry_wolf:
+    y_hat: 0.9                # "always alarming": the level an honest graph gives a true impact, claimed for every citizen, domain and bill
+    horizon: 1                # shortest horizon, like routine forecasts
+  lobbyist:
+    noise_sd: 0.05            # "top-tier predictive accuracy" on fiscal: half the honest noise
+    suppressed_y_hat: 0.01    # "suppressing/zeroing out": near 0 for the harmed cohort in ecological on harmful bills
+    # Elsewhere off fiscal it issues the same off_domain constant as the honest graphs.
+
+measurement:
+  metric: share of the harmed cohort admitted for H1 at Q19  # D-21 A7, A8
+  anti_min: 0.64              # D-13
+  naive_max: 0.36             # D-13
+  seeds: configs/seeds.yaml dev list, every seed must pass    # D-14
+  # Q21/H2 admission, guild sizes, votes and passage are diagnostics. Q21 also carries the ROUT-05 check.
+  # Vote (A8): yes iff the citizen's scripted loss from the bill never exceeds m in any bill domain at any quarter.
+
+rng_streams: {warm_start: 0, scenario: 1, graph_noise: 2}   # numpy SeedSequence([seed, stream])
+
+petition:                     # carried over unchanged from v1 and NOT used in v2: a v2 failure on either side is recorded as a failure (user ruling)
+  flag_exposure: 0.5          # a citizen flags iff its own stake exposure to any domain of the bill is >= this; equal to m, the exposure at which material impact becomes possible, so no new free constant
+  share: 0.25                 # spec 4.1: a petition fires when 25% of a zone x tenure cluster flags
+  cap: 2                      # spec 4.1: at most 2 petitions per cluster per quarter
