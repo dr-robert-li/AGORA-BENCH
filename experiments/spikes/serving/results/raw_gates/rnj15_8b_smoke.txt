@@ -1,0 +1,15 @@
+Uninstalled 1 package in 8ms
+Installed 1 package in 4ms
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/rli/Desktop/projects/AGORA-BENCH/training/train_dpo.py", line 131, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/rli/Desktop/projects/AGORA-BENCH/training/train_dpo.py", line 99, in main
+    cls = AutoModelForCausalLM if trc else getattr(transformers, arch)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rli/Desktop/projects/AGORA-BENCH/.venv/lib/python3.12/site-packages/transformers/utils/import_utils.py", line 2958, in __getattr__
+    raise AttributeError(f"module {self.__name__} has no attribute {name}")
+AttributeError: module transformers has no attribute Rnj1ForCausalLM
+done rc=1
