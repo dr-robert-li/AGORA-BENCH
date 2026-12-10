@@ -1,0 +1,71 @@
+{
+  "provisional": true,
+  "candidate": "qwen35_9b",
+  "image": "vllm/vllm-openai@sha256:d23cd898706aaf511fe2bf57cd248c3685dbd8436c4a99b647e7ae287efe2152",
+  "hardware": {
+    "gpu": "NVIDIA GB10",
+    "compute_capability": "12.1",
+    "driver": "580.178.04",
+    "cuda": "13.0",
+    "memory": "128 GB unified, shared with other services",
+    "gpu_clock_cap": "2200 MHz (sudo nvidia-smi -lgc 300,2200), applied 2026-12-10 for thermal headroom; cleared by a reboot"
+  },
+  "quantization": "fp8_per_tensor",
+  "runs": [
+    {
+      "mode": "shared",
+      "max_loras": 8,
+      "max_lora_rank": 8,
+      "max_cpu_loras": 512,
+      "adapters_served": 500,
+      "adapters_benched": 8,
+      "concurrency": 500,
+      "num_prompts": 2000,
+      "failed": false,
+      "started": "2026-12-10T22:45:23+10:00",
+      "startup_s": 142.7,
+      "passes": [
+        {
+          "request_throughput": 13.436320372797557,
+          "duration_s": 37.212569076000364,
+          "completed": 500,
+          "failed": 0
+        },
+        {
+          "request_throughput": 13.955653533971722,
+          "duration_s": 35.82777393999277,
+          "completed": 500,
+          "failed": 0
+        }
+      ],
+      "cold_cost_s_per_request": 0.0027695902720151935,
+      "completed": 2000,
+      "failed_requests": 0,
+      "duration_s": 1902.0708952159912,
+      "request_throughput": 1.0514855177219293,
+      "output_tok_s": 315.4456553165788,
+      "e2el_p50_ms": 473518.37746350066,
+      "e2el_p95_ms": 486507.9550559043,
+      "gpu_hours_per_run": {
+        "guild_size_30": 20.71,
+        "guild_size_60": 24.52,
+        "guild_size_120": 32.12
+      },
+      "container_memory": "45.24GiB / 90GiB",
+      "adapter_load": {
+        "count": 500,
+        "seconds": 23.0,
+        "source": "server log"
+      },
+      "kv_cache_line": "GPU KV cache size: 465,920 tokens, Maximum concurrency for 8,192 tokens per request: 56.88x",
+      "host": {
+        "min_mem_available_gb": 50.78581237792969,
+        "max_temp_c": 88.3,
+        "max_gpu_mhz": 2190.0,
+        "watchdog_kill": null
+      },
+      "earlier_failed_attempts": []
+    }
+  ],
+  "workload": "SPIKE-01: random-token prompts, 2000 in / 300 out, 2000 prompts at concurrency 500"
+}
