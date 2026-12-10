@@ -148,15 +148,18 @@ def _post(path, body):
     return json.load(urllib.request.urlopen(req, timeout=600))
 
 
-def prompt_logprobs(model, prompts, k=20):
-    """Gold-token log-probability at every prompt position after the first, per prompt."""
+def prompt_logprobs(model, prompts, k=20, positions=None, full=False):
+    """Gold-token log-probability at every prompt position after the first, per prompt (prompts cut to `positions`
+    tokens). full=True returns {"ids", "gold", "top1"} per prompt, top1 being the served rank-1 token id."""
     out = []
     for text in prompts:
-        ids = _post("/tokenize", {"model": "base", "prompt": text})["tokens"]
+        ids = _post("/tokenize", {"model": "base", "prompt": text})["tokens"][:positions]
         r = _post("/v1/completions", {"model": model, "prompt": ids, "max_tokens": 1, "temperature": 0,
                                       "prompt_logprobs": k})
         pl = r["choices"][0]["prompt_logprobs"]
-        out.append([pl[i][str(ids[i])]["logprob"] for i in range(1, len(ids))])
+        gold = [pl[i][str(ids[i])]["logprob"] for i in range(1, len(ids))]
+        top1 = [int(min(pl[i], key=lambda t: pl[i][t]["rank"])) for i in range(1, len(ids))]
+        out.append({"ids": ids, "gold": gold, "top1": top1} if full else gold)
     return out
 
 

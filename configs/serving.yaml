@@ -106,3 +106,17 @@ comparison_rubric:
   pilot_family: "the rank-1 candidate; the user confirms it at the plan 01-08 gate"
   flags:
     - "Gemma 4 12B is 11.96B parameters, above the 7B-9B band (D1); if it is selected, its own GPU-hours figure is used"
+
+# D-10 equivalence check (plan 01-07). Committed before any D-10 number exists; do not edit after a run starts,
+# except b_std, which the plan raises when the power check fails (every attempt is recorded in d10.json).
+d10:
+  n_prompts: 64
+  positions: 128   # teacher-forced; prompts are truncated to 128 tokens
+  top_k: 20
+  # pass iff mean <= max(2 x floor mean, mean_abs), p99 <= max(2 x floor p99, p99_abs) and top-1 agreement >=
+  # top1_agreement on positions where the fp32 reference's top-1/top-2 margin exceeds top1_margin
+  start_tolerance: {mean_abs: 0.02, p99_abs: 0.1, top1_agreement: 0.99, top1_margin: 0.1}
+  power_factor: 10   # |HF composed - HF base| mean must be at least this many times the floor mean
+  seed: 0
+  b_std: 0.01        # stand-in B std. The serving default 0.002 moved Ministral by ~0.2 nats, and the FP8 floor
+                     # measured in fp8_vs_bf16_ministral3_8b.json is ~0.09 nats, so 0.002 cannot reach 10x the floor.
