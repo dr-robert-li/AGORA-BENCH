@@ -208,5 +208,251 @@
   "caveats": [
    "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: instruct"
   ]
+ },
+ "granite42_8b": {
+  "dpo_smoke": {
+   "passed": true,
+   "error": null,
+   "steps": 20,
+   "attempts": 1,
+   "final_loss": 1.5e-05,
+   "wall_clock_hours": 0.0156,
+   "batch": "1 x accumulation 4",
+   "thinking_disabled_in_template": true
+  },
+  "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$",
+  "licence": {
+   "passed": true,
+   "error": null,
+   "licence": "Apache-2.0",
+   "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+  },
+  "canary": {
+   "passed": true,
+   "error": null,
+   "mean_abs_dlogprob": 0.11662658030079223,
+   "positions": 254,
+   "threshold": 0.01
+  },
+  "tok_s_c64_8a": 210.94800177949904,
+  "c64_8a_run": {
+   "num_prompts": 256,
+   "completed": 256,
+   "failed": 0,
+   "request_throughput": 0.7031600059316635,
+   "e2el_p50_ms": 92781.4,
+   "e2el_p95_ms": 119491.9,
+   "adapters": 8,
+   "rank": 32,
+   "date": "2026-12-11"
+  },
+  "caveats": [
+   "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: reasoning"
+  ]
+ },
+ "olmo3_7b_instruct": {
+  "dpo_smoke": {
+   "passed": true,
+   "error": null,
+   "steps": 20,
+   "attempts": 1,
+   "final_loss": 0.032884,
+   "wall_clock_hours": 0.0142,
+   "batch": "1 x accumulation 4",
+   "thinking_disabled_in_template": false
+  },
+  "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$",
+  "licence": {
+   "passed": true,
+   "error": null,
+   "licence": "Apache-2.0",
+   "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+  },
+  "canary": {
+   "passed": true,
+   "error": null,
+   "mean_abs_dlogprob": 0.11338046805227235,
+   "positions": 252,
+   "threshold": 0.01
+  },
+  "tok_s_c64_8a": 110.50969934769033,
+  "c64_8a_run": {
+   "num_prompts": 256,
+   "completed": 256,
+   "failed": 0,
+   "request_throughput": 0.36836566449230107,
+   "e2el_p50_ms": 175050.5,
+   "e2el_p95_ms": 182685.6,
+   "adapters": 8,
+   "rank": 32,
+   "date": "2026-12-11"
+  },
+  "caveats": [
+   "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: instruct"
+  ]
+ },
+ "olmo3_7b_think": {
+  "dpo_smoke": {
+   "passed": true,
+   "error": null,
+   "steps": 20,
+   "attempts": 1,
+   "final_loss": 0.126807,
+   "wall_clock_hours": 0.0163,
+   "batch": "1 x accumulation 4",
+   "thinking_disabled_in_template": false
+  },
+  "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$",
+  "licence": {
+   "passed": true,
+   "error": null,
+   "licence": "Apache-2.0",
+   "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+  },
+  "canary": {
+   "passed": true,
+   "error": null,
+   "mean_abs_dlogprob": 0.08279664224264996,
+   "positions": 252,
+   "threshold": 0.01
+  },
+  "tok_s_c64_8a": 111.74644861840409,
+  "c64_8a_run": {
+   "num_prompts": 256,
+   "completed": 256,
+   "failed": 0,
+   "request_throughput": 0.37248816206134694,
+   "e2el_p50_ms": 173193.8,
+   "e2el_p95_ms": 180588.0,
+   "adapters": 8,
+   "rank": 32,
+   "date": "2026-12-11"
+  },
+  "caveats": [
+   "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: reasoning"
+  ]
+ },
+ "llmjp4_8b_instruct": {
+  "dpo_smoke": {
+   "passed": true,
+   "error": null,
+   "steps": 20,
+   "attempts": 1,
+   "final_loss": 0.052082,
+   "wall_clock_hours": 0.0162,
+   "batch": "1 x accumulation 4",
+   "thinking_disabled_in_template": false
+  },
+  "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$",
+  "licence": {
+   "passed": true,
+   "error": null,
+   "licence": "Apache-2.0",
+   "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+  },
+  "canary": {
+   "passed": true,
+   "error": null,
+   "mean_abs_dlogprob": 0.07990915471101101,
+   "positions": 252,
+   "threshold": 0.01
+  },
+  "tok_s_c64_8a": 248.33112063767567,
+  "c64_8a_run": {
+   "num_prompts": 256,
+   "completed": 256,
+   "failed": 0,
+   "request_throughput": 0.8277704021255855,
+   "e2el_p50_ms": 78686.7,
+   "e2el_p95_ms": 101696.1,
+   "adapters": 8,
+   "rank": 32,
+   "date": "2026-12-11"
+  },
+  "caveats": [
+   "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: instruct"
+  ]
+ },
+ "llmjp41_8b_thinking": {
+  "dpo_smoke": {
+   "passed": true,
+   "error": null,
+   "steps": 20,
+   "attempts": 1,
+   "final_loss": 0.074907,
+   "wall_clock_hours": 0.0166,
+   "batch": "1 x accumulation 4",
+   "thinking_disabled_in_template": false
+  },
+  "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$",
+  "licence": {
+   "passed": true,
+   "error": null,
+   "licence": "Apache-2.0",
+   "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+  },
+  "canary": {
+   "passed": true,
+   "error": null,
+   "mean_abs_dlogprob": 0.10572048521319789,
+   "positions": 252,
+   "threshold": 0.01
+  },
+  "tok_s_c64_8a": 248.1207389147571,
+  "c64_8a_run": {
+   "num_prompts": 256,
+   "completed": 256,
+   "failed": 0,
+   "request_throughput": 0.827069129715857,
+   "e2el_p50_ms": 78749.1,
+   "e2el_p95_ms": 101841.4,
+   "adapters": 8,
+   "rank": 32,
+   "date": "2026-12-11"
+  },
+  "caveats": [
+   "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: reasoning"
+  ]
+ },
+ "lfm25_8b_a1b": {
+  "dpo_smoke": {
+   "passed": true,
+   "error": null,
+   "steps": 20,
+   "attempts": 1,
+   "final_loss": 0.143557,
+   "wall_clock_hours": 0.0096,
+   "batch": "1 x accumulation 4",
+   "thinking_disabled_in_template": false
+  },
+  "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|out_proj|in_proj)$",
+  "licence": {
+   "passed": true,
+   "error": null,
+   "licence": "LFM Open License v1.0",
+   "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+  },
+  "canary": {
+   "passed": true,
+   "error": null,
+   "mean_abs_dlogprob": 1.3628680986212027,
+   "positions": 259,
+   "threshold": 0.01
+  },
+  "tok_s_c64_8a": 785.8064697339294,
+  "c64_8a_run": {
+   "num_prompts": 256,
+   "completed": 256,
+   "failed": 0,
+   "request_throughput": 2.6193548991130977,
+   "e2el_p50_ms": 23413.4,
+   "e2el_p95_ms": 33101.6,
+   "adapters": 8,
+   "rank": 32,
+   "date": "2026-12-11"
+  },
+  "caveats": [
+   "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: reasoning-tuned MoE, about 1 to 1.5B active parameters"
+  ]
  }
 }
