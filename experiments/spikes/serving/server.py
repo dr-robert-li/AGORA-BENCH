@@ -74,8 +74,8 @@ while docker inspect "$1" >/dev/null 2>&1; do
   fi
   if [ $((i % 5)) -eq 0 ]; then  # fsynced every 5 s so the last sample survives a hard power-off
     f=$(awk '/^MemFree:/{print $2}' /proc/meminfo)
-    w=$(nvidia-smi --query-gpu=power.draw --format=csv,noheader,nounits 2>/dev/null)
-    echo "$(date -Is) avail_kb=$a free_kb=$f max_temp_mc=$t gpu_w=$w" >> "$log"; sync "$log"
+    w=$(nvidia-smi --query-gpu=power.draw,clocks.gr --format=csv,noheader,nounits 2>/dev/null | tr -d ' ')
+    echo "$(date -Is) avail_kb=$a free_kb=$f max_temp_mc=$t gpu_w=${w%,*} gpu_mhz=${w#*,}" >> "$log"; sync "$log"
   fi
   i=$((i + 1)); sleep 1
 done

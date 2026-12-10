@@ -5,6 +5,7 @@ host:
   driver: 580.178.04
   cuda: "13.0"
   memory: 128 GB unified, shared with other services
+  gpu_clock_cap: "2200 MHz (sudo nvidia-smi -lgc 300,2200), applied 2026-12-10 for thermal headroom; cleared by a reboot"
 
 # Containers run only as image@sha256 (T-01-05). Tags at pull time are in the comments.
 images:
