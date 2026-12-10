@@ -348,5 +348,6 @@
     "The shared baseline is not the SPIKE-01 figure: SPIKE-01 served 35 composed rank-64/96 adapters in rank-128 slots.",
     "passes are two short runs (500 requests, 256 tokens in / 16 out, concurrency 64) before the main bench; their difference is the cold load/swap cost.",
     "host.min_mem_available_gb is the memory figure to use; container_memory is the docker cgroup reading, which does not include CUDA allocations on this host."
-  ]
+  ],
+  "conditions": "One run per point, no repeats. Another session downloaded ten model checkpoints to the same host from about 22:40 on 2026-12-10 to 02:43 on 2026-12-11 (CPU, disk and page cache, not the GPU); that overlaps the shared run and the distinct runs at 16, 32, 64 and most of 128, but not 256. Its effect on these throughputs was not measured."
 }
