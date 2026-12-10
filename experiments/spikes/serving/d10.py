@@ -135,6 +135,7 @@ def run(candidate, variant, n_prompts=None, b_std=None, write=True, skip_served=
     ids = [r["ids"] for r in s["base"]]
     assert all(len(x) == cfg["positions"] for x in ids), "a prompt is shorter than d10.positions tokens"
     hf_base, hf_comp = reference(candidate, ids, [(dirs[p], w) for p, w in parts.items()])
+    cache.with_name(cache.name.replace("_served", "_reference")).write_text(json.dumps({"base": hf_base, "composed": hf_comp}))
 
     floor = metrics(s["base"], hf_base, start["top1_margin"])
     tol = tolerance(floor, start)
