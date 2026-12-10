@@ -53,6 +53,13 @@
       "error": null,
       "licence": "Apache-2.0",
       "source": "pinned HF model card (license: apache-2.0)"
+    },
+    "canary": {
+      "passed": true,
+      "error": null,
+      "mean_abs_dlogprob": 0.07628348139705994,
+      "positions": 252,
+      "threshold": 0.01
     }
   }
 }
