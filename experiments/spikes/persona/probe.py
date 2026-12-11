@@ -144,19 +144,32 @@ def score(items, answers):
     }
 
 
-def ask(prompt):
+def read_letters(content, space_then_letter=False):
+    """content: the logprobs entries of the generated tokens. Returns ((pA, pB), top tokens kept for the record).
+    space_then_letter (SPEC_addendum_1): if the greedy first token is whitespace only, add its probability times the
+    letter probabilities at the second token."""
     import math
+
+    def letters(entry):
+        p = {"A": 0.0, "B": 0.0}
+        for t in entry["top_logprobs"]:
+            if t["token"].strip() in p:
+                p[t["token"].strip()] += math.exp(t["logprob"])
+        return p
+    p = letters(content[0])
+    if space_then_letter and len(content) > 1 and content[0]["token"].strip() == "":
+        w, q = math.exp(content[0]["logprob"]), letters(content[1])
+        p = {k: p[k] + w * q[k] for k in p}
+    return (p["A"], p["B"]), [[(t["token"], round(t["logprob"], 3)) for t in e["top_logprobs"][:5]] for e in content]
+
+
+def ask(prompt, space_then_letter=False):
     from experiments.spikes.serving.server import _post
     r = _post("/v1/chat/completions", {
         "model": "base", "messages": [{"role": "user", "content": prompt}, {"role": "assistant", "content": PREFIX}],
         "add_generation_prompt": False, "continue_final_message": True,
-        "max_tokens": 1, "temperature": 0, "logprobs": True, "top_logprobs": 20})
-    top = r["choices"][0]["logprobs"]["content"][0]["top_logprobs"]
-    p = {"A": 0.0, "B": 0.0}
-    for t in top:
-        if t["token"].strip() in p:
-            p[t["token"].strip()] += math.exp(t["logprob"])
-    return (p["A"], p["B"]), [(t["token"], round(t["logprob"], 3)) for t in top[:5]]
+        "max_tokens": 2 if space_then_letter else 1, "temperature": 0, "logprobs": True, "top_logprobs": 20})
+    return read_letters(r["choices"][0]["logprobs"]["content"], space_then_letter)
 
 
 def main():
@@ -166,19 +179,24 @@ def main():
         return
     from experiments.spikes.serving import server
     cand, items = sys.argv[2], json.loads(items_path.read_text())
+    stl = "--space-then-letter" in sys.argv  # SPEC_addendum_1
     assert items == make_items(), "items.json does not match the generator"
     reqs = list(requests(items))
     server.start("vllm_primary", cand, {})
     try:
         with ThreadPoolExecutor(CONCURRENCY) as ex:
-            out = list(ex.map(lambda r: ask(r["prompt"]), reqs))
+            out = list(ex.map(lambda r: ask(r["prompt"], stl), reqs))
     finally:
         server.stop()
     answers = {(r["citizen"], r["pair"], r["framing"], r["order"]): o[0] for r, o in zip(reqs, out)}
     res = {"candidate": cand, "condition": "base model, no adapter, persona in context", "seed": items["seed"],
-           "first_request_top_tokens": out[0][1], **score(items, answers)}
-    (HERE / "results" / f"{cand}.json").write_text(json.dumps(res, indent=1) + "\n")
-    print(json.dumps({k: v for k, v in res.items() if k != "fidelity_accuracy_per_citizen"}, indent=1))
+           "reading": "space_then_letter (SPEC_addendum_1)" if stl else "first token (SPEC.md)",
+           "first_request_top_tokens": out[0][1] if stl else out[0][1][0],
+           **({"sample_top_tokens": [{"citizen": r["citizen"], "pair": r["pair"], "framing": r["framing"], "order": r["order"],
+                                      "tokens": o[1]} for r, o in list(zip(reqs, out))[::492]]} if stl else {}),
+           **score(items, answers)}
+    (HERE / "results" / f"{cand}{'__space_then_letter' if stl else ''}.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps({k: v for k, v in res.items() if k not in ("fidelity_accuracy_per_citizen", "sample_top_tokens")}, indent=1))
 
 
 if __name__ == "__main__":

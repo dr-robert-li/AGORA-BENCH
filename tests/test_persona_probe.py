@@ -21,3 +21,16 @@ def test_probe_scoring():
     assert flat["flattening_ratio"] == 0 and flat["persona_shift"] == 0 and flat["fidelity_accuracy"] < 0.7
     always_a = probe.score(items, {k: (0.9, 0.1) for k in _answers(items, lambda c, p: True)})
     assert always_a["order_consistency"] == 0 and always_a["position_bias_p_first"] > 0.89
+
+
+def test_space_then_letter_reading():
+    import math
+    tok = lambda t, p: {"token": t, "logprob": math.log(p)}
+    first = {"token": " ", "logprob": math.log(0.9), "top_logprobs": [tok(" ", 0.9), tok("B", 0.06), tok("A", 0.04)]}
+    second = {"token": "A", "logprob": math.log(0.7), "top_logprobs": [tok("A", 0.7), tok("B", 0.3)]}
+    (a, b), _ = probe.read_letters([first, second])
+    assert abs(a - 0.04) < 1e-9 and abs(b - 0.06) < 1e-9
+    (a, b), _ = probe.read_letters([first, second], space_then_letter=True)
+    assert abs(a - (0.04 + 0.9 * 0.7)) < 1e-9 and abs(b - (0.06 + 0.9 * 0.3)) < 1e-9
+    letter_first = dict(first, token="A")  # greedy token is a letter: the second token is ignored
+    assert probe.read_letters([letter_first, second], True)[0] == probe.read_letters([letter_first])[0]
