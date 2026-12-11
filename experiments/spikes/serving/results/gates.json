@@ -592,7 +592,7 @@
    "passed": true,
    "error": null,
    "licence": "Apache-2.0",
-   "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+   "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-11"
   },
   "canary": {
    "passed": true,
@@ -614,7 +614,7 @@
    "date": "2026-12-11"
   },
   "caveats": [
-   "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: effective-4B sibling of gemma4_12b, tested on 2026-12-11 as a possible substitute for it"
+   "added on 2026-12-11 at the user's request as a possible substitute for gemma4_12b; 7.996B stored parameters, about 4.5B effective (model card); about 3.5B of the stored parameters are embedding tables a LoRA does not reach"
   ]
  }
 }
