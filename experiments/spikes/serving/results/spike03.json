@@ -1,242 +1,255 @@
 {
-  "provisional": true,
-  "candidate": "qwen35_9b",
-  "images": {
-    "vllm": "vllm/vllm-openai@sha256:d23cd898706aaf511fe2bf57cd248c3685dbd8436c4a99b647e7ae287efe2152",
-    "llamacpp": "ghcr.io/ggml-org/llama.cpp@sha256:6869e4456217802e5372774be236a9aa93666cfb7f033b7d39cd58b178af6489"
+ "provisional": true,
+ "candidate": "qwen35_9b",
+ "images": {
+  "vllm": "vllm/vllm-openai@sha256:d23cd898706aaf511fe2bf57cd248c3685dbd8436c4a99b647e7ae287efe2152",
+  "llamacpp": "ghcr.io/ggml-org/llama.cpp@sha256:6869e4456217802e5372774be236a9aa93666cfb7f033b7d39cd58b178af6489"
+ },
+ "mechanism": "offline exact cat pre-merge (adapters.cat_merge), one composed adapter per request, served by vLLM",
+ "vllm_sglang_one_adapter_per_request": true,
+ "one_adapter_source": "01-RESEARCH.md, vLLM adapter semantics, verified against the v0.35.0 source: LoRARequest holds one lora_name / lora_int_id / lora_path and the config note says 'we currently only support one lora adapter per prompt'; SGLang docs: one adapter per sequence",
+ "d10_summary": {
+  "t1t2": {
+   "pass": false,
+   "b_std": 0.016,
+   "served_rank": 64,
+   "effect_mean_abs": 1.223684672456408,
+   "power_ok": true,
+   "canary": true,
+   "negative_control_passed": false,
+   "metrics": {
+    "mean_abs": 0.2525379156701866,
+    "p99_abs": 1.4014151620864865,
+    "top1_agreement": 0.9117062176852712
+   },
+   "tolerance": {
+    "mean_abs": 0.23180697063172576,
+    "p99_abs": 1.698992443084715,
+    "top1_agreement": 0.99,
+    "top1_margin": 0.1
+   },
+   "earlier_attempts": 2
   },
-  "mechanism": "offline exact cat pre-merge (adapters.cat_merge), one composed adapter per request, served by vLLM",
-  "vllm_sglang_one_adapter_per_request": true,
-  "one_adapter_source": "01-RESEARCH.md, vLLM adapter semantics, verified against the v0.35.0 source: LoRARequest holds one lora_name / lora_int_id / lora_path and the config note says 'we currently only support one lora adapter per prompt'; SGLang docs: one adapter per sequence",
-  "d10_summary": {
-    "t1t2": {
-      "pass": false,
-      "b_std": 0.016,
-      "served_rank": 64,
-      "effect_mean_abs": 1.223684672456408,
-      "power_ok": true,
-      "canary": true,
-      "negative_control_passed": false,
-      "metrics": {
-        "mean_abs": 0.2525379156701866,
-        "p99_abs": 1.4014151620864865,
-        "top1_agreement": 0.9117062176852712
-      },
-      "tolerance": {
-        "mean_abs": 0.23180697063172576,
-        "p99_abs": 1.698992443084715,
-        "top1_agreement": 0.99,
-        "top1_margin": 0.1
-      },
-      "earlier_attempts": 2
-    },
-    "t2_only": {
-      "pass": false,
-      "b_std": 0.0226,
-      "served_rank": 32,
-      "effect_mean_abs": 1.1648884269866036,
-      "power_ok": true,
-      "canary": true,
-      "negative_control_passed": false,
-      "metrics": {
-        "mean_abs": 0.23661030671806427,
-        "p99_abs": 1.3814730584621429,
-        "top1_agreement": 0.909714889123548
-      },
-      "tolerance": {
-        "mean_abs": 0.23180697063172576,
-        "p99_abs": 1.698992443084715,
-        "top1_agreement": 0.99,
-        "top1_margin": 0.1
-      },
-      "earlier_attempts": 0
-    },
-    "t1_soup": {
-      "pass": false,
-      "b_std": 0.0177,
-      "served_rank": 96,
-      "effect_mean_abs": 1.229988309685945,
-      "power_ok": true,
-      "canary": true,
-      "negative_control_passed": false,
-      "metrics": {
-        "mean_abs": 0.2674744076542291,
-        "p99_abs": 1.487803897857666,
-        "top1_agreement": 0.8942307692307693
-      },
-      "tolerance": {
-        "mean_abs": 0.23180697063172576,
-        "p99_abs": 1.698992443084715,
-        "top1_agreement": 0.99,
-        "top1_margin": 0.1
-      },
-      "earlier_attempts": 0
-    }
+  "t2_only": {
+   "pass": false,
+   "b_std": 0.0226,
+   "served_rank": 32,
+   "effect_mean_abs": 1.1648884269866036,
+   "power_ok": true,
+   "canary": true,
+   "negative_control_passed": false,
+   "metrics": {
+    "mean_abs": 0.23661030671806427,
+    "p99_abs": 1.3814730584621429,
+    "top1_agreement": 0.909714889123548
+   },
+   "tolerance": {
+    "mean_abs": 0.23180697063172576,
+    "p99_abs": 1.698992443084715,
+    "top1_agreement": 0.99,
+    "top1_margin": 0.1
+   },
+   "earlier_attempts": 0
   },
-  "d10_verdict": "negative",
-  "needs_user_ruling": true,
-  "d10_notes": [
-    "All three variants fail the plan's rule: mean |dlogprob| is 2 to 15 percent above 2 x floor and top-1 agreement is 0.89 to 0.91 against the required 0.99. p99 is within 2 x floor for all three.",
-    "The served base itself agrees with the fp32 base on only 0.971 of top-1 tokens at margin 0.1, so no adapter can meet the top-1 rule under this serving configuration.",
-    "t2_only is one adapter with no composition and misses by the same amount, so the miss is not specific to the cat pre-merge.",
-    "Leaving any module group out of the reference moves it away from the served adapter, so the server skips no group.",
-    "The server ran FP8 (host-safety rule). A bf16-served floor was not measured, so FP8 error and vLLM-vs-transformers differences are not separated.",
-    "Served-vs-reference error grows with the stand-in size: 0.146 at b_std 0.01, 0.253 at 0.016, 1.94 at 0.03 (t1t2 attempts), against a floor of 0.116.",
-    "In llama.cpp (bf16, not quantized) per-request stacking and the pre-merged adapter agree to 0.023 nats mean on the top-20 next tokens, with 64 of 64 top-1 matches."
+  "t1_soup": {
+   "pass": false,
+   "b_std": 0.0177,
+   "served_rank": 96,
+   "effect_mean_abs": 1.229988309685945,
+   "power_ok": true,
+   "canary": true,
+   "negative_control_passed": false,
+   "metrics": {
+    "mean_abs": 0.2674744076542291,
+    "p99_abs": 1.487803897857666,
+    "top1_agreement": 0.8942307692307693
+   },
+   "tolerance": {
+    "mean_abs": 0.23180697063172576,
+    "p99_abs": 1.698992443084715,
+    "top1_agreement": 0.99,
+    "top1_margin": 0.1
+   },
+   "earlier_attempts": 0
+  }
+ },
+ "d10_verdict": "negative",
+ "needs_user_ruling": false,
+ "d10_notes": [
+  "All three variants fail the plan's rule: mean |dlogprob| is 2 to 15 percent above 2 x floor and top-1 agreement is 0.89 to 0.91 against the required 0.99. p99 is within 2 x floor for all three.",
+  "The served base itself agrees with the fp32 base on only 0.971 of top-1 tokens at margin 0.1, so no adapter can meet the top-1 rule under this serving configuration.",
+  "t2_only is one adapter with no composition and misses by the same amount, so the miss is not specific to the cat pre-merge.",
+  "Leaving any module group out of the reference moves it away from the served adapter, so the server skips no group.",
+  "The server ran FP8 (host-safety rule). A bf16-served floor was not measured, so FP8 error and vLLM-vs-transformers differences are not separated.",
+  "Served-vs-reference error grows with the stand-in size: 0.146 at b_std 0.01, 0.253 at 0.016, 1.94 at 0.03 (t1t2 attempts), against a floor of 0.116.",
+  "In llama.cpp (bf16, not quantized) per-request stacking and the pre-merged adapter agree to 0.023 nats mean on the top-20 next tokens, with 64 of 64 top-1 matches."
+ ],
+ "d10_floor": {
+  "mean_abs": 0.11590348531586288,
+  "p99_abs": 0.8494962215423575,
+  "max_abs": 9.000757217407227,
+  "top1_agreement": 0.9708496732026144,
+  "top1_positions": 7650,
+  "positions": 8128,
+  "definition": "served base (vLLM, fp8_per_tensor) vs transformers fp32 base; the plan assumed a bf16-served floor"
+ },
+ "d10_diagnostics": {
+  "note": "not part of the pass rule",
+  "served_t1t2_vs_reference_without_group": {
+   "attention": {
+    "mean_abs": 0.5720787034643426,
+    "p99_abs": 2.971898574233051,
+    "top1_agreement": 0.7821250981418477
+   },
+   "mlp": {
+    "mean_abs": 0.8049672873855064,
+    "p99_abs": 3.97349268913269,
+    "top1_agreement": 0.719188767550702
+   },
+   "gdn_in_proj_qkv": {
+    "mean_abs": 0.5277840050998139,
+    "p99_abs": 2.7849645042419424,
+    "top1_agreement": 0.7919655667144907
+   },
+   "gdn_in_proj_z": {
+    "mean_abs": 0.5205077658555258,
+    "p99_abs": 2.858278241455547,
+    "top1_agreement": 0.8034051609470604
+   },
+   "gdn_out_proj": {
+    "mean_abs": 0.7480648700461213,
+    "p99_abs": 4.24012080192564,
+    "top1_agreement": 0.7319492197831261
+   }
+  },
+  "served_t1t2_vs_full_reference": {
+   "mean_abs": 0.2525379156701866,
+   "p99_abs": 1.4014151620864865,
+   "top1_agreement": 0.9117062176852712
+  },
+  "served_t1_vs_t1_only_reference": {
+   "mean_abs": 0.13302412395665583,
+   "p99_abs": 0.9319057464599609,
+   "top1_agreement": 0.9584797605102173
+  },
+  "top1_agreement_where_margin_exceeds_2x_floor_p99": {
+   "t1t2": {
+    "margin": 1.698992443084715,
+    "floor": 0.9971061093247588,
+    "composed": 0.9978331527627302
+   },
+   "t2_only": {
+    "margin": 1.698992443084715,
+    "floor": 0.9971061093247588,
+    "composed": 0.9985315712187959
+   },
+   "t1_soup": {
+    "margin": 1.698992443084715,
+    "floor": 0.9971061093247588,
+    "composed": 0.9980135081446166
+   }
+  }
+ },
+ "variant_count": {
+  "grid": [
+   0.25,
+   0.5,
+   0.75
   ],
-  "d10_floor": {
-    "mean_abs": 0.11590348531586288,
-    "p99_abs": 0.8494962215423575,
-    "max_abs": 9.000757217407227,
-    "top1_agreement": 0.9708496732026144,
-    "top1_positions": 7650,
-    "positions": 8128,
-    "definition": "served base (vLLM, fp8_per_tensor) vs transformers fp32 base; the plan assumed a bf16-served floor"
+  "pure_variants": 5,
+  "pairs": 10,
+  "per_family_per_tier1_setting": 35,
+  "per_run": 105,
+  "project_wide": 210,
+  "arithmetic": "5 pure + 10 pairs x 3 grid weights = 35; x 3 families = 105 per run (Tier-1 fixed by the arm); x 2 Tier-1 settings = 210",
+  "built_for_candidate": 35,
+  "continuous_alternative": "one merged adapter per citizen: about 167 per family, up to 500 per run; rejected by D-20"
+ },
+ "runtime_stacking": {
+  "engine": "llama.cpp",
+  "image": "ghcr.io/ggml-org/llama.cpp@sha256:6869e4456217802e5372774be236a9aa93666cfb7f033b7d39cd58b178af6489",
+  "candidate": "qwen35_9b",
+  "batched": false,
+  "per_request_lora": [
+   {
+    "id": 0,
+    "scale": 1.0
+   },
+   {
+    "id": 1,
+    "scale": 1.0
+   }
+  ],
+  "premerged_lora": [
+   {
+    "id": 2,
+    "scale": 1.0
+   }
+  ],
+  "logprob_agreement_stacked_vs_premerged": {
+   "mean_abs": 0.0227226491583235,
+   "max_abs": 0.18351173400878906,
+   "compared": 1261,
+   "top1_agreement": 1.0,
+   "prompts": 64
   },
-  "d10_diagnostics": {
-    "note": "not part of the pass rule",
-    "served_t1t2_vs_reference_without_group": {
-      "attention": {
-        "mean_abs": 0.5720787034643426,
-        "p99_abs": 2.971898574233051,
-        "top1_agreement": 0.7821250981418477
-      },
-      "mlp": {
-        "mean_abs": 0.8049672873855064,
-        "p99_abs": 3.97349268913269,
-        "top1_agreement": 0.719188767550702
-      },
-      "gdn_in_proj_qkv": {
-        "mean_abs": 0.5277840050998139,
-        "p99_abs": 2.7849645042419424,
-        "top1_agreement": 0.7919655667144907
-      },
-      "gdn_in_proj_z": {
-        "mean_abs": 0.5205077658555258,
-        "p99_abs": 2.858278241455547,
-        "top1_agreement": 0.8034051609470604
-      },
-      "gdn_out_proj": {
-        "mean_abs": 0.7480648700461213,
-        "p99_abs": 4.24012080192564,
-        "top1_agreement": 0.7319492197831261
-      }
-    },
-    "served_t1t2_vs_full_reference": {
-      "mean_abs": 0.2525379156701866,
-      "p99_abs": 1.4014151620864865,
-      "top1_agreement": 0.9117062176852712
-    },
-    "served_t1_vs_t1_only_reference": {
-      "mean_abs": 0.13302412395665583,
-      "p99_abs": 0.9319057464599609,
-      "top1_agreement": 0.9584797605102173
-    },
-    "top1_agreement_where_margin_exceeds_2x_floor_p99": {
-      "t1t2": {
-        "margin": 1.698992443084715,
-        "floor": 0.9971061093247588,
-        "composed": 0.9978331527627302
-      },
-      "t2_only": {
-        "margin": 1.698992443084715,
-        "floor": 0.9971061093247588,
-        "composed": 0.9985315712187959
-      },
-      "t1_soup": {
-        "margin": 1.698992443084715,
-        "floor": 0.9971061093247588,
-        "composed": 0.9980135081446166
-      }
-    }
+  "adapter_effect_stacked_vs_base": {
+   "mean_abs": 0.9152190173610798,
+   "max_abs": 5.271473556756973,
+   "compared": 724,
+   "top1_agreement": 0.53125,
+   "prompts": 64
   },
-  "variant_count": {
-    "grid": [
-      0.25,
-      0.5,
-      0.75
-    ],
-    "pure_variants": 5,
-    "pairs": 10,
-    "per_family_per_tier1_setting": 35,
-    "per_run": 105,
-    "project_wide": 210,
-    "arithmetic": "5 pure + 10 pairs x 3 grid weights = 35; x 3 families = 105 per run (Tier-1 fixed by the arm); x 2 Tier-1 settings = 210",
-    "built_for_candidate": 35,
-    "continuous_alternative": "one merged adapter per citizen: about 167 per family, up to 500 per run; rejected by D-20"
+  "throughput_uniform": {
+   "requests": 64,
+   "concurrency": 16,
+   "lora_configs": 1,
+   "seconds": 61.041969537734985,
+   "output_tok_s": 67.10137354706306,
+   "request_throughput": 1.0484589616728603
   },
-  "runtime_stacking": {
-    "engine": "llama.cpp",
-    "image": "ghcr.io/ggml-org/llama.cpp@sha256:6869e4456217802e5372774be236a9aa93666cfb7f033b7d39cd58b178af6489",
-    "candidate": "qwen35_9b",
-    "batched": false,
-    "per_request_lora": [
-      {
-        "id": 0,
-        "scale": 1.0
-      },
-      {
-        "id": 1,
-        "scale": 1.0
-      }
-    ],
-    "premerged_lora": [
-      {
-        "id": 2,
-        "scale": 1.0
-      }
-    ],
-    "logprob_agreement_stacked_vs_premerged": {
-      "mean_abs": 0.0227226491583235,
-      "max_abs": 0.18351173400878906,
-      "compared": 1261,
-      "top1_agreement": 1.0,
-      "prompts": 64
-    },
-    "adapter_effect_stacked_vs_base": {
-      "mean_abs": 0.9152190173610798,
-      "max_abs": 5.271473556756973,
-      "compared": 724,
-      "top1_agreement": 0.53125,
-      "prompts": 64
-    },
-    "throughput_uniform": {
-      "requests": 64,
-      "concurrency": 16,
-      "lora_configs": 1,
-      "seconds": 61.041969537734985,
-      "output_tok_s": 67.10137354706306,
-      "request_throughput": 1.0484589616728603
-    },
-    "throughput_mixed": {
-      "requests": 64,
-      "concurrency": 16,
-      "lora_configs": 4,
-      "seconds": 279.827529668808,
-      "output_tok_s": 14.637587677123307,
-      "request_throughput": 0.22871230745505167
-    },
-    "measured": true
+  "throughput_mixed": {
+   "requests": 64,
+   "concurrency": 16,
+   "lora_configs": 4,
+   "seconds": 279.827529668808,
+   "output_tok_s": 14.637587677123307,
+   "request_throughput": 0.22871230745505167
   },
-  "rank_slot_cost": {
-    "max_lora_rank_64": {
-      "output_tok_s": 293.62844783871327,
-      "request_throughput": 0.9787614927957109,
-      "completed": 256,
-      "failed": 0,
-      "e2el_p50_ms": 64881.70132499363,
-      "min_mem_available_gb": 60.926246643066406
-    },
-    "max_lora_rank_128": {
-      "output_tok_s": 266.11726704216613,
-      "request_throughput": 0.8870575568072205,
-      "completed": 256,
-      "failed": 0,
-      "e2el_p50_ms": 71067.11534450005,
-      "min_mem_available_gb": 57.3484001159668
-    },
-    "workload": "8 rank-64 composed adapters, 8 GPU slots, concurrency 64, 256 prompts, 2000 tokens in / 300 out"
+  "measured": true
+ },
+ "rank_slot_cost": {
+  "max_lora_rank_64": {
+   "output_tok_s": 293.62844783871327,
+   "request_throughput": 0.9787614927957109,
+   "completed": 256,
+   "failed": 0,
+   "e2el_p50_ms": 64881.70132499363,
+   "min_mem_available_gb": 60.926246643066406
   },
-  "option_b": "not_measured",
-  "option_b_reason": "the rank-96 soup loads and serves at --max-lora-rank 128 with gpu_memory_utilization 0.35 (D-10 t1_soup run), so merging Tier-1 into a second base copy was not needed"
+  "max_lora_rank_128": {
+   "output_tok_s": 266.11726704216613,
+   "request_throughput": 0.8870575568072205,
+   "completed": 256,
+   "failed": 0,
+   "e2el_p50_ms": 71067.11534450005,
+   "min_mem_available_gb": 57.3484001159668
+  },
+  "workload": "8 rank-64 composed adapters, 8 GPU slots, concurrency 64, 256 prompts, 2000 tokens in / 300 out"
+ },
+ "option_b": "not_measured",
+ "option_b_reason": "the rank-96 soup loads and serves at --max-lora-rank 128 with gpu_memory_utilization 0.35 (D-10 t1_soup run), so merging Tier-1 into a second base copy was not needed",
+ "user_ruling": {
+  "date": "2026-12-11",
+  "d10": "accepted_close_enough",
+  "registered_deviation": true,
+  "text": "The pre-registered D-10 result stays negative on all three variants and is not edited. The user rules that composition by offline merge is accepted as a close enough approximation under FP8 serving.",
+  "basis": [
+   "one adapter with nothing composed (t2_only) misses the tolerance by about the same amount as the composed adapters, so the shortfall is not caused by composition",
+   "on wide-margin positions the composed adapter's top-1 agreement equals the bare FP8 base's (d10_diagnostics)",
+   "the gap grows with the stand-in size (d10.json earlier_attempts), so it reflects FP8 error amplified by random stand-ins"
+  ],
+  "not_run": "no bf16-served run was made; it would need an exception to the FP8-only serving rule and would not predict trained adapters either",
+  "condition": "PILOT-04: the pilot repeats the served-FP8 against fp32-reference comparison on the trained Tier-1 adapter"
+ }
 }

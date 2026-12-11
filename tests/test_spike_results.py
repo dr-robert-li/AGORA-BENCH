@@ -50,7 +50,8 @@ def test_spike03_schema():
             "variant_count", "runtime_stacking", "rank_slot_cost", "option_b"} <= set(s)
     assert s["provisional"] is True and s["vllm_sglang_one_adapter_per_request"] is True
     assert set(s["d10_summary"]) == {"t1t2", "t2_only", "t1_soup"}
-    assert all(v["pass"] is True for v in s["d10_summary"].values())  # SPIKE-03 needs all three (D-10)
+    # SPIKE-03 needs all three (D-10), or the user's recorded ruling on a negative result
+    assert all(v["pass"] is True for v in s["d10_summary"].values()) or s["user_ruling"]["d10"] == "accepted_close_enough"
     vc = s["variant_count"]
     assert (vc["per_family_per_tier1_setting"], vc["per_run"], vc["project_wide"]) == (35, 105, 210)
     assert s["runtime_stacking"]["engine"] == "llama.cpp" and s["runtime_stacking"]["batched"] is False

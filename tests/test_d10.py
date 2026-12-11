@@ -15,7 +15,8 @@ def test_d10_results():
     assert res, "no D-10 variant recorded"
     for name, r in res.items():
         assert r["provisional"] is True
-        assert r["pass"] is True, name
+        # D-10 came out negative and was accepted by user ruling (spike03.json user_ruling); the record must stay as measured
+        assert r["pass"] is d10.passes(r["metrics"], r["tolerance"]), name
         assert r["canary"] is True, name
         assert r["power"]["ok"] is True, name
         assert r["negative_control"]["passed"] is False, name  # the Tier-1-only adapter must fail the same tolerance
