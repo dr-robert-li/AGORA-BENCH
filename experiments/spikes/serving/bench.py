@@ -134,7 +134,7 @@ def spike02(candidate, adapters_dir, mode, max_loras):
         rec["adapter_load"] = {"count": len(loads), "seconds": secs(loads[-1]) - secs(loads[0]), "source": "server log"}
     rec["kv_cache_line"] = next(iter(re.findall(r"GPU KV cache size: [^\n]*", log)), None)
     rec["host"] = _host_low_point(t0)
-    path = RESULTS / "spike02.json"
+    path = _spike02_path(candidate)
     res = json.loads(path.read_text()) if path.exists() else {
         "provisional": True, "candidate": candidate, "image": cfg["images"]["vllm_primary"], "hardware": cfg["host"],
         "quantization": cfg["server"]["quantization"], "runs": [],
@@ -146,10 +146,15 @@ def spike02(candidate, adapters_dir, mode, max_loras):
     return rec
 
 
-def spike02_verdict(adapters_dir):
+def _spike02_path(candidate):
+    """spike02.json is the plan 01-07 record (qwen35_9b); any other candidate gets its own file."""
+    return RESULTS / ("spike02.json" if candidate == "qwen35_9b" else f"spike02_{candidate}.json")
+
+
+def spike02_verdict(adapters_dir, candidate="qwen35_9b"):
     """D-11: ratio = GPU-hours(distinct, best max_loras) / GPU-hours(shared). Practical only when ratio <= 2.0;
     above that there is no automatic label and the numbers go to the user."""
-    path = RESULTS / "spike02.json"
+    path = _spike02_path(candidate)
     res = json.loads(path.read_text())
     ok = [r for r in res["runs"] if not r["failed"]]
     shared = next(r for r in ok if r["mode"] == "shared")
@@ -332,7 +337,7 @@ def main():
     elif a.cmd == "estimate":
         print(json.dumps(estimate(a.families, a.out), indent=2))
     elif a.cmd == "spike02":
-        out = spike02_verdict(a.adapters_dir) if a.verdict else spike02(a.candidate, a.adapters_dir, a.mode, a.max_loras)
+        out = spike02_verdict(a.adapters_dir, a.candidate) if a.verdict else spike02(a.candidate, a.adapters_dir, a.mode, a.max_loras)
         print(json.dumps(out, indent=2))
     elif a.cmd == "gate":
         record_gate(a.candidate, a.field, json.loads(a.value))
