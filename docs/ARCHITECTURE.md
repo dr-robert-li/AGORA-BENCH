@@ -31,7 +31,7 @@ used separately.
 
 | Package | Does | Depends on |
 |---|---|---|
-| population | synthesises a population from any attribute schema plus marginals or microdata; a city is one bundle type | nothing |
+| population | synthesises a population from a bundle of spreadsheets (tables, samples, conditional shares, parameters); a city is one bundle type | nothing |
 | personas | turns a person record into a narrative, memory and stake vector | population |
 | agents | runs a persona against any OpenAI-compatible endpoint, with or without adapters; writes the audit log | personas |
 | training | builds adapters | nothing |
@@ -56,6 +56,58 @@ Rules:
   code; alternatives are described in [RELATED_PROJECTS.md](RELATED_PROJECTS.md).
 - **Nothing generic is built before the study needs it.** The runner grows out
   of the persona probe and is used by the study's own evaluation suites.
+
+## Population inputs
+
+A population is seeded from evidence sorted by the job it does, not by file
+format. Agreed 2026-12-11; not yet built.
+
+| Input kind | Example sources | Used for |
+|---|---|---|
+| Marginal and cross tables | census tables, polling crosstabs, customer counts by segment | proportions the population must reproduce |
+| Record-level sample with weights | census microdata, respondent-level survey data, a customer extract | how attributes go together in real records |
+| Conditional shares | "of renters aged 25 to 34, 60% support X", from a survey report or paper | relationships no table gives directly |
+| Parameters | a prevalence, effect size or elasticity from a study | single values for the population or the world model |
+| Persona notes (free text) | focus-group and interview excerpts, qualitative findings | persona narrative and memory only; never proportions |
+
+Questionnaires without answers are stimuli for the runner, not seeds.
+
+**Accessible to non-engineers.** The intended authors are researchers,
+demographers, policy analysts, marketers and legal or legislative staff, so a
+population is described without writing code:
+
+- A population bundle is a folder of spreadsheets saved as CSV, one fixed and
+  documented layout per input kind, plus one short settings file. Templates
+  with worked examples ship with the package.
+- Tables are in long form: one column per attribute, one row per combination,
+  one count or share column. This is how statistical agencies export tables,
+  and it holds any number of attributes.
+- Category differences between sources (age bands, regions, labels) are
+  resolved in a mapping sheet (source label, schema label), not in code.
+- Every row can carry its source, year and citation.
+- A check command reads the bundle and reports problems in plain language
+  (totals that disagree, labels with no mapping, a share that does not sum to
+  one, a source with no citation) before anything is synthesised.
+- A fit report after synthesis shows, per input, how closely the population
+  reproduces it, so the author can judge the result without reading code.
+
+**Richness is kept by not simplifying the statistics.** The same bundle can
+hold many tables, samples and conditionals at once. Where sources do not share
+respondents, the assumption used to combine them is a named setting, written
+into the fit report rather than applied silently.
+
+**Provenance.** Each attribute of a synthetic person records which source it
+came from and how it was obtained: observed, statistically fitted, imputed
+under a stated assumption, or inferred by a model. A model used to extract
+values from a document goes through the audit log like any other call.
+
+**Kept apart.** Data used to build personas is not used to score their
+fidelity. Respondent-level data keeps its own consent and licence terms.
+
+**First version.** The five input kinds above, the templates, the check and
+the fit report. Not in the first version: a graphical editor, and automatic
+ingestion of reports, transcripts or papers; an author converts those into the
+layouts above.
 
 ## Audit logging
 
