@@ -575,5 +575,46 @@
   "caveats": [
    "added to the comparison on 2026-12-10 at the user's instruction; fails the gate on the pinned training stack"
   ]
+ },
+ "gemma4_e4b": {
+  "dpo_smoke": {
+   "passed": true,
+   "error": null,
+   "steps": 20,
+   "attempts": 1,
+   "final_loss": 0.018532,
+   "wall_clock_hours": 0.011,
+   "batch": "1 x accumulation 4",
+   "thinking_disabled_in_template": true
+  },
+  "module_list_used": "^(?!.*(vision|audio|visual|multi_modal)).*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$",
+  "licence": {
+   "passed": true,
+   "error": null,
+   "licence": "Apache-2.0",
+   "source": "configs/serving.yaml candidate entry, HF Hub model card checked 2026-12-10"
+  },
+  "canary": {
+   "passed": true,
+   "error": null,
+   "mean_abs_dlogprob": 0.8051504810397286,
+   "positions": 251,
+   "threshold": 0.01
+  },
+  "tok_s_c64_8a": 466.6350010184583,
+  "c64_8a_run": {
+   "num_prompts": 256,
+   "completed": 256,
+   "failed": 0,
+   "request_throughput": 1.555450003394861,
+   "e2el_p50_ms": 40454.0,
+   "e2el_p95_ms": 56721.0,
+   "adapters": 8,
+   "rank": 32,
+   "date": "2026-12-11"
+  },
+  "caveats": [
+   "added to the comparison on 2026-12-10 at the user's instruction, after the first four were ranked; variant: effective-4B sibling of gemma4_12b, tested on 2026-12-11 as a possible substitute for it"
+  ]
  }
 }
