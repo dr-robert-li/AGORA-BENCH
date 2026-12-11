@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: Persona-fidelity probe complete for 13 candidates and presented with throughput; GPU idle; waiting for the user to lock model families; plan 01-08 on hold until then. See .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
+Stopped at: gemma4_e4b test running detached (log artifacts/spike/logs/e4b_run.log, started 2026-12-11 19:52); default base, pilot and D-10 ruling still open; plan 01-08 on hold. See .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
 Resume file: None
