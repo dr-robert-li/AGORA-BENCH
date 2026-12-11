@@ -160,7 +160,34 @@ def read_letters(content, space_then_letter=False):
     if space_then_letter and len(content) > 1 and content[0]["token"].strip() == "":
         w, q = math.exp(content[0]["logprob"]), letters(content[1])
         p = {k: p[k] + w * q[k] for k in p}
-    return (p["A"], p["B"]), [[(t["token"], round(t["logprob"], 3)) for t in e["top_logprobs"][:5]] for e in content]
+    return (p["A"], p["B"]), [[(t["token"], round(t["logprob"], 3)) for t in e["top_logprobs"]] for e in content]
+
+
+def write_answer_log(path, meta, reqs, out):
+    """Per-answer audit log: one gzipped JSON line per request, in request order, each carrying the full prompt, the raw
+    top tokens and the sha256 of the previous line (hash chain; the first line chains from the run metadata)."""
+    import gzip, hashlib
+    prev = hashlib.sha256(json.dumps(meta, sort_keys=True).encode()).hexdigest()
+    with gzip.open(path, "wt", encoding="utf-8") as f:
+        f.write(json.dumps({"run": meta, "hash": prev}, sort_keys=True) + "\n")
+        for i, (r, (probs, top)) in enumerate(zip(reqs, out)):
+            rec = {"i": i, **r, "assistant_prefix": PREFIX, "top_tokens": top, "p_A": probs[0], "p_B": probs[1], "prev": prev}
+            prev = hashlib.sha256(json.dumps(rec, sort_keys=True).encode()).hexdigest()
+            f.write(json.dumps({**rec, "hash": prev}, sort_keys=True) + "\n")
+    return prev
+
+
+def verify_answer_log(path):
+    """True if every line's hash matches its content and chains from the line before."""
+    import gzip, hashlib
+    lines = [json.loads(x) for x in gzip.open(path, "rt", encoding="utf-8")]
+    prev = hashlib.sha256(json.dumps(lines[0]["run"], sort_keys=True).encode()).hexdigest()
+    ok = lines[0]["hash"] == prev
+    for rec in lines[1:]:
+        h = rec.pop("hash")
+        ok = ok and rec["prev"] == prev and h == hashlib.sha256(json.dumps(rec, sort_keys=True).encode()).hexdigest()
+        prev = h
+    return ok
 
 
 def ask(prompt, space_then_letter=False):
@@ -191,10 +218,21 @@ def main():
     answers = {(r["citizen"], r["pair"], r["framing"], r["order"]): o[0] for r, o in zip(reqs, out)}
     res = {"candidate": cand, "condition": "base model, no adapter, persona in context", "seed": items["seed"],
            "reading": "space_then_letter (SPEC_addendum_1)" if stl else "first token (SPEC.md)",
-           "first_request_top_tokens": out[0][1] if stl else out[0][1][0],
+           "first_request_top_tokens": [e[:5] for e in out[0][1]] if stl else out[0][1][0][:5],
            **({"sample_top_tokens": [{"citizen": r["citizen"], "pair": r["pair"], "framing": r["framing"], "order": r["order"],
-                                      "tokens": o[1]} for r, o in list(zip(reqs, out))[::492]]} if stl else {}),
+                                      "tokens": [e[:5] for e in o[1]]} for r, o in list(zip(reqs, out))[::492]]} if stl else {}),
            **score(items, answers)}
+    import datetime, subprocess
+    cfg = server.load_config()
+    c = next(x for x in cfg["candidates"] if x["name"] == cand)
+    meta = {"candidate": cand, "repo": c["repo"], "revision": c["revision"], "adapter": None, "image": cfg["images"]["vllm_primary"],
+            "quantization": cfg["server"].get("quantization"), "reading": res["reading"], "items_seed": items["seed"],
+            "sampling": {"temperature": 0, "max_tokens": 2 if stl else 1, "top_logprobs": 20},
+            "code_commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
+            "finished": datetime.datetime.now().astimezone().isoformat(timespec="seconds")}
+    log = HERE / "results" / "answers" / f"{cand}{'__space_then_letter' if stl else ''}.jsonl.gz"
+    log.parent.mkdir(exist_ok=True)
+    res["answer_log"] = {"file": f"answers/{log.name}", "records": len(reqs), "final_hash": write_answer_log(log, meta, reqs, out)}
     (HERE / "results" / f"{cand}{'__space_then_letter' if stl else ''}.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps({k: v for k, v in res.items() if k not in ("fidelity_accuracy_per_citizen", "sample_top_tokens")}, indent=1))
 

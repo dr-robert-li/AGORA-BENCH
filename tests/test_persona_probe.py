@@ -34,3 +34,17 @@ def test_space_then_letter_reading():
     assert abs(a - (0.04 + 0.9 * 0.7)) < 1e-9 and abs(b - (0.06 + 0.9 * 0.3)) < 1e-9
     letter_first = dict(first, token="A")  # greedy token is a letter: the second token is ignored
     assert probe.read_letters([letter_first, second], True)[0] == probe.read_letters([letter_first])[0]
+
+
+def test_answer_log_chain(tmp_path):
+    import gzip, json
+    reqs = [{"citizen": None, "pair": 0, "framing": 0, "order": o, "prompt": f"p{o}"} for o in (0, 1)]
+    out = [((0.6, 0.4), [[("A", -0.5)]]), ((0.3, 0.7), [[("B", -0.4)]])]
+    path = tmp_path / "a.jsonl.gz"
+    final = probe.write_answer_log(path, {"candidate": "x"}, reqs, out)
+    lines = [json.loads(x) for x in gzip.open(path, "rt")]
+    assert len(lines) == 3 and lines[-1]["hash"] == final and lines[1]["prompt"] == "p0" and probe.verify_answer_log(path)
+    lines[1]["p_A"] = 0.9  # tamper with one answer
+    with gzip.open(path, "wt") as f:
+        f.write("\n".join(json.dumps(x, sort_keys=True) for x in lines) + "\n")
+    assert not probe.verify_answer_log(path)
