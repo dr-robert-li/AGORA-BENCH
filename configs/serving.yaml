@@ -185,6 +185,17 @@ candidates:
     # the MLP is gate_up_proj + down_proj; vLLM 0.35.0 refuses a LoRA on gate_up_proj (canary try 1, 2026-12-11), so it is not targeted
     target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|down_proj)$'
 
+  - name: gemma4_e4b
+    params: 7996156490   # stored, HF Hub safetensors count; card: "4.5B effective (8B with embeddings)", incl. vision and audio encoders
+    repo: google/gemma-4-E4B-it
+    revision: 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c
+    local_dir: gemma-4-E4B-it
+    licence: Apache-2.0
+    lineage: Google Gemma
+    variant: effective-4B sibling of gemma4_12b, tested on 2026-12-11 as a possible substitute for it
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+
 # SPIKE-01 GPU-hours-per-run inputs (plan 01-05). The GB10 figures built from these are provisional (D-05, D-18).
 assumptions:
   n_citizens: 500                      # spec 7.1
