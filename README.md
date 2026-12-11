@@ -1,5 +1,13 @@
 # AGORA-BENCH
 
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](pyproject.toml)
+[![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-orange.svg)](#status)
+[![Phase 1 of 6](https://img.shields.io/badge/phase-1%20of%206-yellow.svg)](#status)
+[![Pre-registered](https://img.shields.io/badge/research-pre--registered-brightgreen.svg)](#pre-registration)
+[![Packaged with uv](https://img.shields.io/badge/packaging-uv-purple.svg)](https://docs.astral.sh/uv/)
+[![Changelog](https://img.shields.io/badge/changelog-Keep%20a%20Changelog-lightgrey.svg)](CHANGELOG.md)
+
 **Agentic Governance, Open Routing, and Anti-Sycophantic Deliberation.** A
 pre-registered research benchmark, and the engineering stack that runs it, for
 testing whether an agentic direct representative democracy can outperform an
