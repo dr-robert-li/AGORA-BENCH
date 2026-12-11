@@ -68,6 +68,7 @@ a successful outcome.
 
 ## Licence
 
-No licence has been chosen yet, so no rights are granted for now. Model
-checkpoints and datasets used here keep their own licences
-(`configs/serving.yaml`, `configs/licences.yaml`).
+The code in this repository is licensed under the [Apache License 2.0](LICENSE).
+Model checkpoints and datasets used here keep their own licences
+(`configs/serving.yaml`, `configs/licences.yaml`), and adapters trained from a
+base model inherit that model's terms.

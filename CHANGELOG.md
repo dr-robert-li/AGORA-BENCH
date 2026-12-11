@@ -18,6 +18,7 @@ There are no releases yet; the project is in Phase 1 of 6.
 - Persona-fidelity baseline probe with pre-registration, an addendum for a
   space-then-letter reading, and a hash-chained per-answer log.
 - README, architecture and usage documentation, this changelog.
+- Apache-2.0 licence for the repository's code.
 
 ### Known issues
 - The Tier-1 plus Tier-2 adapter-composition equivalence check is negative on
