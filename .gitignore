@@ -16,3 +16,15 @@ htmlcov/
 .DS_Store
 .idea/
 .vscode/
+
+# AI assistant working files (kept locally, not part of the repository)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.gsd/
+.planning/state.json
+AGENTS.md
+GEMINI.md
+.cursor/
+.cursorrules
+.aider*
