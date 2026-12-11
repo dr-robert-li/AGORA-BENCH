@@ -102,6 +102,12 @@ fit report behave identically for all of them.
 | JSON and JSON Lines | agreed | same fields as the CSV layouts; convenient for parameters, conditionals and nested notes |
 | JSON-LD | agreed | read as JSON against a context published with the package, so fields link to shared vocabularies; arbitrary vocabularies are not interpreted |
 | YAML | agreed | same fields; best for the settings file and hand-written parameters |
+| Excel and OpenDocument spreadsheets (XLSX, ODS) | agreed | one sheet per input kind, so a whole bundle can be a single workbook |
+| SPSS and Stata files (.sav, .dta) | agreed | for respondent-level samples; value labels and weights are kept |
+| SDMX, JSON-stat, Parquet, DDI, GeoJSON | later | not in the first version |
+
+The two spreadsheet and two statistics formats each need one reader library;
+these are dependencies of the population package only.
 
 **Richness is kept by not simplifying the statistics.** The same bundle can
 hold many tables, samples and conditionals at once. Where sources do not share
