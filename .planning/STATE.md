@@ -80,6 +80,7 @@ Decisions are logged in PROJECT.md Key Decisions (D1-D9). Recent:
 - [Phase 01]: GB10 serving always runs FP8 with the 24 GiB KV cache, watchdog and 2200 MHz clock cap; GPU adapter slots are lowered (never the safety settings) when memory is short
 - [Phase 01]: Main-design warm start becomes 18 scripted quarters (user ruling 2026-12-10, toy v2 e74ea2e); D5 values unchanged; written into the 01-08 spec amendment, code and ROUT-06 change there. Caveat: naive margin is bounded (weight floor about 0.106)
 - [Phase 01]: D-07 comparison extended by ten candidates (Granite 4.1/4.2, Olmo 3 Instruct/Think, llm-jp-4 instruct / 4.1 thinking, Rnj-1.5, LFM2.5-8B-A1B, GLM-4 / GLM-Z1 9B) on the user's instruction; same rubric
+- [Phase 1] Toolkit architecture agreed 2026-12-11: independently installable packages (population, personas, agents, training, fidelity benchmark, society simulation, governance, study) with one-way dependencies; shared persona, stimulus and response records; a generic runner for any number of parallel conditions; population from any attribute schema, city as one bundle type; world model optional. To be written into the 01-08 spec amendment.
 
 ### Pending Todos
 
