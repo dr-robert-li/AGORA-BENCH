@@ -8,7 +8,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).parent
-SEED, N_CITIZENS, N_PAIRS, CONCURRENCY = 20261211, 40, 60, 64
+import os
+SEED, N_CITIZENS, N_PAIRS = 20261211, 40, 60
+CONCURRENCY = int(os.environ.get("PROBE_CONCURRENCY", 64))  # lower it if the host runs hot; it does not change the answers' meaning
 PREFIX = "I would choose Option"
 
 # attribute: ((plus phrase, minus phrase) for framing 0, same for framing 1, stake sentences by weight)
