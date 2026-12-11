@@ -64,6 +64,7 @@ a successful outcome.
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): components, dependencies, records and audit logging
 - [docs/USAGE.md](docs/USAGE.md): how to run what exists today
+- [docs/RELATED_PROJECTS.md](docs/RELATED_PROJECTS.md): overlapping open-source projects and how they differ
 - [CHANGELOG.md](CHANGELOG.md)
 
 ## Licence

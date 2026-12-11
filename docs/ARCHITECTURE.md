@@ -51,6 +51,9 @@ Rules:
   belongs to the benchmark and study layers. Personas work without it, and no
   agent ever sees it.
 - **Libraries, not services.** The model server stays the only network service.
+- **No external toolkit dependencies in the first version.** Population
+  synthesis, personas, runner, fidelity measure and simulation are our own
+  code; alternatives are described in [RELATED_PROJECTS.md](RELATED_PROJECTS.md).
 - **Nothing generic is built before the study needs it.** The runner grows out
   of the persona probe and is used by the study's own evaluation suites.
 
