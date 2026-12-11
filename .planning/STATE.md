@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "gemma4_e4b c500 and SPIKE-02 repeat running detached (log artifacts/spike/logs/e4b_base_run.log, started 2026-12-11 20:52); D-10 ruled close enough; default base and pilot still open; plan 01-08 on hold."
+stopped_at: "gemma4_e4b c500 and SPIKE-02 repeat running detached (log artifacts/spike/logs/e4b_base_run.log, started 2026-12-11 20:52); D-10 ruled close enough; seven families chosen (gemma4_e4b for Google), granite41_8b c500 queued after it; default base and pilot still open; plan 01-08 on hold."
 last_updated: "2026-12-10T11:10:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: gemma4_e4b c500 and SPIKE-02 repeat running detached (log artifacts/spike/logs/e4b_base_run.log, started 2026-12-11 20:52); default base and pilot still open; plan 01-08 on hold. See .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
+Stopped at: gemma4_e4b c500 and SPIKE-02 repeat running detached (log artifacts/spike/logs/e4b_base_run.log, started 2026-12-11 20:52); seven families chosen (gemma4_e4b for Google), granite41_8b c500 queued after it; default base and pilot still open; plan 01-08 on hold. See .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
 Resume file: None
