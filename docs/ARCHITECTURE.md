@@ -91,6 +91,18 @@ population is described without writing code:
 - A fit report after synthesis shows, per input, how closely the population
   reproduces it, so the author can judge the result without reading code.
 
+**File formats.** The layouts are logical (named fields per input kind), so
+the same content can be supplied in more than one format and mixed within a
+bundle. Every format is read into the same internal records, and the check and
+fit report behave identically for all of them.
+
+| Format | Status | Notes |
+|---|---|---|
+| CSV / TSV | agreed | the default for tables and samples |
+| JSON and JSON Lines | agreed | same fields as the CSV layouts; convenient for parameters, conditionals and nested notes |
+| JSON-LD | agreed | read as JSON against a context published with the package, so fields link to shared vocabularies; arbitrary vocabularies are not interpreted |
+| YAML | agreed | same fields; best for the settings file and hand-written parameters |
+
 **Richness is kept by not simplifying the statistics.** The same bundle can
 hold many tables, samples and conditionals at once. Where sources do not share
 respondents, the assumption used to combine them is a named setting, written
