@@ -17,9 +17,20 @@ There are no releases yet; the project is in Phase 1 of 6.
 - DPO LoRA smoke training.
 - Persona-fidelity baseline probe with pre-registration, an addendum for a
   space-then-letter reading, and a hash-chained per-answer log.
-- README, architecture and usage documentation, this changelog.
+- README, architecture (with diagrams) and usage documentation, this changelog.
 - Apache-2.0 licence for the repository's code.
 - Related-projects page describing overlapping open-source tools.
+
+### Decided (design, not yet code)
+- The project is structured as a toolkit of independently usable packages
+  with one-way dependencies; AGORA-BENCH is one study built on it.
+- Every model call is logged by the shared agents package in a hash-chained
+  audit record.
+- A generic runner applies any number of conditions to a population.
+- Populations are seeded from mixed real-world inputs supplied as a bundle
+  that needs no code. Accepted formats in the first version: CSV/TSV, JSON,
+  JSON Lines, JSON-LD, YAML, Excel/OpenDocument, SPSS/Stata.
+- The first version has no external toolkit dependencies or add-ons.
 
 ### Known issues
 - The Tier-1 plus Tier-2 adapter-composition equivalence check is negative on

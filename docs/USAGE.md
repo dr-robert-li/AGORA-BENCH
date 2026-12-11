@@ -3,6 +3,12 @@
 What can be run today. Everything is invoked through `uv run` from the
 repository root.
 
+The toolkit packages described in [ARCHITECTURE.md](ARCHITECTURE.md)
+(population bundles, the generic runner, the fidelity benchmark for arbitrary
+models) are designed but not built, so there is nothing to run for them yet.
+The persona probe below is the working precursor of the runner and the
+fidelity benchmark.
+
 ## CPU only
 
 ```bash

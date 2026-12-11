@@ -5,10 +5,23 @@ pre-registered research benchmark, and the engineering stack that runs it, for
 testing whether an agentic direct representative democracy can outperform an
 LLM-proxy council and naive multi-agent debate in a closed-loop synthetic city.
 
-The stack is being built so its parts can be used on their own: a synthetic
-population, persona agents on open-weight models with LoRA adapters, a
-persona-fidelity benchmark, a society simulation and a governance layer. See
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+The stack is being built as a toolkit whose parts can be used on their own
+or recombined:
+
+- **population**: synthetic people built from mixed real-world inputs (census
+  tables, survey and polling data, customer data, study findings), authored as
+  spreadsheets without code
+- **personas and agents**: persona agents on small open-weight models with
+  LoRA adapters; every model call goes to a hash-chained audit log
+- **fidelity benchmark**: scores any model on how well it holds a persona
+- **runner**: applies any number of policies, messages or products to a
+  population in parallel
+- **society simulation and governance**: a closed-loop city model, an
+  anti-capture router and a deliberation protocol
+
+AGORA-BENCH itself is one study assembled from these parts. The design, with
+diagrams, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Most of it is
+agreed design, not yet code; see Status.
 
 ## Status
 
@@ -22,6 +35,7 @@ are marked provisional in their files.
 | `experiments/spikes/serving/` multi-adapter serving benchmarks | spike code |
 | `experiments/spikes/persona/` persona-fidelity baseline probe | spike code |
 | `training/` DPO LoRA training | 20-step smoke only |
+| Population, personas, agents, runner packages | designed, not built yet |
 | Simulator, guild engine, evaluation harness, analysis | not built yet |
 
 Two tests fail on purpose at the moment: they assert an adapter-composition
@@ -62,7 +76,7 @@ a successful outcome.
 
 ## Documentation
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): components, dependencies, records and audit logging
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): components and diagrams, population inputs and formats, records and audit logging
 - [docs/USAGE.md](docs/USAGE.md): how to run what exists today
 - [docs/RELATED_PROJECTS.md](docs/RELATED_PROJECTS.md): overlapping open-source projects and how they differ
 - [CHANGELOG.md](CHANGELOG.md)

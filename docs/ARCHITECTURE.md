@@ -41,6 +41,80 @@ used separately.
 | governance | router and guild engine | society simulation |
 | study (AGORA-BENCH) | arms, hypotheses, confirmatory runs, analysis | all of the above |
 
+### Packages and dependencies
+
+An arrow means "is used by". Arrows only point downwards: no package depends
+on one below it.
+
+```mermaid
+flowchart TD
+    POP["population<br/>synthesise people from a bundle"]
+    PER["personas<br/>narrative, memory, stake facts"]
+    AG["agents<br/>model calls + audit log"]
+    TR["training<br/>LoRA adapters"]
+    FID["fidelity benchmark<br/>score any model"]
+    RUN["runner<br/>any number of conditions"]
+    SOC["society simulation<br/>world model, scenarios (optional)"]
+    GOV["governance<br/>router, guild engine"]
+    STUDY["study: AGORA-BENCH<br/>arms, hypotheses, analysis"]
+
+    POP --> PER --> AG
+    AG --> FID
+    AG --> RUN
+    AG --> SOC
+    POP --> SOC
+    SOC --> GOV
+    FID --> STUDY
+    RUN --> STUDY
+    GOV --> STUDY
+    TR --> STUDY
+```
+
+### How data flows through a run
+
+```mermaid
+flowchart LR
+    subgraph IN["Population bundle (no code)"]
+        T["tables"]
+        S["weighted samples"]
+        C["conditional shares"]
+        P["parameters"]
+        N["persona notes"]
+    end
+    CHK{{"check<br/>plain-language report"}}
+    POP["population<br/>people + provenance"]
+    FIT[/"fit report"/]
+    PER["persona records"]
+    STIM["stimuli<br/>questions, policies, messages, products"]
+    AG["agents"]
+    SRV[("model server<br/>base model + adapters")]
+    LOG[("audit log<br/>hash-chained")]
+    RESP["response records"]
+    USE["fidelity scores · experiment results · simulation state"]
+
+    T & S & C & P --> CHK --> POP
+    POP --> FIT
+    N --> PER
+    POP --> PER --> AG
+    STIM --> AG
+    AG <--> SRV
+    AG --> LOG
+    AG --> RESP --> USE
+```
+
+The same flow serves every use: a fidelity benchmark supplies stimuli with
+known answers, an experiment supplies the conditions to compare, and a
+simulation supplies the state of the world at each step.
+
+### Configurations
+
+| Use | Packages needed |
+|---|---|
+| Benchmark a model for persona fidelity | personas, agents, fidelity benchmark |
+| Test policies, messages or products on a synthetic audience | population, personas, agents, runner |
+| Simulate a society over time | population, personas, agents, society simulation |
+| The AGORA-BENCH study | all of them |
+
 Rules:
 
 - **One-way dependencies.** A package imports only packages above it in the
@@ -108,6 +182,19 @@ fit report behave identically for all of them.
 
 The two spreadsheet and two statistics formats each need one reader library;
 these are dependencies of the population package only.
+
+```mermaid
+flowchart LR
+    F1["CSV / TSV"]
+    F2["JSON · JSON Lines · JSON-LD"]
+    F3["YAML"]
+    F4["Excel · OpenDocument"]
+    F5["SPSS · Stata"]
+    R["readers"]
+    M["mapping sheet<br/>source labels to schema labels"]
+    REC["the same internal records<br/>for every format"]
+    F1 & F2 & F3 & F4 & F5 --> R --> M --> REC --> CHK{{"check"}} --> SYN["synthesis"] --> OUT["population + fit report"]
+```
 
 **Richness is kept by not simplifying the statistics.** The same bundle can
 hold many tables, samples and conditionals at once. Where sources do not share
