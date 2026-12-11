@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: c500 done for lfm25_8b_a1b, glm4_9b, llmjp4_8b_instruct; persona-fidelity probe running for 13 candidates since 2026-12-11 11:29; plan 01-08 on hold until the user locks model families.
+stopped_at: Persona-fidelity probe complete for 13 candidates and presented with throughput; GPU idle; waiting for the user to lock model families; plan 01-08 on hold until then.
 last_updated: "2026-12-10T11:10:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: c500 done for lfm25_8b_a1b, glm4_9b, llmjp4_8b_instruct; persona-fidelity probe running for 13 candidates since 2026-12-11 11:29; plan 01-08 on hold until the user locks model families. See .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
+Stopped at: Persona-fidelity probe complete for 13 candidates and presented with throughput; GPU idle; waiting for the user to lock model families; plan 01-08 on hold until then. See .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
 Resume file: None
