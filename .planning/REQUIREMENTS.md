@@ -290,7 +290,7 @@ None committed. Conditional work is tracked in v1 and stays unscheduled until it
 
 **Coverage:**
 - v1 requirements: 104 total
-- Mapped to phases: 103
+- Mapped to phases: 104
 - Unmapped: 0
 - Conditional requirements (stay unscheduled until trigger fires): EVAL-09, RUN-07, PERS-02, QV-02
 
