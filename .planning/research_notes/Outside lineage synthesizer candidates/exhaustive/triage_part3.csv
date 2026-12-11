@@ -1,0 +1,214 @@
+repo_id,verdict,lab,parent_or_lineage,reason
+lex-hue/LexGPT-V3-4x7b,DERIVATIVE_SEVEN,community/personal,Mistral 7B (4-expert Mixtral-arch merge),"MixtralForCausalLM with 4 experts of exact Mistral-7B shape (32 layers, hidden 4096, vocab 32000); no card."
+LGAI-EXAONE/EXAONE-3.5-32B-Instruct,ELIGIBLE,LG AI Research (Korea),own (EXAONE 3.5),"LG own instruct model, no base_model, ExaoneForCausalLM; EXAONE NC licence; Dec 2024 and 32K context, superseded by EXAONE 4.0.1/4.5 (flag: pre-2025)."
+LGAI-EXAONE/EXAONE-4.0-32B,ELIGIBLE,LG AI Research (Korea),own (EXAONE 4.0),"LG own model, Exaone4ForCausalLM, EXAONE NC licence; count-group includes 4.0.1-32B, already profiled in asian_and_other_labs.md."
+LGAI-EXAONE/EXAONE-4.5-33B,ELIGIBLE,LG AI Research (Korea),own (EXAONE 4.0 framework + vision encoder),"LG own multimodal model, text chat works, EXAONE NC licence; already profiled in asian_and_other_labs.md."
+lilmeaty/model-7v08feylu8,COMMUNITY_TUNE_OR_MERGE,community/personal,Meta Llama-3.2-3B-shaped passthrough merge,Card says LazyMergekit merge; config is a 280-layer stack of hidden 3072 / vocab 128256 layers.
+LiquidAI/LFM2-24B-A2B,ELIGIBLE,Liquid AI (US),own (LFM2),"Liquid own general instruct MoE, no reasoning traces, LFM Open License v1.0 (flag); 32,768 context is short for the role; briefly covered in western_labs.md."
+LiquidAI/LFM2.5-24B-A2B-Base,ELIGIBLE,Liquid AI (US),own (LFM2.5),"ROW IS THE BASE CHECKPOINT; candidate is same-count sibling LiquidAI/LFM2.5-24B-A2B (base_model tag points here), already profiled in western_labs.md."
+liuhaotian/llava-v1.6-34b,DERIVATIVE_OTHER,LLaVA team (academic),01.AI Yi-34B via Nous-Hermes-2-Yi-34B,LLaVA-1.6 vision-language fine-tune on Nous-Hermes-2-Yi-34B (stated on llava-hf card).
+livmonne/llam3.3-70b-exercise-gen-post-q4,NEAR_MISS_ABOVE,community/personal,Meta Llama-3.3-70B-Instruct,"Personal Llama-3.3-70B task tune, bnb 4-bit upload (72.697B is the packed count; true size 70.55B, itself over 70B); auto-generated card."
+llaa33219/Solar-Open-100B-to-26B-test,TEST_OR_PERSONAL_UPLOAD,community/personal,Upstage Solar-Open-100B,"Name says pruning test of Solar-Open-100B; SolarOpenForCausalLM, no card."
+llava-hf/llava-v1.6-34b-hf,DERIVATIVE_OTHER,LLaVA team / HF conversion,01.AI Yi-34B via Nous-Hermes-2-Yi-34B,Card: LLaVA-NeXT leveraging NousResearch/Nous-Hermes-2-Yi-34B as LLM.
+LLM-Compe-2025-Camino/OptD_Phi4plus,DERIVATIVE_OTHER,community/personal,Microsoft phi-4 (60-layer upscale),"Competition upload, no card; Phi3ForCausalLM with phi-4 width, heads and vocab 100352 but 60 layers."
+LLMPrompGenAI/LLMPromptGen-AI,DERIVATIVE_SEVEN,community/personal,Mistral Mixtral-8x7B,MixtralForCausalLM at the bnb-4bit Mixtral-8x7B packed count (48.157B); auto-generated card.
+LLMSafety/Yi-34B-4bit,DERIVATIVE_OTHER,community/personal,01.AI Yi-34B,4-bit quantisation of Yi-34B by name; auto-generated card.
+lodrick-the-lafted/Kaiju-A-57B,DERIVATIVE_OTHER,community/personal,01.AI Yi-34B (Tess-M merges),Card: frankenmerge of Tess-M-v1.3 and v1.2 (Yi-34B tunes); licence yi-34b.
+LoftQ/CodeLlama-70b-hf-4bit-64rank,NEAR_MISS_ABOVE,LoftQ authors,Meta CodeLlama-70b,LoftQ 4-bit quantisation of CodeLlama-70b (coding base model); count just over 70B.
+Logics-MLLM/Logics-Thinking-32B,DERIVATIVE_SEVEN,Alibaba Logics team (China),Qwen 32B-class language tower,"Multimodal model from an Alibaba team; text config is Qwen-shaped (hidden 5120, intermediate 25600, 64 layers, bos 151643)."
+LorMolf/Legal_Mixtral_CA,DERIVATIVE_SEVEN,community/personal,Mistral Mixtral-8x7B,Legal Mixtral tune by name; bnb-4bit Mixtral packed count.
+LTM-Lab/Inkling-2-Mini-Uncensored-V19,DERIVATIVE_OTHER,community/personal,Thinking Machines Inkling-2-Mini,Uncensored community tune of Inkling-2-Mini with added memory bank (Inkling2Loop arch).
+LTM-Lab/Inkling-2-Mini-Uncensored-V20-Tess-RSE-Loop5-MemoryV20-v3,DERIVATIVE_OTHER,community/personal,Thinking Machines Inkling-2-Mini,"Uncensored community modification of Inkling-2-Mini (card: 26.4B MoE, 5-pass loop)."
+LTM-Lab/Inkling-2-Mini-Uncensored-V20-Tess-RSE-Loop5-MemoryV20-v4-MLA,DERIVATIVE_OTHER,community/personal,Thinking Machines Inkling-2-Mini,Uncensored community modification of Inkling-2-Mini.
+lucck/deepseek-awq-int6,DERIVATIVE_OTHER,community/personal,DeepSeek deepseek-coder-33b,"6-bit quantisation; config matches deepseek-coder-33b (62 layers, hidden 7168, vocab 32256); coder."
+LumiOpen/Poro-34B,ELIGIBLE,Silo AI / TurkuNLP / HPLT (Finland),"own (Poro, trained from scratch on 1T tokens)","ROW IS THE BASE; candidate is same-count sibling LumiOpen/Poro-34B-chat (Apache-2.0, Finnish+English chat tune); flag: 2023-24 model, BLOOM architecture, short context, outclassed."
+LumiOpen/Viking-33B,BASE_ONLY,Silo AI / TurkuNLP / HPLT (Finland),own (Viking),Card: Viking is a base model which needs further fine tuning; no instruct/chat sibling in the LumiOpen org listing.
+m-ric/Aria_hf,TEST_OR_PERSONAL_UPLOAD,community/personal,rhymes-ai/Aria,"Personal transformers-format re-upload of rhymes-ai/Aria with auto-generated card; the original (25.31B multimodal MoE, Apache-2.0, 2024-09) has a different count and is its own row elsewhere."
+m8than/huihui-ai-Llama-3.3-70B-Instruct-abliterated-FP8,NEAR_MISS_ABOVE,community/personal,Meta Llama-3.3-70B-Instruct,FP8 copy of an abliterated Llama-3.3-70B tune; 70.55B.
+macadeliccc/laser-polyglot-4x7b,DERIVATIVE_SEVEN,community/personal,Mistral 7B (4x7B merge),Card: Mixture-of-Experts merge of 7B models in Mixtral architecture.
+macadeliccc/SmaugDolphin-34B-slerp-AWQ,DERIVATIVE_OTHER,community/personal,"01.AI Yi-34B tunes (Smaug, Dolphin)","AWQ of a slerp merge; config is Yi-34B-shaped (hidden 7168, vocab 64000, 200K positions)."
+MagistrTheOne/KNK-VF-Lab-38B,TEST_OR_PERSONAL_UPLOAD,community/personal,none (random init),"Card and tags: initialization artifact, random-init; not a trained model."
+MagistrTheOne/NULLXES-KLAREN-4E-ZUM-30B,DERIVATIVE_OTHER,community/personal,OpenAI gpt-oss-20b,"Card: architecture derived from GPT-OSS and expanded; gpt-oss-20b shape (24 layers, hidden 2880) with 48 experts, 145 training dialogues; personal project."
+mahihossain666/llama-2-70b-hf-quantized-3bits-GPTQ,DERIVATIVE_OTHER,community/personal,Meta Llama-2-70B,3-bit GPTQ quantisation of Llama-2-70b-hf (card).
+Manju2050/Llama3.1-70B-4bit,NEAR_MISS_ABOVE,community/personal,Meta Llama-3.1-70B,"Llama-3.1-70B bnb 4-bit upload (72.697B is the packed count; true size 70.55B, itself over 70B); no card."
+marki256/resilient_challenge_2026,DERIVATIVE_OTHER,community/personal,Sarvam sarvam-30b,"Card: Sarvam 30B MoE pruned to 100 experts plus merged LoRA, INT4; challenge submission, gated manual."
+markjiang1/NTFM-C,NOT_A_CHAT_LLM,community/personal,n/a,Neuroimaging foundation model weights (card); no LLM architecture.
+Markr-AI/Yi-DPO-v1-34B,DERIVATIVE_OTHER,community/personal,01.AI Yi-34B,"Yi-34B DPO tune by name and config (60 layers, hidden 7168, vocab 64002); no card."
+MarsupialAI/Yeet_51b_200k,DERIVATIVE_OTHER,community/personal,01.AI Yi-34B-200K,Card: rotating-stack merge of three Yi 34b 200k models.
+martinnovaak/DeepSeek-V3-6layer,TEST_OR_PERSONAL_UPLOAD,community/personal,DeepSeek-V3,6-layer slice of DeepSeek-V3 by name; no card.
+mashleburneded/Mobiusv0.1,DERIVATIVE_SEVEN,community/personal,Mistral NeMo (nvidia/Mistral-NeMo-Minitron-8B-Instruct),"Config _name_or_path is Mistral-NeMo-Minitron-8B-Instruct, 2-expert Mixtral-arch merge; no card."
+mashleburneded/Mobiusv0.4,DERIVATIVE_SEVEN,community/personal,Mistral-Small-Instruct-2409,"Config _name_or_path is mistralai/Mistral-Small-Instruct-2409, 2-expert Mixtral-arch merge; no card."
+MathGenie/MathGenie-Mixtral-8x7B,DERIVATIVE_SEVEN,MathGenie authors (academic),Mistral Mixtral-8x7B,"Math fine-tune of Mixtral-8x7B (name, exact Mixtral count 46.703B)."
+MathLLMs/MathCoder-CL-34B,DERIVATIVE_OTHER,MathCoder authors (academic),Meta CodeLlama-34B,MathCoder-CL = CodeLlama-34B math/code fine-tune (2023).
+matiss/TildeOpen-30b-ENLV-Unsloth-instruct,DERIVATIVE_OTHER,community/personal,TildeAI/TildeOpen-30b,Personal Unsloth instruct tune of TildeOpen-30b (identical 30.678B count); the Tilde original is base-only (see western_labs.md).
+maxwell-model/Maxwell-V1-Flash,ELIGIBLE,Maxwell team (location not stated),"own (card: ~26T-token pre-training, own architecture and tokenizer)","Own 35B/3B-active MoE chat model, Apache-2.0, ungated, 256K context, thinking switchable; NOT in the two notes files; flags: custom code, llama.cpp support is an open PR (#32643), lab identity undocumented."
+mayflowergmbh/Yi-VL-34B-safetensors,DERIVATIVE_OTHER,re-upload,01.AI Yi-VL-34B,"Safetensors re-upload of 01-ai/Yi-VL-34B (vision-language, Yi licence); 01.AI is covered by Yi-1.5-34B-Chat-16K in asian_and_other_labs.md."
+maywell/PiVoT-MoE,DERIVATIVE_SEVEN,community/personal,Mistral (PiVoT-10.7B-Mistral-v0.2-RP experts),Card: role-play MoE of four 10.7B experts based on PiVoT-10.7B-Mistral-v0.2-RP.
+MC7ever/DavidAU-Inkling-2-Mini-26B-Heretic-Uncensored-Turbo-Brilliance-50X-V2-AGI-Inkling-2-Mini-JANG_4M,DERIVATIVE_OTHER,community/personal,Thinking Machines Inkling-2-Mini,Uncensored (Heretic) community tune of Inkling-2-Mini by name; no card.
+McGill-NLP/Kanana-2-30B-A3B-EchoMoE-s4-r512-c1024,DERIVATIVE_OTHER,McGill NLP (Canada),Kakao kanana-2-30b-a3b,Card: Powered by Kanana; research retrofit (EchoMoE) of the Kanana-2 MoE under the Kanana licence.
+medmekk/gpt-oss-120b-mxfp4,DERIVATIVE_OTHER,community/personal,OpenAI gpt-oss-120b,"Personal MXFP4 packing of gpt-oss-120b (true size 116.8B, out of band); no card."
+medmekk/llama-70b-test,NEAR_MISS_ABOVE,community/personal,Meta Llama-3.3-70B-Instruct,Test upload; config _name_or_path meta-llama/Llama-3.3-70B-Instruct.
+medmekk/wc-gpt-oss-20b-mxfp4-conv,DERIVATIVE_OTHER,community/personal,OpenAI gpt-oss-20b,Personal conversion test of gpt-oss-20b; no card.
+meetkai/functionary-medium-v2.2,DERIVATIVE_SEVEN,MeetKai,Mistral Mixtral-8x7B,"Function-calling tune at the exact Mixtral-8x7B count (46.703B), MixtralForCausalLM."
+meituan-longcat/LongCat-Flash-Lite,ELIGIBLE,Meituan (China),own (LongCat),"Meituan own non-thinking 68.5B MoE, MIT; already profiled in asian_and_other_labs.md; addition: llama.cpp support PRs #19167 and #34102 are still open."
+meituan-longcat/LongCat-Flash-Lite-Sparse,ELIGIBLE,Meituan (China),own (built on LongCat-Flash-Lite),"Same family: LongCat-Flash-Lite with sparse attention and native 1M context, MIT, non-thinking; group with LongCat-Flash-Lite; no clean GGUF, SGLang PR only."
+meituan-longcat/LongCat-Next,NEAR_MISS_ABOVE,Meituan (China),own (LongCat),"74.26B native multimodal (text, vision, audio in and out) model, MIT, custom code; above the band."
+MergeFuel/Emerhyst-2x20B-Base,COMMUNITY_TUNE_OR_MERGE,community/personal,Meta Llama-2 (Undi95/Emerhyst-20B frankenmerge),2-expert Mixtral-arch merge of Emerhyst-20B (Llama-2 role-play frankenmerge) per config; no card.
+MergeFuel/Plap-8x13B,NEAR_MISS_ABOVE,community/personal,Meta Llama-2-13B (8x13B role-play MoE),"Card: role-play 8x13B MoE, can be broken; 72.47B."
+meta-llama/Llama-2-70b-hf,ELIGIBLE,Meta (US),own (Llama 2),"ROW IS THE BASE; candidate is same-count sibling meta-llama/Llama-2-70b-chat-hf (gated manual, Llama 2 licence); flag: July 2023, 4K context, outclassed, same lab as Muse Glimmer."
+meta-llama/Meta-Llama-3-70B,NEAR_MISS_ABOVE,Meta (US),own (Llama 3),"70.554B is over the 70B line; count-group holds Llama-3-70B-Instruct and Llama-3.3-70B-Instruct (same 70,553,706,496), which western_labs.md already profiles as a band-edge candidate."
+meta-models/Muse-Glimmer-30B,ELIGIBLE,Meta Superintelligence Lab (US),own (distilled from Muse Spark),Already profiled in western_labs.md.
+mgoin/Mixtral-8x7B-Instruct-v0.1-FP8,DERIVATIVE_SEVEN,community/personal,Mistral Mixtral-8x7B,FP8 quantisation of Mixtral-8x7B-Instruct.
+mgoin/Nous-Hermes-2-Yi-34B-pruned50-compressed,DERIVATIVE_OTHER,community/personal,01.AI Yi-34B via Nous-Hermes-2-Yi-34B,Pruned and compressed Nous-Hermes-2-Yi-34B (card).
+microsoft/NatureLM-8x7B,DERIVATIVE_SEVEN,Microsoft Research,Mistral Mixtral-8x7B,"Card: science foundation model, finetuned from Mixtral-8x7B-v0.1."
+microsoft/NatureLM-8x7B-Inst,DERIVATIVE_SEVEN,Microsoft Research,Mistral Mixtral-8x7B,Instruction version of NatureLM-8x7B (science model built on Mixtral-8x7B).
+microsoft/Phi-3.5-MoE-instruct,ELIGIBLE,Microsoft (US),own (Phi-3.5),"Microsoft own instruct MoE, MIT; already profiled in western_labs.md (second tier); flag: August 2024."
+Mihaiii/Cluj-Napoca-0.2,DERIVATIVE_OTHER,community/personal,01.AI Yi-34B (via Pallas-0.5),Experimental pruned Pallas (Yi-34B tune); Yi licence.
+Mihaiii/cluj_test,DERIVATIVE_OTHER,community/personal,01.AI Yi-34B (via Pallas),"Card: premature prune, do not use."
+Mihaiii/Llama-3-pruned-45B-Drobeta-Turnu-Severin,DERIVATIVE_OTHER,community/personal,Meta Llama-3-70B-Instruct,"Card: pruned Meta-Llama-3-70B-Instruct, not for inference as is."
+Mihaiii/Pallas-0.5-frankenmerge,DERIVATIVE_OTHER,community/personal,01.AI Yi-34B (via Pallas-0.5),Card: frankenmerge of Pallas-0.5.
+mikii17/syscode-Llama-3.3-70B-Instruct-bnb-4bit,NEAR_MISS_ABOVE,community/personal,Meta Llama-3.3-70B-Instruct,"Personal tune, bnb 4-bit upload (72.697B is the packed count; true size 70.55B, itself over 70B)."
+mikii17/syscode-Llama-3.3-70B-v2-Instruct-bnb-4bit,NEAR_MISS_ABOVE,community/personal,Meta Llama-3.3-70B-Instruct,"Personal tune, bnb 4-bit upload (72.697B is the packed count; true size 70.55B, itself over 70B)."
+minchyeom/Aetherium,DERIVATIVE_OTHER,community/personal,Microsoft phi-4 (80-layer self-stack),"Personal DPO tune; config has phi-4 width, heads and vocab 100352 with 80 layers."
+minlik/chinese-alpaca-33b-merged,DERIVATIVE_OTHER,community/personal,Meta LLaMA-1 30B,Card: base elinas/llama-30b-hf-transformers-4.29 plus chinese-alpaca LoRA.
+minlik/docllm-yi-34b,DERIVATIVE_OTHER,community/personal,01.AI Yi-34B,"Config path docllm-Yi-34B, Yi-34B shape; no card."
+mkreynolds/MiniMax-M2.7-oQ5,DERIVATIVE_OTHER,community/personal,MiniMax M2.7,Card: oQ quantisation of MiniMax M2.7 (original far above the band).
+mlinmg/SG-Raccoon-Yi-55B,DERIVATIVE_OTHER,community/personal,01.AI Yi-34B,Card: combines two finetuned Yi 34b.
+mlinmg/SG-Raccoon-Yi-55B-200k,DERIVATIVE_OTHER,community/personal,01.AI Yi-34B,Card: retired merge of Yi-34B-200K tunes.
+mlinmg/Step-Audio-R1-MXFP8,TASK_SPECIFIC,community/personal,StepFun Step-Audio-R1,"Audio model (StepAudio2 arch), personal MXFP8 copy, gated manual, no card; asian_and_other_labs.md treats Step-Audio-R1 as Qwen-sized."
+mlx-community/WizardLM2-8x22B-4bit-mlx,DERIVATIVE_SEVEN,mlx-community,Mistral Mixtral-8x22B (WizardLM-2),"MLX 4-bit of WizardLM-2-8x22B, a Mixtral-8x22B fine-tune."
+mobiuslabsgmbh/Mixtral-8x7B-Instruct-v0.1_4bitgs64_hqq_hf,DERIVATIVE_SEVEN,Mobius Labs,Mistral Mixtral-8x7B,Card: HQQ 4-bit quantised Mixtral-8x7B-Instruct.
+Model-SafeTensors/MiniMax-M3-INT4,DERIVATIVE_OTHER,community/personal,MiniMax M3,INT4 packing of MiniMax M3 (multimodal; original far above the band); no card.
+models123/LongCat-Flash-Lite-FP8,DERIVATIVE_OTHER,community/personal,Meituan LongCat-Flash-Lite,FP8 copy of LongCat-Flash-Lite with the vendor card; the original is its own row.
+modilify/Modilify-Mk1,DERIVATIVE_SEVEN,Modilify,Google Gemma (DiffusionGemma 26B-A4B trunk),Card: block-diffusion model built on the DiffusionGemma trunk; not an autoregressive chat LLM either.
+modilify/Modilify-Mk1-preview,DERIVATIVE_SEVEN,Modilify,Google Gemma (DiffusionGemma),Card: combines the original DiffusionGemma encoder with a latent deliberation stack.
+modilify/Modilify-Mk2,DERIVATIVE_SEVEN,Modilify,Google Gemma (DiffusionGemma 26B-A4B),Card: text diffusion model built on the DiffusionGemma 26B-A4B backbone; non-commercial licence.
+modilify/Modilify-Mk2-preview,DERIVATIVE_SEVEN,Modilify,Google Gemma (DiffusionGemma),Card: shared DiffusionGemma text encoder/decoder.
+MoEMoEKKung/Frankenstein-MoE-en-10.7Bx6,DERIVATIVE_SEVEN,community/personal,Mistral 7B via SOLAR-10.7B-class experts,"Mixtral-arch MoE of six 10.7B experts (SOLAR-10.7B shape: 48 layers, hidden 4096; SOLAR-10.7B is a Mistral-7B upscale)."
+MoEMoEKKung/Frankenstein-MoE-ko-10.7Bx4,DERIVATIVE_SEVEN,community/personal,Mistral 7B via SOLAR-10.7B-class experts,"Mixtral-arch MoE of four 10.7B experts (48 layers, hidden 4096)."
+Mohammedxo51/llama-3.3-70b-q4,NEAR_MISS_ABOVE,community/personal,Meta Llama-3.3-70B-Instruct,"Llama-3.3-70B bnb 4-bit upload (72.697B is the packed count; true size 70.55B, itself over 70B); no card."
+Molbap/molmo-hf-72B,NEAR_MISS_ABOVE,community/personal,Ai2 Molmo-72B (Qwen2-72B language tower),Personal HF-format conversion of Molmo-72B; Qwen lineage and above the band.
+mollang/Yi-Ko-34B-hf-truncated-embeddings,DERIVATIVE_OTHER,community/personal,01.AI Yi-34B (Yi-Ko-34B),Yi-Ko-34B copy with truncated embeddings by name; auto-generated card.
+Monero/WizardLM-30B-Uncensored-Guanaco-SuperCOT-30b,COMMUNITY_TUNE_OR_MERGE,community/personal,Meta LLaMA-1 30B,2023 uncensored LoRA merge on LLaMA-30B (card).
+monsterapi/CodeLlama-34b-hf_4bit_bnb,DERIVATIVE_OTHER,MonsterAPI,Meta CodeLlama-34b,bnb 4-bit of the CodeLlama-34b base (coding).
+monsterapi/CodeLlama-70b-hf_4bit_bnb,NEAR_MISS_ABOVE,MonsterAPI,Meta CodeLlama-70b,bnb 4-bit of CodeLlama-70b base (coding); packed count 71.12B.
+monsterapi/falcon-40b_4bit_bnb,DERIVATIVE_OTHER,MonsterAPI,TII falcon-40b,"bnb 4-bit of falcon-40b, a 2023 base model."
+monsterapi/Llama-2-70b-hf_4bit_bnb,NEAR_MISS_ABOVE,MonsterAPI,Meta Llama-2-70B,"bnb 4-bit of Llama-2-70b-hf; packed count 71.12B (true size 68.98B, see meta-llama/Llama-2-70b-hf row)."
+monsterapi/Meta-Llama-3-70B-Instruct_4bit_bnb,NEAR_MISS_ABOVE,MonsterAPI,Meta Llama-3-70B-Instruct,"Llama-3-70B-Instruct bnb 4-bit upload (72.697B is the packed count; true size 70.55B, itself over 70B)."
+monsterapi/Meta-Llama-3-70B_4bit_bnb,NEAR_MISS_ABOVE,MonsterAPI,Meta Llama-3-70B,"Llama-3-70B base bnb 4-bit upload (72.697B is the packed count; true size 70.55B, itself over 70B)."
+monsterapi/Mixtral-8x7B-Instruct-v0.1_4bit_bnb,DERIVATIVE_SEVEN,MonsterAPI,Mistral Mixtral-8x7B,bnb 4-bit of Mixtral-8x7B-Instruct.
+monsterapi/Mixtral-8x7B-v0.1_4bit_bnb,DERIVATIVE_SEVEN,MonsterAPI,Mistral Mixtral-8x7B,bnb 4-bit of Mixtral-8x7B base.
+moonshotai/Kimi-Linear-48B-A3B-Instruct,ELIGIBLE,Moonshot AI (China),own (Kimi Linear),Already profiled in asian_and_other_labs.md.
+moreh/MoMo-72B-LoRA-V1.4,NEAR_MISS_ABOVE,Moreh (Korea),Alibaba Qwen-72B,Card: LoRA SFT with QWEN-72B as base; Qwen lineage and above the band.
+MrezaPRZ/codextral_ties_experts,DERIVATIVE_SEVEN,community/personal,"Mistral (Codestral/Mixtral-arch TIES merge, by name)","MixtralForCausalLM named codextral ties experts; no card, experts not verified."
+mrfakename/Laguna-S-2.1-NVFP4-REAP-50pct,DERIVATIVE_OTHER,community/personal,poolside Laguna-S-2.1,REAP 50% expert-pruned copy of Laguna-S-2.1 (117.6B coding model); no card.
+mrfakename/Laguna-S-2.1-NVFP4-REAP-50pct-NVFP4,DERIVATIVE_OTHER,community/personal,poolside Laguna-S-2.1,Pruned and NVFP4-quantised Laguna-S-2.1 (coding); no card.
+mrfakename/Laguna-S-2.1-NVFP4-REAP-50pct-NVFP4-v2,DERIVATIVE_OTHER,community/personal,poolside Laguna-S-2.1,Pruned and NVFP4-quantised Laguna-S-2.1 (coding); no card.
+mrfakename/Laguna-S-2.1-REAP-50pct,DERIVATIVE_OTHER,community/personal,poolside Laguna-S-2.1,REAP 50% pruned Laguna-S-2.1 (coding); no card.
+mrferr3t/f95c0405-4172-483c-abee-8ce494a9fb46,TEST_OR_PERSONAL_UPLOAD,community/personal,Meta Llama-2-70B-shaped (not verified),"UUID-named bnb 4-bit upload, no card; config is 80 layers, hidden 8192, vocab 32128."
+MrLvTian/gpt-oss-20b-shortgpt-prune-1-layer,DERIVATIVE_OTHER,community/personal,OpenAI gpt-oss-20b,One-layer-pruned gpt-oss-20b by name; no card.
+MrLvTian/gpt-oss-20b-sll-prune-1-layer,DERIVATIVE_OTHER,community/personal,OpenAI gpt-oss-20b,One-layer-pruned gpt-oss-20b by name; no card.
+mrodriguezsanz/LLMPromptGen-AI,DERIVATIVE_SEVEN,community/personal,Mistral Mixtral-8x7B,MixtralForCausalLM at the bnb-4bit Mixtral packed count; auto-generated card.
+Multilingual-Multimodal-NLP/IndustrialCoder,TASK_SPECIFIC,Multilingual-Multimodal-NLP (academic),IQuestCoder architecture (base not verified),Card: InCoder-32B code foundation model for industrial scenarios; coding-only.
+mzbac/Voxtral-Small-24B-2507-8bit,DERIVATIVE_SEVEN,community/personal,Mistral Voxtral-Small-24B,8-bit copy of Mistral Voxtral (audio model).
+naive-puzzle/Mixtral-8x7B-v0.1-gptq-4bit,DERIVATIVE_SEVEN,community/personal,Mistral Mixtral-8x7B,GPTQ 4-bit of Mixtral-8x7B.
+nalazhar/tiny_whaleye,TEST_OR_PERSONAL_UPLOAD,community/personal,DeepSeek V3.2-class architecture (not verified),"One-word card; WhaleyeForConditionalGeneration with model_type deepseek_v32, FP8."
+NalDice/askvox-llama3.3-70b-4bit,NEAR_MISS_ABOVE,community/personal,Meta Llama-3.3-70B-Instruct,"Unsloth tune of llama-3.3-70b-instruct-bnb-4bit (base_model tag); bnb 4-bit upload (72.697B is the packed count; true size 70.55B, itself over 70B)."
+Nanbeige/Nanbeige4.3-33B,ELIGIBLE,Nanbeige Lab (China),own (Nanbeige4.3-33B-Base),"Already profiled in asian_and_other_labs.md; note LumiOpen/Viking-33B rounds to the same 33.119B but differs in exact count, depth and vocab (not related)."
+NaritaToproad/Llama-3.1-70B-Instruct-shrunk-40-layers,DERIVATIVE_OTHER,community/personal,Meta Llama-3.1-70B-Instruct,Layer-pruned Llama-3.1-70B-Instruct by name; no card.
+NaughtyDog97/DFE-GPS-34B,TASK_SPECIFIC,academic,01.AI Yi-34B (Yi-1.5-34B-Chat tower),Card: multimodal geometry problem solver with Yi-1.5-34B-Chat as LLM.
+naver-hyperclovax/HyperCLOVAX-SEED-Think-32B,ELIGIBLE,Naver (Korea),own (HyperCLOVA X SEED),Already profiled in asian_and_other_labs.md.
+nejumi/c4ai-command-r-08-2024-GPTQ-Int8-calib-ja-1k,DERIVATIVE_OTHER,community/personal,Cohere c4ai-command-r-08-2024,Card: GPTQ quantisation of command-r-08-2024; the Cohere original is profiled in western_labs.md.
+NeuralVulture/sarvam-105b-1711-reap75-bf16,DERIVATIVE_OTHER,community/personal,Sarvam sarvam-105b,REAP 75% pruned sarvam-105b by name (SarvamMLA arch); no card.
+NewEden/inkling-iter-1-step-100-v2,TEST_OR_PERSONAL_UPLOAD,community/personal,Thinking Machines Inkling-2 architecture,Training-iteration checkpoint by name (Inkling2Loop arch); no card.
+Nexusflow/Starling-RM-34B,TASK_SPECIFIC,Nexusflow,01.AI Yi-34B-Chat,Card: reward model (sequence regression) trained from Yi-34B-Chat; gated auto.
+ngoan/NgoanYi,DERIVATIVE_OTHER,community/personal,01.AI Yi-34B,Card: fine-tuned on Yi-34B.
+nicocambrian/LLaVA-NeXT-Video-34B-4b,DERIVATIVE_OTHER,community/personal,01.AI Yi-34B (LLaVA-NeXT-Video-34B),4-bit copy of LLaVA-NeXT-Video-34B (video VLM on a Yi-34B tune); auto-generated card.
+Nidhal101/deepseek-v3-pruned-8experts,DERIVATIVE_OTHER,community/personal,DeepSeek-V3,Expert-pruned DeepSeek-V3 by name; no card.
+Nidhal101/Kimi-K2.6-FP8-BLOCK-pruned-8experts,DERIVATIVE_OTHER,community/personal,Moonshot Kimi-K2.6,Expert-pruned FP8 Kimi-K2.6 by name; no card.
+NingLiao/FineRMoE-26.65B-A7.94B,DERIVATIVE_SEVEN,FineRMoE authors (academic),Qwen 7B-class (structural evidence only),"Research MoE whose paper describes upcycling; config has Qwen2/2.5-7B shape and tokenizer (hidden 3584, 28 layers, vocab 152064, bos 151643); source model not named on the card."
+nkpz/llama2-22b-frankenwizard,COMMUNITY_TUNE_OR_MERGE,community/personal,Meta Llama-2-13B frankenmerge,Card: built with the llama2-22b merge script from 13B models.
+nm-testing/Kimi-Linear-48B-A3B-Instruct-FP8-DYNAMIC,DERIVATIVE_OTHER,Neural Magic test org,Moonshot Kimi-Linear-48B-A3B-Instruct,FP8 test quantisation; the Moonshot original is its own row.
+nm-testing/Llama-3.3-70B-Instruct-NVFP4-0604-v2,DERIVATIVE_OTHER,Neural Magic test org,Meta Llama-3.3-70B-Instruct,NVFP4 test quantisation of Llama-3.3-70B-Instruct (packed count 40.6B).
+nm-testing/Meta-Llama-3-70B-Instruct-FBGEMM-nonuniform,NEAR_MISS_ABOVE,Neural Magic test org,Meta Llama-3-70B-Instruct,Test quantisation of Llama-3-70B-Instruct; 70.56B.
+nm-testing/test-w4a16-mixtral-actorder-group,DERIVATIVE_SEVEN,Neural Magic test org,Mistral Mixtral-8x7B,Test quantisation of Mixtral.
+nonetrix/seisonai-7bx6-v0.1,COMMUNITY_TUNE_OR_MERGE,community/personal,"six 7B experts in Mixtral arch (Mistral-7B class, not verified)",Card: merge described by its author as brain damaged; experts not listed.
+noneUsername/solar-pro-preview-instruct-W8A8-Dynamic-Per-Token,DERIVATIVE_OTHER,community/personal,Upstage solar-pro-preview-instruct (itself a Phi-3-medium upscale),W8A8 quantisation of solar-pro-preview-instruct.
+NorwAI/NorwAI-Mixtral-8x7B-one-third-epoch,DERIVATIVE_SEVEN,NorwAI (Norway),Mistral Mixtral-8x7B,Norwegian continued training of Mixtral-8x7B; gated manual.
+nota-ai/Solar-Open-100B-NotaMoEQuant-NVFP4,DERIVATIVE_OTHER,Nota AI (Korea),Upstage Solar-Open-100B,"Card: Upstage Solar-Open-100B packaged with Nota quantisation; the original is 102.7B, out of band."
+notapalindrome/ltx23-mlx-av,NOT_A_CHAT_LLM,community/personal,n/a,Audio-video generation model (LTX) in MLX format; no card.
+np-deploys/Step-3.5-Flash-AWQ-4bit,DERIVATIVE_OTHER,community/personal,StepFun Step-3.5-Flash,AWQ 4-bit of stepfun-ai/step-3.5-flash (base_model tag); original is above the band.
+numerouno00/81f9dbfc-09f6-4a18-b651-bb0975ae406f,TEST_OR_PERSONAL_UPLOAD,community/personal,Meta Llama-2-70B-shaped (not verified),"UUID-named upload, no card; config is 80 layers, hidden 8192, vocab 32256."
+NVEagle/Eagle-X5-34B-Plus,DERIVATIVE_OTHER,NVIDIA (Eagle VLM),01.AI Yi-34B tower (not verified on card),Vision-centric multimodal LLM at the 34B Yi-tune size; cc-by-nc-sa.
+nyu-visionx/cambrian-34b,DERIVATIVE_OTHER,NYU VisionX,01.AI Yi-34B via Nous-Hermes-2-Yi-34B (not verified on card),"Cambrian-1 34B multimodal LLM (2024), 34B Yi-tune tower."
+nyunai/nyun-c1-llama3-60B,DERIVATIVE_OTHER,Nyun AI,Meta Llama-3-70B,Card: pruned Llama-3-70B (14% fewer parameters).
+nyunai/nyun-c1-llama3-62B,DERIVATIVE_OTHER,Nyun AI,Meta Llama-3-70B,Card: pruned Llama-3-70B.
+nyunai/nyun-c2-llama3-50B,DERIVATIVE_OTHER,Nyun AI,Meta Llama-3-70B,Card: pruned Llama-3-70B.
+nyunai/nyun-c2-llama3-56B,DERIVATIVE_OTHER,Nyun AI,Meta Llama-3-70B,Card: pruned Llama-3-70B.
+nyunai/nyun-c2-llama3-61B,DERIVATIVE_OTHER,Nyun AI,Meta Llama-3-70B,Card: pruned Llama-3-70B.
+NyxKrage/Molmo-72B-hf-bf16,NEAR_MISS_ABOVE,community/personal,Ai2 Molmo-72B (Qwen2-72B language tower),Personal HF conversion of Molmo-72B; Qwen lineage and above the band.
+ocisd4/mixtral-8x7b-ffm-36k-0410,DERIVATIVE_SEVEN,community/personal,Mistral Mixtral-8x7B,Mixtral with expanded Traditional Chinese vocabulary (card); gated manual.
+omarakwah/mediconcenllmv1.0-vocabfixed,DERIVATIVE_OTHER,community/personal,OpenAI gpt-oss-20b,Medical tune by name on GptOssForCausalLM at the gpt-oss-20b size; auto-generated card.
+omni-research/Tarsier-34b,TASK_SPECIFIC,ByteDance (Tarsier),01.AI Yi-34B via Nous-Hermes-2-Yi-34B,Card: video description model under the Nous-Hermes-2-Yi-34B licence; gated auto.
+OmniFederal/Omni-8x7B-agentsonly-full,DERIVATIVE_SEVEN,community/personal,Mistral Mixtral-8x7B,Mixtral-8x7B tune at the bnb packed count; auto-generated card.
+OmniFederal/Omni-8x7B-gating-full,DERIVATIVE_SEVEN,community/personal,Mistral Mixtral-8x7B,Mixtral-8x7B tune; auto-generated card.
+OmniFederal/Omni-8x7B-gating-merged,DERIVATIVE_SEVEN,community/personal,Mistral Mixtral-8x7B,Mixtral-8x7B tune; auto-generated card.
+open-athena/Marin-Mochi-Ladder-Base-d2048,BASE_ONLY,Open Athena / Marin (US),own (Marin Mochi recipe),"Card: BF16 export of a pretraining checkpoint that stopped early, research artifact; no chat tune at this size."
+openai/gpt-oss-20b,ELIGIBLE,OpenAI (US),own (gpt-oss),Already profiled in western_labs.md.
+OpenBuddy/openbuddy-deepseek-67b-v15-base,DERIVATIVE_OTHER,OpenBuddy,DeepSeek deepseek-llm-67b,"OpenBuddy tune on deepseek-llm-67b (name, deepseek licence)."
+OpenBuddy/openbuddy-deepseekcoder-33b-v16.1-32k,DERIVATIVE_OTHER,OpenBuddy,DeepSeek deepseek-coder-33b,"OpenBuddy tune on deepseek-coder-33b (name, deepseek licence)."
+OpenBuddy/openbuddy-falcon-40b-v16.1-4k,DERIVATIVE_OTHER,OpenBuddy,TII falcon-40b,OpenBuddy tune on falcon-40b.
+OpenBuddy/openbuddy-yi1.5-34b-v21.1-131k,DERIVATIVE_OTHER,OpenBuddy,01.AI Yi-1.5-34B,OpenBuddy tune on Yi-1.5-34B by name; no card.
+OpenBuddy/openbuddy-yi1.5-34b-v21.2-32k,DERIVATIVE_OTHER,OpenBuddy,01.AI Yi-1.5-34B,OpenBuddy tune on Yi-1.5-34B.
+OpenBuddy/openbuddy-zero-56b-v21.2-32k,DERIVATIVE_OTHER,OpenBuddy,01.AI Yi-34B-32K + Meta Llama-3-70B-Instruct,Card: incorporates portions of the weights from Yi-34B-32K and Llama-3-70B-Instruct.
+OpenGVLab/InternVL2_5-38B-MPO,DERIVATIVE_SEVEN,Shanghai AI Lab OpenGVLab (China),Qwen2.5-32B-Instruct language tower,InternVL2.5-38B pairs InternViT-6B with Qwen2.5-32B; MPO fine-tune.
+OpenGVLab/InternVL3_5-30B-A3B-Flash,DERIVATIVE_SEVEN,Shanghai AI Lab OpenGVLab (China),Qwen3-30B-A3B language tower,InternVL3.5-30B-A3B variant (base_model tag); Qwen3 MoE tower.
+OpenGVLab/InternVL3_5-30B-A3B-MPO,DERIVATIVE_SEVEN,Shanghai AI Lab OpenGVLab (China),Qwen3-30B-A3B language tower,InternVL3.5-30B-A3B variant (base_model tag).
+OpenGVLab/InternVL3_5-38B-Flash,DERIVATIVE_SEVEN,Shanghai AI Lab OpenGVLab (China),Qwen3-32B language tower,InternVL3.5-38B variant (base_model tag).
+OpenGVLab/InternVL3_5-38B-MPO,DERIVATIVE_SEVEN,Shanghai AI Lab OpenGVLab (China),Qwen3-32B language tower,InternVL3.5-38B variant (base_model tag).
+OpenLLM-France/Luciole-23B-Audio-1.0,TASK_SPECIFIC,OpenLLM-France,own Luciole-23B-Instruct-1.1 + nvidia parakeet,Speech-input model (NeMoSpeechLM); its text base Luciole-23B-Instruct-1.1 is covered in western_labs.md (Nemotron architecture-class flag).
+OpenMEDLab/PULSE-20bv5,TASK_SPECIFIC,OpenMEDLab (China),Shanghai AI Lab internlm-20b,Card: Chinese medical LLM trained on top of internlm-20b; AGPL.
+OpenMOSE/RWKV-24B-A2B-wakaba-2601,DERIVATIVE_SEVEN,community/personal,Qwen3-30B-A3B (via RWKV-Qwen3-30B-A3B conversion),base_model tag OpenMOSE/RWKV-Qwen3-30B-A3B-Instruct-hxa07d-L8.
+OpenMOSE/RWKV-Reka-3.1-Flash,DERIVATIVE_OTHER,community/personal,Reka reka-flash-3.1,Card: linearising an existing Transformer (Reka 3.1 Flash) into RWKV; experimental.
+OpenSourceEnjoyer/Yi-34B-200K-bnb-4bit,DERIVATIVE_OTHER,community/personal,01.AI Yi-34B-200K,bnb 4-bit of Yi-34B-200K; auto-generated card.
+osllmai-community/Meta-Llama-3.1-70B-bnb-4bit,NEAR_MISS_ABOVE,osllm.ai,Meta Llama-3.1-70B,"Llama-3.1-70B base bnb 4-bit upload (72.697B is the packed count; true size 70.55B, itself over 70B)."
+OzzyGT/MiniMax_H3_sdnq_dynamic_8bit,NOT_A_CHAT_LLM,community/personal,MiniMax H3 (generative media pipeline),"diffusers repo with transformer, audio_vae and scheduler folders; not a chat LLM."
+pasztorb/Skywork-Critic-Llama-3.1-70B-4bit-bnb,NEAR_MISS_ABOVE,community/personal,Skywork-Critic on Meta Llama-3.1-70B,"Judge model on Llama-3.1-70B, bnb 4-bit upload (72.697B is the packed count; true size 70.55B, itself over 70B)."
+PaxwellPaxwell/Llama-3.1-70B-memo-law-Instruct-bnb-4bit,NEAR_MISS_ABOVE,community/personal,Meta Llama-3.1-70B-Instruct,"Legal tune of Llama-3.1-70B, bnb 4-bit upload (72.697B is the packed count; true size 70.55B, itself over 70B)."
+pazc/Agatha-111B-v1-awq-asym,DERIVATIVE_OTHER,community/personal,Cohere Command A (111B),"AWQ of a Command A tune (Cohere2 arch, 64 layers, hidden 12288); no card."
+pb09204048/Inkling-Small-6layer,TEST_OR_PERSONAL_UPLOAD,community/personal,Thinking Machines Inkling-Small,"Card: 6-layer slice for CI tests, not meant for inference."
+pcmoritz/Mixtral-8x7B-Instruct-v0.1-FP8MOE,DERIVATIVE_SEVEN,community/personal,Mistral Mixtral-8x7B,FP8 quantisation of Mixtral-8x7B-Instruct.
+penfever/grug-67b-a2b-sft-s1-wildchat-step257,ELIGIBLE,Open Athena / Marin community (US),"own (Marin Grug 67B-A2B, trained by the project)","ROW IS A PERSONAL INTERMEDIATE EXPORT; the 82-repo count-group holds the project releases, candidate open-athena/Grug-67B-A2B-Datakit-SFT-262K-2026.09.21 (OpenMDW-1.1); NOT in the notes files; heavy flags: research artifact, no validated runtime, no GGUF, ~2B active."
+pfnet/plamo-3-nict-31b-base,BASE_ONLY,Preferred Networks (Japan),own (PLaMo 3),"Card: has NOT been instruction-tuned; only in-band sibling is plamo-3-translate-31b (translation); gated auto, PLaMo community licence."
+PhilipMay/Phi-3-mini-4k-instruct-LLaMAfied-8xMoE-raw,DERIVATIVE_OTHER,community/personal,Microsoft Phi-3-mini-4k-instruct,"Card: 8x MoE version of Phi-3-mini-4k-instruct, raw (untrained router)."
+physicsrob/torchwright-calculator-advanced-max-digits-12,NOT_A_CHAT_LLM,community/personal,n/a (compiled weights),"Card: compiled transformer, weights emitted from a computation graph, nothing trained."
+physicsrob/torchwright-calculator-simple-max-digits-12,NOT_A_CHAT_LLM,community/personal,n/a (compiled weights),Card: compiled calculator transformer.
+physicsrob/torchwright-calculator-simple-max-digits-9,NOT_A_CHAT_LLM,community/personal,n/a (compiled weights),Card: compiled calculator transformer.
+physicsrob/torchwright-doom-e1m1,NOT_A_CHAT_LLM,community/personal,n/a (compiled weights),Card: Phi3ForCausalLM-format weights that render DOOM.
+Pinaster/Kimi-K2.5-4layer,TEST_OR_PERSONAL_UPLOAD,community/personal,Moonshot Kimi-K2.5,4-layer slice of Kimi-K2.5 with the vendor card copied.
+Pinaster/Kimi-K2.5-5layer,NEAR_MISS_ABOVE,community/personal,Moonshot Kimi-K2.5,5-layer test slice of Kimi-K2.5 (73.67B); not a usable model.
+pinkelephantlimited/pinkelephant-llm-48b,DERIVATIVE_OTHER,Pink Elephant Limited,Microsoft phi-4 (structural evidence only),"Card: upcycled from its own 14B dense model, tuned on code and maths; config is phi-4-shaped (40 layers, hidden 5120, 40/10 heads, vocab 100352) and the 14B repo exposes no weights metadata."
+pinkelephantlimited/pinkelephant-llm-48b-moe-base,DERIVATIVE_OTHER,Pink Elephant Limited,Microsoft phi-4 (structural evidence only),"Upcycled MoE base of the same family (base_model pink-elephant-llm-14b, phi-4-shaped)."
+playdev7/theseed-v0.3,DERIVATIVE_SEVEN,community/personal,Mistral Mixtral-8x7B,"Config _name_or_path mistralai/Mixtral-8x7B-v0.1, bnb 4-bit."
+pltops/llava-v1.5-7b-SMoE,TEST_OR_PERSONAL_UPLOAD,community/personal,LLaVA-1.5-7B (Vicuna) with MoE-PEFT layers,"Training-run upload (trainer_state.json), no card."
+Pluto5/ThinkRL,NOT_A_CHAT_LLM,community/personal,unknown (ships a qwen_vl encoder file),"No config and no card; files are model.safetensors, qwen_vl.safetensors and text_encoder.safetensors, i.e. a generative pipeline, not a chat LLM."
+poolside/Laguna-XS.2,TASK_SPECIFIC,poolside (US),own (Laguna),"Card: designed for agentic coding; count-group includes Laguna-XS-2.1, listed in western_labs.md as coding-specialised."
+postylem/Llama-2-70b-hf-4bit,NEAR_MISS_ABOVE,community/personal,Meta Llama-2-70B,"Card: 4-bit quantised Llama-2-70b-hf; packed count 70.05B (true size 68.98B, see meta-llama/Llama-2-70b-hf row)."
+PowCal/deepseek-coder-33b-base-4bit,DERIVATIVE_OTHER,community/personal,DeepSeek deepseek-coder-33b-base,4-bit copy of a coding base model; auto-generated card.
+Ppoyaa/Lumina-5.5-Instruct,COMMUNITY_TUNE_OR_MERGE,community/personal,"Mixtral-arch mergekit MoE (Mistral-7B-class experts, not verified)",Card: Mixture of Experts made with LazyMergekit; base_model Ppoyaa/Lumina-5-Instruct.
+prince-canuma/c4ai-command-r-v01-4bit,DERIVATIVE_OTHER,community/personal,Cohere c4ai-command-r-v01,Card: 4-bit quantised C4AI Command-R.
+PsycheFoundation/consilience-v1-40b-init,BASE_ONLY,Psyche Foundation / Nous Research,own (Consilience 40B),"Initialisation checkpoint of a decentralised pretraining run; siblings at this count are training checkpoints, no chat model; no card."
+qep/qep-1bit-extreme,DERIVATIVE_OTHER,community/personal,Cohere Command A (command-a-03-2025),Card: 1-bit quantised Command A; cc-by-nc.
+quantumaikr/QuantumLM-70B-hf,DERIVATIVE_OTHER,community/personal,Meta Llama-2-70B,Card: Llama2 70B finetuned on guanaco.
+QuanzhuNiu/SaSaSa2VA-26B,TASK_SPECIFIC,academic / ByteDance Sa2VA,Sa2VA (InternVL-based),Video segmentation VLM (card).
+QuixiAI/mixtral-1x22b-base,DERIVATIVE_SEVEN,community/personal,Mistral Mixtral-8x22B (single expert extracted),Mixtral arch 22.2B by name; no card.
+QuixiAI/yayi2-30b-llama,BASE_ONLY,Wenge Research (China); conversion by QuixiAI,wenge-research/yayi2-30b,"Card: Llama-format conversion of YAYI2-30B, and the open-sourced model is the YAYI2-30B Base model (Dec 2023, 4K positions)."
+qwerteleven11/Ergo-1.1T-DFD-37B-Unstitched,TEST_OR_PERSONAL_UPLOAD,community/personal,Amazon-FMR/Ergo (1.1T MoE),"Card: ongoing data-free collapse experiment, first stage only, unstitched; not a working model."
+radi-cho/Meta-Llama-3-70B-FLUTE,DERIVATIVE_OTHER,community/personal,Meta Llama-3-70B,FLUTE low-bit quantisation of Llama-3-70B (card table).
+Rahul-8799/software_architect_command_r,DERIVATIVE_OTHER,community/personal,Cohere c4ai-command-r-08-2024,Config _name_or_path CohereForAI/c4ai-command-r-08-2024; no card.
+rajthakkar123/Omega-3060-Nano-1245,TEST_OR_PERSONAL_UPLOAD,community/personal,unknown,"Personal custom-architecture upload, no card."
+rajthakkar123/Omega-3060-Nano-1245-Omega-Archi,TEST_OR_PERSONAL_UPLOAD,community/personal,unknown,"Personal custom-architecture upload, no card."
+Rakuten/RakutenAI-2.0-8x7B,DERIVATIVE_SEVEN,Rakuten (Japan),Mistral 7B via RakutenAI-7B,Card: MoE foundation model derived from RakutenAI-7B (Mistral-based); Mixtral arch.
+rap-llama2-70b/TAIDE-Llama2-70B-Chat,DERIVATIVE_OTHER,community/personal,Meta Llama-2-70B,Config path names a llama2-70b fine-tune (TAIDE); no card.
+rap-llama3-70b/Llama3-70B-VT-IT,NEAR_MISS_ABOVE,community/personal,Meta Llama-3-70B,Config path llama-3-70b_zhtw with extended vocab (71.6B); no card.
+recursal/Finch-MoE-37B-A11B-v0.1-HF,ELIGIBLE,Recursal AI / RWKV project (US),own (RWKV-6 Finch),"Own RWKV-6 MoE instruct-format model, Apache-2.0; flags: Nov 2024 v0.1 experiment, custom code, no GGUF or llama.cpp path, MMLU 55.6, outclassed."
