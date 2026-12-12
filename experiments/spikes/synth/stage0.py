@@ -6,6 +6,7 @@ The checks themselves (checks.py, checks_config.json) need none of this file. Us
 import json
 import re
 import sys
+import threading
 import time
 import urllib.request
 from pathlib import Path
@@ -20,6 +21,7 @@ CTX = 65536           # the entry floor; every candidate is loaded at the same w
 MODELS = Path.home() / "models" / "synth"
 MIN_AVAILABLE_GB, MAX_TEMP_C, MEMORY_LIMIT = 16, 95, "90g"  # same guards as configs/serving.yaml
 COOL_START_C, HOT_C = 56, 85  # the long-prompt check starts below 56 C; any request that would start at 85 C waits for 56 C
+PAUSE_C = 85                  # the governor freezes the container here and resumes it at COOL_START_C
 
 
 def start(gguf_dir, first_file):
@@ -61,6 +63,25 @@ def pace(name):
             time.sleep(10)
 
 
+def governor(events, stop):
+    """Thermal duty cycle, well inside the watchdog's 95 C kill: freeze the container (docker pause) at PAUSE_C and
+    resume it at COOL_START_C. 2026-12-12: prefill of a long prompt draws about 70 W and goes from 56 C to 95 C in
+    about 22 s, so no single long request can finish without pauses. Speed figures include the paused time."""
+    paused = False
+    while not stop.is_set():
+        t = max_temp_c()
+        if not paused and t >= PAUSE_C:
+            paused = _docker("pause", NAME, check=False).returncode == 0
+            events.append({"at": time.strftime("%H:%M:%S"), "paused_at_c": t})
+        elif paused and t <= COOL_START_C:
+            _docker("unpause", NAME, check=False)
+            paused = False
+            events[-1]["resumed"] = time.strftime("%H:%M:%S")
+        stop.wait(1)
+    if paused:
+        _docker("unpause", NAME, check=False)
+
+
 def load_facts(log):
     """Lines of the load log worth keeping: architecture, trained context, template, KV size, offload, errors."""
     keep = re.compile(r"general\.architecture|n_ctx_train|n_ctx_seq|n_ctx +=|chat template|thinking|KV self size|offloaded|"
@@ -78,6 +99,7 @@ def run(entry):
            "image": IMAGE, "image_digest": _docker("image", "inspect", IMAGE, "--format", "{{index .RepoDigests 0}}").stdout.strip(),
            "ctx": CTX, "config": cfg, "date": time.strftime("%Y-%m-%d %H:%M"), "checks": {}}
     c = rec["checks"]
+    rec["thermal_pauses"], stop = [], threading.Event()
     try:
         ok = start(gdir, files[0])
         log = _docker("logs", NAME, check=False)
@@ -89,12 +111,15 @@ def run(entry):
         props = json.load(urllib.request.urlopen(URL + "/props", timeout=30))
         rec["chat_template_head"] = (props.get("chat_template") or "")[:400]
 
+        threading.Thread(target=governor, args=(rec["thermal_pauses"], stop), daemon=True).start()
         checks.run(URL, cfg, before=pace, out=c)
         smi = _docker("exec", NAME, "nvidia-smi", "--query-gpu=memory.used,clocks.gr", "--format=csv,noheader", check=False).stdout.strip()
         rec["gpu_at_end"] = smi
     except RuntimeError as e:
         rec["aborted"] = str(e)
     finally:
+        stop.set()
+        time.sleep(2)  # let the governor unpause before the container is stopped
         full = _docker("logs", NAME, check=False)
         (ART / "logs" / f"llama_{name}.log").write_text(full.stdout + full.stderr)
         rec.setdefault("load_log", load_facts(full.stdout + full.stderr))
@@ -112,4 +137,4 @@ if __name__ == "__main__":
         if "all" in sys.argv[1:] or short in sys.argv[1:]:
             rec = run(e)
             ch = rec["checks"]
-            print("stage0", short, checks.summary(ch), rec.get("aborted", ""), flush=True)
+            print("stage0", short, checks.summary(ch), f"{len(rec['thermal_pauses'])} thermal pauses", rec.get("aborted", ""), flush=True)
