@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "All seven c500 records at 20 slots; 18 synthesizer candidates passed licence reading; Q4_K_M GGUF downloads running (artifacts/spike/logs/synth_fetch.log); next is the Stage 0 load-check harness; plan 01-08 on hold until synthesizers are tested and chosen."
+stopped_at: "Synthesizer Stage 0: 6 of 18 tested (Trinity-Mini last, 5865421); queue and downloads running; 01-08 on hold"
 last_updated: "2026-12-10T11:10:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: Synthesizer candidate downloads running, Stage 0 harness next. See .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
+Stopped at: Synthesizer Stage 0: 6 of 18 tested (Trinity-Mini last, 5865421); queue and downloads running; 01-08 on hold
 Resume file: None
