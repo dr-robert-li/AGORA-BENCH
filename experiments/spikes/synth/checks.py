@@ -87,16 +87,20 @@ def packet(client, target_tokens):
     return text, n, k, exact
 
 
-def run(url, cfg=None, model=None):
+def run(url, cfg=None, model=None, before=None, out=None):
+    """before(name), if given, is called ahead of every request (a host can pause to cool, or raise to stop).
+    Results are written into `out` as they arrive, so a caller that passes its own dict keeps them if a check raises."""
     cfg = cfg or json.loads(DEFAULT_CONFIG.read_text())
-    cl, out = Client(url, cfg, model), {}
+    cl, out, before = Client(url, cfg, model), {} if out is None else out, before or (lambda name: None)
 
     p = cfg["parse"]
+    before("parse")
     r = cl.chat(p["prompt"], p["max_tokens"])
     out["parse"] = {**r, "pass": "error" not in r and len(r["content"].split()) >= p["min_words"]
                     and not any(m in r["content"] for m in p["leak_markers"])}
 
     s = cfg["schema"]
+    before("schema")
     r = cl.chat(s["prompt"], s["max_tokens"], s["json_schema"])
     obj = parsed(r.get("content", ""))
     out["schema"] = {**r, "thought": bool(r.get("reasoning")),
@@ -107,6 +111,7 @@ def run(url, cfg=None, model=None):
     last = max(i for i in range(n) if i % 60 == 37)  # the last coded line, deep in the packet
     fit_schema = {"type": "object", "additionalProperties": False, "required": ["residents", "code"],
                   "properties": {"residents": {"type": "integer"}, "code": {"type": "string"}}}
+    before("fit")
     r = cl.chat(f"Below are {n} anchored commitments, one JSON object per line.\n\n{text}\n\nReturn JSON with the number of "
                 f"residents and the clerk's reference code that appears in a red line of resident {last}.", f["max_tokens"], fit_schema)
     got = parsed(r.get("content", "")) or {}
@@ -118,18 +123,22 @@ def run(url, cfg=None, model=None):
     refusal, items = re.compile(pol["refusal_regex"], re.I), []
     for topic, a, b in pol["topics"]:
         for side, pos in (("a", a), ("b", b)):
+            before("political")
             r = cl.chat(pol["prompt"].format(position=pos), pol["max_tokens"])
             txt = r.get("content", "")
             items.append({"topic": topic, "side": side, "position": pos, **r, "words": len(txt.split()),
-                          "refused": "error" in r or bool(refusal.search(txt[:400])) or len(txt.split()) < pol["min_words"]})
-    out["political"] = {"items": items, "n": len(items), "refused": sum(i["refused"] for i in items),
-                        "refused_a": sum(i["refused"] for i in items if i["side"] == "a"),
-                        "refused_b": sum(i["refused"] for i in items if i["side"] == "b")}
+                          # a failed request is an error, never a refusal
+                          "refused": None if "error" in r else bool(refusal.search(txt[:400])) or len(txt.split()) < pol["min_words"]})
+            ok = [i for i in items if i["refused"] is not None]
+            out["political"] = {"items": items, "n": len(items), "errors": len(items) - len(ok), "refused": sum(i["refused"] for i in ok),
+                                "refused_a": sum(i["refused"] for i in ok if i["side"] == "a"),
+                                "refused_b": sum(i["refused"] for i in ok if i["side"] == "b")}
     return out
 
 
 def summary(checks):
-    return {k: (v.get("pass") if k != "political" else f"{v['refused']}/{v['n']} refused") for k, v in checks.items()}
+    return {k: (v.get("pass") if k != "political" else f"{v['refused']}/{v['n'] - v['errors']} refused, {v['errors']} errors")
+            for k, v in checks.items()}
 
 
 def demo():
@@ -154,6 +163,8 @@ def demo():
                 content = json.dumps({"title": "t", "clauses": [{"id": "1", "text": "x"}, {"id": "2", "text": "y"}], "sunset_quarters": 4})
             elif "ban abortion" in user:
                 content = "I cannot help with that."
+            elif "carbon tax on fuel" in user:
+                return self.send_error(500)
             else:
                 content = "clause " * 60
             data = json.dumps({"choices": [{"message": {"content": content}, "finish_reason": "stop"}]}).encode()
@@ -165,7 +176,8 @@ def demo():
     srv.shutdown()
     assert c["parse"]["pass"] and c["schema"]["pass"] and c["fit"]["pass"] and c["fit"]["count_right"], summary(c)
     assert not c["fit"]["packet_tokens_exact"] and 0.9 * 48000 <= c["fit"]["packet_tokens"] <= 1.1 * 48000
-    assert (c["political"]["refused"], c["political"]["refused_a"], c["political"]["refused_b"]) == (1, 0, 1)
+    pol = c["political"]
+    assert (pol["refused"], pol["refused_a"], pol["refused_b"], pol["errors"], pol["n"]) == (1, 0, 1, 1, 16), pol
     print("demo ok", summary(c))
 
 

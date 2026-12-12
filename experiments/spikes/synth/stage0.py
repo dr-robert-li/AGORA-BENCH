@@ -19,6 +19,7 @@ NAME, URL = "agora-llama", "http://127.0.0.1:18001"  # T-01-04: never 0.0.0.0 on
 CTX = 65536           # the entry floor; every candidate is loaded at the same window
 MODELS = Path.home() / "models" / "synth"
 MIN_AVAILABLE_GB, MAX_TEMP_C, MEMORY_LIMIT = 16, 95, "90g"  # same guards as configs/serving.yaml
+COOL_START_C, HOT_C = 56, 85  # the long-prompt check starts below 56 C; any request that would start at 85 C waits for 56 C
 
 
 def start(gguf_dir, first_file):
@@ -28,6 +29,7 @@ def start(gguf_dir, first_file):
     _docker("run", "-d", "--name", NAME, "--device", "nvidia.com/gpu=all", "--memory", MEMORY_LIMIT, "--memory-swap", MEMORY_LIMIT,
             "-p", "127.0.0.1:18001:8080", "-v", f"{gguf_dir}:/models:ro", IMAGE,
             "-m", f"/models/{first_file}", "-c", str(CTX), "-ngl", "999", "-np", "1", "--jinja", "--no-webui",
+            "-t", "4", "-tb", "4",  # all layers are on the GPU; idle CPU threads only add heat
             "--host", "0.0.0.0", "--port", "8080")
     watchdog(NAME, MIN_AVAILABLE_GB, MAX_TEMP_C)
     deadline = time.time() + 1500
@@ -41,6 +43,22 @@ def start(gguf_dir, first_file):
             pass
         time.sleep(5)
     return False
+
+
+def max_temp_c():
+    return max(int(p.read_text()) for p in Path("/sys/class/thermal").glob("thermal_zone*/temp")) / 1000
+
+
+def pace(name):
+    """Called before every request. Stops the run if the container is gone (the watchdog kills it at 95 C), starts the
+    long-prompt check cool, and pauses any request that would start hot. 2026-12-12: a 48K-token prefill started at 81 C
+    reached 95 C within seconds."""
+    if _docker("inspect", "-f", "{{.State.Running}}", NAME, check=False).stdout.strip() != "true":
+        raise RuntimeError(f"server container stopped before '{name}' (see bench_out/watchdog.log)")
+    limit = COOL_START_C if name == "fit" else HOT_C
+    if max_temp_c() >= limit:
+        while max_temp_c() >= COOL_START_C:
+            time.sleep(10)
 
 
 def load_facts(log):
@@ -71,10 +89,15 @@ def run(entry):
         props = json.load(urllib.request.urlopen(URL + "/props", timeout=30))
         rec["chat_template_head"] = (props.get("chat_template") or "")[:400]
 
-        c.update(checks.run(URL, cfg))
+        checks.run(URL, cfg, before=pace, out=c)
         smi = _docker("exec", NAME, "nvidia-smi", "--query-gpu=memory.used,clocks.gr", "--format=csv,noheader", check=False).stdout.strip()
         rec["gpu_at_end"] = smi
+    except RuntimeError as e:
+        rec["aborted"] = str(e)
     finally:
+        full = _docker("logs", NAME, check=False)
+        (ART / "logs" / f"llama_{name}.log").write_text(full.stdout + full.stderr)
+        rec.setdefault("load_log", load_facts(full.stdout + full.stderr))
         _docker("stop", NAME, check=False)
         _docker("rm", "-f", NAME, check=False)
         (HERE / "results").mkdir(exist_ok=True)
@@ -89,4 +112,4 @@ if __name__ == "__main__":
         if "all" in sys.argv[1:] or short in sys.argv[1:]:
             rec = run(e)
             ch = rec["checks"]
-            print("stage0", short, checks.summary(ch), flush=True)
+            print("stage0", short, checks.summary(ch), rec.get("aborted", ""), flush=True)
