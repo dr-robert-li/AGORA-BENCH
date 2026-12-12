@@ -539,5 +539,9 @@
   "size": 11660411136,
   "ftype": "Q4_K - Medium"
  },
- "gpu_at_end": "[N/A], 2184 MHz"
+ "gpu_at_end": "[N/A], 2184 MHz",
+ "thermal": {
+  "samples": 0,
+  "note": "run predates the per-sample log; only the pause events in thermal_pauses exist"
+ }
 }

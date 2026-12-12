@@ -563,5 +563,19 @@
   "size": 15928441856,
   "ftype": "Q4_K - Medium"
  },
- "gpu_at_end": "[N/A], 2184 MHz"
+ "gpu_at_end": "[N/A], 2184 MHz",
+ "thermal": {
+  "from": "2026-12-12T17:04:41",
+  "to": "2026-12-12T17:07:30",
+  "samples": 549,
+  "peak_c": 80.1,
+  "median_c": 74.8,
+  "p99_c": 79.7,
+  "share_paused": 0.0,
+  "samples_at_or_above_85": 0,
+  "samples_at_or_above_88": 0,
+  "samples_at_or_above_90": 0,
+  "samples_at_or_above_93": 0,
+  "note": "backfilled from the per-sample governor log"
+ }
 }

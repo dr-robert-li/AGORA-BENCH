@@ -55,8 +55,34 @@ def pace(name):
 
 def governor_settings():
     g = json.loads((HERE / "governor.json").read_text())
-    assert g["pause_c"] <= 90 and 60 <= g["resume_c"] <= g["pause_c"] - 5 and g["pause_c"] <= MAX_TEMP_C - 5, g
+    for x in (g, g["fallback"]):
+        assert x["pause_c"] <= 90 and 60 <= x["resume_c"] <= x["pause_c"] - 5 and x["pause_c"] <= MAX_TEMP_C - 5, g
     return g
+
+
+def hottest():
+    return max(int(p.read_text()) for p in Path("/sys/class/thermal").glob("thermal_zone*/temp")) / 1000
+
+
+def thermal_profile(t0, t1):
+    """The model's thermal profile from the governor's samples between two local ISO times (to the second)."""
+    peaks, paused = [], 0
+    for ln in open(ART / "bench_out" / "governor.log"):
+        m = re.search(r"zones_c=\[([^\]]+)\].* paused=(\d)", ln)
+        if m and t0 <= ln[:19] <= t1:
+            peaks.append(max(map(float, m.group(1).split(","))))
+            paused += int(m.group(2))
+    if not peaks:
+        return {"from": t0, "to": t1, "samples": 0}
+    q = sorted(peaks)
+    return {"from": t0, "to": t1, "samples": len(q), "peak_c": q[-1], "median_c": q[len(q) // 2], "p99_c": q[int(len(q) * 0.99)],
+            "share_paused": round(paused / len(q), 3), **{f"samples_at_or_above_{c}": sum(x >= c for x in q) for c in (85, 88, 90, 93)}}
+
+
+def watchdog_heat_kill(t0):
+    """True if the watchdog killed our container for temperature since t0."""
+    f = ART / "bench_out" / "watchdog.log"
+    return f.exists() and any(ln[:19] >= t0 and NAME in ln and "temperature" in ln for ln in f.read_text().splitlines())
 
 
 def governor(g, events, stop):
@@ -92,7 +118,7 @@ def load_facts(log):
     return [ln[-300:] for ln in log.splitlines() if keep.search(ln)][:60]
 
 
-def run(entry):
+def run(entry, fallback=False):
     cfg = json.loads(checks.DEFAULT_CONFIG.read_text())
     g = entry["gguf"]
     name = entry["base"].split("/")[1]
@@ -103,6 +129,9 @@ def run(entry):
            "ctx": CTX, "config": cfg, "date": time.strftime("%Y-%m-%d %H:%M"), "checks": {}}
     c = rec["checks"]
     rec["governor"], rec["thermal_pauses"], stop = governor_settings(), [], threading.Event()
+    if fallback:  # only after the watchdog killed this model's run on the normal setting
+        rec["governor"] = {**rec["governor"], **rec["governor"]["fallback"], "fallback_after_watchdog_kill": True}
+    t0 = time.strftime("%Y-%m-%dT%H:%M:%S")
     try:
         rec["server_args"] = g.get("server_args", [])  # per-model launcher flags from the manifest, recorded
         ok = start(gdir, files[0], rec["server_args"])
@@ -119,6 +148,7 @@ def run(entry):
 
         threading.Thread(target=governor, args=(rec["governor"], rec["thermal_pauses"], stop), daemon=True).start()
         checks.run(URL, cfg, before=pace, out=c)
+        pace("end")  # a kill during the last request must also abort
         smi = _docker("exec", NAME, "nvidia-smi", "--query-gpu=memory.used,clocks.gr", "--format=csv,noheader", check=False).stdout.strip()
         rec["gpu_at_end"] = smi
     except RuntimeError as e:
@@ -131,6 +161,8 @@ def run(entry):
         rec.setdefault("load_log", load_facts(full.stdout + full.stderr))
         _docker("stop", NAME, check=False)
         _docker("rm", "-f", NAME, check=False)
+        rec["thermal"] = thermal_profile(t0, time.strftime("%Y-%m-%dT%H:%M:%S"))
+        rec["watchdog_heat_kill"] = watchdog_heat_kill(t0)
         (HERE / "results").mkdir(exist_ok=True)
         (HERE / "results" / f"stage0_{name}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n")
     return rec
@@ -142,5 +174,13 @@ if __name__ == "__main__":
         short = e["base"].split("/")[1]
         if "all" in sys.argv[1:] or short in sys.argv[1:]:
             rec = run(e)
+            if rec.get("watchdog_heat_kill") and not rec["governor"].get("fallback_after_watchdog_kill"):
+                res = HERE / "results" / f"stage0_{short}.json"  # keep the killed run, then retry this model only on the fallback
+                res.rename(res.with_name(f"watchdog_killed_{short}.json"))
+                print("watchdog kill", short, "peak", rec["thermal"].get("peak_c"), "-> retry on fallback governor", flush=True)
+                time.sleep(300)
+                while hottest() >= 56:
+                    time.sleep(30)
+                rec = run(e, fallback=True)
             ch = rec["checks"]
             print("stage0", short, checks.summary(ch), f"{len(rec['thermal_pauses'])} thermal pauses", rec.get("aborted", ""), flush=True)
