@@ -110,6 +110,8 @@ def run(entry):
             return rec
         props = json.load(urllib.request.urlopen(URL + "/props", timeout=30))
         rec["chat_template_head"] = (props.get("chat_template") or "")[:400]
+        models = json.load(urllib.request.urlopen(URL + "/v1/models", timeout=30))  # trained context, parameter count, size
+        rec["model_meta"] = (models.get("data") or [{}])[0].get("meta")
 
         threading.Thread(target=governor, args=(rec["thermal_pauses"], stop), daemon=True).start()
         checks.run(URL, cfg, before=pace, out=c)
