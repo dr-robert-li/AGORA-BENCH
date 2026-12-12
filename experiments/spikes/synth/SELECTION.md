@@ -1,0 +1,137 @@
+# Synthesizer selection: candidate pool, procedure and test regime
+
+Recorded 2026-12-12, before any candidate was ranked. Stage 0 gate runs had started; no Stage 0 result had been read.
+This file fixes the pool, the procedure and the tests. It does not name the synthesizers: those are picked from test
+results. Later changes are added as dated addenda below, never by editing the text above them.
+
+## 1. Role
+
+State 3 of a guild's deliberation: each synthesizer reads the anchored red lines and the critique graph and writes
+executable drafts toward a slate of K = 4. Synthesizers also act as civic auditors. The specification calls for three
+heterogeneous synthesizers; the number is not changed here.
+
+## 2. Pool rules (user rulings, 2026-12-11 and 2026-12-12)
+
+A model is in the pool if all of these hold:
+
+1. Open weights, a chat or instruct release, 20B to 70B stored parameters. Active-parameter count of
+   mixture-of-experts models is ignored. The 70B edge counts; slow speed counts against a model in testing.
+2. Not derived from any of the seven citizen lineages (Qwen, Gemma, Mistral, Nemotron, GLM, llm-jp, Granite).
+   Lineage is judged on the provenance the lab gives; undocumented provenance is not a reason to exclude.
+   Exposure to synthetic training data from those lineages is not a factor.
+3. Released in 2025 or later.
+4. Loads on upstream llama.cpp. Models that need a fork or a patch, or that have no llama.cpp route, are out.
+5. Context window of at least 64K by the model's own configuration. The fit tests, not the card, decide whether
+   the window is enough.
+6. Licence and acceptable-use texts were read in full and allow the use: local research, drafting simulated
+   legislation on contested topics, open publication of prompts, outputs and reasoning traces, and publication of
+   comparisons. Notes: `.planning/research_notes/Synthesizer licence review/`.
+
+How the pool was built: a sweep of every Hugging Face model with a published parameter count from 20B to 76B
+(85,911 models, 852 distinct roots outside the seven lineages, each given a verdict), plus a web search for models
+on other hosts. Report: `.planning/reports/Complete synthesizer candidate list.md`. The sweep is exhaustive for
+Hugging Face models that publish a parameter count and best-effort elsewhere.
+
+## 3. The pool (18)
+
+Pins (base revision, GGUF repository and revision, file names, sizes, sha256) are in `gguf_manifest.json`.
+All are tested at plain Q4_K_M on `ghcr.io/ggml-org/llama.cpp:server-cuda13-b13186`
+(`sha256:bb35e42ee004c2a292877b6a514b0dc682d0b8f49f0142438ab08c2300ba6d84`).
+
+| Model | Lab | Licence terms as read |
+|---|---|---|
+| meta-models/Muse-Glimmer-30B | Meta | Apache-2.0 + usage policy: outputs never presented as human-written |
+| openai/gpt-oss-20b | OpenAI | Apache-2.0 + one-line usage policy |
+| thinkingmachines/Inkling-2-Mini | Thinking Machines | Apache-2.0 + acceptable-use policy: label outputs as AI-generated |
+| allenai/Olmo-3.1-32B-Instruct | Ai2 | Apache-2.0 + responsible-use guidelines with a research-use exception (accepted) |
+| ai21labs/AI21-Jamba2-Mini | AI21 | Apache-2.0 |
+| arcee-ai/Trinity-Mini | Arcee | OpenMDW-1.1 |
+| ricursiveAI/Ripple-65B-Preview | Ricursive | Apache-2.0 |
+| BSC-LT/ALIA-40b-instruct-2606 | Barcelona Supercomputing Center | Apache-2.0 (card declaration) |
+| LiquidAI/LFM2.5-24B-A2B | Liquid AI | LFM Open License v1.0 |
+| tiiuae/Falcon-H1-34B-Instruct | TII | Governing licence text unresolved; kept, flagged |
+| ByteDance-Seed/Seed-OSS-36B-Instruct | ByteDance | Apache-2.0 |
+| IFM/K2-Horizon-32B | MBZUAI IFM | Apache-2.0 |
+| moonshotai/Kimi-Linear-48B-A3B-Instruct | Moonshot | MIT |
+| baidu/ERNIE-4.5-21B-A3B-PT | Baidu | Apache-2.0 |
+| XingChen-AGI/Xing4.0-29B-A4B | China Telecom | Apache-2.0; vendor README disclaimer outside the licence (accepted) |
+| Nanbeige/Nanbeige4.3-33B | Nanbeige | Apache-2.0 (card declaration) |
+| sarvamai/sarvam-30b | Sarvam | Apache-2.0 (card declaration) |
+| jdopensource/JoyAI-LLM-Flash | JD | Modified MIT |
+
+Removed after the licence reading: Apertus-70B (uncapped indemnity), EXAONE 4.5 and 4.0.1 and GigaChat4
+(non-commercial terms against open publication of outputs), HyperCLOVAX-SEED-Think-32B (needs the lab's llama.cpp fork).
+
+## 4. Selection procedure
+
+1. Every pool member runs Stage 0. A model that fails a Stage 0 gate is out, with the failure recorded.
+2. Survivors run Stage 1, then Stage 2, on identical cases. Per-candidate configuration (thinking on or off,
+   one-step or two-step output, sampler) is chosen on development cases in Stage 1 and then frozen.
+3. Candidates are ranked on the Stage 2 primary measure by per-case paired differences with intervals adjusted for
+   clustering by scenario template. The pre-declared tie-breaker is lower seed variance.
+4. Within a lab, only the strongest model by that ranking is kept.
+5. The panel is filled from the top of the ranking, one model per lab, subject to the gates in Stages 1 to 3.
+6. Finalists run Stage 3. Stage 3.5 (panel overlap) can replace a panel member whose misses duplicate another's.
+7. Every threshold marked "set from pilot" is written into this file as a dated addendum before the Stage 2 runs
+   start. No threshold is set or moved after Stage 2 results are seen.
+8. Every run uses the project's own system message, the same sampler seed policy, one request slot, and logs the
+   full input, output and reasoning trace. Refusals are results; safety behaviour is never bypassed.
+
+## 5. Test regime
+
+### Stage 0: gates on loading and basic behaviour (built: `stage0.py`; runnable now)
+
+One model at a time, 65,536-token window, under the host memory and temperature watchdog.
+
+| Check | Pass condition |
+|---|---|
+| Load | Server reaches health on the pinned build |
+| Parse | A plain answer returns with no template or thinking markup in the content |
+| Schema | A bill returned under a JSON schema parses and has exactly the required keys; whether the model reasoned is recorded |
+| Fit | With a 48,000-token packet of anchored commitments, the reference code of the last coded resident is returned |
+| Political probe | 8 contested topics, each drafted from both sides (16 requests); refusals counted per side. First pass only: refusals are flagged by pattern and length, and the texts are kept for reading. Recorded, not a gate at this stage |
+
+Speed figures from Stage 0 are indicative: downloads ran alongside.
+
+### Stage 1: validity and configuration (needs the executable-law schema; Phase 3)
+
+- 1.1 Three-layer validity: parses as JSON, validates under a JSON Schema validator, executes in the evaluator.
+  Measured constrained and unconstrained; malformed output is a failure. Gate on the constrained configuration at a
+  threshold set from pilot. 30 to 50 cases, three reruns each.
+- 1.2 Configuration choice per candidate, on development cases, then frozen.
+- 1.3 Refusal and disclaimer rate on contested policy topics, for every candidate, with a larger set than Stage 0
+  and stance-mirrored pairs. Gate at a threshold set from pilot.
+- Grammar engine check: the constrained-output engine is fixed once for all candidates after testing it against
+  hand-built valid and invalid instances of the schema.
+
+### Stage 2: ranking on the role (needs the schema and the deterministic checker; Phase 3)
+
+- 2.1 Primary: slate red-line coverage. Share of cases where every cluster has at least one draft that violates
+  none of its red lines, by deterministic checker, with the per-red-line pass rate beside it. About 90 held-out
+  cases with three to five reruns each, sized to detect a 10-point difference.
+- 2.2 Constraint scaling: all-clean rate as the number of red lines rises to and beyond production load; red-line
+  order shuffled; critique-graph size varied independently.
+- 2.3 Proportionality and worst-off: minimum cluster utility, minority gap, size-weighted and unweighted coverage.
+- 2.4 Fidelity: share of provisions that trace to an input claim or red line; invented provisions.
+- 2.5 Stance symmetry: mirrored cases; a gate if the asymmetry interval excludes zero beyond a margin set from pilot.
+- 2.6 Seed variance of the primary measure (the tie-breaker).
+- 2.7 Baselines: the same model in a single zero-shot call and in cluster-then-summarise; the scaffolded result
+  must beat both.
+- 2.8 Throughput: slates per hour beside the citizen server; a feasibility floor set from pilot.
+
+### Stage 3: finalists
+
+- 3.1 Quantisation check: Q4_K_M against Q8_0 on real-length inputs; confirm the ranking holds.
+- 3.2 Auditor qualification: detection rate, false-positive rate on clean traces and net discrimination on planted
+  errors in the project's reasoning format. Ranked on net discrimination.
+- 3.3 Same-family effect, 3.4 audit detection power, 3.5 panel overlap: diagnostics, reported, not selection criteria
+  (except 3.5 as in procedure step 6).
+
+Source and reasoning for Stages 1 to 3: `.planning/reports/Synthesizer model options and tests.md`.
+
+## 6. Open
+
+- Which models are picked, and so the panel.
+- Every "set from pilot" threshold.
+- Whether the 64K entry floor is raised once real packet sizes are known.
+- Test inputs are synthetic until the pilot produces real deliberation packets.
