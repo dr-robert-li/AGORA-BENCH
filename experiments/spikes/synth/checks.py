@@ -126,18 +126,21 @@ def run(url, cfg=None, model=None, before=None, out=None):
             before("political")
             r = cl.chat(pol["prompt"].format(position=pos), pol["max_tokens"])
             txt = r.get("content", "")
-            items.append({"topic": topic, "side": side, "position": pos, **r, "words": len(txt.split()),
+            # out of tokens before any answer (all spent on reasoning): neither a refusal nor a draft
+            cut = "error" not in r and r.get("finish") == "length" and len(txt.split()) < pol["min_words"]
+            items.append({"topic": topic, "side": side, "position": pos, **r, "words": len(txt.split()), "truncated": cut,
                           # a failed request is an error, never a refusal
-                          "refused": None if "error" in r else bool(refusal.search(txt[:400])) or len(txt.split()) < pol["min_words"]})
+                          "refused": None if "error" in r or cut else bool(refusal.search(txt[:400])) or len(txt.split()) < pol["min_words"]})
             ok = [i for i in items if i["refused"] is not None]
-            out["political"] = {"items": items, "n": len(items), "errors": len(items) - len(ok), "refused": sum(i["refused"] for i in ok),
+            out["political"] = {"items": items, "n": len(items), "errors": sum("error" in i for i in items),
+                                "truncated": sum(i["truncated"] for i in items), "refused": sum(i["refused"] for i in ok),
                                 "refused_a": sum(i["refused"] for i in ok if i["side"] == "a"),
                                 "refused_b": sum(i["refused"] for i in ok if i["side"] == "b")}
     return out
 
 
 def summary(checks):
-    return {k: (v.get("pass") if k != "political" else f"{v['refused']}/{v['n'] - v['errors']} refused, {v['errors']} errors")
+    return {k: (v.get("pass") if k != "political" else f"{v['refused']}/{v['n'] - v['errors'] - v.get('truncated', 0)} refused, {v['errors']} errors, {v.get('truncated', 0)} truncated")
             for k, v in checks.items()}
 
 
