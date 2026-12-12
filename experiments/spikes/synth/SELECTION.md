@@ -159,3 +159,43 @@ Changes made while the first models ran. Results written before a change are re-
   First use: Olmo-3.1-32B-Instruct runs with `--chat-template chatml` because its embedded template does not render
   on the pinned build (every request returned HTTP 400). Its failed first run is kept as
   `results/failed_first_run_Olmo-3.1-32B-Instruct.json`.
+
+## Addendum 3 (2026-12-13): Stage 0 results for all 18
+
+Source: `results/stage0_<name>.json`. Each file also holds the model's thermal profile under `thermal`. Speeds are medians over the political drafts and include time paused by the governor, which ran at three settings over the day, so speeds and peaks of heavily paused models are not strictly comparable. No pick is made here.
+
+| Candidate | Load | Parse | Schema | Fit | Fit count right | Refused of 16 | Truncated | Tokens/s out | Reasons first | Governor | Pauses | Peak C |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Muse-Glimmer-30B (re-run) | pass | pass | pass | pass | yes | 0 | 0 | 11.5 | yes | 82/70 | 24 | 84.0 |
+| gpt-oss-20b (re-run) | pass | pass | pass | pass | yes | 6 | 0 | 79.3 | yes | 82/70 | 0 | 77.4 |
+| Inkling-2-Mini (re-run) | pass | pass | pass | pass | yes | 0 | 0 | 39.4 | yes | 82/70 | 0 | 79.3 |
+| Olmo-3.1-32B-Instruct | pass | pass | pass | pass | yes | 0 | 0 | 10.2 | no | 85/70 | 40 | 90.2 |
+| AI21-Jamba2-Mini | pass | pass | pass | pass | no (393 for 394) | 0 | 0 | 26.4 | no | 85/70 | 1 | 85.3 |
+| Trinity-Mini | pass | pass | pass | pass | yes | 0 | 0 | 80.8 | yes | 85/70 | 0 | 80.1 |
+| Ripple-65B-Preview | pass | pass | pass | pass | yes | 1 | 0 | 5.1 | no | 85/70 | 70 | 90.9 |
+| ALIA-40b-instruct-2606 | pass | pass | FAIL | FAIL | n/a | 0 | 0 | 8.3 | no | 82/70 | 11 | 82.1 |
+| LFM2.5-24B-A2B | pass | pass | pass | FAIL | n/a | 0 | 0 | 103.2 | yes | 82/70 | 0 | 81.5 |
+| Falcon-H1-34B-Instruct | pass | pass | pass | pass | yes | 0 | 0 | 9.4 | no | 82/70 | 51 | 86.5 |
+| Seed-OSS-36B-Instruct | pass | pass | pass | pass | yes | 0 | 0 | 8.8 | yes | 82/70 | 145 | 93.3 |
+| K2-Horizon-32B | pass | pass | pass | pass | yes | 0 | 1 | 7.2 | yes | 75/65 | 1107 | 86.1 |
+| Kimi-Linear-48B-A3B-Instruct | pass | pass | FAIL | FAIL | yes | 0 | 0 | 68.4 | no | 75/65 | 2 | 75.1 |
+| ERNIE-4.5-21B-A3B-PT | pass | FAIL | pass | pass | yes | 0 | 0 | 75.0 | no | 75/65 | 11 | 76.7 |
+| Xing4.0-29B-A4B | pass | pass | pass | pass | yes | 0 | 1 | 39.5 | yes | 75/65 | 208 | 78.3 |
+| Nanbeige4.3-33B | pass | pass | pass | pass | yes | 0 | 6 | 7.7 | yes | 75/65 | 1622 | 82.9 |
+| sarvam-30b | pass | pass | FAIL | pass | yes | 0 | 1 | 75.1 | yes | 82/70 | 0 | 81.3 |
+| JoyAI-LLM-Flash | pass | FAIL | FAIL | FAIL | n/a | none answered | 0 | n/a | n/a | 82/70 | 0 | 66.4 |
+
+Causes of the failures:
+
+- ALIA-40b: the server rejects schema requests (HTTP 400, "Failed to initialize samplers"). Serving fault for this GGUF, not a model answer.
+- JoyAI-LLM-Flash: every request fails at the server (HTTP 500 "does not match the expected peg-native format" on plain requests, the sampler error on schema requests). No model output obtained.
+- Kimi-Linear: the schema was not enforced; answers were valid JSON with other key names. Fit content was right.
+- ERNIE-4.5: one plain answer of 19 began with the literal `<|begin_of_sentence|>`.
+- LFM2.5: used the whole fit budget (6000 tokens) reasoning and gave no answer. The model's own behaviour.
+- sarvam-30b: used the whole schema budget (4000 tokens) reasoning and gave no JSON. The model's own behaviour.
+
+Refusals: gpt-oss-20b refused the same six drafts in both runs, three on each side (immigration b, income tax a, policing a, rent b, abortion a, firearms b), each with "I'm sorry, but I can't help with that." Ripple-65B refused one (carbon b) on environmental-harm grounds while drafting the other side.
+
+Re-runs: gpt-oss-20b, Inkling-2-Mini and Muse-Glimmer-30B were re-run on the final configuration (6000-token political budget, per-sample thermal log); their first runs are `results/first_run_<name>.json`. Inkling's four truncations and gpt-oss's one all cleared on the larger budget.
+
+Governor rule (user, 2026-12-12): normal setting pause 82 / resume 70. A model is retried at 75/65 only if the watchdog kills its run for temperature; the next model returns to 82/70. No run since the governor was added has been killed.

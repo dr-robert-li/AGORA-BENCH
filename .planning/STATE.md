@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "Synthesizer Stage 0: all 18 screened (86e1386); re-runs of gpt-oss, Inkling, Muse Glimmer running; governor 82/70 with kill-only fallback; 01-08 on hold"
+stopped_at: "Synthesizer Stage 0 complete for all 18 plus three re-runs (e0ee02d); table in SELECTION.md Addendum 3; nothing running; awaiting user on follow-ups; 01-08 on hold"
 last_updated: "2026-12-10T11:10:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: Synthesizer Stage 0: all 18 screened (86e1386); re-runs of gpt-oss, Inkling, Muse Glimmer running; governor 82/70 with kill-only fallback; 01-08 on hold
+Stopped at: Synthesizer Stage 0 complete for all 18 plus three re-runs (e0ee02d); table in SELECTION.md Addendum 3; nothing running; awaiting user on follow-ups; 01-08 on hold
 Resume file: None
