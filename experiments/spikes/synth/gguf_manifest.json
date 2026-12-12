@@ -1,0 +1,297 @@
+[
+ {
+  "base": "meta-models/Muse-Glimmer-30B",
+  "base_sha": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+  "gguf": {
+   "repo": "bartowski/Muse-Glimmer-30B-GGUF",
+   "sha": "01e1b7c30e19e1823ee9a73dec51d12f59ec4857",
+   "files": [
+    {
+     "name": "Muse-Glimmer-30B-Q4_K_M.gguf",
+     "gb": 17.31,
+     "sha256": "0d3fc85f61d10fdc84072f0bba6005d61c1ac5605a2627b0fd5ea4ff8194c384"
+    }
+   ]
+  }
+ },
+ {
+  "base": "openai/gpt-oss-20b",
+  "base_sha": "6cee5e81ee83917806bbde320786a8fb61efebee",
+  "gguf": {
+   "repo": "bartowski/openai_gpt-oss-20b-GGUF",
+   "sha": "e39ba3aa000c47c83dacdc9e1ca2c9dd0808c205",
+   "files": [
+    {
+     "name": "openai_gpt-oss-20b-Q4_K_M.gguf",
+     "gb": 11.67,
+     "sha256": "86a21df11afa5a40031ec1974e368ae0ab561ee3995f4d08ff432e8b2b7af9fc"
+    }
+   ]
+  }
+ },
+ {
+  "base": "thinkingmachines/Inkling-2-Mini",
+  "base_sha": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+  "gguf": {
+   "repo": "bartowski/Inkling-2-Mini-GGUF",
+   "sha": "ad66863fd3b7f3236c0b7a0862412c9e00f78a6e",
+   "files": [
+    {
+     "name": "Inkling-2-Mini-Q4_K_M.gguf",
+     "gb": 18.66,
+     "sha256": "ed38ac618a24ee65142c27073783a80aa3b100546a21212d59690c9081945a9b"
+    }
+   ]
+  }
+ },
+ {
+  "base": "allenai/Olmo-3.1-32B-Instruct",
+  "base_sha": "ac0587e4a7744a551c059d8cd17ba220bc940dae",
+  "gguf": {
+   "repo": "bartowski/allenai_Olmo-3.1-32B-Instruct-GGUF",
+   "sha": "9333dd15d3493f228eccc9723f67cb6cdb77fb6d",
+   "files": [
+    {
+     "name": "allenai_Olmo-3.1-32B-Instruct-Q4_K_M.gguf",
+     "gb": 19.48,
+     "sha256": "437635de32ed770b1ac5d175f5245bbddcba6860ca70b16dea5fd8ca11c6bb3c"
+    }
+   ]
+  }
+ },
+ {
+  "base": "ai21labs/AI21-Jamba2-Mini",
+  "base_sha": "24cbbd23e3df170f254aa601d907cdf416ffd344",
+  "gguf": {
+   "repo": "bartowski/ai21labs_AI21-Jamba2-Mini-GGUF",
+   "sha": "867828fd45f0c97816d26b27ca14d9b40ee12f91",
+   "files": [
+    {
+     "name": "ai21labs_AI21-Jamba2-Mini-Q4_K_M.gguf",
+     "gb": 31.18,
+     "sha256": "94072c7a32517166d05270e99644d8a84cdaff21b92a4b1e9bf6c9ecd47697e2"
+    }
+   ]
+  }
+ },
+ {
+  "base": "arcee-ai/Trinity-Mini",
+  "base_sha": "e7fa016763d03089ab547c9ee19044980073669b",
+  "gguf": {
+   "repo": "arcee-ai/Trinity-Mini-GGUF",
+   "sha": "a11737ef4b6f89d958d3f6ab670a9aa26e4b8ad7",
+   "files": [
+    {
+     "name": "Trinity-Mini-Q4_K_M.gguf",
+     "gb": 15.94,
+     "sha256": "7c2f0f2991923c21baee495340b79feb2a124b1c93b57dea0652f8aa27ba08e8"
+    }
+   ]
+  }
+ },
+ {
+  "base": "ricursiveAI/Ripple-65B-Preview",
+  "base_sha": "d58dbcf43344e27494a40cec6727e180450f4a6b",
+  "gguf": {
+   "repo": "DevQuasar/ricursiveAI.Ripple-65B-Preview-GGUF",
+   "sha": "de53820de9d3454732815e0d92c2f9d75b4de1f7",
+   "files": [
+    {
+     "name": "Q4_K_M/ricursiveAI.Ripple-65B-Preview.f16.gguf.Q4_K_M.gguf",
+     "gb": 38.8,
+     "sha256": "20e7b17b7ae7d9da28153a2c026f7aff1861f4ec65e17cfbeb8ecdfedba867ae"
+    }
+   ]
+  }
+ },
+ {
+  "base": "BSC-LT/ALIA-40b-instruct-2606",
+  "base_sha": "70c037ff3ef449f6716be15d4a9fea49d27b32cd",
+  "gguf": {
+   "repo": "mradermacher/ALIA-40b-instruct-2606-GGUF",
+   "sha": "3dbd6fd9a229450991aaf7a3893d04a4eb0ef21d",
+   "files": [
+    {
+     "name": "ALIA-40b-instruct-2606.Q4_K_M.gguf",
+     "gb": 24.59,
+     "sha256": "1901d69b08e28a66a8a4c509ca08ebfa90a135f952dba3ba8b101159eda69955"
+    }
+   ]
+  }
+ },
+ {
+  "base": "LiquidAI/LFM2.5-24B-A2B",
+  "base_sha": "3dc4cd09c9a2a99e1e819693e79d3aba5e9bb4f2",
+  "gguf": {
+   "repo": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+   "sha": "d790f111166905bfb36a81e12a403701ac23a1ca",
+   "files": [
+    {
+     "name": "LFM2.5-24B-A2B-Q4_K_M.gguf",
+     "gb": 14.53,
+     "sha256": "d3334405b96228eb9908cdebb5c6194908f2da64282bda852afc3a3910c64e7d"
+    }
+   ]
+  }
+ },
+ {
+  "base": "tiiuae/Falcon-H1-34B-Instruct",
+  "base_sha": "6e6890e26cba1f58b1e6ee70d654ddf054f9fce8",
+  "gguf": {
+   "repo": "tiiuae/Falcon-H1-34B-Instruct-GGUF",
+   "sha": "ceb29e9c241944eb64c44325972c4e9470271d92",
+   "files": [
+    {
+     "name": "Falcon-H1-34B-Instruct-Q4_K_M.gguf",
+     "gb": 20.34,
+     "sha256": "9f7fcda8783567bf0b28eceba6d558046a89d191b4052099ba4d99ce70e91f8e"
+    }
+   ]
+  }
+ },
+ {
+  "base": "ByteDance-Seed/Seed-OSS-36B-Instruct",
+  "base_sha": "497f1dca95ebdec98e41d517b9f060ee753c902f",
+  "gguf": {
+   "repo": "bartowski/ByteDance-Seed_Seed-OSS-36B-Instruct-GGUF",
+   "sha": "1b8758ec3f0a8d1fec932db7b412a6e184e862d4",
+   "files": [
+    {
+     "name": "ByteDance-Seed_Seed-OSS-36B-Instruct-Q4_K_M.gguf",
+     "gb": 21.76,
+     "sha256": "68db075d7fa9a8f307fdec05169a136850820d7f7a6a3f51dcfb5ab17b57bbb1"
+    }
+   ]
+  }
+ },
+ {
+  "base": "IFM/K2-Horizon-32B",
+  "base_sha": "ddf8fe2bf05b403790061f7d458cb31f22d9761f",
+  "gguf": {
+   "repo": "IFM/K2-Horizon-32B-GGUF",
+   "sha": "3b21146ff5b0b226b2104dc293a1796e32e3df9f",
+   "files": [
+    {
+     "name": "K2-Horizon-32B-Q4_K_M.gguf",
+     "gb": 21.08,
+     "sha256": "a7736a63cdf2b90a27a7b7920ae7d3bf2d2db1b411ac659411729d7447d066c8"
+    }
+   ]
+  }
+ },
+ {
+  "base": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+  "base_sha": "e1df551a447157d4658b573f9a695d57658590e9",
+  "gguf": {
+   "repo": "bartowski/moonshotai_Kimi-Linear-48B-A3B-Instruct-GGUF",
+   "sha": "228dbe476e5a02091624a19068f4c962caa8a1c5",
+   "files": [
+    {
+     "name": "moonshotai_Kimi-Linear-48B-A3B-Instruct-Q4_K_M.gguf",
+     "gb": 30.06,
+     "sha256": "a1a7d865370652221f937163f7e94c99e1f114861335ba4f8666606843f1620f"
+    }
+   ]
+  }
+ },
+ {
+  "base": "baidu/ERNIE-4.5-21B-A3B-PT",
+  "base_sha": "87db95487941cb39592ee0abca3b9155a6d19c5c",
+  "gguf": {
+   "repo": "bartowski/baidu_ERNIE-4.5-21B-A3B-PT-GGUF",
+   "sha": "d311a6bc54a7979dbb4d844683bbbc72f905db04",
+   "files": [
+    {
+     "name": "baidu_ERNIE-4.5-21B-A3B-PT-Q4_K_M.gguf",
+     "gb": 13.5,
+     "sha256": "307a5147099074f4d80195b3551c989c1f1f17a72948637baaa6ceb677b7b115"
+    }
+   ]
+  }
+ },
+ {
+  "base": "XingChen-AGI/Xing4.0-29B-A4B",
+  "base_sha": "5da69480f442c90d452124f821a36c5ffe5f7fc8",
+  "gguf": {
+   "repo": "bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF",
+   "sha": "d324547035a19a4254afa224913a4287fb0dc0ee",
+   "files": [
+    {
+     "name": "XingChen-AGI_Xing4.0-29B-A4B-Q4_K_M.gguf",
+     "gb": 20.06,
+     "sha256": "097ca4f1a18a09df6ec2a1084e4bc323ed8da3a3cd5de17651c044ac40a475b9"
+    }
+   ]
+  }
+ },
+ {
+  "base": "Nanbeige/Nanbeige4.3-33B",
+  "base_sha": "df919e1e2cf077a22204c78b6c826bf3db18bc08",
+  "gguf": {
+   "repo": "bartowski/Nanbeige_Nanbeige4.3-33B-GGUF",
+   "sha": "9beb68421fdf7be095093a6888325fa2c83ddd38",
+   "files": [
+    {
+     "name": "Nanbeige_Nanbeige4.3-33B-Q4_K_M.gguf",
+     "gb": 20.79,
+     "sha256": "2cef79855ca47ee6571e166db32a07089e34f3cf78e0397b262d124ddb814c37"
+    }
+   ]
+  }
+ },
+ {
+  "base": "sarvamai/sarvam-30b",
+  "base_sha": "2784c524a2f2a08f597adc5530d13ec66079e347",
+  "gguf": {
+   "repo": "sarvamai/sarvam-30b-gguf",
+   "sha": "54e15edbbcb112e7d6c69b612e5041973e953c2f",
+   "files": [
+    {
+     "name": "sarvam-30b-Q4_K_M.gguf-00001-of-00006.gguf",
+     "gb": 3.92,
+     "sha256": "3846a49dd94118a313ab0368f376c9f0866b6fd95e8e893171f546643949165d"
+    },
+    {
+     "name": "sarvam-30b-Q4_K_M.gguf-00002-of-00006.gguf",
+     "gb": 3.59,
+     "sha256": "d96ae2e9012c030b132c661ff16ea0780705b121cf98f9b365f18dc3ff65f93b"
+    },
+    {
+     "name": "sarvam-30b-Q4_K_M.gguf-00003-of-00006.gguf",
+     "gb": 3.7,
+     "sha256": "4846470605585a8c720a2e99b47ff3092795f6204dc3ea8fd65bd19456948a8c"
+    },
+    {
+     "name": "sarvam-30b-Q4_K_M.gguf-00004-of-00006.gguf",
+     "gb": 3.89,
+     "sha256": "38efbe4b63741e744a0862cef39d3d960daaeb692d675f08f6fe4ea268df30e2"
+    },
+    {
+     "name": "sarvam-30b-Q4_K_M.gguf-00005-of-00006.gguf",
+     "gb": 3.87,
+     "sha256": "34ceb9cb125c7a2523317bd9421ae020980a0e3a6bb3b4d791db1aa9b35b985f"
+    },
+    {
+     "name": "sarvam-30b-Q4_K_M.gguf-00006-of-00006.gguf",
+     "gb": 0.61,
+     "sha256": "4dfe5bf3ced850378af5a3b879b2bde7c681b8afd2f8af101f56bc7ca3674ad8"
+    }
+   ]
+  }
+ },
+ {
+  "base": "jdopensource/JoyAI-LLM-Flash",
+  "base_sha": "8d31d53f43de15f3bd5e34fea03bd8e186611fc8",
+  "gguf": {
+   "repo": "freddm/JoyAI-LLM-Flash-GGUF",
+   "sha": "3cfe6203bfd17f293f8bfa8350ad3c878caa07a0",
+   "files": [
+    {
+     "name": "JoyAI-LLM-Flash-q4_k_m.gguf",
+     "gb": 29.67,
+     "sha256": "79a2ceeb7177e699d06a775c1525c0c7ee7f349bcc201c4e9fc34505836e92ae"
+    }
+   ]
+  }
+ }
+]
