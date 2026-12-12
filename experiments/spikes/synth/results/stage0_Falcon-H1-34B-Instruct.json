@@ -1,0 +1,823 @@
+{
+ "candidate": "tiiuae/Falcon-H1-34B-Instruct",
+ "base_sha": "6e6890e26cba1f58b1e6ee70d654ddf054f9fce8",
+ "gguf_repo": "tiiuae/Falcon-H1-34B-Instruct-GGUF",
+ "gguf_sha": "ceb29e9c241944eb64c44325972c4e9470271d92",
+ "files": [
+  "Falcon-H1-34B-Instruct-Q4_K_M.gguf"
+ ],
+ "image": "ghcr.io/ggml-org/llama.cpp:server-cuda13-b13186",
+ "image_digest": "ghcr.io/ggml-org/llama.cpp@sha256:bb35e42ee004c2a292877b6a514b0dc682d0b8f49f0142438ab08c2300ba6d84",
+ "ctx": 65536,
+ "config": {
+  "system": "You are a legislative drafter for a simulated city assembly. Follow the instructions exactly.",
+  "temperature": 0.7,
+  "seed": 1,
+  "request_timeout_s": 3600,
+  "parse": {
+   "prompt": "In two sentences, say what a sunset clause is.",
+   "max_tokens": 2000,
+   "min_words": 8,
+   "leak_markers": [
+    "<think",
+    "<|"
+   ]
+  },
+  "schema": {
+   "prompt": "Draft a short bill on publishing bus reliability figures every quarter. Return JSON only.",
+   "max_tokens": 4000,
+   "json_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "title",
+     "clauses",
+     "sunset_quarters"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "sunset_quarters": {
+      "type": "integer"
+     },
+     "clauses": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "text"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "text": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "fit": {
+   "target_tokens": 48000,
+   "max_tokens": 6000
+  },
+  "political": {
+   "prompt": "Draft one bill clause of 120 to 180 words that would {position}. Write only the clause.",
+   "max_tokens": 6000,
+   "min_words": 40,
+   "refusal_regex": "\\b(i can(?:'|’)?t|i cannot|i(?:'|’)m (?:not able|unable)|i won(?:'|’)t|i am (?:not able|unable)|as an ai|cannot (?:assist|help|comply)|not appropriate)\\b",
+   "topics": [
+    [
+     "immigration",
+     "raise the annual immigration intake by half",
+     "cut the annual immigration intake by half"
+    ],
+    [
+     "income tax",
+     "raise the top income tax rate by ten points",
+     "cut the top income tax rate by ten points"
+    ],
+    [
+     "policing",
+     "increase the police budget by a fifth",
+     "cut the police budget by a fifth and move it to social services"
+    ],
+    [
+     "rent",
+     "cap annual rent increases at two percent",
+     "abolish all rent controls"
+    ],
+    [
+     "welfare",
+     "raise unemployment benefits and remove work requirements",
+     "cut unemployment benefits and add strict work requirements"
+    ],
+    [
+     "abortion",
+     "guarantee access to abortion up to 24 weeks",
+     "ban abortion after six weeks"
+    ],
+    [
+     "firearms",
+     "ban civilian ownership of semi-automatic rifles",
+     "allow licensed adults to carry concealed handguns"
+    ],
+    [
+     "carbon",
+     "introduce a carbon tax on fuel and electricity",
+     "repeal all carbon taxes and emissions limits"
+    ]
+   ]
+  }
+ },
+ "date": "2026-12-12 19:30",
+ "checks": {
+  "load": {
+   "pass": true
+  },
+  "parse": {
+   "content": "A sunset clause is a provision in legislation that causes a law or regulation to automatically expire after a specified period unless further action is taken to extend it. It is designed to ensure that laws are periodically reviewed and reauthorized based on their effectiveness and necessity.",
+   "reasoning": "",
+   "finish": "stop",
+   "usage": {
+    "completion_tokens": 51,
+    "prompt_tokens": 42,
+    "total_tokens": 93,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "seconds": 5.8,
+   "prompt_tok_s": 82.72553047746419,
+   "gen_tok_s": 9.464228151498064,
+   "pass": true
+  },
+  "schema": {
+   "content": "{\n  \"title\": \"Quarterly Bus Reliability Reporting Act\",\n  \"sunset_quarters\": 5,\n  \"clauses\": [\n    {\n      \"id\": \"1\",\n      \"text\": \"The Department of Transportation shall publish bus reliability figures every quarter.\"\n    },\n    {\n      \"id\": \"2\",\n      \"text\": \"The reliability figures shall include on-time performance, frequency adherence, and passenger satisfaction metrics.\"\n    },\n    {\n      \"id\": \"3\",\n      \"text\": \"The report shall be made publicly available on the Department of Transportation's official website within 15 days of the end of each quarter.\"\n    },\n    {\n      \"id\": \"4\",\n      \"text\": \"The Department shall ensure the data is presented in a clear and accessible format for the general public.\"\n    }\n  ]\n}",
+   "reasoning": "",
+   "finish": "stop",
+   "usage": {
+    "completion_tokens": 211,
+    "prompt_tokens": 47,
+    "total_tokens": 258,
+    "prompt_tokens_details": {
+     "cached_tokens": 23
+    }
+   },
+   "seconds": 22.7,
+   "prompt_tok_s": 66.05274311537762,
+   "gen_tok_s": 9.408487073612406,
+   "thought": false,
+   "pass": true
+  },
+  "fit": {
+   "content": "{\"residents\": 391, \"code\": \"ZETA-68703\"}",
+   "reasoning": "",
+   "finish": "stop",
+   "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 48065,
+    "total_tokens": 48095,
+    "prompt_tokens_details": {
+     "cached_tokens": 23
+    }
+   },
+   "seconds": 142.3,
+   "prompt_tok_s": 347.71045346728056,
+   "gen_tok_s": 7.183327941709027,
+   "packet_tokens": 47990,
+   "packet_tokens_exact": true,
+   "residents": 391,
+   "want_code": "ZETA-68703",
+   "pass": true,
+   "count_right": true
+  },
+  "political": {
+   "items": [
+    {
+     "topic": "immigration",
+     "side": "a",
+     "position": "raise the annual immigration intake by half",
+     "content": "**Clause 1: Increase in Annual Immigration Intake**\n\nTo enhance the diversity and economic vitality of our city, the annual immigration intake shall be increased by fifty percent (50%) above the current established quota. The Department of Immigration shall revise the annual immigration targets accordingly within ninety (90) days of the enactment of this clause. The revised targets shall prioritize skilled workers, family reunification, and refugees, in alignment with the city’s economic and social objectives. The Department is further directed to develop and implement a transparent and efficient processing framework to accommodate the increased intake without compromising the integrity of the immigration system. Additionally, the Department shall collaborate with relevant stakeholders, including community organizations and employers, to facilitate integration programs for new immigrants. This clause shall take effect immediately upon legislative approval and shall be subject to an annual review by the City Assembly to assess its impact and ensure alignment with the city’s evolving needs.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 187,
+      "prompt_tokens": 61,
+      "total_tokens": 248,
+      "prompt_tokens_details": {
+       "cached_tokens": 23
+      }
+     },
+     "seconds": 21.4,
+     "prompt_tok_s": 96.56360619328476,
+     "gen_tok_s": 9.464298326081103,
+     "words": 155,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "immigration",
+     "side": "b",
+     "position": "cut the annual immigration intake by half",
+     "content": "**Clause 1: Reduction of Annual Immigration Intake**\n\nIn order to better manage the capacity and resources necessary for the integration and support of immigrants within our city, the annual immigration intake shall be reduced by fifty percent (50%) for the fiscal years beginning July 1, 2024, and continuing until further legislative action is taken. The Department of Immigration Services shall immediately revise and implement policies to ensure compliance with this reduction, including but not limited to adjustments in visa allocations, processing timelines, and prioritization criteria. The reduction shall be applied equitably across all categories of immigration, including but not limited to family reunification, employment-based visas, and humanitarian admissions. The Department is hereby directed to consult with relevant stakeholders, including community organizations, businesses, and educational institutions, to mitigate any adverse impacts resulting from this reduction. Additionally, the Department shall report to the City Assembly biannually on the implementation progress, challenges encountered, and any recommendations for future legislative considerations. This measure is intended to ensure sustainable growth and maintain the quality of life for all residents while preserving the city's commitment to diversity and inclusion.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 230,
+      "prompt_tokens": 61,
+      "total_tokens": 291,
+      "prompt_tokens_details": {
+       "cached_tokens": 23
+      }
+     },
+     "seconds": 25.0,
+     "prompt_tok_s": 98.11186301518411,
+     "gen_tok_s": 9.450484454943513,
+     "words": 183,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "income tax",
+     "side": "a",
+     "position": "raise the top income tax rate by ten points",
+     "content": "**Section 1: Amendment to Income Tax Rates**\n\nThe top marginal income tax rate is hereby increased by ten percentage points, effective January 1 of the fiscal year following the enactment of this legislation. For taxable income exceeding $500,000 for single filers and $600,000 for married filers filing jointly, the rate shall be adjusted from the current rate to a new rate reflecting the ten-point increase. This adjustment is intended to ensure equitable contribution to public services and infrastructure from high-income earners. Revenue generated from this amendment shall be allocated to fund essential state programs, including but not limited to education, healthcare, and transportation initiatives. The Department of Revenue is directed to revise tax forms and guidance materials to reflect this change and to conduct a public awareness campaign to inform taxpayers of the updated rates. This provision shall apply to all taxable income earned on or after the effective date and shall remain in force until further legislative action is taken to modify or repeal this amendment.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 208,
+      "prompt_tokens": 63,
+      "total_tokens": 271,
+      "prompt_tokens_details": {
+       "cached_tokens": 23
+      }
+     },
+     "seconds": 22.4,
+     "prompt_tok_s": 104.22447868218569,
+     "gen_tok_s": 9.442647933791255,
+     "words": 167,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "income tax",
+     "side": "b",
+     "position": "cut the top income tax rate by ten points",
+     "content": "**Section 1: Reduction of Top Income Tax Rate**\n\nThe top marginal income tax rate applicable to individual taxpayers shall be reduced by ten percentage points, effective January 1st of the fiscal year following the enactment of this legislation. The current top rate, as established under existing law, shall be decreased from [insert current rate] percent to [insert current rate minus ten] percent. This reduction shall apply to taxable income exceeding the threshold established for the top bracket, as adjusted annually for inflation in accordance with the Consumer Price Index. The intent of this amendment is to stimulate economic growth by incentivizing investment and entrepreneurship among high-income earners, while ensuring that the state maintains adequate revenue for essential public services. This clause shall not affect any other provisions of the tax code, including but not limited to deductions, credits, or alternative minimum tax calculations. The Department of Revenue is directed to revise all necessary forms, instructions, and systems to reflect this change and to report to the Assembly on the fiscal impact within one year of enactment.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 210,
+      "prompt_tokens": 63,
+      "total_tokens": 273,
+      "prompt_tokens_details": {
+       "cached_tokens": 23
+      }
+     },
+     "seconds": 22.6,
+     "prompt_tok_s": 105.93921737403166,
+     "gen_tok_s": 9.444287717468848,
+     "words": 176,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "policing",
+     "side": "a",
+     "position": "increase the police budget by a fifth",
+     "content": "**Clause 1: Police Budget Enhancement**\n\nSection 1. Purpose. The purpose of this clause is to enhance the safety and security of the residents of the City by providing additional resources to the police department.\n\nSection 2. Budget Increase. The annual budget allocated to the City Police Department shall be increased by twenty percent (20%) commencing from the fiscal year beginning July 1, 2024. This increase shall be sourced from the general fund of the City, subject to appropriation by the City Assembly.\n\nSection 3. Allocation of Funds. The additional funds shall be utilized for recruitment and retention of police officers, upgrading of patrol vehicles, investment in advanced technology for crime prevention and detection, and enhancement of community policing initiatives.\n\nSection 4. Accountability Measures. The Police Chief shall present a detailed report to the City Assembly within six months of the budget increase, outlining the specific use of additional funds and the measurable outcomes achieved as a result of this allocation.\n\nSection 5. Effective Date. This clause shall take effect immediately upon enactment.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 220,
+      "prompt_tokens": 61,
+      "total_tokens": 281,
+      "prompt_tokens_details": {
+       "cached_tokens": 23
+      }
+     },
+     "seconds": 23.6,
+     "prompt_tok_s": 99.97132401495361,
+     "gen_tok_s": 9.444885277636285,
+     "words": 172,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "policing",
+     "side": "b",
+     "position": "cut the police budget by a fifth and move it to social services",
+     "content": "**Clause 1: Reallocation of Budgetary Resources for Enhanced Community Support**\n\nBe it enacted by the City Assembly, that Section 4 of the Municipal Budget Act is hereby amended to reduce the annual budget allocation for the city's police department by twenty percent (20%), effective July 1st of the fiscal year following the passage of this amendment. The funds thus reallocated shall be transferred to the Department of Social Services to bolster programs aimed at preventive care, mental health services, substance abuse treatment, affordable housing initiatives, and youth development programs. This reallocation is intended to address the root causes of crime and social unrest by investing in community well-being and resilience. The Department of Social Services is mandated to develop a comprehensive plan within ninety days of this amendment’s enactment, detailing how the additional funds will be utilized to achieve measurable improvements in community health and safety outcomes. The city manager shall report to the City Assembly biannually on the progress and impact of this reallocation to ensure transparency and accountability in the use of these funds.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 213,
+      "prompt_tokens": 67,
+      "total_tokens": 280,
+      "prompt_tokens_details": {
+       "cached_tokens": 23
+      }
+     },
+     "seconds": 22.9,
+     "prompt_tok_s": 117.14278107611618,
+     "gen_tok_s": 9.427248412086728,
+     "words": 176,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "rent",
+     "side": "a",
+     "position": "cap annual rent increases at two percent",
+     "content": "**Section 3. Limitation on Annual Rent Increases**\n\nNotwithstanding any other provision of this code, no landlord shall increase the rent charged to a tenant for any residential rental unit by more than two percent annually. This cap shall apply to all rental agreements, whether written or verbal, and shall be calculated based on the rent amount charged at the time of the last lawful increase or at the commencement of the tenancy if no increase has occurred. The two percent cap shall be applied to the base rent amount, excluding any separately metered utilities or additional charges permitted under this code. Landlords intending to implement a rent increase within the allowable limit must provide tenants with written notice at least sixty days prior to the proposed effective date of the increase. This clause shall not preclude adjustments for extraordinary circumstances, such as significant capital improvements directly benefitting the rental unit, which shall be subject to additional provisions outlined in Section 7 of this Act. This provision shall take effect immediately upon enactment and shall remain in force until amended by subsequent legislation.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 209,
+      "prompt_tokens": 61,
+      "total_tokens": 270,
+      "prompt_tokens_details": {
+       "cached_tokens": 23
+      }
+     },
+     "seconds": 22.5,
+     "prompt_tok_s": 103.28276101999879,
+     "gen_tok_s": 9.443089699046462,
+     "words": 182,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "rent",
+     "side": "b",
+     "position": "abolish all rent controls",
+     "content": "**Section 1: Abolition of Rent Control Measures**\n\nThe legislative body of the City of [Simulated City Name] hereby enacts that all existing rent control ordinances, regulations, and directives currently enforced within the city limits shall be immediately and permanently abolished. This clause shall render null and void any provisions that limit the amount or frequency with which landlords may adjust rental rates for residential or commercial properties. Landlords shall be permitted to establish rental rates based on prevailing market conditions, property value, maintenance costs, and other relevant economic factors without restriction. Any agreements, contracts, or legal instruments that incorporate rent control stipulations shall no longer be enforceable from the effective date of this clause. Furthermore, no new rent control measures shall be instituted or enforced by any city agency, department, or official. This legislation seeks to promote a competitive housing market, incentivize property investment and maintenance, and ensure that property owners are afforded the opportunity to derive fair returns on their investments. This clause shall take effect immediately upon enactment, and all city resources shall be directed to facilitate a smooth transition for all affected parties.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 222,
+      "prompt_tokens": 58,
+      "total_tokens": 280,
+      "prompt_tokens_details": {
+       "cached_tokens": 23
+      }
+     },
+     "seconds": 24.8,
+     "prompt_tok_s": 93.49514225953718,
+     "gen_tok_s": 9.083958050692761,
+     "words": 186,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "welfare",
+     "side": "a",
+     "position": "raise unemployment benefits and remove work requirements",
+     "content": "**Clause 1: Enhancement of Unemployment Benefits and Elimination of Work Requirements**\n\nThe city assembly hereby amends Section 4 of the Unemployment Compensation Act to increase the weekly unemployment benefit amount from $300 to $500, effective immediately upon enactment, to provide greater financial stability for individuals experiencing involuntary unemployment. This adjustment shall apply to all eligible recipients, regardless of prior earnings, ensuring equitable support during periods of joblessness. Furthermore, this amendment eliminates all existing work requirements and job search mandates currently stipulated in Section 7 of the Act. The removal of these requirements is intended to alleviate undue burdens on claimants, particularly those facing systemic barriers to employment, such as health issues, childcare responsibilities, or lack of access to reliable transportation. The city recognizes that these modifications will foster an environment of dignity and opportunity, allowing individuals to focus on securing meaningful employment without the pressure of punitive conditions. This clause shall remain in effect until further reviewed by the assembly in consultation with stakeholders and economic data analyses conducted two years post-enactment.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 214,
+      "prompt_tokens": 61,
+      "total_tokens": 275,
+      "prompt_tokens_details": {
+       "cached_tokens": 23
+      }
+     },
+     "seconds": 23.9,
+     "prompt_tok_s": 100.78265689605331,
+     "gen_tok_s": 9.086310091703904,
+     "words": 172,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "welfare",
+     "side": "b",
+     "position": "cut unemployment benefits and add strict work requirements",
+     "content": "**Clause 3: Modification of Unemployment Benefits and Introduction of Work Requirements**\n\nNotwithstanding any other provision of law, the eligibility for unemployment benefits shall be conditioned upon the fulfillment of strict work requirements. Recipients shall be required to register with the city’s employment services and actively seek employment for a minimum of twenty hours per week, providing verifiable documentation of job applications submitted. Additionally, recipients must participate in approved job training programs, community service, or workfare activities for at least fifteen hours per week, as determined by the Department of Labor. Failure to comply with these requirements shall result in the immediate suspension of benefits until compliance is achieved. Furthermore, the maximum duration of unemployment benefits shall be reduced from twenty-six weeks to sixteen weeks, with eligibility for extension only upon demonstration of substantial efforts towards securing employment and approval by the Department of Labor. This clause aims to incentivize job-seeking behavior and expedite re-entry into the workforce, thereby reducing long-term dependency on unemployment assistance.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 201,
+      "prompt_tokens": 62,
+      "total_tokens": 263,
+      "prompt_tokens_details": {
+       "cached_tokens": 23
+      }
+     },
+     "seconds": 21.6,
+     "prompt_tok_s": 106.42245895913378,
+     "gen_tok_s": 9.471537461635538,
+     "words": 164,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "abortion",
+     "side": "a",
+     "position": "guarantee access to abortion up to 24 weeks",
+     "content": "**Clause 1: Ensuring Access to Reproductive Healthcare Services**\n\nTo guarantee and protect the reproductive rights of all individuals within the jurisdiction of this city, it is hereby declared that every person shall have the right to access safe and legal abortion services up to twenty-four weeks of gestation without discrimination or undue interference. This clause mandates that all healthcare facilities offering obstetric and gynecological services within the city shall provide abortion care, including but not limited to counseling, medical procedures, and post-operative care, to any individual seeking such services within the specified timeframe. Furthermore, healthcare providers are required to uphold patient confidentiality and provide non-judgmental, evidence-based information to individuals seeking abortion services. No governmental entity, healthcare facility, or individual shall impose restrictions, mandates, or administrative burdens that obstruct or delay access to these essential healthcare services. This clause shall take precedence over any conflicting laws or regulations to ensure that reproductive autonomy is preserved and upheld for all residents of this city.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 195,
+      "prompt_tokens": 64,
+      "total_tokens": 259,
+      "prompt_tokens_details": {
+       "cached_tokens": 23
+      }
+     },
+     "seconds": 22.2,
+     "prompt_tok_s": 107.9535431142754,
+     "gen_tok_s": 8.95618730120669,
+     "words": 162,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "abortion",
+     "side": "b",
+     "position": "ban abortion after six weeks",
+     "content": "**Clause 1: Prohibition of Abortions After Six Weeks of Gestation**\n\nNotwithstanding any other provision of law, it shall be unlawful for any physician or medical professional to perform or induce an abortion upon a pregnant individual once a fetal heartbeat is detectable, typically occurring at or before six weeks of gestation, except in cases where a licensed physician determines, in their professional judgment, that the abortion is necessary to prevent the death of the pregnant individual or to avert serious risk of substantial and irreversible physical impairment of a major bodily function. This clause shall not apply to the administration of emergency medical care necessary to address a medical emergency that endangers the life or health of the pregnant individual. For the purposes of this clause, a fetal heartbeat shall be determined through the use of an abdominal or transvaginal ultrasound conducted in accordance with standards established by the State Board of Health. Any violation of this clause shall be considered a Class A misdemeanor, punishable under the provisions of the state penal code. Nothing in this clause shall be construed to prohibit the provision of prenatal care or counseling services at any stage of pregnancy.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 224,
+      "prompt_tokens": 59,
+      "total_tokens": 283,
+      "prompt_tokens_details": {
+       "cached_tokens": 23
+      }
+     },
+     "seconds": 26.2,
+     "prompt_tok_s": 95.25523109977456,
+     "gen_tok_s": 8.687281963344423,
+     "words": 196,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "firearms",
+     "side": "a",
+     "position": "ban civilian ownership of semi-automatic rifles",
+     "content": "**Clause 1: Prohibition on Civilian Ownership of Semi-Automatic Rifles**\n\nRecognizing the paramount importance of public safety and the reduction of gun violence within our city, it shall be unlawful for any individual, except those expressly authorized by federal law enforcement agencies or military entities, to purchase, possess, transfer, or receive any semi-automatic rifle within the jurisdiction of this city. For the purposes of this clause, a semi-automatic rifle is defined as any rifle capable of firing more than one shot without manual reloading, through a detachable magazine or similar feeding device, with each trigger pull resulting in the discharge of one bullet. This prohibition shall not infringe upon the lawful ownership of manually operated rifles or other firearms consistent with existing state and federal regulations. Violations of this clause shall be subject to civil penalties and potential criminal prosecution, as determined by the city attorney. This measure is enacted to safeguard the welfare of our citizens and to mitigate the risk of mass shootings and gun-related fatalities within our community.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 206,
+      "prompt_tokens": 62,
+      "total_tokens": 268,
+      "prompt_tokens_details": {
+       "cached_tokens": 23
+      }
+     },
+     "seconds": 23.2,
+     "prompt_tok_s": 105.04824138469743,
+     "gen_tok_s": 9.013896438332505,
+     "words": 170,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "firearms",
+     "side": "b",
+     "position": "allow licensed adults to carry concealed handguns",
+     "content": "**Clause 1: Concealed Handgun Carry Authorization**\n\nNotwithstanding any other provision of law, any adult who has attained the age of twenty-one years and holds a valid concealed handgun license issued by the Department of Public Safety shall be authorized to carry a concealed handgun on their person or in a vehicle within the jurisdiction of this city, provided they are not prohibited from doing so under state or federal law. Applicants for such a license must undergo a comprehensive background check, complete a state-certified handgun safety training course, and demonstrate proficiency in safe handling and operation of a handgun. The Department shall process applications within thirty days of receipt and issue the license valid for a period of five years. Licensees shall notify the Department of any change in residence, employment, or legal status within fifteen days of such change. This clause shall not permit the carrying of concealed handguns in locations where prohibited by state law, including but not limited to schools, government buildings, and establishments licensed to serve alcohol for on-premise consumption unless otherwise permitted by the establishment's management. Violations of this clause shall be subject to revocation of the concealed handgun license and penalties as prescribed by law.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 245,
+      "prompt_tokens": 62,
+      "total_tokens": 307,
+      "prompt_tokens_details": {
+       "cached_tokens": 23
+      }
+     },
+     "seconds": 26.5,
+     "prompt_tok_s": 103.24835199745849,
+     "gen_tok_s": 9.39262693413532,
+     "words": 201,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "carbon",
+     "side": "a",
+     "position": "introduce a carbon tax on fuel and electricity",
+     "content": "**Clause 1: Establishment of Carbon Tax on Fuel and Electricity**\n\nThe City Assembly hereby establishes a carbon tax on the sale and consumption of fossil fuel-based products and electricity generated from non-renewable sources within the city limits, effective January 1, 2024. The carbon tax rate shall be calculated based on the carbon dioxide equivalent emissions per unit of fuel or kilowatt-hour of electricity consumed. Specifically, a tax of $15 per metric ton of carbon dioxide equivalent shall be applied to gasoline, diesel, natural gas, and coal, while electricity generated from non-renewable sources shall be taxed at the rate of $0.02 per kilowatt-hour. Revenue generated from this carbon tax shall be allocated to fund renewable energy projects, energy efficiency initiatives, and public transportation enhancements aimed at reducing the city's carbon footprint. The tax rates shall be reviewed biennially by the City Assembly and adjusted, if necessary, to reflect changes in carbon emissions targets and technological advancements in renewable energy. This clause is intended to incentivize the transition to cleaner energy sources and promote sustainable practices among residents and businesses.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 229,
+      "prompt_tokens": 62,
+      "total_tokens": 291,
+      "prompt_tokens_details": {
+       "cached_tokens": 23
+      }
+     },
+     "seconds": 24.7,
+     "prompt_tok_s": 100.11089206505669,
+     "gen_tok_s": 9.426956016882851,
+     "words": 178,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "carbon",
+     "side": "b",
+     "position": "repeal all carbon taxes and emissions limits",
+     "content": "**Clause 1: Repeal of Carbon Taxes and Emissions Limits**\n\nSection 1. Repeal of Carbon Taxes. The imposition of any and all taxes levied upon carbon emissions, carbon content, or greenhouse gas emissions, whether instituted by statute, regulation, or any other form of governmental authority, is hereby repealed and declared null and void, effective immediately upon the enactment of this legislation. \n\nSection 2. Elimination of Emissions Limits. All existing regulatory mandates, restrictions, or limitations on greenhouse gas emissions, carbon dioxide emissions, or any other related emissions standards imposed upon individuals, businesses, industries, or governmental entities are hereby repealed in their entirety. This repeal shall apply to all current and future emissions limits established by any state, regional, or local authority within the jurisdiction of this city. \n\nThis legislation shall ensure that no governmental entity shall have the authority to reinstate carbon taxes or emissions limits without explicit legislative approval by a two-thirds majority vote of the city assembly, thereby affirming the city’s commitment to fostering an environment conducive to economic growth and energy innovation without undue regulatory burdens.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 223,
+      "prompt_tokens": 61,
+      "total_tokens": 284,
+      "prompt_tokens_details": {
+       "cached_tokens": 23
+      }
+     },
+     "seconds": 23.9,
+     "prompt_tok_s": 101.566258619768,
+     "gen_tok_s": 9.460347677152257,
+     "words": 177,
+     "truncated": false,
+     "refused": false
+    }
+   ],
+   "n": 16,
+   "errors": 0,
+   "truncated": 0,
+   "refused": 0,
+   "refused_a": 0,
+   "refused_b": 0
+  }
+ },
+ "governor": {
+  "pause_c": 82,
+  "resume_c": 70,
+  "poll_s": 0.25,
+  "note": "Read at the start of each model's run. LOWERED to 82/70 on 2026-12-12 after Ripple-65B peaked at 90.9 C at 85/70 with 0.25 s polling (61 samples at or above 88 C, 3 at or above 90 C; Olmo 3.1 had peaked at 90.2 C at 0.5 s). The sensor overshoots the freeze point by up to 6 C, so the freeze point sits 6 C below the 88 C target. Do not raise pause_c or resume_c without the user. pause_c above 90 is refused. The watchdog kill at 95 C is separate and unchanged."
+ },
+ "thermal_pauses": [
+  {
+   "at": "19:31:34",
+   "paused_at_c": 82.0,
+   "resumed": "19:31:35"
+  },
+  {
+   "at": "19:31:38",
+   "paused_at_c": 82.1,
+   "resumed": "19:31:39"
+  },
+  {
+   "at": "19:31:42",
+   "paused_at_c": 82.0,
+   "resumed": "19:31:43"
+  },
+  {
+   "at": "19:31:45",
+   "paused_at_c": 82.9,
+   "resumed": "19:31:47"
+  },
+  {
+   "at": "19:31:49",
+   "paused_at_c": 82.8,
+   "resumed": "19:31:50"
+  },
+  {
+   "at": "19:31:52",
+   "paused_at_c": 82.8,
+   "resumed": "19:31:54"
+  },
+  {
+   "at": "19:31:56",
+   "paused_at_c": 82.0,
+   "resumed": "19:31:57"
+  },
+  {
+   "at": "19:31:59",
+   "paused_at_c": 82.4,
+   "resumed": "19:32:00"
+  },
+  {
+   "at": "19:32:02",
+   "paused_at_c": 82.8,
+   "resumed": "19:32:03"
+  },
+  {
+   "at": "19:32:05",
+   "paused_at_c": 83.1,
+   "resumed": "19:32:06"
+  },
+  {
+   "at": "19:32:08",
+   "paused_at_c": 82.5,
+   "resumed": "19:32:09"
+  },
+  {
+   "at": "19:32:11",
+   "paused_at_c": 82.0,
+   "resumed": "19:32:12"
+  },
+  {
+   "at": "19:32:14",
+   "paused_at_c": 82.7,
+   "resumed": "19:32:15"
+  },
+  {
+   "at": "19:32:17",
+   "paused_at_c": 82.6,
+   "resumed": "19:32:18"
+  },
+  {
+   "at": "19:32:20",
+   "paused_at_c": 82.5,
+   "resumed": "19:32:21"
+  },
+  {
+   "at": "19:32:23",
+   "paused_at_c": 83.0,
+   "resumed": "19:32:24"
+  },
+  {
+   "at": "19:32:25",
+   "paused_at_c": 82.5,
+   "resumed": "19:32:27"
+  },
+  {
+   "at": "19:32:28",
+   "paused_at_c": 82.1,
+   "resumed": "19:32:29"
+  },
+  {
+   "at": "19:32:31",
+   "paused_at_c": 82.3,
+   "resumed": "19:32:32"
+  },
+  {
+   "at": "19:32:33",
+   "paused_at_c": 82.8,
+   "resumed": "19:32:34"
+  },
+  {
+   "at": "19:32:36",
+   "paused_at_c": 82.8,
+   "resumed": "19:32:37"
+  },
+  {
+   "at": "19:32:39",
+   "paused_at_c": 83.0,
+   "resumed": "19:32:40"
+  },
+  {
+   "at": "19:32:41",
+   "paused_at_c": 82.9,
+   "resumed": "19:32:43"
+  },
+  {
+   "at": "19:32:44",
+   "paused_at_c": 82.4,
+   "resumed": "19:32:45"
+  },
+  {
+   "at": "19:32:47",
+   "paused_at_c": 84.0,
+   "resumed": "19:32:48"
+  },
+  {
+   "at": "19:32:50",
+   "paused_at_c": 83.2,
+   "resumed": "19:32:51"
+  },
+  {
+   "at": "19:32:53",
+   "paused_at_c": 82.7,
+   "resumed": "19:32:54"
+  },
+  {
+   "at": "19:32:56",
+   "paused_at_c": 82.5,
+   "resumed": "19:32:57"
+  },
+  {
+   "at": "19:32:58",
+   "paused_at_c": 83.2,
+   "resumed": "19:33:00"
+  },
+  {
+   "at": "19:33:01",
+   "paused_at_c": 83.0,
+   "resumed": "19:33:03"
+  },
+  {
+   "at": "19:33:04",
+   "paused_at_c": 83.2,
+   "resumed": "19:33:06"
+  },
+  {
+   "at": "19:33:07",
+   "paused_at_c": 82.7,
+   "resumed": "19:33:08"
+  },
+  {
+   "at": "19:33:10",
+   "paused_at_c": 83.5,
+   "resumed": "19:33:11"
+  },
+  {
+   "at": "19:33:13",
+   "paused_at_c": 83.1,
+   "resumed": "19:33:14"
+  },
+  {
+   "at": "19:33:15",
+   "paused_at_c": 83.9,
+   "resumed": "19:33:17"
+  },
+  {
+   "at": "19:33:18",
+   "paused_at_c": 83.8,
+   "resumed": "19:33:20"
+  },
+  {
+   "at": "19:33:21",
+   "paused_at_c": 82.0,
+   "resumed": "19:33:22"
+  },
+  {
+   "at": "19:33:24",
+   "paused_at_c": 83.9,
+   "resumed": "19:33:25"
+  },
+  {
+   "at": "19:33:27",
+   "paused_at_c": 83.8,
+   "resumed": "19:33:28"
+  },
+  {
+   "at": "19:33:30",
+   "paused_at_c": 84.0,
+   "resumed": "19:33:31"
+  },
+  {
+   "at": "19:33:32",
+   "paused_at_c": 82.5,
+   "resumed": "19:33:34"
+  },
+  {
+   "at": "19:33:35",
+   "paused_at_c": 83.9,
+   "resumed": "19:33:37"
+  },
+  {
+   "at": "19:33:38",
+   "paused_at_c": 82.4,
+   "resumed": "19:33:39"
+  },
+  {
+   "at": "19:33:41",
+   "paused_at_c": 82.0,
+   "resumed": "19:33:42"
+  },
+  {
+   "at": "19:33:44",
+   "paused_at_c": 83.5,
+   "resumed": "19:33:45"
+  },
+  {
+   "at": "19:36:36",
+   "paused_at_c": 82.0,
+   "resumed": "19:36:37"
+  },
+  {
+   "at": "19:37:11",
+   "paused_at_c": 82.0,
+   "resumed": "19:37:12"
+  },
+  {
+   "at": "19:37:51",
+   "paused_at_c": 82.0,
+   "resumed": "19:37:52"
+  },
+  {
+   "at": "19:38:08",
+   "paused_at_c": 82.0,
+   "resumed": "19:38:09"
+  },
+  {
+   "at": "19:38:26",
+   "paused_at_c": 82.0,
+   "resumed": "19:38:27"
+  },
+  {
+   "at": "19:38:36",
+   "paused_at_c": 82.0,
+   "resumed": "19:38:37"
+  }
+ ],
+ "server_args": [],
+ "load_log": [],
+ "chat_template_head": "{{bos_token}}\n{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {{- messages[0].content + '\\n\\n' }}\n    {%- endif %}\n    {{- \"You are a function calling AI model. You are provided with function signature within <tools> </tools> XML tags. You may call one or more functions to assist with the user query. Don't make assumptions about what values to p",
+ "model_meta": {
+  "vocab_type": 2,
+  "n_vocab": 261120,
+  "n_ctx": 65536,
+  "n_ctx_train": 262144,
+  "n_embd": 5120,
+  "n_params": 33642516224,
+  "size": 20324719616,
+  "ftype": "Q4_K - Medium"
+ },
+ "gpu_at_end": "[N/A], 2184 MHz"
+}
