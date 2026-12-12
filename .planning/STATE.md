@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "Seven families and default base (gemma4_e4b, fallback qwen35_9b) locked; all c500 runs done; rejected models deleted; GPU idle; waiting for the user to narrow the synthesizer candidate list (56 families, report delivered); plan 01-08 on hold until then."
+stopped_at: "Ministral c500 re-run at 20 slots running (log artifacts/spike/logs/c500_ministral_rerun.log); licence and acceptable-use reading for synthesizer candidates in progress; plan 01-08 on hold until synthesizers are tested and chosen."
 last_updated: "2026-12-10T11:10:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: Families and default base locked, rejected models deleted, GPU idle; waiting for the user to narrow the synthesizer candidates. See .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
+Stopped at: Ministral c500 re-run at 20 slots running; synthesizer licence reading in progress. See .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
 Resume file: None
