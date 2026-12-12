@@ -42,12 +42,22 @@ are marked provisional in their files.
 | `router/` anti-capture router and toy Scenario 2 | first version, tested |
 | `experiments/spikes/serving/` multi-adapter serving benchmarks | spike code |
 | `experiments/spikes/persona/` persona-fidelity baseline probe | spike code |
+| `experiments/spikes/synth/` synthesizer candidate checks | standalone checks written; first runs in progress |
 | `training/` DPO LoRA training | 20-step smoke only |
 | Population, personas, agents, runner packages | designed, not built yet |
 | Simulator, guild engine, evaluation harness, analysis | not built yet |
 
-Two tests fail on purpose at the moment: they assert an adapter-composition
-equivalence check that came out negative and is awaiting a decision.
+Choices made so far in Phase 1 (recorded, not results):
+
+- Seven small open-weight model families passed the serving gates and the
+  persona-fidelity floor and are kept as citizen models. The default base and
+  pilot model is Gemma 4 E4B, with Qwen3.5-9B as the fallback.
+- The adapter-composition equivalence check came out negative under FP8
+  serving. It was accepted as close enough as a registered deviation, on
+  condition that the check is repeated on the trained pilot adapter.
+- Synthesizer models are not chosen yet. The candidate pool (18 models from
+  outside the seven citizen lineages), the selection procedure and the tests
+  are fixed in `experiments/spikes/synth/SELECTION.md`.
 
 ## Quick start
 
@@ -86,6 +96,7 @@ a successful outcome.
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): components and diagrams, population inputs and formats, records and audit logging
 - [docs/USAGE.md](docs/USAGE.md): how to run what exists today
+- [experiments/spikes/synth/SELECTION.md](experiments/spikes/synth/SELECTION.md): synthesizer candidate pool, selection procedure and tests
 - [docs/RELATED_PROJECTS.md](docs/RELATED_PROJECTS.md): overlapping open-source projects and how they differ
 - [CHANGELOG.md](CHANGELOG.md)
 

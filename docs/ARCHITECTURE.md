@@ -14,6 +14,7 @@ training/train_dpo.py    DPO LoRA training (TRL + PEFT)
 experiments/spikes/
   serving/               vLLM server wrapper, benchmarks, adapter tools, equivalence check
   persona/               persona-fidelity baseline probe
+  synth/                 synthesizer candidate checks (standalone) and their llama.cpp launcher
 tests/                   checks on spike code and tracked result files
 ```
 
@@ -21,6 +22,11 @@ tests/                   checks on spike code and tracked result files
   API) is the only network service. Everything else is library code and scripts.
 - `experiments/spikes/serving/server.py` is the only way the server is started.
   It applies the memory and temperature safety settings from `configs/serving.yaml`.
+- Synthesizer candidates (20B to 70B) are loaded one at a time in a second,
+  digest-pinned llama.cpp container by `experiments/spikes/synth/stage0.py`,
+  under the same watchdog. The checks it runs (`checks.py`) are the first part
+  built to the toolkit rule: standard library only, no import from the rest of
+  the repository, usable against any OpenAI-compatible server.
 - Result files under `experiments/spikes/*/results/` are tracked; `artifacts/`
   (logs, adapters, raw benchmark output) is not.
 

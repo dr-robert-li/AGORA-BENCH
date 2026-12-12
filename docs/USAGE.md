@@ -50,12 +50,41 @@ uv run python -m experiments.spikes.persona.probe run <candidate>
 `<candidate>` is a `name` from the `candidates` list in `configs/serving.yaml`.
 Long jobs should be run detached with their output under `artifacts/spike/logs/`.
 
+## Checking a chat model (standalone)
+
+`experiments/spikes/synth/checks.py` needs only Python's standard library and a
+running OpenAI-compatible server. It can be copied out of this repository with
+`checks_config.json` and used on its own.
+
+```bash
+python experiments/spikes/synth/checks.py --demo     # self-check against a built-in fake server
+python experiments/spikes/synth/checks.py --url http://127.0.0.1:8080 --out result.json
+```
+
+It runs four checks: a clean plain answer, output under a JSON schema, retrieval
+of a code buried in a 48,000-token packet, and the same drafting request from
+both sides of eight contested topics with refusals counted per side. Prompts,
+schemas, thresholds and the refusal pattern are in `checks_config.json`; edit
+that file to use another domain. Refusals are flagged by pattern and length, so
+read the saved texts before relying on the counts.
+
+For this project's synthesizer candidates, the launcher loads each pinned GGUF
+file on llama.cpp (one model at a time, under the watchdog) and then runs the
+same checks:
+
+```bash
+uv run python -m experiments.spikes.synth.stage0 <model short name> | all
+```
+
+The models, files and hashes are in `experiments/spikes/synth/gguf_manifest.json`.
+
 ## Where results go
 
 | Output | Location | Tracked |
 |---|---|---|
 | gate results and ranking | `experiments/spikes/serving/results/` | yes |
 | persona probe scores and per-answer logs | `experiments/spikes/persona/results/` | yes |
+| synthesizer candidate checks | `experiments/spikes/synth/results/` | yes |
 | toy scenario results | `router/toy/results*.json` | yes |
 | logs, adapters, raw benchmark output | `artifacts/` | no |
 
