@@ -1,2 +1,2 @@
-{"pause_c": 85, "resume_c": 70, "poll_s": 0.5,
- "note": "Read at the start of each model's run. Staged per .planning/reports/DGX Spark GB10 thermal limits.md: 85/70, then 85/75, then 88/75. pause_c above 90 is refused. The watchdog kill at 95 C is separate and unchanged."}
+{"pause_c": 85, "resume_c": 70, "poll_s": 0.25,
+ "note": "Read at the start of each model's run. HELD at 85/70 on 2026-12-12: the first run at this setting (Olmo 3.1) peaked at 90.2 C because the sensor can jump 4 to 8 C within one 0.5 s sample. Polling tightened to 0.25 s. Do not raise resume_c or pause_c until peaks stay under 88 C. pause_c above 90 is refused. The watchdog kill at 95 C is separate and unchanged."}
