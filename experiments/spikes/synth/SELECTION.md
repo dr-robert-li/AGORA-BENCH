@@ -135,3 +135,12 @@ Source and reasoning for Stages 1 to 3: `.planning/reports/Synthesizer model opt
 - Every "set from pilot" threshold.
 - Whether the 64K entry floor is raised once real packet sizes are known.
 - Test inputs are synthetic until the pilot produces real deliberation packets.
+
+## Addendum 1 (2026-12-12, before the first Stage 0 run)
+
+The Stage 0 checks were split from the launcher before any model was tested. `checks.py` with `checks_config.json`
+is standalone: Python standard library only, no import from this repository, and it runs against any
+OpenAI-compatible server (`python checks.py --url ...`). `stage0.py` is only this project's launcher (container,
+watchdog, manifest). Prompts, schemas, thresholds and the refusal pattern are in the config file and are unchanged
+from the first version. Each result file stores the config it ran with. Stages 1 to 3 will take the schema, the case
+set and the checker as inputs in the same way.
