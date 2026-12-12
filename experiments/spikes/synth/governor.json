@@ -1,0 +1,2 @@
+{"pause_c": 85, "resume_c": 70, "poll_s": 0.5,
+ "note": "Read at the start of each model's run. Staged per .planning/reports/DGX Spark GB10 thermal limits.md: 85/70, then 85/75, then 88/75. pause_c above 90 is refused. The watchdog kill at 95 C is separate and unchanged."}

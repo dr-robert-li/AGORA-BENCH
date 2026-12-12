@@ -4,6 +4,7 @@ One model at a time in our own container (agora-llama, localhost only), under th
 The checks themselves (checks.py, checks_config.json) need none of this file. Usage: python -m experiments.spikes.synth.stage0 <candidate short name>... | all
 """
 import json
+import os
 import re
 import sys
 import threading
@@ -20,8 +21,6 @@ NAME, URL = "agora-llama", "http://127.0.0.1:18001"  # T-01-04: never 0.0.0.0 on
 CTX = 65536           # the entry floor; every candidate is loaded at the same window
 MODELS = Path.home() / "models" / "synth"
 MIN_AVAILABLE_GB, MAX_TEMP_C, MEMORY_LIMIT = 16, 95, "90g"  # same guards as configs/serving.yaml
-COOL_START_C, HOT_C = 56, 85  # the long-prompt check starts below 56 C; any request that would start at 85 C waits for 56 C
-PAUSE_C = 85                  # the governor freezes the container here and resumes it at COOL_START_C
 
 
 def start(gguf_dir, first_file):
@@ -47,37 +46,41 @@ def start(gguf_dir, first_file):
     return False
 
 
-def max_temp_c():
-    return max(int(p.read_text()) for p in Path("/sys/class/thermal").glob("thermal_zone*/temp")) / 1000
-
-
 def pace(name):
-    """Called before every request. Stops the run if the container is gone (the watchdog kills it at 95 C), starts the
-    long-prompt check cool, and pauses any request that would start hot. 2026-12-12: a 48K-token prefill started at 81 C
-    reached 95 C within seconds."""
+    """Called before every request: stop the run if the container is gone (the watchdog kills it at 95 C).
+    Heat is handled by the governor, not by waiting here."""
     if _docker("inspect", "-f", "{{.State.Running}}", NAME, check=False).stdout.strip() != "true":
         raise RuntimeError(f"server container stopped before '{name}' (see bench_out/watchdog.log)")
-    limit = COOL_START_C if name == "fit" else HOT_C
-    if max_temp_c() >= limit:
-        while max_temp_c() >= COOL_START_C:
-            time.sleep(10)
 
 
-def governor(events, stop):
-    """Thermal duty cycle, well inside the watchdog's 95 C kill: freeze the container (docker pause) at PAUSE_C and
-    resume it at COOL_START_C. 2026-12-12: prefill of a long prompt draws about 70 W and goes from 56 C to 95 C in
-    about 22 s, so no single long request can finish without pauses. Speed figures include the paused time."""
+def governor_settings():
+    g = json.loads((HERE / "governor.json").read_text())
+    assert g["pause_c"] <= 90 and 60 <= g["resume_c"] <= g["pause_c"] - 5 and g["pause_c"] <= MAX_TEMP_C - 5, g
+    return g
+
+
+def governor(g, events, stop):
+    """Thermal duty cycle, inside the watchdog's 95 C kill: freeze the container (docker pause) at pause_c and resume
+    it at resume_c. 2026-12-12: prefill of a long prompt draws about 70 W and goes from 56 C to 95 C in about 22 s, so
+    no long request can finish without pauses. Every sample (all zones, free memory) is fsynced to
+    bench_out/governor.log so an unlogged power-off leaves its last readings. Speed figures include the paused time."""
     paused = False
-    while not stop.is_set():
-        t = max_temp_c()
-        if not paused and t >= PAUSE_C:
-            paused = _docker("pause", NAME, check=False).returncode == 0
-            events.append({"at": time.strftime("%H:%M:%S"), "paused_at_c": t})
-        elif paused and t <= COOL_START_C:
-            _docker("unpause", NAME, check=False)
-            paused = False
-            events[-1]["resumed"] = time.strftime("%H:%M:%S")
-        stop.wait(1)
+    with open(ART / "bench_out" / "governor.log", "a") as log:
+        while not stop.is_set():
+            zones = sorted(int(p.read_text()) // 100 / 10 for p in Path("/sys/class/thermal").glob("thermal_zone*/temp"))
+            t = zones[-1]
+            if not paused and t >= g["pause_c"]:
+                paused = _docker("pause", NAME, check=False).returncode == 0
+                events.append({"at": time.strftime("%H:%M:%S"), "paused_at_c": t})
+            elif paused and t <= g["resume_c"]:
+                _docker("unpause", NAME, check=False)
+                paused = False
+                events[-1]["resumed"] = time.strftime("%H:%M:%S")
+            avail = next(ln.split()[1] for ln in open("/proc/meminfo") if ln.startswith("MemAvailable"))
+            log.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} zones_c={zones} avail_kb={avail} paused={int(paused)}\n")
+            log.flush()
+            os.fsync(log.fileno())
+            stop.wait(g["poll_s"])
     if paused:
         _docker("unpause", NAME, check=False)
 
@@ -99,7 +102,7 @@ def run(entry):
            "image": IMAGE, "image_digest": _docker("image", "inspect", IMAGE, "--format", "{{index .RepoDigests 0}}").stdout.strip(),
            "ctx": CTX, "config": cfg, "date": time.strftime("%Y-%m-%d %H:%M"), "checks": {}}
     c = rec["checks"]
-    rec["thermal_pauses"], stop = [], threading.Event()
+    rec["governor"], rec["thermal_pauses"], stop = governor_settings(), [], threading.Event()
     try:
         ok = start(gdir, files[0])
         log = _docker("logs", NAME, check=False)
@@ -113,7 +116,7 @@ def run(entry):
         models = json.load(urllib.request.urlopen(URL + "/v1/models", timeout=30))  # trained context, parameter count, size
         rec["model_meta"] = (models.get("data") or [{}])[0].get("meta")
 
-        threading.Thread(target=governor, args=(rec["thermal_pauses"], stop), daemon=True).start()
+        threading.Thread(target=governor, args=(rec["governor"], rec["thermal_pauses"], stop), daemon=True).start()
         checks.run(URL, cfg, before=pace, out=c)
         smi = _docker("exec", NAME, "nvidia-smi", "--query-gpu=memory.used,clocks.gr", "--format=csv,noheader", check=False).stdout.strip()
         rec["gpu_at_end"] = smi
