@@ -22,18 +22,18 @@
       "96": 30
     },
     "max_lora_rank": 128,
-    "max_loras": 35
+    "max_loras": 20
   },
   "tokens_per_s": {
-    "output": 160.3903253718832,
-    "total": 1229.6607650876915
+    "output": 172.26597746261186,
+    "total": 1320.7075498731324
   },
-  "request_throughput": 0.5346344179062773,
+  "request_throughput": 0.5742199248753729,
   "latency_ms": {
-    "e2el_p50": 937480.7546320008,
-    "e2el_p95": 939886.4159709495,
-    "ttft_p50": 787856.2390305015,
-    "ttft_p95": 790215.8041019022
+    "e2el_p50": 706054.5020399877,
+    "e2el_p95": 1569076.023278595,
+    "ttft_p50": 568905.5743935023,
+    "ttft_p95": 1439988.0672928179
   },
   "measured_tokens_per_call": {
     "input": 2000.003,
@@ -73,44 +73,8 @@
     "guild_size_120": 121600
   },
   "gpu_hours_per_run": {
-    "guild_size_30": 40.73,
-    "guild_size_60": 48.22,
-    "guild_size_120": 63.18
-  },
-  "stepped_runs": [
-    {
-      "concurrency": 64,
-      "num_prompts": 256,
-      "failed": 0,
-      "output_tokens_per_s": 151.1641405583406,
-      "request_throughput": 0.5038804685278019,
-      "e2el_p50_ms": 125934.12490799892,
-      "e2el_p95_ms": 165303.12148024858
-    },
-    {
-      "concurrency": 128,
-      "num_prompts": 384,
-      "failed": 0,
-      "output_tokens_per_s": 156.11866252277912,
-      "request_throughput": 0.5203955417425971,
-      "e2el_p50_ms": 205827.36488099908,
-      "e2el_p95_ms": 315985.3399601961
-    },
-    {
-      "concurrency": 256,
-      "num_prompts": 512,
-      "failed": 0,
-      "output_tokens_per_s": 157.89229586145856,
-      "request_throughput": 0.5263076528715286,
-      "e2el_p50_ms": 470493.1832260045,
-      "e2el_p95_ms": 519305.21183234703
-    }
-  ],
-  "run_conditions": {
-    "peak_temp_c": 87.3,
-    "min_mem_available_gb": 20.7,
-    "peak_gpu_w": 53.7,
-    "peak_gpu_clock_mhz": 2190,
-    "source": "watchdog.log samples every 5 s during the concurrency-500 run"
+    "guild_size_30": 37.93,
+    "guild_size_60": 44.89,
+    "guild_size_120": 58.82
   }
 }
