@@ -56,7 +56,12 @@
      "gb": 19.48,
      "sha256": "437635de32ed770b1ac5d175f5245bbddcba6860ca70b16dea5fd8ca11c6bb3c"
     }
-   ]
+   ],
+   "server_args": [
+    "--chat-template",
+    "chatml"
+   ],
+   "server_args_reason": "The GGUF's embedded template fails in llama.cpp b13186 ('tools | tojson' on an undefined variable), so every request returns HTTP 400. The model's format is ChatML; llama.cpp's built-in chatml template is used instead. The model's own default system text is not needed because a system message is always sent."
   }
  },
  {

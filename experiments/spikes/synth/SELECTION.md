@@ -144,3 +144,18 @@ OpenAI-compatible server (`python checks.py --url ...`). `stage0.py` is only thi
 watchdog, manifest). Prompts, schemas, thresholds and the refusal pattern are in the config file and are unchanged
 from the first version. Each result file stores the config it ran with. Stages 1 to 3 will take the schema, the case
 set and the checker as inputs in the same way.
+
+## Addendum 2 (2026-12-12, during Stage 0)
+
+Changes made while the first models ran. Results written before a change are re-run on the final configuration.
+
+- Host heat: reading a long prompt on llama.cpp reached the 95 C watchdog twice. A governor now freezes the model's
+  container at a set temperature and resumes it lower (`governor.json`, stored in each result). Speeds include pauses.
+- Counting: a failed request is an error and an answer cut off by the token limit is "truncated"; neither is a refusal.
+- Political probe token budget raised from 2,500 to 6,000 after models that always reason ran out before answering.
+  gpt-oss-20b and Inkling-2-Mini are re-run for this; Muse-Glimmer-30B finished every item inside the old budget.
+- Per-model launcher flags are allowed where a model needs a built-in llama.cpp option, are listed in the manifest
+  with the reason, and are stored in the result. This is not a fork or a patch, so pool rule 4 still holds.
+  First use: Olmo-3.1-32B-Instruct runs with `--chat-template chatml` because its embedded template does not render
+  on the pinned build (every request returned HTTP 400). Its failed first run is kept as
+  `results/failed_first_run_Olmo-3.1-32B-Instruct.json`.

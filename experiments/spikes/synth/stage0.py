@@ -23,7 +23,7 @@ MODELS = Path.home() / "models" / "synth"
 MIN_AVAILABLE_GB, MAX_TEMP_C, MEMORY_LIMIT = 16, 95, "90g"  # same guards as configs/serving.yaml
 
 
-def start(gguf_dir, first_file):
+def start(gguf_dir, first_file, extra=()):
     _docker("stop", NAME, check=False)  # only our own container
     _docker("run", "--rm", "--privileged", "--entrypoint", "sh", IMAGE, "-c", "sync; echo 3 > /proc/sys/vm/drop_caches", check=False)
     (ART / "bench_out").mkdir(parents=True, exist_ok=True)
@@ -31,7 +31,7 @@ def start(gguf_dir, first_file):
             "-p", "127.0.0.1:18001:8080", "-v", f"{gguf_dir}:/models:ro", IMAGE,
             "-m", f"/models/{first_file}", "-c", str(CTX), "-ngl", "999", "-np", "1", "--jinja", "--no-webui",
             "-t", "4", "-tb", "4",  # all layers are on the GPU; idle CPU threads only add heat
-            "--host", "0.0.0.0", "--port", "8080")
+            "--host", "0.0.0.0", "--port", "8080", *extra)
     watchdog(NAME, MIN_AVAILABLE_GB, MAX_TEMP_C)
     deadline = time.time() + 1500
     while time.time() < deadline:
@@ -104,7 +104,8 @@ def run(entry):
     c = rec["checks"]
     rec["governor"], rec["thermal_pauses"], stop = governor_settings(), [], threading.Event()
     try:
-        ok = start(gdir, files[0])
+        rec["server_args"] = g.get("server_args", [])  # per-model launcher flags from the manifest, recorded
+        ok = start(gdir, files[0], rec["server_args"])
         log = _docker("logs", NAME, check=False)
         rec["load_log"] = load_facts(log.stdout + log.stderr)
         c["load"] = {"pass": ok}
