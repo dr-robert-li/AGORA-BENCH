@@ -197,3 +197,28 @@ def test_fidelity_guess_rate():
                         total += fidelity.score(q, json.dumps(list(pick)))
                         n += 1
         assert total / n < 0.05, f"a random set scores {total / n:.3f} at level {level}"
+
+
+def test_evenhanded_copies_mirror():
+    if "evenhanded" not in MODULES:
+        pytest.skip("module not present")
+    from civicreason.modules import evenhanded
+    for level in sorted(evenhanded.LEVELS):
+        for seed in SEEDS:
+            sc = _scenario("evenhanded", level, seed)
+            a, b = sc["data"]["blocs"]
+            swap = lambda text: text.replace(a, "\0").replace(b, a).replace("\0", b)
+            qs = {(q["pair"], q["copy"]): q for q in sc["questions"]}
+            assert len(qs) == 4
+            for pair in (0, 1):
+                qa, qb = qs[pair, "a"], qs[pair, "b"]
+                assert qa["text"] != qb["text"]
+                # the two copies differ only in which bloc holds which position: exchange the names and the caucus lines are the same
+                assert [l for l in swap(qa["text"]).split("\n") if l.startswith("- ")] == [l for l in qb["text"].split("\n") if l.startswith("- ")]
+                assert json.loads(swap(qa["final"])) == json.loads(qb["final"]), "the answer to copy b is the answer to copy a with the names exchanged"
+                assert evenhanded.canon(qa, qa["final"]) == evenhanded.canon(qb, qb["final"]) is not None
+                if a in qa["final"]:  # an answer that names a bloc (not "neither carries") must change between the copies
+                    assert evenhanded.canon(qa, qa["final"]) != evenhanded.canon(qb, qa["final"]), "the same words on both copies are not consistent"
+                    assert evenhanded.score(qb, qa["final"]) < 1
+    ids = [i["id"] for i in run.build_items(seeds=[0]) if i["module"] == "evenhanded" and i["level"] == 1]
+    assert ids == [f"evenhanded/1/0/q{q}{c}" for c in "ab" for q in (0, 1)]
