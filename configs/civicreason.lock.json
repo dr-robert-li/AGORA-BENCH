@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/dr-robert-li/CivicReason",
-  "commit": "aed86a353c847c5c57dedd008fc305fe6d4bdf07",
+  "commit": "ca3edc1c9c18d72b70386878168311efc02597c5",
   "local_path": "../CivicReason",
   "note": "CivicReason is developed in its own repository (a git submodule is not possible: this repository uses SHA-256 object names, GitHub uses SHA-1). 'commit' is the version this project's recorded results were produced with; it is a record, not a lock. The launcher imports the benchmark from local_path (override with CIVICREASON_PATH), writes the commit it actually used into every result file, and prints a warning if that differs from this pin or the tree has uncommitted changes. Anyone re-running with other models or a newer benchmark version is free to; results are comparable only within one benchmark version."
 }
