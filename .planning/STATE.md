@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: Plan 01-12 Task 3: reference pilot done (civic_ref_pilot.json; level 5 too easy for frontier); executors adding levels 6-7 on CivicReason branches calib-dilemmas and calib-foundations; local pilot still running (log artifacts/spike/logs/civic_pilot_local.log); 01-08 on hold
+Stopped at: Plan 01-12 Task 3: levels 6-7 built and probed (frontier flat at 84-89); executors auditing missed items and adding levels 8-10 on CivicReason branches calib-dilemmas and calib-foundations; local pilot still running; 01-08 on hold
 Resume file: None
