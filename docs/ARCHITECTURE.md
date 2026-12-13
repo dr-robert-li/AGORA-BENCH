@@ -198,11 +198,11 @@ points for the ceiling and the floor. Nothing has been run: no scored run has
 happened, and the batch path has not yet been confirmed against a real batch.
 Only generated benchmark items are sent to the outside service.
 
-The plan uses batch pricing where a model has a batch variant, within a hard
+Batch pricing is to be used where a model has a batch variant, within a hard
 limit of 70 USD in total (expected about 50 to 55 USD, enforced by a spend cap
 per model):
 
-| Role | Models | Questions (where the plan states a number) |
+| Role | Models | Questions (where a number is set) |
 |---|---|---|
 | Frontier | `google/gemini-4-neon:batch`, `openai/gpt-6.3-astra:batch` | about 100 and about 40 |
 | Format-familiarity check (see Known limits in the benchmark's `SPEC.md`) | `anthropic/claude-fable-5.2:batch` | about 40 |
