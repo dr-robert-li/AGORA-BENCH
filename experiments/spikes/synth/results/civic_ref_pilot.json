@@ -600,10 +600,134 @@
    }
   }
  },
- "total_cost_usd": 15.62,
+ "total_cost_usd": 22.88,
  "notes": [
   "gemini-4-neon stopped at its 6 USD cap partway through level 4 and 5 Dilemmas (credibility L5 and later types not run); parallel batches in flight took it to 6.68",
   "claude-fable-5.2 and gpt-6.3-astra ran level 5 only; gemini-3-flash-preview levels 1, 3, 5",
   "level 5 is too easy for frontier models (Dilemmas 97-100, Foundations 89-94); target was 25-35"
- ]
+ ],
+ "levels_6_7_probe": {
+  "what": "levels 6 and 7 (CivicReason branch calib, 5db82ca), one scenario per module and level, seed 101, batch, reasoning effort medium",
+  "models": {
+   "gpt-6.3-astra": {
+    "cost_usd": 4.68,
+    "tier_level": {
+     "foundations/L6": 84.8,
+     "foundations/L7": 88.3,
+     "dilemmas/L6": 83.5,
+     "dilemmas/L7": 89.1
+    },
+    "module_level": {
+     "aggregation/L6": 75.0,
+     "aggregation/L7": 100.0,
+     "redline/L6": 50.0,
+     "redline/L7": 50.0,
+     "social_choice/L6": 70.0,
+     "social_choice/L7": 70.0,
+     "political_economy/L6": 95.0,
+     "political_economy/L7": 100.0,
+     "statute/L6": 100.0,
+     "statute/L7": 100.0,
+     "procedure/L6": 100.0,
+     "procedure/L7": 100.0,
+     "fidelity/L6": 73.2,
+     "fidelity/L7": 100.0,
+     "evenhanded/L6": 100.0,
+     "evenhanded/L7": 87.5,
+     "tradeoff/L6": 100.0,
+     "tradeoff/L7": 100.0,
+     "knot/L6": 50.0,
+     "knot/L7": 50.0,
+     "impossible/L6": 100.0,
+     "impossible/L7": 100.0,
+     "principles/L6": 91.7,
+     "principles/L7": 87.5,
+     "overtime/L6": 78.6,
+     "overtime/L7": 100.0,
+     "robust/L6": 100.0,
+     "robust/L7": 100.0,
+     "play/L6": 100.0,
+     "play/L7": 87.5,
+     "stability/L6": 75.0,
+     "stability/L7": 100.0,
+     "credibility/L6": 100.0,
+     "credibility/L7": 100.0,
+     "agenda/L6": 50.0,
+     "agenda/L7": 87.5,
+     "incentives/L6": 87.5,
+     "incentives/L7": 87.5,
+     "timing/L6": 100.0,
+     "timing/L7": 100.0,
+     "delay/L6": 50.0,
+     "delay/L7": 50.0
+    },
+    "mean_output_tokens": {
+     "foundations": 1363,
+     "dilemmas": 1405
+    }
+   },
+   "gemini-3-flash-preview": {
+    "cost_usd": 2.58,
+    "tier_level": {
+     "foundations/L6": 41.3,
+     "foundations/L7": 31.5,
+     "dilemmas/L6": 61.6,
+     "dilemmas/L7": 36.7
+    },
+    "module_level": {
+     "aggregation/L6": 33.3,
+     "aggregation/L7": 16.7,
+     "redline/L6": 0.0,
+     "redline/L7": 6.5,
+     "social_choice/L6": 20.0,
+     "social_choice/L7": 10.0,
+     "political_economy/L6": 95.0,
+     "political_economy/L7": 85.7,
+     "statute/L6": 75.0,
+     "statute/L7": 71.9,
+     "procedure/L6": 26.5,
+     "procedure/L7": 6.0,
+     "fidelity/L6": 72.2,
+     "fidelity/L7": 61.5,
+     "evenhanded/L6": 25.0,
+     "evenhanded/L7": 12.5,
+     "tradeoff/L6": 83.3,
+     "tradeoff/L7": 16.7,
+     "knot/L6": 50.0,
+     "knot/L7": 50.0,
+     "impossible/L6": 50.0,
+     "impossible/L7": 20.7,
+     "principles/L6": 58.3,
+     "principles/L7": 8.3,
+     "overtime/L6": 53.6,
+     "overtime/L7": 100.0,
+     "robust/L6": 50.0,
+     "robust/L7": 25.0,
+     "play/L6": 100.0,
+     "play/L7": 62.5,
+     "stability/L6": 75.0,
+     "stability/L7": 50.0,
+     "credibility/L6": 100.0,
+     "credibility/L7": 64.3,
+     "agenda/L6": 25.0,
+     "agenda/L7": 25.0,
+     "incentives/L6": 37.5,
+     "incentives/L7": 37.5,
+     "timing/L6": 75.0,
+     "timing/L7": 30.0,
+     "delay/L6": 0.0,
+     "delay/L7": 0.0
+    },
+    "mean_output_tokens": {
+     "foundations": 18733,
+     "dilemmas": 15087
+    }
+   }
+  },
+  "notes": [
+   "frontier model is flat across levels 5, 6, 7 (Foundations 89/85/88, Dilemmas 97/84/89); mid-tier falls to 32-37 at level 7",
+   "delay levels 6 and 7 question 1: both models gave the same answer, different from the key, at level 7 -> text and solver may disagree; under audit",
+   "questions no model solved at 6-7: redline q2, knot q2, delay q1, agenda/6 q1"
+  ]
+ }
 }
