@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "Plan 01-12 Task 2 in progress: all eight modules committed (latest evenhanded c83b077); samples, size table and doc update left; nothing running; no GPU"
+stopped_at: "Plan 01-12 Tasks 1 and 2 done (last code commit ca0889a); stopped before Task 3 (calibration pilot, human checkpoint); nothing running; no GPU used"
 last_updated: "2026-12-10T11:10:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: Plan 01-12 Task 2 in progress: all eight modules committed (latest evenhanded c83b077); samples, size table and doc update left; nothing running; no GPU
+Stopped at: Plan 01-12 Tasks 1 and 2 done (last code commit ca0889a); stopped before Task 3 (calibration pilot, human checkpoint); nothing running; no GPU used
 Resume file: None
