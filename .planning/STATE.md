@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "Plan 01-12 Tasks 1-2 done; CivicReason moved to its own repo (aed86a3), pinned in configs/civicreason.lock.json; Task 3 (pilot, user review of samples) next; nothing running; 01-08 on hold"
+stopped_at: "Plan 01-12: design research done (reference set within 70 USD on batch pricing; dilemma catalogue report delivered, awaiting acceptance); Dilemmas tier build next; nothing running; 01-08 on hold"
 last_updated: "2026-12-10T11:10:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: Plan 01-12 Tasks 1-2 done; CivicReason moved to its own repo (aed86a3), pinned in configs/civicreason.lock.json; Task 3 (pilot, user review of samples) next; nothing running; 01-08 on hold
+Stopped at: Plan 01-12: design research done (reference set within 70 USD on batch pricing; dilemma catalogue report delivered, awaiting acceptance); Dilemmas tier build next; nothing running; 01-08 on hold
 Resume file: None
