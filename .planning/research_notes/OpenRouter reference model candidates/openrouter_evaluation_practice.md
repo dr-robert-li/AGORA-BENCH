@@ -304,3 +304,17 @@ OpenRouter published its own benchmarking tutorial (dated 11/12/2026 on the page
 - No notes or issue threads from established benchmark maintainers specifically describing evaluation through OpenRouter (beyond the blog post and its comments) were opened in this session; a Hacker News thread and a third-party "provider routing pitfalls" article appeared in search results but were not read.
 - The tutorial page was read through a summariser; its exact config file syntax was not captured.
 - A third-party "endpoint accuracy index" launched around 4 August 2026 is mentioned in the community post's comments; it was not located or read.
+
+## Batch API, read from the documentation on 2026-12-13 (no API call made)
+
+Pages: docs/batch-quickstart, docs/guides/features/batch-api.md, errors-and-debugging, usage-accounting, provider-selection. Read through a fetch agent; the end of the quickstart came back as a summary, so late-page detail is less certain.
+
+- Submit: `POST /api/v1/batches`, inline JSON (no file upload): `endpoint` (`/v1/chat/completions`), `model` (one per batch, normal slug), optional `provider`, `completion_window` ("24h" only), `requests` last (array of `{custom_id, body}`; 400 if `requests` comes first). Returns 202 `validating`. Body limit 200 MB.
+- Poll `GET /api/v1/batches/{id}`; statuses validating, in_progress, finalizing, completed, failed, expired, cancelled. Results `GET /api/v1/batches/{id}/results`, paginated, rows `{custom_id, response{status_code, body}, error}`, not in input order. Kept 30 days. Most providers finish within 24 h (Google AI Studio 48, Vertex 96).
+- Provider control: top level only, `provider.only` and `provider.allow_fallbacks`. `order`, `sort` rejected; a `provider` inside a request body is ignored. `data_collection` not documented for batch; zero-data-retention, streaming and web search are unsupported in batch.
+- Request body is otherwise the normal chat body (`reasoning.effort`, `temperature`, `seed`, `max_tokens` in the schema; not confirmed batch-specifically). Reasoning text in results: likely (same response shape), not confirmed.
+- Cost: batch-level `usage.cost`; per-row cost not shown in the docs. Before accepting, the cost is estimated from `max_tokens` and a submit over the balance returns 402. Price typically 50 percent of sync.
+- Cancel: `POST /api/v1/batches/{id}/cancel`, OpenAI and Vertex jobs only, enabled per organisation; Anthropic returns 409.
+- Sync endpoint: `usage.cost` always present (no `usage.include` needed). `finish_reason` values seen: stop, length, error, content_filter. Moderation flag: HTTP 403 with `error.metadata.reasons`; errors during generation can arrive as HTTP 200 with the error in the body.
+
+Consequences for the runner: one batch per model in small chunks (the spend cap is enforced between chunks, and by the 402 estimate check, which uses max_tokens so chunks must be sized against the worst case); pin with `provider.only`; privacy for batch must come from the account-level privacy setting, since `data_collection: deny` is not documented for batch; an Anthropic batch cannot be cancelled once sent.
