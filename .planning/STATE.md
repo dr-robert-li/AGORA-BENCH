@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "Plan 01-12 (CivicReason benchmark, Stage 0 supplement) created; 12 synthesizer candidates locked; Task 1 next; nothing running; 01-08 on hold"
+stopped_at: "Plan 01-12 Task 1 in progress (CivicReason spec, runner, scorer); no commits yet; nothing running; no GPU"
 last_updated: "2026-12-10T11:10:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: Plan 01-12 (CivicReason benchmark, Stage 0 supplement) created; 12 synthesizer candidates locked; Task 1 next; nothing running; 01-08 on hold
+Stopped at: Plan 01-12 Task 1 in progress (CivicReason spec, runner, scorer); no commits yet; nothing running; no GPU
 Resume file: None
