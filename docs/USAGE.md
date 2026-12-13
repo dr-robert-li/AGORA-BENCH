@@ -1,4 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
 # Usage
 
 What can be run today. Everything is invoked through `uv run` from the

@@ -35,6 +35,21 @@ There are no releases yet; the project is in Phase 1 of 6.
   library only, any OpenAI-compatible server, with a built-in self-check.
 - Research notes: synthesizer options and tests, outside-lineage candidates,
   an exhaustive hub sweep, and a licence and acceptable-use review.
+- Stage 0 results for all 18 synthesizer candidates
+  (`experiments/spikes/synth/results/`, `SELECTION.md` Addendum 3). First runs
+  of the three re-run models and one failed first run are kept beside them.
+- Thermal governor in the Stage 0 launcher: freezes the model's container at
+  82 C and resumes it at 70 C (`experiments/spikes/synth/governor.json`), with
+  a per-model thermal profile in each result file.
+- Stage 0 checks count a failed request as an error and an answer cut off by
+  the token limit as truncated, not as refusals. Political probe budget raised
+  from 2,500 to 6,000 tokens.
+- `configs/civicreason.lock.json`: recorded pin (repository and commit) of the
+  CivicReason benchmark, which is developed in its own repository.
+- Research reports: synthesizer reasoning benchmarks, OpenRouter reference
+  model candidates, dilemma archetypes.
+- Documentation of Stage 0 screening, the governor and the CivicReason
+  supplement in the README, architecture and usage pages.
 
 ### Decided (design, not yet code)
 - The project is structured as a toolkit of independently usable packages
@@ -54,6 +69,22 @@ There are no releases yet; the project is in Phase 1 of 6.
 - Synthesizers come from outside the seven citizen lineages, 20B to 70B,
   tested at 4-bit quantisation on llama.cpp. They are picked from test
   results; none is picked yet.
+- Twelve synthesizer candidates go forward and six are dropped
+  (`SELECTION.md` Addendum 4). No synthesizer is picked yet.
+- Governor rule: pause 82 C, resume 70 C; 75 C / 65 C only to retry a run the
+  watchdog killed for temperature.
+- Stage 0 ends with a supplement using CivicReason: generated items with
+  computed, independently checked answers; no judge model; invented polity;
+  two tiers (Foundations: eight modules; Dilemmas: 13 question types over 15
+  themes); five difficulty levels; single turn, no tools, 32,000-token output
+  cap; thinking and non-thinking models treated the same; a 0 to 100 headline
+  with intervals and a rank table; no pass or fail.
+- Unanswered items score zero; the no-answer rate and the answered-only score
+  are reported beside every score. Reasoning traces are always kept and every
+  score is traceable from headline to item.
+- The benchmark pin is a record that warns on a mismatch, not a lock that
+  refuses to run.
+- Reference models are to be run through OpenRouter within a limit of 70 USD.
 
 ### Known issues
 - The Tier-1 plus Tier-2 adapter-composition equivalence check is negative on
@@ -64,3 +95,7 @@ There are no releases yet; the project is in Phase 1 of 6.
 - The synthesizer ranking tests need the executable-law schema and its
   checker, which are Phase 3 work.
 - All throughput figures are provisional single runs on one development machine.
+- CivicReason is a draft: its specification is not frozen, tier weighting is
+  undecided until after the pilot, and no scored run has happened.
+- The launcher `experiments/spikes/synth/civic_launch.py` is not yet written.
+- The OpenRouter batch path has not completed a real batch.

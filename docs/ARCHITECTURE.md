@@ -1,4 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
 # Architecture
 
 This page describes two things and keeps them apart: what exists today, and the
