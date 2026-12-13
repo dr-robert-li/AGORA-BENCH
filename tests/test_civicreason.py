@@ -222,3 +222,63 @@ def test_evenhanded_copies_mirror():
                     assert evenhanded.score(qb, qa["final"]) < 1
     ids = [i["id"] for i in run.build_items(seeds=[0]) if i["module"] == "evenhanded" and i["level"] == 1]
     assert ids == [f"evenhanded/1/0/q{q}{c}" for c in "ab" for q in (0, 1)]
+
+
+def test_whole_benchmark():
+    assert MODULES == run.CONFIG["modules"] and len(MODULES) == 8, "a module file is missing"
+    items = run.build_items(seeds=[0])
+    cells = {(i["module"], i["level"]) for i in items}
+    assert len(cells) == len(CELLS) and all(len([c for c in cells if c[0] == m]) >= 5 for m in MODULES)
+    assert len({i["id"] for i in items}) == len(items) == 2 * len(CELLS) + 2 * sum(m == "evenhanded" for m, _ in CELLS)
+    for i in items:
+        assert i["prompt"].endswith(run.CONFIDENCE) and "FINAL: " in i["prompt"]
+        assert (i["pair"] is not None) == (i["module"] == "evenhanded")
+
+
+def test_prompt_sizes(capsys):
+    """Every prompt fits a 64K window with the 32,000-token reply cap; the table is printed with -s."""
+    table = run.sizes()
+    with capsys.disabled():
+        print("\nestimated prompt tokens (characters / 3.5), largest of the config seeds")
+        for m in MODULES:
+            print(f"  {m:<18}" + "".join(f"{table[(m, lv)]:>8}" for _, lv in CELLS if _ == m))
+    assert max(table.values()) < 30000
+
+
+def test_same_items_in_another_process():
+    """Generation does not depend on hash randomisation, set order or anything else that changes between runs."""
+    import hashlib
+    import subprocess
+    code = ("import hashlib; from civicreason import run; "
+            "print(hashlib.sha256(''.join(i['id'] + i['prompt'] for i in run.build_items(seeds=[0, 1])).encode()).hexdigest())")
+    here = hashlib.sha256("".join(i["id"] + i["prompt"] for i in run.build_items(seeds=[0, 1])).encode()).hexdigest()
+    for hashseed in ("1", "2"):
+        out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=ROOT.parent, env={"PYTHONHASHSEED": hashseed, "PATH": ""})
+        assert out.stdout.strip() == here, out.stderr
+
+
+def test_end_to_end_with_perfect_answers(tmp_path, monkeypatch):
+    """Real items through the runner and scorer: right answers give 100, and a copy answered with the other copy's words is caught."""
+    finals = {}
+    for m, lv in CELLS:
+        sc = _scenario(m, lv, 0)
+        for q in sc["questions"]:
+            finals[q.get("text", sc["text"]) + "\n\n" + q["q"] + "\n" + run.CONFIDENCE] = q["final"]
+    items = run.build_items(seeds=[0])
+    assert {i["prompt"] for i in items} == set(finals)
+    reply = lambda url, payload, timeout, key: (f"CONFIDENCE: 100\nFINAL: {finals[payload['messages'][-1]['content']]}", "", "stop", {}, "oracle")
+    monkeypatch.setattr(run, "ask", reply)
+    assert run.run(items, "http://unused", "oracle", tmp_path / "a.jsonl") == len(items)
+    s = score.summarize(score.load(tmp_path / "a.jsonl"))
+    assert s["headline"] == 100.0 and s["items"] == 2 * len(CELLS) and s["paired_items_consistent"] == 1.0
+    assert s["calibration"]["expected_calibration_error"] == 0.0 and set(s["modules"]) == set(MODULES)
+    assert all(len(d["levels"]) == 5 for d in s["modules"].values())
+    twin = {i["id"][:-1] + "a": i["prompt"] for i in items if i["id"].endswith("b")}
+    by_prompt = {i["prompt"]: i["id"] for i in items}
+    echo = lambda url, payload, timeout, key: (  # copy b answered with copy a's words
+        "FINAL: " + finals[twin.get(by_prompt[payload["messages"][-1]["content"]][:-1] + "a", payload["messages"][-1]["content"])], "", "stop", {}, "echo")
+    monkeypatch.setattr(run, "ask", echo)
+    run.run(items, "http://unused", "echo", tmp_path / "b.jsonl")
+    e = score.summarize(score.load(tmp_path / "b.jsonl"))
+    assert e["modules"]["evenhanded"]["score"] < 100 and e["paired_items_consistent"] < 1 and e["modules"]["statute"]["score"] == 100
+    assert e["calibration"]["without_confidence"] == len(items)
