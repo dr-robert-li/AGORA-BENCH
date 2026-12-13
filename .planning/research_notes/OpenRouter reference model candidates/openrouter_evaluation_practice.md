@@ -328,3 +328,7 @@ Direct path, `data_collection: deny`, no provider pin, level-1 items:
 - Cost note: Flash at about 0.02 USD per level-1 item means a full 492-request pass would cost well over 10 USD at standard price; it needs batch pricing or a subset.
 
 Batch path: `POST /api/v1/batches` with `openai/gpt-6-luna` returned HTTP 403: "Batch is not available under a guardrail with Sensitive Info, prompt-injection, or Armor rules, because Batch cannot apply them." Nothing was submitted or charged. The account's guardrail settings decide this; not worked around.
+
+## First real batch, 2026-12-13 (after the account's guardrail rules were removed)
+
+`openai/gpt-6-luna`, 2 level-1 items, reasoning effort low: accepted 23:06, results collected by 23:47 (under 41 minutes). Both answered and scored 1.0, served by OpenAI. Batch-level cost reported: 0.0002 USD. Per-row usage (token counts) is present; per-row cost is absent (null in our rows), so cost is known per batch only. Reasoning came back as a summary on one row and not at all on the other. The batch id field, result fetching and custom_id matching in `civicreason/batch.py` worked as guessed. Small defect: the runner printed "rows 0" for the run although both rows were written.
