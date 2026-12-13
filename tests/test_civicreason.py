@@ -122,9 +122,13 @@ def _scenario(module, level, seed):
 
 
 def _bumped(x):
-    """Every copy of a parsed answer with exactly one integer raised by one."""
+    """Every copy of a parsed answer with exactly one value changed: an integer raised by one, a name misspelt, a null filled in."""
     if isinstance(x, int) and not isinstance(x, bool):
         yield x + 1
+    elif isinstance(x, str):
+        yield x + "x"
+    elif x is None:
+        yield 0
     elif isinstance(x, list):
         for i, v in enumerate(x):
             for b in _bumped(v):
