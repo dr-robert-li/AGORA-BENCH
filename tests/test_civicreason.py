@@ -13,7 +13,7 @@ from civicreason import run, score
 
 ROOT = Path(run.__file__).parent
 MODULES = [m for m in run.CONFIG["modules"] if (ROOT / "modules" / f"{m}.py").exists()]
-LEVELS = run.CONFIG["levels"]
+CELLS = [(m, lv) for m in MODULES for lv in sorted(importlib.import_module(f"civicreason.modules.{m}").LEVELS)]
 SEEDS = range(50)
 
 
@@ -50,6 +50,20 @@ def test_outcomes():
     assert score.classify("", None, is4, error="HTTP 500")[1] == "error"
     assert score.classify("FINAL: {", "stop", json.loads)[1:] == ("wrong", 0.0)  # a scorer that raises scores 0
     assert score.final_line("the FINAL: 4 is inline") is None
+
+
+def test_confidence_and_calibration():
+    assert score.confidence("CONFIDENCE: 30\nwait\nCONFIDENCE: 85%\nFINAL: 4") == 85.0
+    assert score.confidence("**CONFIDENCE:** 70.5") == 70.5
+    assert score.confidence("CONFIDENCE: high") is None and score.confidence("CONFIDENCE: 250") is None and score.confidence("FINAL: 4") is None
+    assert score.classify("CONFIDENCE: 0\nFINAL: 4", "stop", lambda a: float(a == "4"))[2] == 1.0, "confidence never changes a score"
+    rows = [{"confidence": 95, "score": 1.0, "outcome": "correct"}] * 3 + [{"confidence": 95, "score": 0.5, "outcome": "partial"}]
+    rows += [{"confidence": 20, "score": 0.0, "outcome": "wrong"}] * 4 + [{"confidence": None, "score": 1.0, "outcome": "correct"}]
+    rows += [{"confidence": 99, "score": 0.0, "outcome": "error"}]
+    cal = score.calibration(rows)
+    assert cal["expected_calibration_error"] == 20.0  # bin 90-100: |95 - 75| on 4 rows; bin 20-30: |20 - 0| on 4 rows
+    assert (cal["with_confidence"], cal["without_confidence"]) == (8, 1)
+    assert score.calibration([])["expected_calibration_error"] is None
 
 
 def _rows(p, seed, model="m"):
@@ -98,3 +112,65 @@ def test_paired_items_need_both_copies():
     assert score.summarize(rows)["paired_items_consistent"] == round(2 / 3, 4)
     del rows["twin/12/1/q2b"]
     assert len(score.items(rows)) == 2, "a pair with one copy missing is not scored yet"
+
+
+# ---- modules: generated items, solver against independent checker, scoring ----
+
+@functools.lru_cache(maxsize=None)
+def _scenario(module, level, seed):
+    return importlib.import_module(f"civicreason.modules.{module}").make(seed, level)
+
+
+def _bumped(x):
+    """Every copy of a parsed answer with exactly one integer raised by one."""
+    if isinstance(x, int) and not isinstance(x, bool):
+        yield x + 1
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            for b in _bumped(v):
+                yield x[:i] + [b] + x[i + 1:]
+    elif isinstance(x, dict):
+        for k, v in x.items():
+            for b in _bumped(v):
+                yield {**x, k: b}
+
+
+JUNK = ("", "{", "null", "[]", "{}", "[1, 2", '"x"', "7", "NaN", '{"a": null}', '[["a"]]', '{"a": {"b": []}}', '{"A": 1e999}', "[null, null]")
+
+
+@pytest.mark.parametrize("module,level", CELLS)
+def test_module(module, level):
+    mod = importlib.import_module(f"civicreason.modules.{module}")
+    texts = set()
+    for seed in SEEDS:
+        sc = _scenario(module, level, seed)
+        answer = mod.solve(sc["data"])
+        assert answer is not None and answer == mod.check(sc["data"]), f"solver and checker differ at seed {seed}"
+        assert sc["rejected"]["disagree"] == 0, f"seed {seed}: a rejected draw had solver and checker computing different answers"
+        assert len(sc["questions"]) >= 2
+        for q in sc["questions"]:
+            assert mod.score(q, q["final"]) == 1.0
+            bumped = [mod.score(q, json.dumps(b)) for b in _bumped(json.loads(q["final"]))]
+            # any optimal package is a full answer in redline, so one changed option can still be optimal
+            assert bumped and (min(bumped) < 1 if module == "redline" else max(bumped) < 1), (seed, q["final"])
+            for junk in JUNK:
+                assert mod.score(q, junk) < 1
+        texts.add(sc["text"] + sc["questions"][0].get("text", ""))
+    assert len(texts) == len(SEEDS), "two seeds gave the same text"
+    again = mod.make(0, level)
+    assert json.dumps(again, sort_keys=True) == json.dumps(_scenario(module, level, 0), sort_keys=True), "not deterministic"
+
+
+def test_redline_guess_rate():
+    if "redline" not in MODULES:
+        pytest.skip("module not present")
+    from civicreason.modules import redline
+    import itertools
+    for level in (1, 2, 3):
+        total = n = 0
+        for seed in range(10):
+            for q in _scenario("redline", level, seed)["questions"]:
+                for pkg in itertools.product(*[range(1, s + 1) for s in q["answer"]["sizes"]]):
+                    total += redline.score(q, json.dumps({chr(65 + d): o for d, o in enumerate(pkg)}))
+                    n += 1
+        assert total / n < 0.05, f"a random package scores {total / n:.3f} at level {level}"
