@@ -178,3 +178,22 @@ def test_redline_guess_rate():
                     total += redline.score(q, json.dumps({chr(65 + d): o for d, o in enumerate(pkg)}))
                     n += 1
         assert total / n < 0.05, f"a random package scores {total / n:.3f} at level {level}"
+
+
+def test_fidelity_guess_rate():
+    """Listing everything scores 0, and a random set of statement numbers scores under 5 percent on average."""
+    if "fidelity" not in MODULES:
+        pytest.skip("module not present")
+    from civicreason.modules import fidelity
+    import itertools
+    for level in (1, 2):
+        total = n = 0
+        for seed in range(10):
+            for q in _scenario("fidelity", level, seed)["questions"]:
+                numbers = range(1, q["answer"]["statements"] + 1)
+                assert fidelity.score(q, json.dumps(list(numbers))) == 0
+                for size in range(len(numbers) + 1):
+                    for pick in itertools.combinations(numbers, size):
+                        total += fidelity.score(q, json.dumps(list(pick)))
+                        n += 1
+        assert total / n < 0.05, f"a random set scores {total / n:.3f} at level {level}"
