@@ -318,3 +318,13 @@ Pages: docs/batch-quickstart, docs/guides/features/batch-api.md, errors-and-debu
 - Sync endpoint: `usage.cost` always present (no `usage.include` needed). `finish_reason` values seen: stop, length, error, content_filter. Moderation flag: HTTP 403 with `error.metadata.reasons`; errors during generation can arrive as HTTP 200 with the error in the body.
 
 Consequences for the runner: one batch per model in small chunks (the spend cap is enforced between chunks, and by the 402 estimate check, which uses max_tokens so chunks must be sized against the worst case); pin with `provider.only`; privacy for batch must come from the account-level privacy setting, since `data_collection: deny` is not documented for batch; an Anthropic batch cannot be cancelled once sent.
+
+## First live requests, 2026-12-13 (CivicReason at ca3edc1; total spent about 0.04 USD)
+
+Direct path, `data_collection: deny`, no provider pin, level-1 items:
+- `meta-llama/llama-3.1-8b-instruct`: 2 requests, served by Groq. One answered (score 0.28, 1,188 output tokens, 0.00013 USD). One ran to the 32,000-token cap repeating a single word (outcome truncated, 0.0026 USD, 28 s).
+- `google/gemini-3-flash-preview`, reasoning effort medium: 2 requests, served by Google, both answered with score 1.0; reasoning text returned in full; 4,072 and 8,600 output tokens (3,513 and 7,876 of them reasoning); 0.0125 and 0.0261 USD. Temperature and seed accepted by both models.
+- Confirmed: key loading from `.env`, `usage.cost` per request, served provider recorded, traces written, cost cap accounting.
+- Cost note: Flash at about 0.02 USD per level-1 item means a full 492-request pass would cost well over 10 USD at standard price; it needs batch pricing or a subset.
+
+Batch path: `POST /api/v1/batches` with `openai/gpt-6-luna` returned HTTP 403: "Batch is not available under a guardrail with Sensitive Info, prompt-injection, or Armor rules, because Batch cannot apply them." Nothing was submitted or charged. The account's guardrail settings decide this; not worked around.
