@@ -334,3 +334,31 @@ prox exit 0
 ........                                                                 [100%]
 8 passed in 221.69s (0:03:41)
 pytest exit 0
+== credibility, grow ee4daf0
+credibility   8  make med   1.12 worst   2.92 | own part med  1.108 worst  2.900 | tok own   3204 search   3433 | unusable med   10.5 | do_nothing 0.0 random 0.0 words 0.0
+credibility   9  make med   1.56 worst   5.41 | own part med  1.426 worst  5.261 | tok own   3336 search   3698 | unusable med   13.5 | do_nothing 0.0 random 0.0 words 0.0
+credibility  10  make med   3.49 worst   8.99 | own part med  1.923 worst  5.107 | tok own   3543 search   4058 | unusable med   26.0 | do_nothing 0.0 random 0.0 words 0.0
+credibility/8   search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 12 -> 12, search parties own+invented [4, 0] -> [4, 0])
+   before make med  0.89 worst  1.39 own med  0.872 worst  1.376 tok   3071/  3350 unus   12.5 do_ 0.0 ran 0.0 wor 0.0
+   after  make med  1.12 worst  2.92 own med  1.108 worst  2.900 tok   3204/  3433 unus   10.5 do_ 0.0 ran 0.0 wor 0.0
+credibility/9   search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 12 -> 12, search parties own+invented [6, 0] -> [6, 0])
+   before make med  0.78 worst  3.20 own med  0.642 worst  3.018 tok   3047/  3474 unus   13.5 do_ 0.0 ran 0.0 wor 0.0
+   after  make med  1.56 worst  5.41 own med  1.426 worst  5.261 tok   3336/  3698 unus   13.5 do_ 0.0 ran 0.0 wor 0.0
+credibility/10  search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 12 -> 12, search parties own+invented [8, 0] -> [8, 0])
+   before make med  2.57 worst  5.60 own med  0.884 worst  4.425 tok   3035/  3648 unus   13.5 do_ 0.0 ran 0.0 wor 0.0
+   after  make med  3.49 worst  8.99 own med  1.923 worst  5.107 tok   3543/  4058 unus   26.0 do_ 0.0 ran 0.0 wor 0.0
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+ROW credibility 7 {"n": 12, "k": 8, "settings": 2, "links": 14, "devices": 7, "touch": 5, "movers": 5}
+SUMMARY credibility 7 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.77, "make_max": 4.966, "solve_max": 0.091, "check_max": 0.123, "tok_med": 2620.0, "tok_max": 2721, "rej_med": 8.0, "do_nothing": 0.0, "random": 0.0, "greedy": null, "words": 0.0, "key_top": 0.025, "keys": "40 distinct", "proxy": {"contingent_levers": [3.9, 1, 7], "devices": [7, 7, 7], "devices_keep_deal": [1.62, 1, 7], "distinct_device_results": [3.62, 1, 6], "free_moved": [4.85, 1, 7], "leaves": [6561, 6561, 6561], "noforesight_free_right": [0.03, 0, 1]}}
+ROW credibility 8 {"n": 12, "k": 8, "settings": 2, "links": 20, "devices": 8, "touch": 5, "movers": 5}
+SUMMARY credibility 8 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.98, "make_max": 8.041, "solve_max": 0.107, "check_max": 0.135, "tok_med": 2972.0, "tok_max": 3084, "rej_med": 10.5, "do_nothing": 0.0, "random": 0.0, "greedy": null, "words": 0.0, "key_top": 0.025, "keys": "40 distinct", "proxy": {"contingent_levers": [4.72, 2, 7], "devices": [8, 8, 8], "devices_keep_deal": [2.05, 1, 8], "distinct_device_results": [4, 1, 7], "free_moved": [5.38, 2, 8], "leaves": [6561, 6561, 6561], "noforesight_free_right": [0, 0, 0]}}
+ROW credibility 9 {"n": 12, "k": 8, "settings": 2, "links": 26, "devices": 9, "touch": 5, "movers": 5}
+SUMMARY credibility 9 {"n": 40, "ok": 40, "agree": 40, "make_med": 1.24, "make_max": 7.816, "solve_max": 0.136, "check_max": 0.15, "tok_med": 3120.5, "tok_max": 3236, "rej_med": 10.0, "do_nothing": 0.0, "random": 0.0, "greedy": null, "words": 0.0, "key_top": 0.025, "keys": "40 distinct", "proxy": {"contingent_levers": [4.75, 2, 7], "devices": [9, 9, 9], "devices_keep_deal": [2.17, 1, 9], "distinct_device_results": [3.55, 1, 7], "free_moved": [5.85, 3, 8], "leaves": [6561, 6561, 6561], "noforesight_free_right": [0.03, 0, 1]}}
+ROW credibility 10 {"n": 12, "k": 8, "settings": 2, "links": 32, "devices": 10, "touch": 5, "movers": 6}
+SUMMARY credibility 10 {"n": 40, "ok": 40, "agree": 40, "make_med": 1.92, "make_max": 11.349, "solve_max": 0.18, "check_max": 0.17, "tok_med": 3293.5, "tok_max": 3394, "rej_med": 31.0, "do_nothing": 0.005, "random": 0.0, "greedy": null, "words": 0.0, "key_top": 0.025, "keys": "40 distinct", "proxy": {"contingent_levers": [5.38, 3, 7], "devices": [10, 10, 10], "devices_keep_deal": [1.88, 1, 10], "distinct_device_results": [4.28, 1, 8], "free_moved": [5.5, 3, 8], "leaves": [6561, 6561, 6561], "noforesight_free_right": [0, 0, 0]}}
+prox exit 0
+........                                                                 [100%]
+8 passed in 312.03s (0:05:12)
+pytest exit 0
