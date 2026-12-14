@@ -226,3 +226,22 @@ hash exit 0
 ........                                                                 [100%]
 8 passed in 117.14s (0:01:57)
 pytest exit 0
+== tradeoff, resize 415cfd3
+tradeoff      8  make med   0.02 worst   0.04 | own part med  0.001 worst  0.001 | tok own   3648 search   4153 | unusable med    0.0 | do_nothing 0.0 random 0.2
+tradeoff      9  make med   0.10 worst   0.43 | own part med  0.001 worst  0.002 | tok own   4329 search   4967 | unusable med    0.0 | do_nothing 0.0 random 0.0
+tradeoff     10  make med   0.93 worst   5.64 | own part med  0.001 worst  0.002 | tok own   5969 search   6779 | unusable med    0.0 | do_nothing 0.0 random 0.0
+tradeoff/8      search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 14 -> 16, search parties own+invented [4, 0] -> [4, 0])
+   before make med  0.02 worst  0.04 own med  0.001 worst  0.001 tok   3193/  3669 unus    0.0 do_ 0.0 ran 0.0
+   after  make med  0.02 worst  0.04 own med  0.001 worst  0.001 tok   3648/  4153 unus    0.0 do_ 0.0 ran 0.2
+tradeoff/9      search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 18 -> 18, search parties own+invented [6, 0] -> [6, 0])
+   before make med  0.10 worst  0.41 own med  0.001 worst  0.001 tok   4207/  4845 unus    0.0 do_ 0.0 ran 0.0
+   after  make med  0.10 worst  0.43 own med  0.001 worst  0.002 tok   4329/  4967 unus    0.0 do_ 0.0 ran 0.0
+tradeoff/10     search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 24 -> 24, search parties own+invented [8, 0] -> [8, 0])
+   before make med  0.90 worst  5.42 own med  0.001 worst  0.002 tok   5907/  6717 unus    0.0 do_ 0.0 ran 0.0
+   after  make med  0.93 worst  5.64 own med  0.001 worst  0.002 tok   5969/  6779 unus    0.0 do_ 0.0 ran 0.0
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+........                                                                 [100%]
+8 passed in 190.81s (0:03:10)
+pytest exit 0
