@@ -63,6 +63,8 @@ def main():
     ap.add_argument("--max-cost", type=float, required=False)
     ap.add_argument("--chunk", type=int, default=12)
     ap.add_argument("--parallel", type=int, default=1)
+    ap.add_argument("--ids", help="comma-separated item ids: run only these")
+    ap.add_argument("--max-tokens", type=int, help="output cap to send instead of the benchmark's (the re-run test of the cap)")
     ap.add_argument("--limit", type=int, help="run only the first N requests (stage 2 is ordered level by level in turn)")
     ap.add_argument("--effort", default="medium")
     args = ap.parse_args()
@@ -76,8 +78,8 @@ def main():
     if not (args.model and args.out):
         return
     assert args.max_cost is not None, "--max-cost is required for a run"
-    items = items[:args.limit]
-    extra = run.options(reasoning_effort=args.effort)
+    items = [it for it in items if not args.ids or it["id"] in args.ids.split(",")][:args.limit]
+    extra = run.options(reasoning_effort=args.effort, max_tokens=args.max_tokens)
     done = batch.run_batch(items, URL, args.model, args.out, extra=extra, api_key=run.api_key(url=URL), chunk=args.chunk,
                            max_cost=args.max_cost, poll=120, parallel=args.parallel)
     print(f"{done} rows written in this run")
