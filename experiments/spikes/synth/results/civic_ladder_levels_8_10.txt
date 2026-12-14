@@ -250,3 +250,31 @@ prox exit 0
 ........                                                                 [100%]
 8 passed in 131.75s (0:02:11)
 pytest exit 0
+== tradeoff, grow b317f49
+tradeoff      8  make med   0.67 worst   2.67 | own part med  0.648 worst  2.642 | tok own   4206 search   4595 | unusable med   39.0 | do_nothing 0.0 greedy 1.1 random 6.3 words 0.0
+tradeoff      9  make med   1.96 worst   5.35 | own part med  1.885 worst  5.224 | tok own   4748 search   5325 | unusable med  202.0 | do_nothing 0.0 greedy 0.0 random 3.1 words 0.0
+tradeoff     10  make med   6.33 worst   9.29 | own part med  4.651 worst  6.434 | tok own   5412 search   6149 | unusable med  221.5 | do_nothing 0.0 greedy 0.0 random 3.9 words 0.0
+tradeoff/8      search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 16 -> 16, search parties own+invented [4, 0] -> [4, 0])
+   before make med  0.62 worst  1.31 own med  0.597 worst  1.291 tok   4038/  4444 unus   23.5 do_ 0.0 gre 2.1 ran 2.3 wor 0.0
+   after  make med  0.67 worst  2.67 own med  0.648 worst  2.642 tok   4206/  4595 unus   39.0 do_ 0.0 gre 1.1 ran 6.3 wor 0.0
+tradeoff/9      search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 16 -> 18, search parties own+invented [6, 0] -> [6, 0])
+   before make med  0.95 worst  1.17 own med  0.786 worst  0.961 tok   4083/  4681 unus   24.0 do_ 0.0 gre 0.8 ran 2.6 wor 0.0
+   after  make med  1.96 worst  5.35 own med  1.885 worst  5.224 tok   4748/  5325 unus  202.0 do_ 0.0 gre 0.0 ran 3.1 wor 0.0
+tradeoff/10     search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 16 -> 20, search parties own+invented [8, 0] -> [8, 0])
+   before make med  1.69 worst  6.17 own med  0.770 worst  1.958 tok   4099/  4847 unus   26.5 do_ 0.0 gre 0.0 ran 3.4 wor 0.0
+   after  make med  6.33 worst  9.29 own med  4.651 worst  6.434 tok   5412/  6149 unus  221.5 do_ 0.0 gre 0.0 ran 3.9 wor 0.0
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+ROW tradeoff 7 {"n": 16, "k": 8, "settings": 4, "touch": 7, "links": 24, "floors": 6, "blocks": 6, "caps": 6, "unless": true}
+SUMMARY tradeoff 7 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.73, "make_max": 1.262, "solve_max": 0.187, "check_max": 0.856, "tok_med": 3842.5, "tok_max": 4001, "rej_med": 23.5, "do_nothing": 0.0, "random": 0.034, "greedy": 0.011, "words": 0.0, "key_top": 0.025, "keys": "40 distinct", "proxy": {"front": [3.9, 1, 10], "full": [4.1, 1, 10], "full_pct": [2.31, 0.17, 5.88], "greedy": [0.01, 0.0, 0.17546252367578105], "pass_pct": [0.13, 0.004, 0.678], "passing": [497.85, 17, 2648], "relaxed_broken": [3.02, 0, 7], "relaxed_score": [0.03, 0.0, 1.0]}}
+ROW tradeoff 8 {"n": 16, "k": 8, "settings": 4, "touch": 7, "links": 28, "floors": 7, "blocks": 7, "caps": 7, "unless": true}
+SUMMARY tradeoff 8 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.75, "make_max": 2.624, "solve_max": 0.133, "check_max": 0.854, "tok_med": 3969.0, "tok_max": 4057, "rej_med": 51.0, "do_nothing": 0.0, "random": 0.058, "greedy": 0.017, "words": 0.0, "key_top": 0.025, "keys": "40 distinct", "proxy": {"front": [2.62, 1, 6], "full": [2.73, 1, 7], "full_pct": [3.06, 0.55, 5.88], "greedy": [0.02, 0.0, 0.18542488494411574], "pass_pct": [0.03, 0.005, 0.124], "passing": [128.5, 19, 483], "relaxed_broken": [4.35, 0, 7], "relaxed_score": [0.03, 0.0, 1.0]}}
+ROW tradeoff 9 {"n": 18, "k": 8, "settings": 4, "touch": 8, "links": 32, "floors": 8, "blocks": 8, "caps": 8, "unless": true}
+SUMMARY tradeoff 9 {"n": 40, "ok": 40, "agree": 40, "make_med": 1.47, "make_max": 5.301, "solve_max": 0.199, "check_max": 1.213, "tok_med": 4366.5, "tok_max": 4603, "rej_med": 140.0, "do_nothing": 0.0, "random": 0.06, "greedy": 0.008, "words": 0.0, "key_top": 0.025, "keys": "40 distinct", "proxy": {"front": [2.2, 1, 8], "full": [2.25, 1, 8], "full_pct": [2.96, 0.18, 5.88], "greedy": [0.01, 0.0, 0.10205107062794716], "pass_pct": [0.05, 0.005, 0.563], "passing": [189.95, 18, 2201], "relaxed_broken": [4.1, 0, 8], "relaxed_score": [0.03, 0.0, 1.0]}}
+ROW tradeoff 10 {"n": 20, "k": 8, "settings": 5, "touch": 9, "links": 36, "floors": 9, "blocks": 9, "caps": 9, "unless": true}
+SUMMARY tradeoff 10 {"n": 40, "ok": 40, "agree": 40, "make_med": 4.11, "make_max": 14.25, "solve_max": 0.547, "check_max": 3.135, "tok_med": 5068.0, "tok_max": 5278, "rej_med": 153.5, "do_nothing": 0.0, "random": 0.044, "greedy": 0.007, "words": 0.0, "key_top": 0.025, "keys": "40 distinct", "proxy": {"front": [2.6, 1, 8], "full": [2.95, 1, 10], "full_pct": [2.85, 0.06, 6.0], "greedy": [0.01, 0.0, 0.1453716606581081], "pass_pct": [0.02, 0.001, 0.313], "passing": [312.27, 17, 5258], "relaxed_broken": [4.85, 0, 10], "relaxed_score": [0.03, 0.0, 1.0]}}
+prox exit 0
+........                                                                 [100%]
+8 passed in 404.77s (0:06:44)
+pytest exit 0
