@@ -82,3 +82,31 @@ prox exit 0
 ........                                                                 [100%]
 8 passed in 148.30s (0:02:28)
 pytest exit 0
+== principles, grow eaedd37
+principles    8  make med   0.06 worst   0.10 | own part med  0.042 worst  0.052 | tok own   5802 search   6281 | unusable med    6.5 | do_nothing 3.3 random 0.4
+principles    9  make med   0.16 worst   0.29 | own part med  0.052 worst  0.114 | tok own   6494 search   7128 | unusable med    6.5 | do_nothing 0.0 random 0.1
+principles   10  make med   1.79 worst   7.49 | own part med  0.069 worst  0.120 | tok own   7747 search   8575 | unusable med    6.5 | do_nothing 8.3 random 0.8
+principles/8    search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 24 -> 26, search parties own+invented [4, 0] -> [4, 0])
+   before make med  0.06 worst  0.09 own med  0.035 worst  0.055 tok   5477/  5932 unus   10.0 do_ 10.0 ran 0.9
+   after  make med  0.06 worst  0.10 own med  0.042 worst  0.052 tok   5802/  6281 unus    6.5 do_ 3.3 ran 0.4
+principles/9    search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 24 -> 28, search parties own+invented [6, 0] -> [6, 0])
+   before make med  0.14 worst  0.25 own med  0.027 worst  0.038 tok   5896/  6534 unus    3.0 do_ 6.7 ran 0.7
+   after  make med  0.16 worst  0.29 own med  0.052 worst  0.114 tok   6494/  7128 unus    6.5 do_ 0.0 ran 0.1
+principles/10   search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 24 -> 30, search parties own+invented [8, 0] -> [8, 0])
+   before make med  1.71 worst  7.36 own med  0.029 worst  0.044 tok   6780/  7595 unus    3.5 do_ 1.7 ran 0.2
+   after  make med  1.79 worst  7.49 own med  0.069 worst  0.120 tok   7747/  8575 unus    6.5 do_ 8.3 ran 0.8
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+ROW principles 7 {"n": 24, "k": 8, "settings": 3, "touch": 8, "links": 44, "plans": 28, "rules": ["majority", "worst_off", "total", "pairwise", "limited_loss", "needy"], "differ": 4, "loss": 3}
+SUMMARY principles 7 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.03, "make_max": 0.078, "solve_max": 0.002, "check_max": 0.02, "tok_med": 4791.0, "tok_max": 5011, "rej_med": 8.0, "do_nothing": 0.063, "random": 0.007, "greedy": null, "words": null, "key_top": 0.625, "keys": {"False": 25, "True": 15}, "proxy": {"distinct_selected": [4.33, 4, 6], "pair_contests": [378, 378, 378], "positions": [672, 672, 672], "terms": [1708.3, 1533, 1870]}}
+ROW principles 8 {"n": 26, "k": 8, "settings": 4, "touch": 8, "links": 50, "plans": 32, "rules": ["majority", "worst_off", "total", "pairwise", "limited_loss", "needy"], "differ": 4, "loss": 4}
+SUMMARY principles 8 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.04, "make_max": 0.106, "solve_max": 0.002, "check_max": 0.027, "tok_med": 5365.0, "tok_max": 5651, "rej_med": 8.5, "do_nothing": 0.05, "random": 0.006, "greedy": null, "words": null, "key_top": 0.7, "keys": {"False": 28, "True": 12}, "proxy": {"distinct_selected": [4.4, 4, 6], "pair_contests": [496, 496, 496], "positions": [832, 832, 832], "terms": [2136.88, 1932, 2360]}}
+ROW principles 9 {"n": 28, "k": 8, "settings": 6, "touch": 8, "links": 56, "plans": 36, "rules": ["majority", "worst_off", "total", "pairwise", "limited_loss", "needy"], "differ": 4, "loss": 6}
+SUMMARY principles 9 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.05, "make_max": 0.112, "solve_max": 0.003, "check_max": 0.035, "tok_med": 6249.0, "tok_max": 6519, "rej_med": 8.5, "do_nothing": 0.063, "random": 0.008, "greedy": null, "words": null, "key_top": 0.625, "keys": {"False": 25, "True": 15}, "proxy": {"distinct_selected": [4.35, 4, 5], "pair_contests": [630, 630, 630], "positions": [1008, 1008, 1008], "terms": [2596.55, 2374, 2871]}}
+ROW principles 10 {"n": 30, "k": 8, "settings": 9, "touch": 8, "links": 62, "plans": 40, "rules": ["majority", "worst_off", "total", "pairwise", "limited_loss", "needy"], "differ": 4, "loss": 9}
+SUMMARY principles 10 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.06, "make_max": 0.119, "solve_max": 0.003, "check_max": 0.049, "tok_med": 7382.0, "tok_max": 7723, "rej_med": 5.5, "do_nothing": 0.075, "random": 0.008, "greedy": null, "words": null, "key_top": 0.55, "keys": {"False": 22, "True": 18}, "proxy": {"distinct_selected": [4.33, 4, 5], "pair_contests": [780, 780, 780], "positions": [1200, 1200, 1200], "terms": [3092.5, 2837, 3273]}}
+prox exit 0
+........                                                                 [100%]
+8 passed in 146.61s (0:02:26)
+pytest exit 0
