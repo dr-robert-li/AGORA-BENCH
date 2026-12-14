@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "Plan 01-12 Task 3: local pilot gpt-oss-20b done (56.07), Trinity-Mini running (civic_launch, log artifacts/spike/logs/civic_pilot_local.log); Dilemmas 8-10 probe done on gemini-3-flash, gpt-6.3-astra refused HTTP 402 and awaits user ruling; 8-10 branches unmerged into calib; 01-08 on hold"
+stopped_at: "Plan 01-12 Task 3: calib 83396f2 has levels 1-10 (366 tests pass, pushed); 8-10 probes done on both reference models (Dilemmas 8-10 too easy: astra 88, flash 60); local pilot Trinity-Mini running (log artifacts/spike/logs/civic_pilot_local.log); awaiting user decisions on Dilemmas redesign and level mapping; 01-08 on hold"
 last_updated: "2026-12-10T11:10:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-14
-Stopped at: Plan 01-12 Task 3: local pilot gpt-oss-20b done (56.07), Trinity-Mini running (civic_launch, log artifacts/spike/logs/civic_pilot_local.log); Dilemmas 8-10 probe done on gemini-3-flash, gpt-6.3-astra refused HTTP 402 and awaits user ruling; 8-10 branches unmerged into calib; 01-08 on hold
+Stopped at: Plan 01-12 Task 3: calib 83396f2 has levels 1-10 (366 tests pass, pushed); 8-10 probes done on both reference models (Dilemmas 8-10 too easy: astra 88, flash 60); local pilot Trinity-Mini running (log artifacts/spike/logs/civic_pilot_local.log); awaiting user decisions on Dilemmas redesign and level mapping; 01-08 on hold
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
