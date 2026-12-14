@@ -124,3 +124,11 @@ that the code showed to be wrong or infeasible. Say plainly what you did not ver
 
 Worktree `../CivicReason-wt-d`, branch `redesign` (the [text] builder's three files are already there). The [run]
 builder may touch runner and scorer assertions in `tests/test_civicreason.py`; [wire] keeps to the Dilemmas tests.
+
+## Added 14 Dec: seventh builder [size] (user: "accept the recommendation to resize")
+
+The own (first) question of several Dilemmas types is smaller at levels 8-10 than at level 7, because the rows were
+shrunk for the old play-out search. [size] brings every type's own question at levels 8-10 to at least level 7 scale.
+Worktree `../CivicReason-wt-size`, branch `resize` (off `redesign` 8828d49). Files: the level 8-10 rows of the 13 type
+modules, the Dilemmas level 8-10 samples, the Dilemmas tests only where a constant must follow. Levels 1-7 stay
+byte-identical; the covering search item of a scenario must not change.
