@@ -138,3 +138,31 @@ prox exit 0
 ........                                                                 [100%]
 8 passed in 325.92s (0:05:25)
 pytest exit 0
+== play, grow 5625490
+play          8  make med   1.13 worst   2.26 | own part med  1.107 worst  2.233 | tok own   2037 search   2352 | unusable med    0.0 | do_nothing 0.0 random 0.0
+play          9  make med   1.61 worst   3.27 | own part med  1.495 worst  3.198 | tok own   2164 search   2658 | unusable med    1.0 | do_nothing 0.0 random 0.0
+play         10  make med   3.21 worst   5.27 | own part med  1.673 worst  2.932 | tok own   2385 search   3046 | unusable med    1.0 | do_nothing 0.0 random 0.0
+play/8          search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 8 -> 8, search parties own+invented [4, 0] -> [4, 0])
+   before make med  0.97 worst  1.84 own med  0.945 worst  1.819 tok   1846/  2155 unus    0.0 do_ 0.0 ran 0.0
+   after  make med  1.13 worst  2.26 own med  1.107 worst  2.233 tok   2037/  2352 unus    0.0 do_ 0.0 ran 0.0
+play/9          search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 8 -> 8, search parties own+invented [6, 0] -> [6, 0])
+   before make med  1.22 worst  2.04 own med  1.094 worst  1.905 tok   1841/  2348 unus    1.0 do_ 0.0 ran 0.0
+   after  make med  1.61 worst  3.27 own med  1.495 worst  3.198 tok   2164/  2658 unus    1.0 do_ 0.0 ran 0.0
+play/10         search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 8 -> 8, search parties own+invented [8, 0] -> [8, 0])
+   before make med  2.34 worst  4.23 own med  1.130 worst  1.927 tok   1835/  2504 unus    1.0 do_ 0.0 ran 0.0
+   after  make med  3.21 worst  5.27 own med  1.673 worst  2.932 tok   2385/  3046 unus    1.0 do_ 0.0 ran 0.0
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+ROW play 7 {"n": 8, "top": 3, "parts": ["sum", "weakest", "best", "threshold"], "spill": 12, "pair": 8}
+SUMMARY play 7 {"n": 40, "ok": 40, "agree": 40, "make_med": 1.03, "make_max": 2.503, "solve_max": 0.357, "check_max": 0.411, "tok_med": 1457.0, "tok_max": 1520, "rej_med": 0.5, "do_nothing": 0.0, "random": 0.0, "greedy": null, "words": null, "key_top": 0.3, "keys": "29 distinct", "proxy": {"bond": [39.77, 3, 72], "coop_right_without_cross_terms": [0.3, 0, 1], "equilibria": [1.88, 1, 5], "fine": [14.6, 1, 24], "loss": [153.5, 27, 338], "parties_without_dominant": [2.48, 0, 5], "payoff_terms": [60, 60, 60], "profit_devs_at_coop": [13.03, 3, 21]}}
+ROW play 8 {"n": 8, "top": 3, "parts": ["sum", "weakest", "best", "threshold"], "spill": 16, "pair": 12}
+SUMMARY play 8 {"n": 40, "ok": 40, "agree": 40, "make_med": 1.36, "make_max": 2.252, "solve_max": 0.394, "check_max": 0.454, "tok_med": 1842.5, "tok_max": 1907, "rej_med": 1.0, "do_nothing": 0.0, "random": 0.0, "greedy": null, "words": null, "key_top": 0.2, "keys": "32 distinct", "proxy": {"bond": [44.88, 21, 78], "coop_right_without_cross_terms": [0.2, 0, 1], "equilibria": [1.8, 1, 5], "fine": [15.4, 7, 26], "loss": [150.57, 21, 282], "parties_without_dominant": [2.73, 1, 6], "payoff_terms": [68, 68, 68], "profit_devs_at_coop": [13.5, 4, 21]}}
+ROW play 9 {"n": 8, "top": 3, "parts": ["sum", "weakest", "best", "threshold"], "spill": 20, "pair": 14}
+SUMMARY play 9 {"n": 40, "ok": 40, "agree": 40, "make_med": 1.42, "make_max": 3.25, "solve_max": 0.409, "check_max": 0.462, "tok_med": 1974.0, "tok_max": 2031, "rej_med": 1.0, "do_nothing": 0.0, "random": 0.0, "greedy": null, "words": null, "key_top": 0.175, "keys": "34 distinct", "proxy": {"bond": [36.9, 3, 83], "coop_right_without_cross_terms": [0.17, 0, 1], "equilibria": [2.08, 1, 5], "fine": [13.5, 1, 28], "loss": [140.38, 30, 307], "parties_without_dominant": [3.02, 1, 7], "payoff_terms": [74, 74, 74], "profit_devs_at_coop": [12.3, 4, 24]}}
+ROW play 10 {"n": 8, "top": 3, "parts": ["sum", "weakest", "best", "threshold"], "spill": 26, "pair": 18}
+SUMMARY play 10 {"n": 40, "ok": 40, "agree": 40, "make_med": 1.56, "make_max": 2.98, "solve_max": 0.471, "check_max": 0.528, "tok_med": 2184.5, "tok_max": 2273, "rej_med": 1.0, "do_nothing": 0.0, "random": 0.0, "greedy": null, "words": null, "key_top": 0.125, "keys": "35 distinct", "proxy": {"bond": [41.92, 2, 78], "coop_right_without_cross_terms": [0.12, 0, 1], "equilibria": [1.68, 1, 6], "fine": [14.55, 1, 26], "loss": [137.43, 36, 266], "parties_without_dominant": [3.27, 2, 6], "payoff_terms": [84, 84, 84], "profit_devs_at_coop": [12.25, 3, 24]}}
+prox exit 0
+........                                                                 [100%]
+8 passed in 297.39s (0:04:57)
+pytest exit 0
