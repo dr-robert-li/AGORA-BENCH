@@ -8,7 +8,8 @@ How to read this file:
 - "Plot reading" means the paper gives the value only as a point on a chart and it was read by eye from an enlarged crop. Treat these as accurate to about 2 to 5 points (or about 10% for token counts).
 - "Measured" is what the source reports. "Authors' interpretation" is what the source's authors conclude from it. "Inference" is mine.
 - "Reader" in the source table says who read the source: "main" is the author of these notes, "delegated A/B1/B2/C" is one of four delegated readers working to the same rule (full text, exact numbers with locators). Key numbers from delegated readers were spot-checked against the downloaded paper text.
-- Sections marked PENDING are waiting for a delegated reader's report and contain nothing yet.
+- "Derived" marks arithmetic done on a source's reported numbers; the source does not print the derived value.
+- A hook flagged "invisible unicode" in two of the converted paper texts. In both cases the characters were layout glyphs from the PDF conversion; no instruction-like text was found and nothing was acted on.
 
 ## 1. Sources and how much of each was read
 
@@ -271,8 +272,8 @@ Few studies separate the two, and those that do report shares that depend on the
 - Measured: o1-preview's reasoning tokens level off at about 8,000 on Mystery Blocksworld plans of 10 to 12 steps and stay near 6,200 to 8,800 on Blocksworld plans of 20 to 40 steps, while accuracy falls to zero (Figure 2, plot readings). Authors' interpretation: the model "seems to be limited in the number of reasoning tokens it uses per problem", which "may be artificially deflating both the total cost and maximum performance" — [2409.13373](https://arxiv.org/abs/2409.13373v1), Section 3.
 - Measured: on unsolvable Blocksworld instances o1-preview said so 27% of the time, returned an empty plan 19% and a full (necessarily invalid) plan 54%; on solvable Randomized Mystery instances it wrongly declared 11.5% unsolvable — [2409.13373](https://arxiv.org/abs/2409.13373v1), Table 3. This is a third outcome besides truncation and wrong work: wrongly giving up.
 - Measured: BBEH states no cap but reports that below-random scores are "mostly cases where models could not solve the problem in their effective output token lengths and started degenerating after a point", and that on the object-switching task "Gemini 2.0 Flash runs out of output tokens for 25% of the problems" — [BBEH](https://arxiv.org/abs/2502.19187), paragraph under Table 2 and appendix task description.
-- Measured: in the planning comparison of July 2025, "the two Gemini models failed to generate plans in some cases due to their limited maximum output tokens"; no share is given — [2507.23589](https://arxiv.org/abs/2507.23589v1), Section 4.
-- Measured: in May 2026 Gemini 3.1 Pro's reasoning on obfuscated planning tasks is "sometimes even reaching the reasoning token limit of 65 536 tokens"; Figure 3b shows a visible cluster of runs at the limit. No share is given and those runs are not separated in the solved counts — [2511.09378](https://arxiv.org/abs/2511.09378v2), Section 5.
+- Measured: in the planning comparison of July 2025, "the two Gemini models failed to generate plans in some cases due to their limited maximum output tokens"; no share is given — [2507.23589](https://arxiv.org/abs/2507.23589v1), results discussion.
+- Measured: in May 2026 Gemini 3.1 Pro's reasoning on obfuscated planning tasks is "sometimes even reaching the reasoning token limit of 65 536 tokens"; Figure 3b shows a visible cluster of runs at the limit. No share is given and those runs are not separated in the solved counts — [2511.09378](https://arxiv.org/abs/2511.09378v2), Section 2 and Figure 3b.
 - Measured: in the arithmetic study (cap 32,768 tokens, rerun at maximum context if the cap is hit with no answer), responses with no parseable answer are 28.8% of incorrect answers at 5 steps and 43.1% at 95 steps; the share of runs that hit the cap is not reported — [2605.00817](https://arxiv.org/abs/2605.00817v5), Sections 4.3 and 5.3.4.
 - Measured: in L0-Bench (cap set at 20 times the target trace length) one small model "often fails to exit the 'thought' process" and scores 0.00 on the longest traces; no shares — [L0-Bench](https://arxiv.org/abs/2503.22832v2), Section 3 footnote 2.
 - Measured: Hou et al. exclude unparseable or empty replies, which are 0 to 9% of batches depending on model and mostly at large N; counting them as wrong moves the 50% lengths by at most 5% — [2511.00763](https://arxiv.org/abs/2511.00763v3), Section 2.
@@ -394,4 +395,195 @@ Format, order and shape:
 
 ## 4. Token cap policy
 
-PENDING-CAP-POLICY
+Question from the coordinator: should the output-token cap scale with difficulty level, and is a fixed 32,000 cap (reasoning included) too restrictive at the harder levels?
+
+Short answer (inference, argued in 4.5): keep one cap for every level, make it generous (64,000), and report truncation as its own outcome. No levelled benchmark read scales its cap by level. A fixed 32,000 is not shown to bind for a terse frontier model, but it already censors the mid-tier and open reasoning models at the current top levels and would censor them more at the redesigned ones.
+
+### 4.1 Caps that comparable benchmarks set
+
+"Fixed" means the same cap at every size or level. "Not stated" means the full text gives no cap; for sources read only in part this is marked.
+
+| Benchmark or study (date) | Cap on output, reasoning included unless noted | Reasoning setting | Fixed or scaled | Reason given by the authors | Locator |
+|---|---|---|---|---|---|
+| The Illusion of Thinking (Jun 2025; v3 Nov 2025) | 64,000 for Claude 3.7 Sonnet (API) and for the DeepSeek models (local, maximum length 64,000) | Thinking on or off; o3-mini medium and high | Fixed across all puzzle sizes | None beyond stating it as the maximum budget | [2506.06941](https://arxiv.org/abs/2506.06941v3), Section 4.1, Appendix A.3 |
+| Lawsen rebuttal (Jun 2025) | No experiment with a cap. Argues the 64,000 cap binds a Hanoi move list from N of 12 to 13 | — | — | Evaluations should "distinguish between reasoning capability and output constraints" | [2506.09250](https://arxiv.org/abs/2506.09250v2), Sections 4 and 7 |
+| Rethinking the Illusion of Thinking (Jul 2025) | Not stated | Gemini 2.5 Pro | — | — | [2507.01231](https://arxiv.org/abs/2507.01231v1) |
+| PlanBench with o1 (Sep to Oct 2024) | Not stated; the authors note o1-preview appears to limit its own reasoning tokens | Default | — | — | [2409.13373](https://arxiv.org/abs/2409.13373v1), Section 3 |
+| Frontier LLMs against classical planners (May 2026) | "The maximum output token limit is not set, and we use the provider's default maximum output length in all cases". Gemini 3.1 Pro runs reach a reasoning limit of 65,536 | Provider defaults | Fixed (provider default) | None | [2511.09378](https://arxiv.org/abs/2511.09378v2), experimental setup details; Section 2 for the 65,536 limit |
+| NPPC (Apr 2025; v2 Feb 2026) | 7,500 for the two locally run models. Not stated for API models | Not stated | Fixed across 10 levels | None. Raising the local cap to 32,768 "did not significantly improve overall reasoning success rates" | [NPPC](https://arxiv.org/abs/2504.11239v2), Table 9, Appendix M |
+| NLCO (Feb 2026; v2 Apr 2026) | No common cap. Each model's API maximum: 8,192; 16,384; 30K; 64K with a 60k thinking budget (Claude-Sonnet-4.5); 65,536; unset for o4-mini, GPT-5.1, Gemini-3-Flash and DeepSeek-V3.2 reasoning | Gemini-3-Flash high; o4-mini high; GPT-5.1 medium | Fixed across the three size tiers; differs by model | "allowing the API to utilize its full supported output range" | [NLCO](https://arxiv.org/abs/2602.02188v2), Appendix E |
+| EHOP (Feb 2025; v2 Oct 2025) | 1,024 for non-reasoning models; ×10 for DeepSeek R1 (10,240, derived); ×4 for Qwen3 32B thinking (4,096, derived) | DeepSeek R1; Qwen3 thinking | Fixed across sizes (4 to 24 items); scaled by model type | "to allow reasoning traces to complete"; "performance was near zero without this extension" | [EHOP](https://arxiv.org/abs/2502.13776v2), Appendix A |
+| ConstraintBench (Feb 2026) | 64,000 | OpenAI: 55,000 reasoning tokens, effort high. Anthropic: extended thinking, same budget. Gemini: default | Fixed | None | [ConstraintBench](https://arxiv.org/abs/2602.22465v2), Tables 7 and 8 |
+| ZebraLogic (Feb 2025) | Not stated | Not stated | — | — | [ZebraLogic](https://arxiv.org/abs/2502.01100v2), Section 3 |
+| MathConstraint (May 2026) | max_tokens 16,384 for every model. Mean completion tokens exceed this for six models, so it did not bind total output for them | Effort high for six models, medium for one; Claude-Opus-4.7 thinking budget 8k | Fixed across the Easy and hard splits | None | [MathConstraint](https://arxiv.org/abs/2605.08498v1), Appendix E, Tables 10 and 16 |
+| Solver-Hard Is Not Model-Hard (Jul 2026) | 16,384; a follow-up on larger fresh instances at 32,768 | Nemotron 3 Ultra (reasoning) | Raised once, together with instance size | Analysis gate: a model arm is usable only if at most 30% of rows are censored by the cap | [2607.17047](https://arxiv.org/abs/2607.17047v1), Section 7, Appendix D |
+| Satisfiability Solving with LLMs (May 2026) | Not stated; runs ended by timeouts | Not stated | — | — | [2605.28602](https://arxiv.org/abs/2605.28602v1) |
+| L0-Bench (Apr 2025) | For long-reasoning models, 20 times the length of the ground-truth trace | Thinking on for nine models | Scaled with instance size by design | None stated beyond capping long reasoning | [L0-Bench](https://arxiv.org/abs/2503.22832v2), Section 3 |
+| Arithmetic procedures (2026) | 32,768; an item that hits the cap with no answer is rerun at the model's maximum context | Not stated | Fixed across 5 to 95 steps, with a rescue rerun | None | [2605.00817](https://arxiv.org/abs/2605.00817v5), Section 4.3 |
+| BeyondBench (ICLR 2026) | "Maximum token limit was set to 32,768" (Appendix A); Section 4.1 says the model's maximum (inconsistent). Instances are sized so the estimated answer stays within 0.85 of the model's output window | Maximum effort for the OpenAI reasoning models | Fixed; the instance is fitted to the cap, not the cap to the instance | "to accommodate complex reasoning traces" | [BeyondBench](https://arxiv.org/abs/2509.24210v2), Appendix A, Sections 1 and 3.2 |
+| Pencil Puzzle Bench (Mar 2026) | None reported. The binding limit was a server-side timeout at about 2.5 to 3 hours | GPT-5.2 none to xhigh; Claude with and without thinking | — | — | [Pencil Puzzle Bench](https://arxiv.org/abs/2603.02119v1), Section 6.2 |
+| Do LLMs Overthink Basic Math Reasoning? (v3 Apr 2026) | Model maximum; reasoning models also at 1,024 as a constrained condition | Effort and thinking-budget sweeps for closed models | Fixed | The constrained run tests dependence on long reasoning | [2507.04023](https://arxiv.org/abs/2507.04023v3), Appendix E.1 |
+| From Pixels to BFS (May 2026) | 8,192 | GPT-5.5 and GPT-5.4 none, low, medium; others low or default | Fixed across maze sizes | None | [2603.26839](https://arxiv.org/abs/2603.26839v2), Section 5.6 |
+| 3-SAT phase transition (Apr 2025) | 8,000 to 16,000 by model; DeepSeek R1 "8000 (up to 32,000 for CoT)" | — | Fixed across instance sizes; larger for the reasoning model | None | [2504.03930](https://arxiv.org/abs/2504.03930v1), Table 2 |
+| BIG-Bench Extra Hard (Feb 2025) | Not stated in the passages read; reports models running out of "effective output token lengths" | o3-mini high | — | — | [BBEH](https://arxiv.org/abs/2502.19187) (passages only) |
+| Enigmata (May 2025) | Not stated in the evaluation setup paragraph, which gives only temperature 1.0 | o4-mini-high and o3-mini-high named | — | — | [Enigmata](https://arxiv.org/abs/2505.19914) (passages only) |
+| ARC-AGI-1 and ARC-AGI-2 official testing (policy as of Dec 2026) | No single cap. Each model gets a configuration "that specifies the model name, reasoning levels, and token limits". In the public configuration file the most frequent limits are 100,000 (30 entries) and 64,000 (17 entries); the largest is 1,000,000 | The same model is run at several reasoning levels or thinking budgets as separate entries (for example Claude Opus 4.5 at thinking budgets 1,024, 8,000, 16,000, 32,000 and 63,999 with max_tokens 64,000 throughout) | Fixed across tasks; varied as an explicit axis across entries | "We are interested in assessing performance across different levels of reasoning." Spend is capped at $10,000 per run and cost per task is reported with every score | [ARC Prize testing policy](https://arcprize.org/policy); [configuration file](https://github.com/arcprize/arc-agi-benchmarking) (tallied by script) |
+| LiveBench (paper Jun 2024; repository Dec 2026) | The paper states only single-turn evaluation at temperature 0. The repository's runner defaults to 4,096 new tokens and overrides it per model; in the Anthropic, OpenAI and Google configuration files the most frequent explicit values are 128,000 (25 entries), 65,536 (26) and 64,000 (8), and 102 entries leave the limit unset | Per-model entries by effort level; Claude "thinking-64k" entries use a 63,000 thinking budget inside max_tokens 64,000 | Fixed across questions; differs by model | None found | [LiveBench repository](https://github.com/LiveBench/LiveBench) (argument default and configuration tallies only) |
+
+What this table shows:
+
+- Measured practice: no levelled benchmark in the table changes the cap by difficulty level. Two designs tie the cap to instance size: L0-Bench (20 times the trace the model must write, so the cap follows the length of the required output) and the Solver-Hard follow-up (cap doubled together with larger instances). Two scale it by model type (EHOP) or use each model's API maximum (NLCO).
+- Measured practice: for reasoning models in 2025 to 2026 the most common explicit cap is 64,000 to 65,536; leaderboards that run many models use 64,000 to 128,000 or leave the limit unset.
+- Six of the benchmarks named in the brief state no cap for API models (NPPC, ZebraLogic, Pencil Puzzle Bench, BBEH, Enigmata, LiveBench's paper).
+
+### 4.2 What happens to accuracy when the cap or thinking budget is raised
+
+Same items rerun at several budgets or effort levels:
+
+| Study | Items | Setting varied | Result | Plateau? | Locator |
+|---|---|---|---|---|---|
+| ARC-AGI-2 official leaderboard (data file, 14 Dec 2026) | 120 semi-private tasks, one run per entry; abstract grid puzzles, not combinatorial search | Claude Opus 4.5 thinking budget: none, 1k, 8k, 16k, 32k, 64k (output cap 64,000 throughout) | 7.8%, 9.4%, 13.9%, 22.8%, 30.6%, 37.6%; cost per task $0.22 to $2.40 | No plateau by 64k | [ARC Prize leaderboard data](https://arcprize.org/media/data/evaluations.json) |
+| same | same | Claude Sonnet 4.5: none, 1k, 8k, 16k, 32k | 3.8%, 5.8%, 6.9%, 6.9%, 13.6% | No | same |
+| same | same | Claude Opus 5.5 effort: low, medium, high, xhigh, max | 70.1%, 87.5%, 93.3%, 92.5%, 91.7%; cost per task $0.24 to $1.85 | Yes, at "high"; the two highest settings score lower | same |
+| same | same | Gemini 4 Carbon effort: low, medium, high | 49.6%, 94.2%, 92.1% | Yes, at "medium" | same |
+| Pencil Puzzle Bench (Mar 2026) | 300 puzzles, no tools | GPT-5.2 effort: none, low, medium, high, xhigh | 0.33%, 2.3%, 9.3%, 20.7%, 27.0% correct; relative cost 1, 7, 28, 62, 81. At xhigh 44.0% of requests never return | No plateau in correct answers, but at the top setting the gain is paid for with missing answers | [Pencil Puzzle Bench](https://arxiv.org/abs/2603.02119v1), Tables 5 and 6 |
+| From Pixels to BFS (May 2026) | 100 mazes (image input), no tools, cap 8,192 | GPT-5.5 effort: none, low, medium | 15, 92, 96 solved; 668, 1,096, 2,172 tokens per solved maze | Nearly flat from low to medium | [2603.26839](https://arxiv.org/abs/2603.26839v2), Tables 1 to 3 |
+| Do LLMs Overthink Basic Math Reasoning? | 14 basic operations on lists of 8 to 64 numbers; 100 samples per task for closed models | GPT-5 effort: minimal, low, medium, high | 84.0, 96.0, 97.0, 97.0 | Yes, from low | [2507.04023](https://arxiv.org/abs/2507.04023v3), Table 9 |
+| same | same | Gemini 2.5 Pro thinking budget: 128; 6,554; 12,979; 19,405; 25,830; 32,256; dynamic | 90.0, 82.0, 71.0, 89.0, 89.0, 88.0, 90.0 | Flat and non-monotone | same |
+| same | 14 tasks, open-weight reasoning models | Output cap: model maximum against 1,024 | Qwen3-32B 84.13 to 30.22; Qwen3-14B 86.52 to 35.18; Phi-4-reasoning 72.23 to 53.48. Share of responses with a parsable answer roughly halves for Qwen3 (99.27% to 49.89% for Qwen3-14B) | Cap set at a third to a sixth of mean natural use | same, Table 11 |
+| BeyondBench (ICLR 2026) | Hard suite of ten puzzle and search tasks; GPT-5 family rows include runs with tools | Thinking budget from minimum to maximum | Gain on Hard: GPT-5 +24 points, o3 +4, GPT-5-nano +42, Gemini-2.5-pro +4 (plot readings) | Strong models gain little; weak ones gain a lot | [BeyondBench](https://arxiv.org/abs/2509.24210v2), Figures 8 to 10 |
+| BAPO experiments (Feb 2026) | Three exact tasks over lists of up to 101 items | GPT-5.2 effort: none, low, medium, high | Chance with none; near-perfect at low, medium and high, with tokens rising about 2 to 4 times from low to high | Yes, from low | [2602.02909](https://arxiv.org/abs/2602.02909v2), Section 6 |
+| Tents puzzle (Mar 2025) | Grid puzzles of growing size | o3-mini effort: low, medium, high | Higher effort extends the largest solvable grid (to 10 by 10) | No plateau reported | [2503.15113](https://arxiv.org/abs/2503.15113v1), Section 4 |
+| NPPC | 25 problems, 10 levels | QwQ-32B output cap: 7,500 against 32,768 | "did not significantly improve overall reasoning success rates"; no numbers | Reported as flat | [NPPC](https://arxiv.org/abs/2504.11239v2), Appendix M |
+| EHOP | Knapsack, TSP, graph colouring | DeepSeek R1 output cap: 1,024 against 10,240 | "performance was near zero" at the lower cap; 62.7% on knapsack at the higher | Lower cap far below natural use | [EHOP](https://arxiv.org/abs/2502.13776v2), Appendix A, Table 3 |
+| Broken Chains (Feb 2026) | Mathematics items, not search; item counts and enforcement method not stated | Reasoning cut to 10, 30, 50, 70% of each model's natural use | DeepSeek-V3.2 at 50%: 17% with truncated reasoning against 53% with no reasoning at all | A cut-off chain can be worse than none | [2602.14444](https://arxiv.org/abs/2602.14444v1) |
+
+Success against budget computed after the fact from token logs (not a rerun):
+
+- Measured: NLCO plots, for each model, the share of instances solved feasibly within a token budget B, pooled over the three size tiers. Most top reasoning models are near their plateau by about 30,000 to 40,000 tokens. Gemini-3-Flash reaches its plateau only near 45,000 to 50,000 and at about 32,000 is at roughly 65 to 75% against a plateau near 97%; Nemotron3-Nano keeps rising to about 65,000 (plot readings by the delegated reader, approximate) — [NLCO](https://arxiv.org/abs/2602.02188v2), Figure 4.
+
+Signs of "giving up" inside the cap:
+
+- Measured: reasoning tokens fall past the collapse size for o3-mini on Tower of Hanoi (about 19,500 at N=7 to about 2,500 at N=11 to 12) and on Tents (about 40,000 to 52,000 near 100 cells to about 5,000 to 12,000 beyond 150 cells) — [2506.06941](https://arxiv.org/abs/2506.06941v3), Figure 18; [2503.15113](https://arxiv.org/abs/2503.15113v1), Section 4. Plot readings.
+- Measured: o1-mini on 3SAT falls from about 6,500 completion tokens to about 1,000 where its accuracy is 0; DeepSeek-R1 falls from about 14,000 to about 11,000 as accuracy goes from 0.83 to 0.13 — [NPPC](https://arxiv.org/abs/2504.11239v2), Figure 9 (plot readings) and Table 10.
+- Measured: other models level off instead of falling: o1-preview near 10,000 to 11,000 hidden tokens beyond 30 solver conflicts — [ZebraLogic](https://arxiv.org/abs/2502.01100v2), Figure 4; o1-preview near 8,000 on plans of 10 or more steps — [2409.13373](https://arxiv.org/abs/2409.13373v1), Figure 2; DeepSeek-R1 near 11,000 on small random 3-SAT — [2504.03930](https://arxiv.org/abs/2504.03930v1), Figure 7.
+- Measured (run index, not in the paper): for GPT-5.2 at medium effort, returned-but-empty answers rise from 9 of 75 on the shortest puzzles to 26 of 28 on the longest, while median response time falls from 660 s to 171 s — [Pencil Puzzle Bench](https://arxiv.org/abs/2603.02119v1).
+- Measured: wrongly declaring a solvable item impossible: o1-preview on 11.5% of solvable Randomized Mystery Blocksworld instances — [2409.13373](https://arxiv.org/abs/2409.13373v1), Table 3; GPT-5.5 on 1 of 10 of the largest mazes — [2603.26839](https://arxiv.org/abs/2603.26839v2), Table 4.
+
+What this shows:
+
+- Raising the budget helps most when the cap sits below the model's natural use, and for weaker models. For the strongest models on items within their reach, accuracy is flat from a low setting upward.
+- On hard items the published curves disagree: no plateau up to a 64,000 thinking budget for a late-2025 model on ARC-AGI-2, a plateau or a small decline at the top effort settings for late-2026 models on the same tasks, and reliability loss at the highest effort on puzzles.
+- No study read reruns the same combinatorial search or optimisation items at several output caps for a 2026 frontier model. The nearest evidence is NLCO's after-the-fact profile.
+
+### 4.3 Measurement-validity arguments for and against a cap that varies with level
+
+Positions and practices found in the sources:
+
+- Distinguish capability from output limits. Lawsen's recommendation is that evaluations "distinguish between reasoning capability and output constraints" — [2506.09250](https://arxiv.org/abs/2506.09250v2), Section 7.
+- Report truncation next to the score. "We report error counts alongside all metrics to enable alternative analyses"; errors count as failures over the full denominator — [ConstraintBench](https://arxiv.org/abs/2602.22465v2), Section 4.3. MathConstraint tabulates a "Length" bucket separately from wrong answers and parse failures — [MathConstraint](https://arxiv.org/abs/2605.08498v1), Table 22. NPPC, NLCO and EHOP likewise keep no-answer outcomes in the denominator as failures.
+- Treat capped runs as censored, not as wrong reasoning. Censored values "are unmeasurable, not zero"; a model arm is analysed only if at most 30% of its rows are censored; abstentions stay in the denominator — [2607.17047](https://arxiv.org/abs/2607.17047v1), Section 7 and Appendix D.
+- Do not trust the API's stop flag alone. At a 16,384 cap the provider flagged 0 of 171 rows as length-stopped while 45 were at the cap; the authors' rule is flag or tokens at 95% of the cap or more — [2607.17047](https://arxiv.org/abs/2607.17047v1), Appendix C.
+- Make budget an explicit axis. NLCO reports success against token budget as a profile — [NLCO](https://arxiv.org/abs/2602.02188v2), Figure 4. ARC Prize reports cost per task with every score, repeats the same model at several reasoning levels, and commits to saying so when a level is left out — [ARC Prize testing policy](https://arcprize.org/policy). Two other papers recommend reporting tokens per solve and failure mode with accuracy — [2603.26839](https://arxiv.org/abs/2603.26839v2); [2507.04023](https://arxiv.org/abs/2507.04023v3).
+- Report sensitivity when unusable replies are dropped. Hou et al. exclude unparseable replies (0 to 9% of batches) and state that counting them as wrong moves the result by at most 5% — [2511.00763](https://arxiv.org/abs/2511.00763v3), Section 2.
+- Counter-examples, where the confound was left in or removed by dropping data: the 3-SAT study omits the point where only about 20% of GPT-5 runs completed — [2605.28602](https://arxiv.org/abs/2605.28602v1), Figure 3 caption; BBEH drops one task from an analysis because truncation "was adding noise" — [BBEH](https://arxiv.org/abs/2502.19187), footnote 4; the 2026 planning study notes runs at the 65,536 reasoning limit but does not separate them in the solved counts — [2511.09378](https://arxiv.org/abs/2511.09378v2).
+
+Measured facts that bear on fairness between models and providers:
+
+- The same items cost very different numbers of tokens by model: mean reasoning tokens on one hard split range from 8,849 (GPT-5.5) to 48,207 (Qwen3.6-Plus) — [MathConstraint](https://arxiv.org/abs/2605.08498v1), Table 16; tokens per solved maze range from 2,172 (GPT-5.5 medium) to 17,239 (Claude Opus 4.7 medium) — [2603.26839](https://arxiv.org/abs/2603.26839v2), Table 3. Any single cap is tight for one model and loose for another.
+- The same nominal cap is not the same constraint across providers: under max_tokens 16,384 two models average more than 20,000 completion tokens with one length failure each, and a third with a similar average has 163 — [MathConstraint](https://arxiv.org/abs/2605.08498v1), Tables 16 and 22.
+- Reasoning tokens are not counted alike: Claude models "do not expose the number of reasoning tokens" and need a minimum thinking budget of 1,024 — [2602.02909](https://arxiv.org/abs/2602.02909v2), Appendix E; one study counts only visible tokens for closed models — [2507.04023](https://arxiv.org/abs/2507.04023v3), Appendix F.5.
+- A cap sets the cost ceiling, not the cost: on easy items models stop far below any of the caps above. On basic list arithmetic non-reasoning models average 89 to 432 tokens and open-weight reasoning models about 2,800 to 6,800 — [2507.04023](https://arxiv.org/abs/2507.04023v3), Table 2. Runaway generation is rare: pathological non-stopping is under 2% of traces — [2507.04023](https://arxiv.org/abs/2507.04023v3), Section 5.8.
+
+Arguments weighed (inference; no source read argues the level-scaling question directly):
+
+- For scaling the cap with level: the tokens a solving model needs do rise with instance size (4.4), so a cap sized for the lower levels censors the upper ones. L0-Bench is a precedent for a size-proportional cap.
+- Against, comparability: if the cap changes with level, a drop in accuracy between two levels mixes "harder item" with "different budget". The level ladder is the thing being validated, so the budget should be held constant across it.
+- Against, it is unnecessary: an output cap is a ceiling the model does not see. With one generous cap and total tokens logged per response, accuracy under any smaller cap, including any level-by-level schedule, can be computed afterwards by treating every response above that budget as truncated. The reverse cannot be done. One generous cap therefore contains every scaled schedule as a by-product. This does not apply to effort or thinking-budget settings, which the model does respond to and which must be pinned.
+- Against, the L0-Bench precedent does not transfer: there the required output itself grows with size. A set-selection item has a short answer at every level, so there is no output-length reason for the cap to grow.
+- Against, cost is a weak reason: a cap only costs money on the responses that reach it, which are the hard-level ones in either design.
+- Against, a schedule fitted to pilot data would be fitted to noise if the pilot has one scenario per cell and token use is not monotone in level, as in the probe.
+- Remaining point for a fixed tight cap: comparability with earlier runs at 32,000. This is met by reporting accuracy within 32,000 as a second column computed from the logs.
+
+### 4.4 How token use grows with instance size, for deriving a cap from data
+
+The measurements are in 3.3. The ones usable for sizing a cap:
+
+| Source | Model (date) | Size variable | Tokens (mean unless noted) | Growth |
+|---|---|---|---|---|
+| [NLCO](https://arxiv.org/abs/2602.02188v2), Tables 2, 5 | GPT-5.1, medium effort (Feb 2026) | Set-S, Set-M, Set-L; for set covering 8-12, 13-18, 19-25 elements | 6,573 / 12,823 / 16,646 | ×2.5 from S to L |
+| same | Claude-Sonnet-4.5, 60k thinking budget | same | 10,755 / 16,802 / 20,590 | ×1.9 |
+| same | Gemini-3-Flash, high | same | 16,993 / 24,325 / 27,700 | ×1.6 |
+| same, Table 12 | All 16 configurations pooled | Set covering | 3.25K / 7.06K / 10.8K | About 650 tokens per extra element (derived) |
+| same | same | Knapsack 5-10, 11-20, 21-30 items | 6.57K / 11.4K / 14.5K | About 440 tokens per extra item (derived) |
+| [MathConstraint](https://arxiv.org/abs/2605.08498v1), Tables 5, 12, 14 | Nine reasoning models (Apr 2026) | Median 17.5 variables, log10 search space 8.68, against median 46 variables, log10 search space 18.7 | For example GPT-5.5 3,249 to 10,880; DeepSeek-V4-Pro 7,620 to 23,822; Qwen3.6-Plus 21,593 to 52,707 (prompt plus completion) | ×2.4 to ×4 for ten more orders of magnitude of search space |
+| [ZebraLogic](https://arxiv.org/abs/2502.01100v2), Section 6.1 | o1-preview (2024) | Solver conflicts | About 400 per conflict up to 20 conflicts | Linear, then flat near 10,000 to 11,000 |
+| [2503.15113](https://arxiv.org/abs/2503.15113v1) | o3-mini medium (Mar 2025) | Tents grid cells | About 3,000 at 16 to 20 cells to 15,000 to 19,000 at 80 cells (plot reading) | About 200 to 250 per cell (derived), linear fit R² 0.833 |
+| [NPPC](https://arxiv.org/abs/2504.11239v2), Figure 9 | DeepSeek-R1 (2025) | 3SAT variables 5 to 80 | About 5,500 to a peak of about 14,000 at 50 variables (plot reading) | About 190 per variable up to the peak (derived), then falling |
+| [2602.02909](https://arxiv.org/abs/2602.02909v2), Figure 2 | GPT-5.2 (Dec 2025) | Items in a list, up to 101 | 520 to 3,180 at 101 items depending on task and effort (plot reading) | Linear; 5 to 30 per item (derived) |
+
+Tail above the mean:
+
+- Measured: with a mean of 9,119 completion tokens on the hard split, GPT-5.5 has 55 of 329 responses (16.7%) in the "Length" bucket at a 16,384 cap; Claude-Opus-4.7, mean 16,732, has 38.9% — [MathConstraint](https://arxiv.org/abs/2605.08498v1), Tables 16 and 22. So about a sixth of a frontier model's responses exceeded 1.8 times its mean (derived). The paper does not define the bucket, so this assumes it means stopped at the token limit.
+- Measured: single River Crossing runs of o3-mini high reach about 70,000 thinking tokens where the mean is about 40,000 (plot reading) — [2506.06941](https://arxiv.org/abs/2506.06941v3), Figure 18.
+
+### 4.5 Reading the probe against this evidence, and recommendation
+
+Everything in this subsection is inference from the probe figures supplied by the coordinator and the evidence above.
+
+Probe figures as supplied: cap 32,000 including reasoning; one scenario per cell; candidate space about 10^4 at the current top levels.
+
+| Model class | Tokens per item | Truncation at 32,000 |
+|---|---|---|
+| Frontier model A | Mean 470 to 2,290 at levels 5 to 10; maximum 8,973 | None |
+| Mid-tier reasoning model | Mean about 5,300 to 6,900 at level 1, 14,000 to 20,000 at levels 5 to 10; p90 16,000 to 30,000; maximum 33,127; not monotone in level | One hard truncation; at levels 6 to 9 about 5 to 30% of items exceed 24,000 |
+| Two other frontier models, levels 4 to 5 | Means 3,300 to 13,500 | One truncation each per 18 items in one tier |
+| Local 20B open model, levels 1 to 5 | Means 1,600 to 14,700 | 3 of 18 and 2 of 18 at levels 4 and 5 of one tier |
+| Small local model, level 5 | — | 5 of 6 |
+| Non-reasoning 2024 models | A few hundred to about 1,200 at every level | None |
+
+How this compares with the literature:
+
+- The mid-tier model's means (14,000 to 20,000) are in the range published for reasoning models on optimisation items of 19 to 30 elements (16,600 to 27,700 on NLCO Set-L) and on the MathConstraint hard split (reasoning means 8,800 to 21,000, one model at 48,000). Its use is ordinary for this kind of item.
+- Frontier model A's means are far below anything published for a hard optimisation tier. That matches the first pass's reading that it is not searching at length on the current items. If the redesign forces real search, its token use should be expected to move toward the published 9,000 to 17,000 range for frontier models, with a tail: GPT-5.5 had a sixth of its responses stopped at 16,384.
+- A truncation rate of 1 in 18 (5.6%) to 3 in 18 (16.7%) at 32,000 at the present top levels is already above ConstraintBench's 1.5% at 64,000 and similar to MathConstraint's 15.4% at 16,384.
+
+Projection to the redesigned levels (about 10^5, 10^8 and 10^11 candidates; menus of 24, 36 and 48):
+
+- Two published scalings bracket the multiplier. Search space: ×2.4 to ×4 per ten orders of magnitude (MathConstraint) is ×1.09 to ×1.15 per order, so about ×1.1, ×1.4 to ×1.7 and ×1.9 to ×2.6 for one, four and seven more orders. Menu size: ×1.6 to ×2.5 for 2.2 to 3.4 times as many elements (NLCO), which as a power law gives roughly ×1.2 to ×1.6 for going from about 32 to 48 options. So the top redesigned level should cost a still-solving model between about 1.2 and 2.6 times the tokens of the present top levels.
+- Applied to the mid-tier model's present p90 of 16,000 to 30,000, the top redesigned level gives a p90 of roughly 19,000 to 80,000: 30,000 to 80,000 on the search-space scaling and 19,000 to 48,000 on the menu-size scaling. Applied to frontier model A's present maximum of about 9,000, the top level gives roughly 11,000 to 24,000, unless its behaviour changes regime as above.
+- These are upper-side estimates for a model that is still solving. A model past its limit may level off or stop early instead (4.2), which lowers token use without making the answer right.
+- The probe has one scenario per cell and is not monotone in level, so it cannot support a per-level formula. The projection is a range, not a schedule.
+
+Is a fixed 32,000 too restrictive at the harder levels?
+
+- For frontier model A: nothing in the probe or the projection says so.
+- For the mid-tier reasoning model, the other two frontier models and the open models: yes. It already truncates 1 in 18 to 3 in 18 items in some present cells, 5 to 30% of the mid-tier model's items at levels 6 to 9 are already above 24,000, and the projected p90 at the top redesigned level is above 32,000 over most of its range. At 32,000 the top-level score for these models would be partly a measurement of the token budget.
+
+Recommendation (inference): a generous single cap with truncation reported separately. Not a cap scaled by level, and not a fixed 32,000 as the only cap.
+
+1. One cap for all levels and all models: 64,000 output tokens including reasoning. Where a model's own maximum is lower (some open models and local context windows), use that maximum, state it per model, and flag the model as run under a lower cap. Support: 64,000 to 65,536 is the most common explicit cap for reasoning models (Illusion of Thinking, ConstraintBench, NLCO's Claude and open-model settings, the 65,536 provider limit seen in the 2026 planning study); at 64,000 ConstraintBench lost 1.5% of runs to exhaustion; the projected mid-tier p90 at the top level (19,000 to 80,000) lies mostly below it, which is why step 2 is needed.
+2. Before freezing, run a pilot of about 30 items at each of the top three levels at 64,000 for the mid-tier model and one frontier model. If more than about 10% of a model's responses at the top level reach the cap, raise the single cap to 128,000 for every level (the next common value in leaderboard configurations) or keep 64,000 and mark that model's top-level cells as censored. Do not raise it for the top level only. The 10% threshold is a judgement; the one published gate is 30% (Solver-Hard), which is loose for a headline score.
+3. Enforce and detect truncation in the harness, not through the API flag: count a response as truncated if the stop reason is length or if total output tokens are at 95% of the cap or more, and log reasoning and visible tokens separately where the provider exposes them.
+4. Report, per model and level: accuracy with every item in the denominator and truncated or empty responses counted as wrong (headline); truncation rate; rate of complete responses with no usable answer; accuracy among completed responses; median and p90 total tokens. Mark any cell above the pilot threshold as censored.
+5. Report budget as an explicit axis instead of varying the cap: from the logged token counts, give accuracy within 16,000, 32,000 and 64,000 tokens for each level. The 32,000 column keeps continuity with the probe.
+6. Pin and publish the reasoning effort or thinking budget per model, since it moves both accuracy and token use by large factors (GPT-5.2 from 0.33% to 27.0% across effort settings; tokens per solved maze ×3 from none to medium for GPT-5.5). Avoid the very highest effort settings unless request timeouts are also logged as their own outcome, given the 44.0% no-response rate reported for one of them.
+7. Keep the answer short at every level (identifiers and a total), so that the cap never truncates the answer itself. This is already the design and is what makes a level-scaled cap unnecessary.
+
+What would change this recommendation: a pilot showing that the mid-tier model's token use at the top levels levels off below 32,000 (then 32,000 is adequate and cheaper), or showing more than 10% truncation at 128,000 (then the top level is beyond what that model class can attempt and should be reported as such, not rescued with a larger cap).
+
+### 4.6 Gaps
+
+- No study read reruns the same search or optimisation items at several output caps for a 2026 frontier model.
+- No benchmark read reports results at exactly 32,000 for frontier models with truncation counts. The arithmetic-procedure study and BeyondBench use 32,768 but report no share of capped runs.
+- The ARC configuration file and the LiveBench configuration files were tallied by script, not read line by line, and the LiveBench, BBEH, Enigmata and ARC-AGI-2 papers were read only in the passages listed in the source table. A cap stated elsewhere in those papers would have been missed.
+- The MathConstraint "Length" bucket is not defined in the paper. Its use here as a truncation count is an assumption.
+- The Pencil Puzzle Bench figures marked "run index" come from a delegated reader's tabulation of the published run records and were not re-derived by the main reader.
+
+## 5. Summary for the designers
+
+- Steps: current frontier models sustain a few hundred mechanical steps with small state. Steps that require choosing among alternatives under interacting constraints broke 2024 to 2025 reasoning models at 10 to 25 steps; there is no per-length curve for 2026 frontier models on that kind of step.
+- Token exhaustion: expect it to be a model-specific share, from none to half of a model's responses at a tight cap. It must be counted per model and level.
+- Cap: 64,000 for every level, with truncation reported separately and accuracy within 32,000 as a secondary column.
+- Tables: the error a 24 to 48 row numeric menu adds for a reasoning frontier model has not been measured in anything read. The nearest figures are upper bounds of about 6 to 19% for lookup. A paired reading probe on the benchmark's own menus is the only way to get the number.
+
