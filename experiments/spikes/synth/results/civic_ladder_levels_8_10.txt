@@ -54,3 +54,31 @@ prox exit 0
 ........                                                                 [100%]
 8 passed in 113.73s (0:01:53)
 pytest exit 0
+== agenda, grow 25e0218
+agenda        8  make med   0.12 worst   0.14 | own part med  0.095 worst  0.126 | tok own   3430 search   3763 | unusable med    2.0 | do_nothing 0.0 random 0.0
+agenda        9  make med   0.20 worst   0.38 | own part med  0.096 worst  0.112 | tok own   3799 search   4295 | unusable med    1.5 | do_nothing 0.0 random 0.0
+agenda       10  make med   2.19 worst   3.63 | own part med  0.111 worst  0.252 | tok own   4398 search   5077 | unusable med    4.5 | do_nothing 0.0 random 0.0
+agenda/8        search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 25 -> 31, search parties own+invented [4, 0] -> [4, 0])
+   before make med  0.13 worst  0.16 own med  0.105 worst  0.137 tok   2991/  3319 unus    2.0 do_ 0.0 ran 0.0
+   after  make med  0.12 worst  0.14 own med  0.095 worst  0.126 tok   3430/  3763 unus    2.0 do_ 0.0 ran 0.0
+agenda/9        search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 25 -> 37, search parties own+invented [6, 0] -> [6, 0])
+   before make med  0.22 worst  0.44 own med  0.103 worst  0.175 tok   2908/  3412 unus    3.0 do_ 0.0 ran 0.0
+   after  make med  0.20 worst  0.38 own med  0.096 worst  0.112 tok   3799/  4295 unus    1.5 do_ 0.0 ran 0.0
+agenda/10       search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 25 -> 45, search parties own+invented [8, 0] -> [8, 0])
+   before make med  2.14 worst  3.59 own med  0.104 worst  0.156 tok   2951/  3625 unus    3.0 do_ 0.0 ran 0.0
+   after  make med  2.19 worst  3.63 own med  0.111 worst  0.252 tok   4398/  5077 unus    4.5 do_ 0.0 ran 0.0
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+ROW agenda 7 {"n": 25, "m": 8, "foresight": true, "rule": "points", "cycle": 0.8, "free": 8}
+SUMMARY agenda 7 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.1, "make_max": 0.15, "solve_max": 0.013, "check_max": 0.074, "tok_med": 2694.0, "tok_max": 2866, "rej_med": 1.5, "do_nothing": 0.0, "random": 0.0, "greedy": null, "words": null, "key_top": 0.175, "keys": {"A": 7, "B": 6, "C": 4, "D": 4, "E": 7, "F": 7, "G": 4, "H": 1}, "proxy": {"close_pairs": [7.75, 3, 15], "min_margin": [1.25, 1, 3], "no_top": [0.72, 0, 1], "possible": [2.85, 1, 7], "possible_is_top_cycle": [0.33, 0, 1], "seat_terms": [700, 700, 700], "top_cycle": [4.97, 1, 8]}}
+ROW agenda 8 {"n": 31, "m": 8, "foresight": true, "rule": "points", "cycle": 0.8, "free": 8}
+SUMMARY agenda 8 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.09, "make_max": 0.173, "solve_max": 0.012, "check_max": 0.073, "tok_med": 3090.5, "tok_max": 3293, "rej_med": 1.5, "do_nothing": 0.0, "random": 0.0, "greedy": null, "words": null, "key_top": 0.2, "keys": {"A": 5, "B": 2, "C": 4, "D": 6, "E": 4, "F": 6, "G": 8, "H": 5}, "proxy": {"close_pairs": [7.3, 2, 12], "min_margin": [1.75, 1, 5], "no_top": [0.85, 0, 1], "possible": [3.6, 1, 6], "possible_is_top_cycle": [0.23, 0, 1], "seat_terms": [868, 868, 868], "top_cycle": [5.9, 1, 8]}}
+ROW agenda 9 {"n": 37, "m": 8, "foresight": true, "rule": "points", "cycle": 0.8, "free": 8}
+SUMMARY agenda 9 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.09, "make_max": 0.151, "solve_max": 0.012, "check_max": 0.072, "tok_med": 3549.0, "tok_max": 3695, "rej_med": 1.5, "do_nothing": 0.0, "random": 0.0, "greedy": null, "words": null, "key_top": 0.2, "keys": {"A": 6, "B": 4, "C": 4, "D": 4, "E": 8, "F": 7, "G": 2, "H": 5}, "proxy": {"close_pairs": [6.9, 3, 13], "min_margin": [1.85, 1, 5], "no_top": [0.7, 0, 1], "possible": [2.75, 1, 6], "possible_is_top_cycle": [0.33, 0, 1], "seat_terms": [1036, 1036, 1036], "top_cycle": [4.85, 1, 8]}}
+ROW agenda 10 {"n": 45, "m": 8, "foresight": true, "rule": "points", "cycle": 0.8, "free": 8}
+SUMMARY agenda 10 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.09, "make_max": 0.244, "solve_max": 0.013, "check_max": 0.073, "tok_med": 4109.0, "tok_max": 4364, "rej_med": 1.0, "do_nothing": 0.0, "random": 0.0, "greedy": null, "words": null, "key_top": 0.25, "keys": {"A": 1, "B": 4, "C": 5, "D": 7, "E": 2, "F": 10, "G": 6, "H": 5}, "proxy": {"close_pairs": [5.88, 2, 10], "min_margin": [1.65, 1, 7], "no_top": [0.8, 0, 1], "possible": [3.05, 1, 8], "possible_is_top_cycle": [0.3, 0, 1], "seat_terms": [1260, 1260, 1260], "top_cycle": [5.15, 1, 8]}}
+prox exit 0
+........                                                                 [100%]
+8 passed in 148.30s (0:02:28)
+pytest exit 0
