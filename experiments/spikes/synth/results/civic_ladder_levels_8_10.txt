@@ -110,3 +110,31 @@ prox exit 0
 ........                                                                 [100%]
 8 passed in 146.61s (0:02:26)
 pytest exit 0
+== impossible, grow 5070984
+impossible    8  make med   0.59 worst   0.62 | own part med  0.569 worst  0.578 | tok own   3473 search   3993 | unusable med    0.0 | do_nothing 0.0 random 0.5
+impossible    9  make med   0.77 worst   1.09 | own part med  0.613 worst  0.638 | tok own   3513 search   4205 | unusable med    0.0 | do_nothing 0.0 random 0.5
+impossible   10  make med   5.01 worst   7.16 | own part med  4.081 worst  4.378 | tok own   3854 search   4699 | unusable med    0.0 | do_nothing 0.0 random 0.0
+impossible/8    search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 16 -> 16, search parties own+invented [4, 0] -> [4, 0])
+   before make med  0.54 worst  0.56 own med  0.518 worst  0.525 tok   3377/  3897 unus    0.0 do_ 0.0 ran 0.0
+   after  make med  0.59 worst  0.62 own med  0.569 worst  0.578 tok   3473/  3993 unus    0.0 do_ 0.0 ran 0.5
+impossible/9    search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 16 -> 16, search parties own+invented [6, 0] -> [6, 0])
+   before make med  0.71 worst  1.03 own med  0.559 worst  0.573 tok   3457/  4149 unus    0.0 do_ 0.0 ran 0.5
+   after  make med  0.77 worst  1.09 own med  0.613 worst  0.638 tok   3513/  4205 unus    0.0 do_ 0.0 ran 0.5
+impossible/10   search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 18 -> 18, search parties own+invented [8, 0] -> [8, 0])
+   before make med  1.61 worst  3.74 own med  0.672 worst  0.686 tok   3617/  4462 unus    0.0 do_ 0.0 ran 0.0
+   after  make med  5.01 worst  7.16 own med  4.081 worst  4.378 tok   3854/  4699 unus    0.0 do_ 0.0 ran 0.0
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+ROW impossible 7 {"n": 16, "k": 8, "demands": 18, "touch": 6, "links": 12, "unless": true, "core": 4, "ease": 4, "settings": 3, "possible": 0.2}
+SUMMARY impossible 7 {"n": 40, "ok": 40, "agree": 40, "make_med": 1.03, "make_max": 2.803, "solve_max": 0.021, "check_max": 0.663, "tok_med": 3071.5, "tok_max": 3355, "rej_med": 13.5, "do_nothing": 0.0, "random": 0.001, "greedy": null, "words": null, "key_top": 0.75, "keys": {"0": 10, "1": 30}, "proxy": {"demands": [18, 18, 18], "gap": [0.75, 0, 1], "ways": [126.7, 1, 1127]}}
+ROW impossible 8 {"n": 16, "k": 8, "demands": 24, "touch": 6, "links": 12, "unless": true, "ease": 4, "settings": 3, "count": true}
+SUMMARY impossible 8 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.57, "make_max": 0.617, "solve_max": 0.015, "check_max": 0.566, "tok_med": 3163.0, "tok_max": 3442, "rej_med": 0.0, "do_nothing": 0.0, "random": 0.0, "greedy": null, "words": null, "key_top": 0.425, "keys": {"1": 4, "2": 11, "3": 17, "4": 7, "5": 1}, "proxy": {"demands": [24, 24, 24], "gap": [2.75, 1, 5], "ways": [40.52, 1, 388]}}
+ROW impossible 9 {"n": 16, "k": 8, "demands": 28, "touch": 6, "links": 12, "unless": true, "ease": 3, "settings": 3, "count": true}
+SUMMARY impossible 9 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.61, "make_max": 0.645, "solve_max": 0.016, "check_max": 0.604, "tok_med": 3230.0, "tok_max": 3364, "rej_med": 0.0, "do_nothing": 0.0, "random": 0.001, "greedy": null, "words": null, "key_top": 0.4, "keys": {"1": 1, "2": 2, "3": 7, "4": 16, "5": 10, "6": 3, "7": 1}, "proxy": {"demands": [28, 28, 28], "gap": [4.12, 1, 7], "ways": [23.5, 1, 144]}}
+ROW impossible 10 {"n": 18, "k": 8, "demands": 32, "touch": 6, "links": 12, "unless": true, "ease": 2, "settings": 4, "count": true}
+SUMMARY impossible 10 {"n": 40, "ok": 40, "agree": 40, "make_med": 4.1, "make_max": 4.383, "solve_max": 0.122, "check_max": 3.966, "tok_med": 3623.5, "tok_max": 3743, "rej_med": 0.0, "do_nothing": 0.0, "random": 0.001, "greedy": null, "words": null, "key_top": 0.3, "keys": {"3": 8, "4": 6, "5": 12, "6": 8, "7": 3, "8": 3}, "proxy": {"demands": [32, 32, 32], "gap": [5.03, 3, 8], "ways": [37.3, 1, 415]}}
+prox exit 0
+........                                                                 [100%]
+8 passed in 325.92s (0:05:25)
+pytest exit 0
