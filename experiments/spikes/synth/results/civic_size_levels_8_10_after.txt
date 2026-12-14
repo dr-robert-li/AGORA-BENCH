@@ -269,3 +269,27 @@ hash exit 0
 ........                                                                 [100%]
 8 passed in 261.86s (0:04:21)
 pytest exit 0
+== knot follow-up, solver and checker at levels 7-10 (seeds 0-9)
+knot      level  7: make own part med/worst 0.285/0.684 s | solve 0.043/0.069 s | check 0.087/0.127 s | draws turned down med 1.5 max 8
+knot      level  8: make own part med/worst 0.251/0.727 s | solve 0.047/0.072 s | check 0.090/0.158 s | draws turned down med 1.0 max 7
+knot      level  9: make own part med/worst 0.539/1.365 s | solve 0.049/0.089 s | check 0.099/0.169 s | draws turned down med 4.0 max 29
+knot      level 10: make own part med/worst 0.312/1.130 s | solve 0.044/0.116 s | check 0.091/0.233 s | draws turned down med 2.5 max 27
+== knot, resize ec7f59d
+knot          8  make med   0.28 worst   0.76 | own part med  0.254 worst  0.730 | tok own   3561 search   4021 | unusable med    1.0 | do_nothing 0.0 greedy 0.0 random 0.0 words 0.0
+knot          9  make med   0.73 worst   1.47 | own part med  0.544 worst  1.375 | tok own   3550 search   4179 | unusable med    4.0 | do_nothing 0.0 greedy 3.0 random 0.0 words 3.0
+knot         10  make med   1.79 worst   4.37 | own part med  0.314 worst  1.137 | tok own   3585 search   4388 | unusable med    2.5 | do_nothing 0.0 greedy 0.0 random 0.1 words 0.0
+knot/8          search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 12 -> 16, search parties own+invented [4, 0] -> [4, 0])
+   before make med  0.03 worst  0.05 own med  0.001 worst  0.002 tok   3133/  3640 unus    1.0 do_ 0.0 ran 0.5
+   after  make med  0.28 worst  0.76 own med  0.254 worst  0.730 tok   3561/  4021 unus    1.0 do_ 0.0 gre 0.0 ran 0.0 wor 0.0
+knot/9          search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 16 -> 16, search parties own+invented [6, 0] -> [6, 0])
+   before make med  0.10 worst  0.31 own med  0.001 worst  0.002 tok   4066/  4730 unus    1.0 do_ 0.0 ran 0.0
+   after  make med  0.73 worst  1.47 own med  0.544 worst  1.375 tok   3550/  4179 unus    4.0 do_ 0.0 gre 3.0 ran 0.0 wor 3.0
+knot/10         search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 20 -> 16, search parties own+invented [8, 0] -> [8, 0])
+   before make med  1.34 worst  4.06 own med  0.002 worst  0.004 tok   5483/  6302 unus    1.0 do_ 0.0 ran 0.2
+   after  make med  1.79 worst  4.37 own med  0.314 worst  1.137 tok   3585/  4388 unus    2.5 do_ 0.0 gre 0.0 ran 0.1 wor 0.0
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+........                                                                 [100%]
+8 passed in 145.17s (0:02:25)
+pytest exit 0
