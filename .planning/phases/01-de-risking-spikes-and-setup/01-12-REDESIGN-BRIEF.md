@@ -132,3 +132,13 @@ shrunk for the old play-out search. [size] brings every type's own question at l
 Worktree `../CivicReason-wt-size`, branch `resize` (off `redesign` 8828d49). Files: the level 8-10 rows of the 13 type
 modules, the Dilemmas level 8-10 samples, the Dilemmas tests only where a constant must follow. Levels 1-7 stay
 byte-identical; the covering search item of a scenario must not change.
+
+## Added 14 Dec: eighth builder [ladder] (user: "Approve the ladder table with the two adjustments")
+
+The own question of every Dilemmas type grows across levels 8, 9, 10 (the user: "in anticipation that there will be
+more powerful frontier models in the future"). The approved rows are in `.continue-here.md` under "[grow] design
+survey DONE" and, runnable, in `experiments/spikes/synth/grow/rows.py` (CONFIGS[type]["final"]; delay "final3").
+Adjustments: credibility gets a lighter ladder that stays under about 10 s per scenario; the five types without
+evidence of bite (incentives, timing, robust, tradeoff, credibility) get their row ladders now and are noted as
+candidates for a borrowed mechanic later. Worktree `../CivicReason-wt-grow`, branch `grow` (off `resize` 1b4ca1d).
+Levels 1-7 stay byte-identical; the search item of a scenario does not change.
