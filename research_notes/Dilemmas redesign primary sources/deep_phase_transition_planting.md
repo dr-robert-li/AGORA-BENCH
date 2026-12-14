@@ -317,7 +317,7 @@ it; and size the cost precision to the near-optimal count wanted.
 - Where the LP relaxation is exact the problem is in its easy phase (vertex cover below average degree e) — [Takabe and Hukushima 2014, abstract](https://arxiv.org/abs/1309.6925)
 - Rare outliers exist at fixed parameters: in 5-colouring of 60-vertex graphs "between one in ten thousand and one in a hundred thousand instances that we generate are tens of millions of times harder than typical"; in 3-way partitioning a peak at n = 18 was "almost entirely due to one hard problem" — [CP 2019 paper, Sec 3](https://www.dcs.gla.ac.uk/~pat/cpM/weekByWeek/week6/phaseTransitions/papers/ijcai2019.pdf); [Gent and Walsh ECAI-96, Sec 7](https://cgi.cse.unsw.edu.au/~tw/ecai96-crc.pdf)
 - Relative difficulty of instances can depend on the search strategy (Max-SAT at 40 variables, branch and bound against core-guided) — [CP 2019 paper, Sec 4](https://www.dcs.gla.ac.uk/~pat/cpM/weekByWeek/week6/phaseTransitions/papers/ijcai2019.pdf)
-- People were slowest near the knapsack transition: "average time taken is maximal around the vicinity of the phase transition" — [Yadav et al. 2018, Sec 5](https://arxiv.org/abs/1806.10244) (preprint, small sample)
+- People were slowest near the knapsack transition: "average time taken is maximal around the vicinity of the phase transition" — [Yadav et al. 2018, Sec 5](https://arxiv.org/abs/1806.10244) (preprint; 22 volunteers, time per search step in an optimisation task used as the proxy)
 
 ### Inferences
 Additions to the first-pass procedure, in order of expected value.
@@ -347,8 +347,9 @@ measures.
 
 ### Takeaway
 All such claims in the first pass's phase-transition, backbone and planting material were checked against
-the papers. Eight are confirmed, three are confirmed with a correction of detail, two gaps are partly
-filled, one gap stays open, and one group could not be checked here. The corrections change emphasis, not
+the papers. Six are confirmed as stated, two are confirmed with a qualification, two are corrected in
+detail, one paper previously unread is now read, two gaps are partly filled, one gap stays open, and one
+group could not be checked here. The corrections change emphasis, not
 direction: the partitioning boundary is 1 in the limit and about 0.92-0.95 at the planned sizes rather than
 a fixed 0.96; the 2^(0.85 n) figure is the peak of the mean cost and cost stays high above the boundary
 rather than falling; kappa's hard region is 0.75-1 and kappa is an ensemble quantity.
