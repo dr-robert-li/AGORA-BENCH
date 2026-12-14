@@ -293,3 +293,4 @@ hash exit 0
 ........                                                                 [100%]
 8 passed in 145.17s (0:02:25)
 pytest exit 0
+== stability, cause of 'never holds' and the level 7 draw at 8-10 (60 seeds; rows patched, files as of d06a498)
