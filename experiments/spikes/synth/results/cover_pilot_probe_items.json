@@ -1,0 +1,110 @@
+{
+ "probe/24/0/q0": {
+  "prompt_chars": 2657
+ },
+ "probe/24/1/q0": {
+  "prompt_chars": 2725
+ },
+ "probe/24/2/q0": {
+  "prompt_chars": 2635
+ },
+ "probe/24/3/q0": {
+  "prompt_chars": 2658
+ },
+ "probe/24/4/q0": {
+  "prompt_chars": 2627
+ },
+ "probe/24/5/q0": {
+  "prompt_chars": 2648
+ },
+ "probe/24/6/q0": {
+  "prompt_chars": 2630
+ },
+ "probe/24/7/q0": {
+  "prompt_chars": 2650
+ },
+ "probe/24/8/q0": {
+  "prompt_chars": 2655
+ },
+ "probe/24/9/q0": {
+  "prompt_chars": 2657
+ },
+ "probe/24/10/q0": {
+  "prompt_chars": 2684
+ },
+ "probe/24/11/q0": {
+  "prompt_chars": 2642
+ },
+ "probe/36/0/q0": {
+  "prompt_chars": 3306
+ },
+ "probe/36/1/q0": {
+  "prompt_chars": 3335
+ },
+ "probe/36/2/q0": {
+  "prompt_chars": 3296
+ },
+ "probe/36/3/q0": {
+  "prompt_chars": 3357
+ },
+ "probe/36/4/q0": {
+  "prompt_chars": 3360
+ },
+ "probe/36/5/q0": {
+  "prompt_chars": 3374
+ },
+ "probe/36/6/q0": {
+  "prompt_chars": 3362
+ },
+ "probe/36/7/q0": {
+  "prompt_chars": 3409
+ },
+ "probe/36/8/q0": {
+  "prompt_chars": 3361
+ },
+ "probe/36/9/q0": {
+  "prompt_chars": 3401
+ },
+ "probe/36/10/q0": {
+  "prompt_chars": 3420
+ },
+ "probe/36/11/q0": {
+  "prompt_chars": 3335
+ },
+ "probe/48/0/q0": {
+  "prompt_chars": 4048
+ },
+ "probe/48/1/q0": {
+  "prompt_chars": 4033
+ },
+ "probe/48/2/q0": {
+  "prompt_chars": 4144
+ },
+ "probe/48/3/q0": {
+  "prompt_chars": 4052
+ },
+ "probe/48/4/q0": {
+  "prompt_chars": 4141
+ },
+ "probe/48/5/q0": {
+  "prompt_chars": 4039
+ },
+ "probe/48/6/q0": {
+  "prompt_chars": 4124
+ },
+ "probe/48/7/q0": {
+  "prompt_chars": 3975
+ },
+ "probe/48/8/q0": {
+  "prompt_chars": 4109
+ },
+ "probe/48/9/q0": {
+  "prompt_chars": 3937
+ },
+ "probe/48/10/q0": {
+  "prompt_chars": 4087
+ },
+ "probe/48/11/q0": {
+  "prompt_chars": 4070
+ }
+}

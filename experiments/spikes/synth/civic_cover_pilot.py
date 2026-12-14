@@ -1,0 +1,79 @@
+"""Pilot of the redesigned Dilemmas search item (plan 01-12): the table-reading probe and stage 1.
+
+    python civic_cover_pilot.py probe  --items-out FILE.json                    # build and describe, no call
+    python civic_cover_pilot.py stage1 --model openai/gpt-6.3-astra --out ROWS.jsonl --max-cost 6 [--chunk 12]
+
+probe:  12 menus at each of 24, 36 and 48 measures (civicreason.dilemmas.probe), 36 requests.
+stage1: 17 kept items in each of 3 levels x 2 optimum bands, 102 requests. Each item is the search question alone
+        under the neutral lead, so no scenario is shared and nothing but menu size and band differs between cells.
+Run from the CivicReason main checkout (the runner finds the API key there); the package is taken from PKG.
+The same command resumes. Requests go through the batch endpoint at the benchmark's own settings.
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+PKG = "/home/rli/Desktop/projects/CivicReason-wt-d"  # branch redesign
+sys.path.insert(0, PKG)
+
+from civicreason import batch, run  # noqa: E402
+from civicreason.common import rng_for, words  # noqa: E402
+from civicreason.dilemmas import cover, covertext, probe  # noqa: E402
+
+URL = "https://openrouter.ai/api/v1"
+PER_CELL = {"probe": 12, "stage1": 17}
+
+
+def stage1(per_cell):
+    """-> (items in the shape of run.build_items, {id: what the generator logged about the item})."""
+    items, records = [], {}
+    for level in sorted(cover.PARAMS):
+        for band in ("lead", "contrast"):
+            kept = attempt = 0
+            while kept < per_cell:
+                rng = rng_for(f"pilot1/{band}", level, attempt)
+                attempt += 1
+                got = cover.draw(rng, level, band)
+                if not got:
+                    continue
+                q = covertext.question(got["inst"], words(rng, len(got["inst"]["need"])), None, got["best"], got["cost"])
+                base = f"cover_{band}/{level}/{kept}"
+                items.append({"id": f"{base}/q0", "pair": None, "tier": "pilot1", "theme": None, "module": f"cover_{band}", "level": level,
+                              "seed": kept, "scenario": base, "prompt": q["q"] + "\n" + run.CONFIDENCE, "expected": q["final"],
+                              "score": lambda final, q=q: covertext.score(q, final),
+                              "parts": lambda final, q=q: covertext.outcome(q, final), "canon": None})
+                records[f"{base}/q0"] = {"attempts": attempt, "inst": got["inst"], "best": got["best"],
+                                         **{k: v for k, v in got["record"].items() if k != "params"}}
+                kept += 1
+    return items, records
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("stage", choices=sorted(PER_CELL))
+    ap.add_argument("--model")
+    ap.add_argument("--out")
+    ap.add_argument("--items-out", help="write what the generator logged about each item (stage1) or the prompts' sizes")
+    ap.add_argument("--max-cost", type=float, required=False)
+    ap.add_argument("--chunk", type=int, default=12)
+    ap.add_argument("--effort", default="medium")
+    args = ap.parse_args()
+    n = PER_CELL[args.stage]
+    items, records = (probe.items(range(n)), {}) if args.stage == "probe" else stage1(n)
+    for it in items:
+        records.setdefault(it["id"], {})["prompt_chars"] = len(it["prompt"])
+    print(f"{args.stage}: {len(items)} requests, prompts of {min(len(i['prompt']) for i in items)}-{max(len(i['prompt']) for i in items)} characters")
+    if args.items_out:
+        Path(args.items_out).write_text(json.dumps(records, indent=1) + "\n")
+    if not (args.model and args.out):
+        return
+    assert args.max_cost is not None, "--max-cost is required for a run"
+    extra = run.options(reasoning_effort=args.effort)
+    done = batch.run_batch(items, URL, args.model, args.out, extra=extra, api_key=run.api_key(url=URL), chunk=args.chunk,
+                           max_cost=args.max_cost, poll=120, parallel=1)
+    print(f"{done} rows written in this run")
+
+
+if __name__ == "__main__":
+    main()
