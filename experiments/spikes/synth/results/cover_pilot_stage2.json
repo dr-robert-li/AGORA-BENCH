@@ -1,0 +1,283 @@
+{
+ "what": "Stage 2 of the pilot of the redesigned Dilemmas search item: fresh items on the ladder stage 1 chose (level 8 contrast, level 9 contrast, level 10 lead), the search question alone, one request each, 64,000 cap, reasoning effort medium, batch endpoint.",
+ "date": "2026-12-14",
+ "civicreason_commit": "8828d49 (redesign; cover, exact, covertext unchanged since)",
+ "items": "cover_pilot_stage2_items.json",
+ "pass_rule": "written before the run, per reference model: Cochran-Armitage trend falling at one-sided 5%; for each adjacent pair a posterior probability above 0.95 that the lower level is easier (independent Beta(1+right, 1+wrong)); observed gap of at least 10 points",
+ "models": {
+  "openai/gpt-6.3-astra": {
+   "requests": 201,
+   "levels": {
+    "8": {
+     "n": 67,
+     "right": 54,
+     "pct": 80.6,
+     "wilson95": [
+      69.6,
+      88.3
+     ],
+     "classes": {
+      "optimal": 54,
+      "dearer": 13
+     },
+     "truncated": 0,
+     "right_of_finished": [
+      54,
+      67
+     ],
+     "tokens_median": 2142,
+     "tokens_p90": 2937,
+     "tokens_max": 3692,
+     "dearer_gap_pct_median": 0.17,
+     "confidence_median": 99.0
+    },
+    "9": {
+     "n": 67,
+     "right": 31,
+     "pct": 46.3,
+     "wilson95": [
+      34.9,
+      58.1
+     ],
+     "classes": {
+      "dearer": 36,
+      "optimal": 31
+     },
+     "truncated": 0,
+     "right_of_finished": [
+      31,
+      67
+     ],
+     "tokens_median": 4181,
+     "tokens_p90": 6247,
+     "tokens_max": 8264,
+     "dearer_gap_pct_median": 0.43,
+     "confidence_median": 88.0
+    },
+    "10": {
+     "n": 67,
+     "right": 12,
+     "pct": 17.9,
+     "wilson95": [
+      10.6,
+      28.7
+     ],
+     "classes": {
+      "dearer": 55,
+      "optimal": 12
+     },
+     "truncated": 0,
+     "right_of_finished": [
+      12,
+      67
+     ],
+     "tokens_median": 7209,
+     "tokens_p90": 10637,
+     "tokens_max": 15166,
+     "dearer_gap_pct_median": 0.39,
+     "confidence_median": 42.0
+    }
+   },
+   "trend_z": -7.26,
+   "trend_p_one_sided": 1.935451618009656e-13,
+   "posterior_lower_level_easier": [
+    1.0,
+    0.9998
+   ],
+   "observed_gaps_points": [
+    34.3,
+    28.4
+   ],
+   "passes": true,
+   "cost_usd": 20.0119,
+   "by_level_and_optimum_size": {
+    "8:5": [
+     4,
+     5
+    ],
+    "8:6": [
+     49,
+     61
+    ],
+    "8:7": [
+     1,
+     1
+    ],
+    "9:8": [
+     7,
+     10
+    ],
+    "9:9": [
+     12,
+     28
+    ],
+    "9:10": [
+     12,
+     29
+    ],
+    "10:15": [
+     2,
+     6
+    ],
+    "10:16": [
+     4,
+     15
+    ],
+    "10:17": [
+     2,
+     17
+    ],
+    "10:18": [
+     3,
+     15
+    ],
+    "10:19": [
+     1,
+     12
+    ],
+    "10:20": [
+     0,
+     2
+    ]
+   }
+  },
+  "google/gemini-4-neon": {
+   "requests": 60,
+   "levels": {
+    "8": {
+     "n": 20,
+     "right": 20,
+     "pct": 100.0,
+     "wilson95": [
+      83.9,
+      100.0
+     ],
+     "classes": {
+      "optimal": 20
+     },
+     "truncated": 0,
+     "right_of_finished": [
+      20,
+      20
+     ],
+     "tokens_median": 33237,
+     "tokens_p90": 41053,
+     "tokens_max": 47512,
+     "dearer_gap_pct_median": null,
+     "confidence_median": 99.0
+    },
+    "9": {
+     "n": 20,
+     "right": 8,
+     "pct": 40.0,
+     "wilson95": [
+      21.9,
+      61.3
+     ],
+     "classes": {
+      "truncated": 12,
+      "optimal": 8
+     },
+     "truncated": 12,
+     "right_of_finished": [
+      8,
+      8
+     ],
+     "tokens_median": 64000,
+     "tokens_p90": 64000,
+     "tokens_max": 64000,
+     "dearer_gap_pct_median": null,
+     "confidence_median": 92.0
+    },
+    "10": {
+     "n": 20,
+     "right": 0,
+     "pct": 0.0,
+     "wilson95": [
+      -0.0,
+      16.1
+     ],
+     "classes": {
+      "truncated": 19,
+      "dearer": 1
+     },
+     "truncated": 19,
+     "right_of_finished": [
+      0,
+      1
+     ],
+     "tokens_median": 64000,
+     "tokens_p90": 64000,
+     "tokens_max": 64000,
+     "dearer_gap_pct_median": 0.2,
+     "confidence_median": 92.0
+    }
+   },
+   "trend_z": -6.34,
+   "trend_p_one_sided": 1.1488258115603075e-10,
+   "posterior_lower_level_easier": [
+    1.0,
+    0.9993
+   ],
+   "observed_gaps_points": [
+    60.0,
+    40.0
+   ],
+   "passes": true,
+   "cost_usd": 23.3343,
+   "note": "reduced set: the first 20 items per level (seeds 0-19); its falls from level 9 are truncation at the cap, not wrong answers (see right_of_finished)"
+  }
+ },
+ "cap_rerun_test": {
+  "model": "google/gemini-4-neon",
+  "what": "six items the model truncated at 64,000 (three at level 9, three at level 10) sent again with max_tokens 128000",
+  "rows": [
+   {
+    "id": "cover_contrast/9/0/q0",
+    "outcome": "truncated",
+    "finish_reason": "length",
+    "completion_tokens": 65536,
+    "score": 0.0
+   },
+   {
+    "id": "cover_lead/10/0/q0",
+    "outcome": "truncated",
+    "finish_reason": "length",
+    "completion_tokens": 65536,
+    "score": 0.0
+   },
+   {
+    "id": "cover_contrast/9/1/q0",
+    "outcome": "truncated",
+    "finish_reason": "length",
+    "completion_tokens": 65536,
+    "score": 0.0
+   },
+   {
+    "id": "cover_lead/10/1/q0",
+    "outcome": "truncated",
+    "finish_reason": "length",
+    "completion_tokens": 65536,
+    "score": 0.0
+   },
+   {
+    "id": "cover_contrast/9/2/q0",
+    "outcome": "truncated",
+    "finish_reason": "length",
+    "completion_tokens": 65536,
+    "score": 0.0
+   },
+   {
+    "id": "cover_lead/10/2/q0",
+    "outcome": "truncated",
+    "finish_reason": "length",
+    "completion_tokens": 65536,
+    "score": 0.0
+   }
+  ],
+  "cost_usd": 2.9624,
+  "verdict": "all six stopped at 65,536 tokens, all reasoning, without an answer: the model's own maximum output; the benchmark cap stays at 64,000"
+ },
+ "cost_usd": 46.3086,
+ "verdict": "the ladder passes on the frontier reference model (80.6 / 46.3 / 17.9 percent on 67 fresh items per level); the second model is right on every item it finishes at levels 8 and 9 and is stopped by its own 65,536-token output limit above level 8"
+}
