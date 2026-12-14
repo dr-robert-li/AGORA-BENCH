@@ -1,0 +1,385 @@
+{
+ "what": "Stage 1 of the pilot of the redesigned Dilemmas search item: the search question alone under the neutral lead, 17 items in each of 3 levels x 2 optimum bands, one request each, 64,000 cap, reasoning effort medium, batch endpoint.",
+ "date": "2026-12-14",
+ "civicreason_commit": "8828d49 (redesign)",
+ "items": "cover_pilot_stage1_items.json",
+ "targets_frontier_pct": {
+  "8": [
+   70,
+   90
+  ],
+  "9": [
+   45,
+   65
+  ],
+  "10": [
+   20,
+   40
+  ]
+ },
+ "models": {
+  "openai/gpt-6.3-astra": {
+   "requests": 102,
+   "cells": {
+    "8_contrast": {
+     "n": 17,
+     "right": 13,
+     "pct": 76.5,
+     "wilson95": [
+      52.7,
+      90.4
+     ],
+     "classes": {
+      "optimal": 13,
+      "dearer": 4
+     },
+     "tokens_median": 2299,
+     "tokens_max": 3507,
+     "dearer_gap_pct_median": 0.25,
+     "confidence_median": 99.0,
+     "truncated": 0
+    },
+    "8_lead": {
+     "n": 17,
+     "right": 12,
+     "pct": 70.6,
+     "wilson95": [
+      46.9,
+      86.7
+     ],
+     "classes": {
+      "optimal": 12,
+      "dearer": 5
+     },
+     "tokens_median": 3914,
+     "tokens_max": 6222,
+     "dearer_gap_pct_median": 0.33,
+     "confidence_median": 96.0,
+     "truncated": 0
+    },
+    "9_contrast": {
+     "n": 17,
+     "right": 10,
+     "pct": 58.8,
+     "wilson95": [
+      36.0,
+      78.4
+     ],
+     "classes": {
+      "dearer": 6,
+      "optimal": 10,
+      "infeasible": 1
+     },
+     "tokens_median": 4731,
+     "tokens_max": 6615,
+     "dearer_gap_pct_median": 0.44,
+     "confidence_median": 91.0,
+     "truncated": 0
+    },
+    "9_lead": {
+     "n": 17,
+     "right": 5,
+     "pct": 29.4,
+     "wilson95": [
+      13.3,
+      53.1
+     ],
+     "classes": {
+      "optimal": 5,
+      "dearer": 12
+     },
+     "tokens_median": 6416,
+     "tokens_max": 10681,
+     "dearer_gap_pct_median": 0.37,
+     "confidence_median": 65.0,
+     "truncated": 0
+    },
+    "10_contrast": {
+     "n": 17,
+     "right": 8,
+     "pct": 47.1,
+     "wilson95": [
+      26.2,
+      69.0
+     ],
+     "classes": {
+      "optimal": 8,
+      "dearer": 9
+     },
+     "tokens_median": 5355,
+     "tokens_max": 8025,
+     "dearer_gap_pct_median": 0.37,
+     "confidence_median": 78.0,
+     "truncated": 0
+    },
+    "10_lead": {
+     "n": 17,
+     "right": 4,
+     "pct": 23.5,
+     "wilson95": [
+      9.6,
+      47.3
+     ],
+     "classes": {
+      "dearer": 13,
+      "optimal": 4
+     },
+     "tokens_median": 7298,
+     "tokens_max": 10905,
+     "dearer_gap_pct_median": 0.4,
+     "confidence_median": 57.0,
+     "truncated": 0
+    }
+   },
+   "by_optimum_size": {
+    "5": [
+     1,
+     1
+    ],
+    "6": [
+     11,
+     15
+    ],
+    "7": [
+     1,
+     1
+    ],
+    "8": [
+     4,
+     8
+    ],
+    "9": [
+     12,
+     16
+    ],
+    "10": [
+     6,
+     11
+    ],
+    "12": [
+     3,
+     9
+    ],
+    "13": [
+     6,
+     14
+    ],
+    "14": [
+     3,
+     6
+    ],
+    "15": [
+     1,
+     4
+    ],
+    "16": [
+     0,
+     4
+    ],
+    "17": [
+     1,
+     5
+    ],
+    "18": [
+     1,
+     1
+    ],
+    "19": [
+     2,
+     7
+    ]
+   },
+   "cost_usd": 10.825
+  },
+  "google/gemini-3-flash-preview": {
+   "requests": 102,
+   "cells": {
+    "8_contrast": {
+     "n": 17,
+     "right": 2,
+     "pct": 11.8,
+     "wilson95": [
+      3.3,
+      34.3
+     ],
+     "classes": {
+      "dearer": 15,
+      "optimal": 2
+     },
+     "tokens_median": 15638,
+     "tokens_max": 34729,
+     "dearer_gap_pct_median": 5.72,
+     "confidence_median": 95.0,
+     "truncated": 0
+    },
+    "8_lead": {
+     "n": 17,
+     "right": 0,
+     "pct": 0.0,
+     "wilson95": [
+      0.0,
+      18.4
+     ],
+     "classes": {
+      "dearer": 15,
+      "infeasible": 2
+     },
+     "tokens_median": 17507,
+     "tokens_max": 39523,
+     "dearer_gap_pct_median": 5.02,
+     "confidence_median": 95.0,
+     "truncated": 0
+    },
+    "9_contrast": {
+     "n": 17,
+     "right": 0,
+     "pct": 0.0,
+     "wilson95": [
+      0.0,
+      18.4
+     ],
+     "classes": {
+      "dearer": 16,
+      "infeasible": 1
+     },
+     "tokens_median": 16407,
+     "tokens_max": 27709,
+     "dearer_gap_pct_median": 11.29,
+     "confidence_median": 95.0,
+     "truncated": 0
+    },
+    "9_lead": {
+     "n": 17,
+     "right": 0,
+     "pct": 0.0,
+     "wilson95": [
+      0.0,
+      18.4
+     ],
+     "classes": {
+      "dearer": 12,
+      "infeasible": 5
+     },
+     "tokens_median": 17107,
+     "tokens_max": 32290,
+     "dearer_gap_pct_median": 14.46,
+     "confidence_median": 90.0,
+     "truncated": 0
+    },
+    "10_contrast": {
+     "n": 17,
+     "right": 0,
+     "pct": 0.0,
+     "wilson95": [
+      0.0,
+      18.4
+     ],
+     "classes": {
+      "dearer": 13,
+      "infeasible": 4
+     },
+     "tokens_median": 19887,
+     "tokens_max": 31741,
+     "dearer_gap_pct_median": 19.93,
+     "confidence_median": 90.0,
+     "truncated": 0
+    },
+    "10_lead": {
+     "n": 17,
+     "right": 0,
+     "pct": 0.0,
+     "wilson95": [
+      0.0,
+      18.4
+     ],
+     "classes": {
+      "dearer": 11,
+      "infeasible": 6
+     },
+     "tokens_median": 14880,
+     "tokens_max": 37891,
+     "dearer_gap_pct_median": 16.59,
+     "confidence_median": 90.0,
+     "truncated": 0
+    }
+   },
+   "by_optimum_size": {
+    "5": [
+     0,
+     1
+    ],
+    "6": [
+     2,
+     15
+    ],
+    "7": [
+     0,
+     1
+    ],
+    "8": [
+     0,
+     8
+    ],
+    "9": [
+     0,
+     16
+    ],
+    "10": [
+     0,
+     11
+    ],
+    "12": [
+     0,
+     9
+    ],
+    "13": [
+     0,
+     14
+    ],
+    "14": [
+     0,
+     6
+    ],
+    "15": [
+     0,
+     4
+    ],
+    "16": [
+     0,
+     4
+    ],
+    "17": [
+     0,
+     5
+    ],
+    "18": [
+     0,
+     1
+    ],
+    "19": [
+     0,
+     7
+    ]
+   },
+   "cost_usd": 2.8439
+  }
+ },
+ "cost_usd": 13.6689,
+ "decision_rule": "written before the run: per level take the band nearer the frontier target; prefer the smaller band when the two differ by under 10 points; proceed only if the three chosen cells fall strictly with steps of at least 10 points in the frontier model; a model at or below 10% in a cell is at floor there",
+ "decision": {
+  "8": "contrast (76.5%; lead 70.6%, under 10 points apart, both in target)",
+  "9": "contrast (58.8%, in target; lead 29.4%, below)",
+  "10": "lead (23.5%, in target; contrast 47.1%, above)",
+  "ladder_frontier_pct": [
+   76.5,
+   58.8,
+   23.5
+  ],
+  "steps": [
+   17.7,
+   35.3
+  ],
+  "verdict": "proceed to stage 2 on fresh items",
+  "mid_tier": "gemini-3-flash at floor in every cell (2 of 102); its steps are not testable"
+ }
+}
