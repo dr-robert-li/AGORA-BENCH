@@ -278,3 +278,31 @@ prox exit 0
 ........                                                                 [100%]
 8 passed in 404.77s (0:06:44)
 pytest exit 0
+== knot, grow 738a011
+knot          8  make med   0.60 worst   1.96 | own part med  0.558 worst  1.938 | tok own   3623 search   4089 | unusable med    7.0 | do_nothing 0.0 greedy 0.0 random 0.0 words 0.0
+knot          9  make med   1.17 worst   2.10 | own part med  1.079 worst  2.021 | tok own   3517 search   4153 | unusable med   28.0 | do_nothing 0.0 greedy 0.0 random 0.0 words 0.0
+knot         10  make med   3.79 worst   7.10 | own part med  1.296 worst  4.311 | tok own   3610 search   4418 | unusable med   39.5 | do_nothing 0.0 greedy 3.0 random 0.0 words 0.0
+knot/8          search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 16 -> 16, search parties own+invented [4, 0] -> [4, 0])
+   before make med  0.28 worst  0.76 own med  0.253 worst  0.729 tok   3561/  4021 unus    1.0 do_ 0.0 gre 0.0 ran 0.0 wor 0.0
+   after  make med  0.60 worst  1.96 own med  0.558 worst  1.938 tok   3623/  4089 unus    7.0 do_ 0.0 gre 0.0 ran 0.0 wor 0.0
+knot/9          search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 16 -> 16, search parties own+invented [6, 0] -> [6, 0])
+   before make med  0.72 worst  1.46 own med  0.541 worst  1.367 tok   3550/  4179 unus    4.0 do_ 0.0 gre 3.0 ran 0.0 wor 3.0
+   after  make med  1.17 worst  2.10 own med  1.079 worst  2.021 tok   3517/  4153 unus   28.0 do_ 0.0 gre 0.0 ran 0.0 wor 0.0
+knot/10         search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 16 -> 16, search parties own+invented [8, 0] -> [8, 0])
+   before make med  1.78 worst  4.34 own med  0.311 worst  1.129 tok   3585/  4388 unus    2.5 do_ 0.0 gre 0.0 ran 0.1 wor 0.0
+   after  make med  3.79 worst  7.10 own med  1.296 worst  4.311 tok   3610/  4418 unus   39.5 do_ 0.0 gre 3.0 ran 0.0 wor 0.0
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+ROW knot 7 {"n": 16, "k": 8, "settings": 3, "touch": 6, "links": 12, "blocks": 13, "seq": true, "steps": 4, "purse": 2}
+SUMMARY knot 7 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.34, "make_max": 1.621, "solve_max": 0.159, "check_max": 0.318, "tok_med": 3350.5, "tok_max": 3467, "rej_med": 3.0, "do_nothing": 0.0, "random": 0.001, "greedy": 0.007, "words": 0.0, "key_top": 0.45, "keys": {"2": 9, "3": 13, "4": 18}, "proxy": {"eligible": [2427.6, 1156, 3468], "ends": [43.65, 1, 381], "ends_depth2": [1.65, 0, 7], "greedy": [0.01, 0.0, 0.3], "min_depth": [2.65, 2, 4], "min_pay": [4.58, 1, 8], "order_matters": [43.65, 1, 381], "share_pct": [1.79, 0.03, 16.48], "words": [0.0, 0.0, 0.0]}}
+ROW knot 8 {"n": 16, "k": 8, "settings": 3, "touch": 6, "links": 12, "blocks": 13, "seq": true, "steps": 4, "purse": 2, "deep": 3}
+SUMMARY knot 8 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.87, "make_max": 3.18, "solve_max": 0.122, "check_max": 0.23, "tok_med": 3350.5, "tok_max": 3474, "rej_med": 12.5, "do_nothing": 0.0, "random": 0.0, "greedy": 0.007, "words": 0.0, "key_top": 0.825, "keys": {"3": 7, "4": 33}, "proxy": {"eligible": [1965.2, 1156, 3468], "ends": [15, 1, 90], "ends_depth2": [0, 0, 0], "greedy": [0.01, 0.0, 0.3], "min_depth": [3.48, 3, 4], "min_pay": [5.35, 2, 10], "order_matters": [15, 1, 90], "share_pct": [1.01, 0.03, 7.79], "words": [0.0, 0.0, 0.0]}}
+ROW knot 9 {"n": 16, "k": 8, "settings": 3, "touch": 6, "links": 12, "blocks": 13, "seq": true, "steps": 4, "purse": 1, "deep": 4}
+SUMMARY knot 9 {"n": 40, "ok": 40, "agree": 40, "make_med": 1.47, "make_max": 6.163, "solve_max": 0.064, "check_max": 0.118, "tok_med": 3330.5, "tok_max": 3486, "rej_med": 39.5, "do_nothing": 0.0, "random": 0.0, "greedy": 0.0, "words": 0.0, "key_top": 1.0, "keys": {"4": 40}, "proxy": {"eligible": [2340.9, 1156, 3468], "ends": [4.83, 1, 22], "ends_depth2": [0, 0, 0], "greedy": [0.0, 0.0, 0.0], "min_depth": [4, 4, 4], "min_pay": [3.4, 1, 6], "order_matters": [4.83, 1, 22], "share_pct": [0.24, 0.03, 0.95], "words": [0.0, 0.0, 0.0]}}
+ROW knot 10 {"n": 16, "k": 8, "settings": 3, "touch": 6, "links": 12, "blocks": 15, "seq": true, "steps": 4, "purse": 1, "deep": 4}
+SUMMARY knot 10 {"n": 40, "ok": 40, "agree": 40, "make_med": 1.86, "make_max": 21.493, "solve_max": 0.094, "check_max": 0.161, "tok_med": 3389.5, "tok_max": 3464, "rej_med": 48.5, "do_nothing": 0.0, "random": 0.0, "greedy": 0.007, "words": 0.0, "key_top": 1.0, "keys": {"4": 40}, "proxy": {"eligible": [2254.2, 1156, 3468], "ends": [2.73, 1, 18], "ends_depth2": [0, 0, 0], "greedy": [0.01, 0.0, 0.3], "min_depth": [4, 4, 4], "min_pay": [3.6, 1, 6], "order_matters": [2.73, 1, 18], "share_pct": [0.12, 0.03, 0.78], "words": [0.0, 0.0, 0.0]}}
+prox exit 0
+........                                                                 [100%]
+8 passed in 209.28s (0:03:29)
+pytest exit 0
