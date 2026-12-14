@@ -26,3 +26,31 @@ prox exit 0
 ........                                                                 [100%]
 8 passed in 102.38s (0:01:42)
 pytest exit 0
+== overtime, grow 5a36373
+overtime      8  make med   0.04 worst   0.09 | own part med  0.020 worst  0.053 | tok own   2321 search   2815 | unusable med    0.5 | do_nothing 4.4 random 2.1
+overtime      9  make med   0.14 worst   0.70 | own part med  0.041 worst  0.311 | tok own   2551 search   3197 | unusable med    2.5 | do_nothing 16.7 random 6.1
+overtime     10  make med   1.17 worst   4.93 | own part med  0.056 worst  1.134 | tok own   2851 search   3669 | unusable med    1.0 | do_nothing 4.4 random 1.1
+overtime/8      search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 10 -> 10, search parties own+invented [4, 0] -> [4, 0])
+   before make med  0.04 worst  0.10 own med  0.020 worst  0.088 tok   2319/  2813 unus    2.5 do_ 13.3 ran 4.9
+   after  make med  0.04 worst  0.09 own med  0.020 worst  0.053 tok   2321/  2815 unus    0.5 do_ 4.4 ran 2.1
+overtime/9      search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 10 -> 12, search parties own+invented [6, 0] -> [6, 0])
+   before make med  0.13 worst  0.40 own med  0.017 worst  0.079 tok   2261/  2919 unus    0.0 do_ 8.9 ran 3.0
+   after  make med  0.14 worst  0.70 own med  0.041 worst  0.311 tok   2551/  3197 unus    2.5 do_ 16.7 ran 6.1
+overtime/10     search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 10 -> 14, search parties own+invented [8, 0] -> [8, 0])
+   before make med  1.05 worst  3.64 own med  0.017 worst  0.030 tok   2084/  2916 unus    1.5 do_ 5.6 ran 2.1
+   after  make med  1.17 worst  4.93 own med  0.056 worst  1.134 tok   2851/  3669 unus    1.0 do_ 4.4 ran 1.1
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+ROW overtime 7 {"u": 10, "rounds": 60, "policies": 8, "decoy": 0.5, "slow": 6, "scale": 42}
+SUMMARY overtime 7 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.02, "make_max": 0.302, "solve_max": 0.003, "check_max": 0.013, "tok_med": 1804.5, "tok_max": 2162, "rej_med": 3.0, "do_nothing": 0.062, "random": 0.023, "greedy": null, "words": null, "key_top": 0.65, "keys": {"1": 26, "2": 5, "4": 3, "5": 2, "6": 4}, "proxy": {"max_value": [14601.17, 79, 43365], "nonlin_share_mean": [0.91, 0.559, 1.0], "nonlin_share_min": [0.63, 0.0, 1.0], "policies_linear_exact": [0.17, 0, 1], "policies_nofloor_exact": [1.43, 0, 7], "shape": [2.65, 0, 5], "switch_rules": [47.98, 12, 120], "top2_gap_pct": [17451.75, 0.37, 185200.0]}}
+ROW overtime 8 {"u": 10, "rounds": 80, "policies": 8, "decoy": 0.5, "slow": 8, "scale": 56}
+SUMMARY overtime 8 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.02, "make_max": 0.248, "solve_max": 0.004, "check_max": 0.018, "tok_med": 1812.5, "tok_max": 2172, "rej_med": 1.0, "do_nothing": 0.075, "random": 0.029, "greedy": null, "words": null, "key_top": 0.375, "keys": {"1": 15, "2": 15, "4": 4, "5": 1, "6": 2, "7": 3}, "proxy": {"max_value": [14488.1, 30, 41546], "nonlin_share_mean": [0.92, 0.745, 1.0], "nonlin_share_min": [0.7, 0.013, 1.0], "policies_linear_exact": [0, 0, 0], "policies_nofloor_exact": [1.12, 0, 7], "shape": [2.42, 0, 5], "switch_rules": [45.02, 4, 120], "top2_gap_pct": [15.53, 0.38, 100.0]}}
+ROW overtime 9 {"u": 12, "rounds": 100, "policies": 8, "decoy": 0.5, "slow": 10, "scale": 80}
+SUMMARY overtime 9 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.04, "make_max": 0.591, "solve_max": 0.006, "check_max": 0.026, "tok_med": 2054.0, "tok_max": 2454, "rej_med": 1.0, "do_nothing": 0.094, "random": 0.032, "greedy": null, "words": null, "key_top": 0.625, "keys": {"1": 25, "2": 7, "4": 2, "5": 3, "6": 2, "7": 1}, "proxy": {"max_value": [22863.28, 184, 68624], "nonlin_share_mean": [0.94, 0.684, 1.0], "nonlin_share_min": [0.74, 0.303, 1.0], "policies_linear_exact": [0, 0, 0], "policies_nofloor_exact": [1.27, 0, 6], "shape": [2.1, 0, 5], "switch_rules": [53.1, 2, 144], "top2_gap_pct": [14.55, 0.83, 86.48]}}
+ROW overtime 10 {"u": 14, "rounds": 120, "policies": 8, "decoy": 0.5, "slow": 12, "scale": 108}
+SUMMARY overtime 10 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.06, "make_max": 1.167, "solve_max": 0.008, "check_max": 0.036, "tok_med": 2259.0, "tok_max": 2752, "rej_med": 3.0, "do_nothing": 0.067, "random": 0.025, "greedy": null, "words": null, "key_top": 0.6, "keys": {"1": 24, "2": 2, "4": 2, "5": 4, "6": 1, "7": 7}, "proxy": {"max_value": [30817.7, 530, 126521], "nonlin_share_mean": [0.95, 0.711, 1.0], "nonlin_share_min": [0.78, 0.294, 1.0], "policies_linear_exact": [0, 0, 0], "policies_nofloor_exact": [0.85, 0, 6], "shape": [2.58, 0, 5], "switch_rules": [80.7, 10, 168], "top2_gap_pct": [19.49, 0.26, 97.08]}}
+prox exit 0
+........                                                                 [100%]
+8 passed in 113.73s (0:01:53)
+pytest exit 0
