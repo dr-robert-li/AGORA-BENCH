@@ -1,0 +1,38 @@
+== overtime, resize a5629a5
+overtime      8  make med   0.04 worst   0.10 | own part med  0.020 worst  0.089 | tok own   2319 search   2813 | unusable med    2.5 | do_nothing 13.3 random 4.9
+overtime      9  make med   0.13 worst   0.40 | own part med  0.017 worst  0.079 | tok own   2261 search   2919 | unusable med    0.0 | do_nothing 8.9 random 3.0
+overtime     10  make med   1.06 worst   3.72 | own part med  0.018 worst  0.031 | tok own   2084 search   2916 | unusable med    1.5 | do_nothing 5.6 random 2.1
+overtime/8      search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 4 -> 10, search parties own+invented [4, 0] -> [4, 0])
+   before make med  0.02 worst  0.04 own med  0.001 worst  0.002 tok   1327/  1849 unus    1.0 do_ 0.0 ran 2.1
+   after  make med  0.04 worst  0.10 own med  0.020 worst  0.089 tok   2319/  2813 unus    2.5 do_ 13.3 ran 4.9
+overtime/9      search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 5 -> 10, search parties own+invented [5, 1] -> [6, 0])
+   before make med  0.10 worst  0.38 own med  0.001 worst  0.012 tok   1398/  2083 unus    0.0 do_ 14.0 ran 5.2
+   after  make med  0.13 worst  0.40 own med  0.017 worst  0.079 tok   2261/  2919 unus    0.0 do_ 8.9 ran 3.0
+overtime/10     search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 6 -> 10, search parties own+invented [6, 2] -> [8, 0])
+   before make med  1.02 worst  3.62 own med  0.002 worst  0.007 tok   1429/  2324 unus    4.5 do_ 4.0 ran 3.9
+   after  make med  1.06 worst  3.72 own med  0.018 worst  0.031 tok   2084/  2916 unus    1.5 do_ 5.6 ran 2.1
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+........                                                                 [100%]
+8 passed in 80.77s (0:01:20)
+pytest exit 0
+== robust, resize a5629a5
+robust        8  make med   0.07 worst   0.09 | own part med  0.052 worst  0.063 | tok own   3018 search   3509 | unusable med    3.0 | do_nothing 0.0 random 0.1
+robust        9  make med   0.19 worst   0.27 | own part med  0.053 worst  0.084 | tok own   2923 search   3579 | unusable med    3.0 | do_nothing 0.0 random 0.0
+robust       10  make med   0.76 worst   5.36 | own part med  0.052 worst  0.086 | tok own   3035 search   3862 | unusable med    2.0 | do_nothing 0.0 random 0.1
+robust/8        search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 8 -> 14, search parties own+invented [4, 0] -> [4, 0])
+   before make med  0.03 worst  0.05 own med  0.006 worst  0.016 tok   1775/  2276 unus   89.0 do_ 0.0 ran 0.1
+   after  make med  0.07 worst  0.09 own med  0.052 worst  0.063 tok   3018/  3509 unus    3.0 do_ 0.0 ran 0.1
+robust/9        search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 10 -> 14, search parties own+invented [6, 0] -> [6, 0])
+   before make med  0.12 worst  0.23 own med  0.003 worst  0.025 tok   2095/  2757 unus   17.0 do_ 0.0 ran 0.5
+   after  make med  0.19 worst  0.27 own med  0.053 worst  0.084 tok   2923/  3579 unus    3.0 do_ 0.0 ran 0.0
+robust/10       search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 10 -> 14, search parties own+invented [8, 0] -> [8, 0])
+   before make med  0.71 worst  5.26 own med  0.012 worst  0.030 tok   2248/  3063 unus   84.0 do_ 0.0 ran 0.1
+   after  make med  0.76 worst  5.36 own med  0.052 worst  0.086 tok   3035/  3862 unus    2.0 do_ 0.0 ran 0.1
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+........                                                                 [100%]
+8 passed in 88.92s (0:01:28)
+pytest exit 0
