@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "Plan 01-12 Task 3: pilot running on three local models (civic_launch, log artifacts/spike/logs/civic_pilot_local.log); CivicReason at 7fda315; 01-08 on hold"
+stopped_at: "Plan 01-12 Task 3: local pilot gpt-oss-20b done (56.07), Trinity-Mini running (civic_launch, log artifacts/spike/logs/civic_pilot_local.log); Dilemmas 8-10 probe done on gemini-3-flash, gpt-6.3-astra refused HTTP 402 and awaits user ruling; 8-10 branches unmerged into calib; 01-08 on hold"
 last_updated: "2026-12-10T11:10:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
@@ -113,6 +113,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-10
-Stopped at: Plan 01-12 Task 3: levels 6-7 built and probed (frontier flat at 84-89); executors auditing missed items and adding levels 8-10 on CivicReason branches calib-dilemmas and calib-foundations; local pilot still running; 01-08 on hold
-Resume file: None
+Last session: 2026-12-14
+Stopped at: Plan 01-12 Task 3: local pilot gpt-oss-20b done (56.07), Trinity-Mini running (civic_launch, log artifacts/spike/logs/civic_pilot_local.log); Dilemmas 8-10 probe done on gemini-3-flash, gpt-6.3-astra refused HTTP 402 and awaits user ruling; 8-10 branches unmerged into calib; 01-08 on hold
+Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
