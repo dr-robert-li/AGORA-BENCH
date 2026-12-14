@@ -294,3 +294,60 @@ hash exit 0
 8 passed in 145.17s (0:02:25)
 pytest exit 0
 == stability, cause of 'never holds' and the level 7 draw at 8-10 (60 seeds; rows patched, files as of d06a498)
+-- before the fix (resize 6e29b20): 300 raw draws of the red-line branch per level, before its last condition
+as committed, level 8: fails, a group gains most 290, fails, a party gains most or ties 10, holds 0; of all parties and groups 43% are above what they get inside
+as committed, level 9: fails, a group gains most 281, a party gains most or ties 19, holds 0; 43%
+as committed, level 10: fails, a group gains most 279, a party gains most or ties 21, holds 0; 42%
+-- words baseline on the verdict question, level 7 draw at 8-10 without the words guard, 100 seeds (size/stabwords.py)
+level  1: words baseline on the verdict question, 100 seeds: mean 5.4, scenarios it scores on 9; seeds 0-9: mean 6.0 (1 scenarios)
+level  2: words baseline on the verdict question, 100 seeds: mean 0.6, scenarios it scores on 1; seeds 0-9: mean 0.0 (0 scenarios)
+level  3: words baseline on the verdict question, 100 seeds: mean 1.8, scenarios it scores on 3; seeds 0-9: mean 0.0 (0 scenarios)
+level  4: words baseline on the verdict question, 100 seeds: mean 0.0, scenarios it scores on 0; seeds 0-9: mean 0.0 (0 scenarios)
+level  5: words baseline on the verdict question, 100 seeds: mean 0.0, scenarios it scores on 0; seeds 0-9: mean 0.0 (0 scenarios)
+level  6: words baseline on the verdict question, 100 seeds: mean 0.6, scenarios it scores on 1; seeds 0-9: mean 0.0 (0 scenarios)
+level  7: words baseline on the verdict question, 100 seeds: mean 1.2, scenarios it scores on 2; seeds 0-9: mean 0.0 (0 scenarios)
+level  8: words baseline on the verdict question, 100 seeds: mean 1.8, scenarios it scores on 3; seeds 0-9: mean 12.0 (2 scenarios)
+level  9: words baseline on the verdict question, 100 seeds: mean 1.8, scenarios it scores on 3; seeds 0-9: mean 0.0 (0 scenarios)
+level 10: words baseline on the verdict question, 100 seeds: mean 1.2, scenarios it scores on 2; seeds 0-9: mean 6.0 (1 scenarios)
+-- after the fix (rows 8-10 = level 7 row, level 7 draw, words guard), 60 seeds (size/stab.py)
+level 7, 60 seeds: holds 22 (36.7%), seeds 0-9 5/10, 0-39 15/40 | draws turned down per kept scenario med 16.0 mean 28.5 max 98 | make med 0.120 worst 2.389 s
+   sizes on offer        1:29% 2:0% 3:1% 4:2% 5:8% 6:21% 7:38%
+   key, does not hold    1:33% 2:0% 3:0% 4:1% 5:9% 6:22% 7:35%   (accepted answers per scenario: {1: 15, 2: 23, 3: 22})
+   key, holds (closest)  1:0% 2:0% 3:0% 4:3% 5:12% 6:18% 7:67%
+level 8, 60 seeds: holds 22 (36.7%), seeds 0-9 4/10, 0-39 16/40 | draws turned down per kept scenario med 17.0 mean 27.6 max 177 | make med 0.113 worst 3.586 s
+   sizes on offer        1:29% 2:0% 3:1% 4:2% 5:8% 6:19% 7:41%
+   key, does not hold    1:40% 2:0% 3:0% 4:1% 5:7% 6:16% 7:36%   (accepted answers per scenario: {1: 23, 2: 15, 3: 22})
+   key, holds (closest)  1:0% 2:0% 3:0% 4:0% 5:4% 6:26% 7:70%
+level 9, 60 seeds: holds 22 (36.7%), seeds 0-9 4/10, 0-39 17/40 | draws turned down per kept scenario med 27.0 mean 32.5 max 123 | make med 0.212 worst 2.126 s
+   sizes on offer        1:29% 2:0% 3:1% 4:2% 5:8% 6:19% 7:41%
+   key, does not hold    1:30% 2:0% 3:1% 4:2% 5:10% 6:18% 7:39%   (accepted answers per scenario: {1: 20, 2: 17, 3: 23})
+   key, holds (closest)  1:0% 2:0% 3:0% 4:0% 5:17% 6:28% 7:55%
+level 10, 60 seeds: holds 21 (35.0%), seeds 0-9 4/10, 0-39 13/40 | draws turned down per kept scenario med 17.0 mean 25.0 max 120 | make med 0.175 worst 2.025 s
+   sizes on offer        1:29% 2:0% 3:0% 4:2% 5:8% 6:20% 7:40%
+   key, does not hold    1:30% 2:0% 3:0% 4:2% 5:7% 6:21% 7:40%   (accepted answers per scenario: {1: 22, 2: 12, 3: 26})
+   key, holds (closest)  1:0% 2:0% 3:0% 4:7% 5:19% 6:26% 7:48%
+-- solver and checker, levels 7-10, seeds 0-9 (before the words guard was added)
+stability level  7: make own part med/worst 0.123/1.577 s | solve 0.000/0.023 s | check 0.006/0.085 s | draws turned down med 23.5 max 86
+stability level  8: make own part med/worst 0.175/1.244 s | solve 0.000/0.002 s | check 0.012/0.233 s | draws turned down med 20.0 max 97
+stability level  9: make own part med/worst 0.461/1.895 s | solve 0.001/0.202 s | check 0.008/0.261 s | draws turned down med 31.0 max 47
+stability level 10: make own part med/worst 0.234/1.639 s | solve 0.000/0.009 s | check 0.003/0.078 s | draws turned down med 32.5 max 90
+-- new test on the old code (6e29b20): 1 failed in 37.21s
+== stability, resize d8a7752
+stability     8  make med   0.24 worst   2.00 | own part med  0.200 worst  1.975 | tok own   4474 search   4869 | unusable med   20.5 | do_nothing 0.0 random 0.0 words 0.0
+stability     9  make med   0.54 worst   2.04 | own part med  0.479 worst  1.950 | tok own   4500 search   5061 | unusable med   31.0 | do_nothing 0.0 random 0.0 words 0.0
+stability    10  make med   2.37 worst   4.71 | own part med  0.378 worst  1.693 | tok own   4613 search   5359 | unusable med   43.5 | do_nothing 0.0 random 0.0 words 0.0
+stability/8     search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 12 -> 20, search parties own+invented [4, 0] -> [4, 0])
+   before make med  0.02 worst  0.05 own med  0.001 worst  0.002 tok   3253/  3627 unus    1.0 do_ 0.0 ran 0.0 wor 0.0
+   after  make med  0.24 worst  2.00 own med  0.200 worst  1.975 tok   4474/  4869 unus   20.5 do_ 0.0 ran 0.0 wor 0.0
+stability/9     search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 16 -> 20, search parties own+invented [6, 0] -> [6, 0])
+   before make med  0.07 worst  0.23 own med  0.001 worst  0.002 tok   4387/  4932 unus    0.0 do_ 0.0 ran 0.0 wor 0.0
+   after  make med  0.54 worst  2.04 own med  0.479 worst  1.950 tok   4500/  5061 unus   31.0 do_ 0.0 ran 0.0 wor 0.0
+stability/10    search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 20 -> 20, search parties own+invented [8, 0] -> [8, 0])
+   before make med  1.44 worst  4.15 own med  0.001 worst  0.002 tok   5968/  6693 unus    0.0 do_ 0.0 ran 0.0 wor 0.0
+   after  make med  2.37 worst  4.71 own med  0.378 worst  1.693 tok   4613/  5359 unus   43.5 do_ 0.0 ran 0.0 wor 0.0
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+........                                                                 [100%]
+8 passed in 168.03s (0:02:48)
+pytest exit 0
