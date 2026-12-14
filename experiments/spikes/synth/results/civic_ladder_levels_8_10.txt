@@ -166,3 +166,31 @@ prox exit 0
 ........                                                                 [100%]
 8 passed in 297.39s (0:04:57)
 pytest exit 0
+== incentives, grow dc6f605
+incentives    8  make med   0.04 worst   0.06 | own part med  0.006 worst  0.006 | tok own   2290 search   2780 | unusable med    0.0 | do_nothing 0.0 random 0.2
+incentives    9  make med   0.14 worst   0.59 | own part med  0.007 worst  0.507 | tok own   2428 search   3064 | unusable med    0.0 | do_nothing 0.0 random 1.0
+incentives   10  make med   1.12 worst   4.03 | own part med  0.008 worst  0.137 | tok own   2575 search   3401 | unusable med    0.0 | do_nothing 0.0 random 0.2
+incentives/8    search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 2 -> 2, search parties own+invented [2, 2] -> [2, 2])
+   before make med  0.03 worst  0.06 own med  0.004 worst  0.005 tok   2159/  2649 unus    0.0 do_ 0.0 ran 0.2
+   after  make med  0.04 worst  0.06 own med  0.006 worst  0.006 tok   2290/  2780 unus    0.0 do_ 0.0 ran 0.2
+incentives/9    search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 2 -> 2, search parties own+invented [2, 4] -> [2, 4])
+   before make med  0.13 worst  0.92 own med  0.004 worst  0.885 tok   2151/  2791 unus    0.0 do_ 0.0 ran 0.5
+   after  make med  0.14 worst  0.59 own med  0.007 worst  0.507 tok   2428/  3064 unus    0.0 do_ 0.0 ran 1.0
+incentives/10   search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 2 -> 2, search parties own+invented [2, 6] -> [2, 6])
+   before make med  1.09 worst  3.90 own med  0.004 worst  0.381 tok   2154/  2971 unus    0.0 do_ 0.0 ran 0.0
+   after  make med  1.12 worst  4.03 own med  0.008 worst  0.137 tok   2575/  3401 unus    0.0 do_ 0.0 ran 0.2
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+ROW incentives 7 {"kinds": 14, "courses": 16, "schemes": ["rate", "bonus", "cap", "inspect", "bonus", "cap", "inspect", "bonus"], "plain": 0.15, "places": true}
+SUMMARY incentives 7 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.0, "make_max": 0.827, "solve_max": 0.0, "check_max": 0.004, "tok_med": 1902.5, "tok_max": 1947, "rej_med": 0.0, "do_nothing": 0.0, "random": 0.004, "greedy": null, "words": null, "key_top": 0.175, "keys": {"1": 3, "2": 4, "3": 7, "4": 4, "5": 7, "6": 3, "7": 6, "8": 6}, "proxy": {"gamed": [6, 6, 6], "levers_ok": [1, 1, 1], "noroom_best_right": [0, 0, 0], "noroom_nets_right": [0.05, 0, 1], "split_kinds": [30.7, 17, 45], "top2_gap": [139.5, 4, 288], "top2_gap_pct": [65.11, 3.2, 382.4], "units": [56.08, 43, 68]}}
+ROW incentives 8 {"kinds": 18, "courses": 16, "schemes": ["rate", "bonus", "cap", "inspect", "bonus", "cap", "inspect", "bonus"], "plain": 0.15, "places": true}
+SUMMARY incentives 8 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.01, "make_max": 0.432, "solve_max": 0.001, "check_max": 0.005, "tok_med": 2103.5, "tok_max": 2149, "rej_med": 0.0, "do_nothing": 0.0, "random": 0.002, "greedy": null, "words": null, "key_top": 0.2, "keys": {"1": 4, "2": 3, "3": 8, "4": 7, "5": 3, "6": 6, "7": 4, "8": 5}, "proxy": {"gamed": [6, 6, 6], "levers_ok": [1, 1, 1], "noroom_best_right": [0, 0, 0], "noroom_nets_right": [0, 0, 0], "split_kinds": [31.38, 20, 47], "top2_gap": [171.28, 16, 522], "top2_gap_pct": [67.3, 5.7, 392.3], "units": [70.22, 59, 80]}}
+ROW incentives 9 {"kinds": 22, "courses": 16, "schemes": ["rate", "bonus", "cap", "inspect", "bonus", "cap", "inspect", "bonus"], "plain": 0.15, "places": true}
+SUMMARY incentives 9 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.01, "make_max": 1.308, "solve_max": 0.001, "check_max": 0.005, "tok_med": 2242.0, "tok_max": 2280, "rej_med": 0.0, "do_nothing": 0.0, "random": 0.003, "greedy": null, "words": null, "key_top": 0.15, "keys": {"1": 6, "2": 4, "3": 6, "4": 5, "5": 4, "6": 5, "7": 6, "8": 4}, "proxy": {"gamed": [6, 6, 6], "levers_ok": [1, 1, 1], "noroom_best_right": [0, 0, 0], "noroom_nets_right": [0.07, 0, 2], "split_kinds": [30.12, 18, 59], "top2_gap": [198.82, 2, 513], "top2_gap_pct": [93.27, 3.0, 940.0], "units": [90.03, 81, 103]}}
+ROW incentives 10 {"kinds": 26, "courses": 16, "schemes": ["rate", "bonus", "cap", "inspect", "bonus", "cap", "inspect", "bonus"], "plain": 0.15, "places": true}
+SUMMARY incentives 10 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.01, "make_max": 2.059, "solve_max": 0.001, "check_max": 0.006, "tok_med": 2383.0, "tok_max": 2426, "rej_med": 0.0, "do_nothing": 0.0, "random": 0.001, "greedy": null, "words": null, "key_top": 0.2, "keys": {"1": 7, "2": 2, "3": 4, "4": 8, "5": 4, "6": 8, "7": 4, "8": 3}, "proxy": {"gamed": [6, 6, 6], "levers_ok": [1, 1, 1], "noroom_best_right": [0, 0, 0], "noroom_nets_right": [0, 0, 0], "split_kinds": [30.32, 16, 45], "top2_gap": [229.85, 9, 587], "top2_gap_pct": [58.7, 2.1, 346.4], "units": [101.5, 88, 113]}}
+prox exit 0
+........                                                                 [100%]
+8 passed in 123.47s (0:02:03)
+pytest exit 0
