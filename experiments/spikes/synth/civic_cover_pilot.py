@@ -63,6 +63,7 @@ def main():
     ap.add_argument("--max-cost", type=float, required=False)
     ap.add_argument("--chunk", type=int, default=12)
     ap.add_argument("--parallel", type=int, default=1)
+    ap.add_argument("--limit", type=int, help="run only the first N requests (stage 2 is ordered level by level in turn)")
     ap.add_argument("--effort", default="medium")
     args = ap.parse_args()
     n = PER_CELL[args.stage]
@@ -75,6 +76,7 @@ def main():
     if not (args.model and args.out):
         return
     assert args.max_cost is not None, "--max-cost is required for a run"
+    items = items[:args.limit]
     extra = run.options(reasoning_effort=args.effort)
     done = batch.run_batch(items, URL, args.model, args.out, extra=extra, api_key=run.api_key(url=URL), chunk=args.chunk,
                            max_cost=args.max_cost, poll=120, parallel=args.parallel)
