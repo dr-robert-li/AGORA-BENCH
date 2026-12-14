@@ -321,10 +321,19 @@ While a model is still solving, reasoning tokens grow about linearly with instan
 - Measured: thought tokens of open reasoning models on L0-Bench do not grow with trace length beyond the medium bin: QwQ-32B 3,360 / 7,388 / 6,793 / 6,830 for traces of 13 / 80 / 164 / 246 steps — [L0-Bench](https://arxiv.org/abs/2503.22832v2), Table 10.
 - Measured: Gemini 3.1 Pro uses more reasoning tokens on obfuscated planning tasks than on the standard ones, up to the 65,536 limit — [2511.09378](https://arxiv.org/abs/2511.09378v2), Figure 3b.
 
-PENDING-Q3-B1-B2
+- Measured: on natural-language optimisation items, average output tokens (reasoning included) rise with the size tier for every model and do not plateau inside the tested range. Set-S / Set-M / Set-L: GPT-5.1 6,573 / 12,823 / 16,646; Claude-Sonnet-4.5 10,755 / 16,802 / 20,590; o4-mini 9,544 / 19,118 / 23,426; DeepSeek-V3.2 9,262 / 15,484 / 19,403; Gemini-3-Flash 16,993 / 24,325 / 27,700; Qwen3-14B without reasoning 2,492 / 3,053 / 3,328. By task, averaged over all models: set cover 3.25K / 7.06K / 10.8K at 8-12 / 13-18 / 19-25 elements; knapsack 6.57K / 11.4K / 14.5K at 5-10 / 11-20 / 21-30 items; set partitioning 11.2K / 19.7K / 25.4K — [NLCO](https://arxiv.org/abs/2602.02188v2), Tables 2, 5 and 12.
+- Measured: on satisfaction items, mean tokens per item rise by a factor of 2.4 to 4 between a split with median 17.5 variables and log10 search space 8.68 and a split with median 46 variables and log10 search space 18.7. Mean reasoning tokens on the hard split: GPT-5.5 8,849; Gemini-3.1-Pro 11,082; Kimi-K2.6 17,886; Grok-4.20 18,967; DeepSeek-V4-Pro 21,161; Qwen3.6-Plus 48,207; Claude-Opus-4.7 2,185 under an 8k thinking budget — [MathConstraint](https://arxiv.org/abs/2605.08498v1), Tables 5, 12, 14 and 16.
+- Measured: o1-preview spends about 400 hidden reasoning tokens per solver conflict up to 20 conflicts and its average then stays near 10,000 to 11,000 from 30 to 80 conflicts, where almost all its answers are wrong. The stronger o1 keeps rising to about 18,700 at 80 conflicts and still has correct answers there (Figure 4, plot readings) — [ZebraLogic](https://arxiv.org/abs/2502.01100v2), Section 6.1.
+- Measured: on 3SAT with 5 to 80 variables, DeepSeek-R1's mean completion tokens rise from about 5,500 at 5 variables to about 14,000 at 50 variables and fall to about 11,000 at 80 variables as accuracy goes from 0.83 to 0.13; o1-mini peaks near 6,500 at 30 variables and falls to about 1,000 where its accuracy is 0; o3-mini rises to about 11,000 and stays flat (Figure 9, plot readings; accuracy from Table 10) — [NPPC](https://arxiv.org/abs/2504.11239v2).
+- Measured: on random 3-SAT with at most 10 variables, DeepSeek-R1's mean output rises from about 5,500 to about 11,000 tokens with the clause ratio and then stays flat; single instances reach about 20,000 (Figures 7 and 14, plot readings) — [2504.03930](https://arxiv.org/abs/2504.03930v1).
+- Measured: tokens per solved maze (thinking plus output), 5×5 to 13×13 mazes given as images: GPT-5.5 at medium effort 2,172; GPT-5.4 medium 2,913; Gemini 3.1 Pro 9,250; Gemini 3 Flash 15,171; Claude Opus 4.7 medium 17,239 — [2603.26839](https://arxiv.org/abs/2603.26839v2), Table 3.
+- Measured: average output tokens on a hard suite of ten puzzle and search tasks: GPT-5 4,526; o3 5,585; o3-mini 5,426; GPT-5-nano 7,078 (the GPT-5 family rows include runs with tools) — [BeyondBench](https://arxiv.org/abs/2509.24210v2), Table 3.
 
 #### Inferences
-- Slopes derived from the plots (my arithmetic): o3-mini medium on Tents about 200 to 250 tokens per grid cell; o1-preview on Mystery Blocksworld about 600 to 700 tokens per plan step up to 8 steps; GPT-5.2 on list tasks about 5 to 30 tokens per list item. A newer frontier model spends one to two orders of magnitude fewer reasoning tokens per unit of problem size than the 2025 reasoning models did.
+- Slopes derived from the plots and tables (my arithmetic): o3-mini medium on Tents about 200 to 250 tokens per grid cell; o1-preview on Mystery Blocksworld about 600 to 700 tokens per plan step up to 8 steps; all models pooled on NLCO about 650 tokens per extra set-cover element and about 440 per extra knapsack item; GPT-5.2 on list tasks about 5 to 30 tokens per list item.
+- Token use grows with the number of elements, not with the number of candidates. Ten orders of magnitude of search space cost a factor of 2.4 to 4 in tokens (MathConstraint); doubling to tripling the element count costs a factor of 1.6 to 2.5 (NLCO).
+- The MathConstraint comparison is between two splits with different problem types and counts prompt plus completion tokens, so it is an order-of-magnitude guide, not a controlled size sweep.
+- On the same items the most and least verbose current models differ by a factor of 5 to 8 (8,849 against 48,207 mean reasoning tokens on MathConstraint; 2,172 against 17,239 tokens per solved maze).
 - Token use tracks difficulty, not size: the peak sits at the hardest configuration, which is not the largest one (River Crossing).
 - After the cliff, a falling token count is model-specific (strong for o3-mini, weak or absent for DeepSeek-R1 and QwQ). It cannot be assumed as a general "giving up" signal.
 
@@ -338,7 +347,50 @@ See section 4, "Token cap policy", which answers this in full.
 
 ### 3.5 How large is table-lookup error at 30 to 60 rows, and which format minimises it?
 
-PENDING-Q5-C
+#### Takeaway
+No study read measures lookup or summing error for a current frontier reasoning model on a clean table of 24 to 48 rows, so the size of this error for the planned menus is not known from the literature. The nearest measurements put single-cell lookup error at about 6 to 8% for GPT-5 on much larger tables and at 19% for a 2025 reasoning model on 26-row tables, with aggregation over rows more error-prone than lookup wherever both are reported. Among Markdown, CSV and HTML the format is worth under one point for 2025 to 2026 models; the number of columns and addressing cells by position matter much more.
+
+#### Cited findings
+
+Single-cell lookup:
+
+- Measured: on the benchmark's two single-cell retrieval tasks ("retrieve cell content in a table" and "retrieve index based on cell value"; listed in the results as Table-needle-in-a-haystack and Table-Locate-by-Row-Col), on tables of at least 50 rows and 50 columns (11K to 72K tokens), GPT-5 scores 0.920 and 0.941; DeepSeek-R1 0.703 and 0.710; GPT-5-Chat (no reasoning) 0.546 and 0.570; DeepSeek-V3 0.446 and 0.517 — [MMTU](https://arxiv.org/abs/2506.05587v4), Tables 1 and 5 and Appendix E. These are the only frontier reasoning-model numbers, and the tables are far larger than a 48-row menu.
+- Measured: for a model the paper describes only as "frontier models like GPT-4o", accuracy at 20 to 50 rows is 0.81 to 0.91 with 5 columns (9 to 19% error) and 0.59 to 0.74 with 10 columns (26 to 41% error); at 5 rows and 50 columns it is 0.43 — [MMTU](https://arxiv.org/abs/2506.05587v4), Figure 11. The paper does not make clear whether the axes are table sizes or positions of the target cell inside a larger table.
+- Measured: on Markdown tables averaging 26.24 rows by 6.38 columns (843 tokens), accuracy on a natural-language question whose answer is one cell is 81.00% for DeepSeek-R1, 78.87% for Qwen3-30B-A3B, 61.50% for GPT-4o and 48.78% for QwQ-32B. Asking for the cell by position ("3rd row, 4th column") is much worse: 76.20%, 23.17%, 38.50% and 63.76% — [NeedleInATable](https://arxiv.org/abs/2504.06560v4), Tables 1 and 5. No GPT-5, Gemini 2.5 or Claude model was tested.
+- Measured: accuracy by table size exists only for the by-position task. From 8×8 to 32×32 cells: DeepSeek-R1 73.33, 64.63, 64.60, 41.87, 38.07, 54.06, 51.17; GPT-4o 50.21, 33.36, 30.89, 24.15, 27.54, 26.01, 17.32; QwQ-32B 51.15 down to 6.56 — [NeedleInATable](https://arxiv.org/abs/2504.06560v4), Table 7. 15 tables per size.
+- Measured: on small synthetic tables (4 to 16 rows on average), five models averaged (GPT-5, Gemini 2.5 Pro, DeepSeek-R1, Llama-4-Maverick, Qwen3-235B), strict exact match on lookup questions is 0.83 to 0.84 in Markdown, CSV and HTML. The prompt forbids any working ("Respond with ONLY the final answer value") — [LTEM](https://arxiv.org/abs/2610.29188v2), Table 17 and Appendix E.
+
+Aggregation over rows:
+
+- Measured: filter-and-aggregate questions over a clean CSV table of 8K tokens and 10 columns, with the instruction "Do NOT write or execute any code": o4-mini (high) 83.0% exact match, o3-mini (high) 73.6%, Gemini 2.5 Pro 71.7%, DeepSeek-R1 34.0%, GPT-4.1 17.0%. 53 items per model; a re-run gives o4-mini 81% with a 95% interval of 71 to 91 — [RADAR](https://arxiv.org/abs/2506.08249), Tables 2 and 6. The row count of that configuration is not stated (the benchmark's median is 81 rows), and the system prompt tells the model to look for data faults even in clean tables.
+- Measured: accuracy "decreases substantially as the table size increases ... By 16K tokens, exact match accuracy drops to nearly zero", and at the same token count models do better on wider tables with fewer rows. Shown only as colour maps for tables with injected faults — [RADAR](https://arxiv.org/abs/2506.08249), Section 5.
+- Measured: on the small synthetic tables above, aggregation questions score 0.53 strict exact match against 0.83 for lookup, 0.92 for counting and 0.95 for comparison (five-model mean, no working allowed) — [LTEM](https://arxiv.org/abs/2610.29188v2), Table 17.
+- Measured: GPT-4o-mini, the strongest model in a study of small models, sums correctly 54.50% of the time on 1K-token inputs and 37.76% on 2K-token inputs, falling to 14.80% at 8K — [Wolff and Hulsebos](https://arxiv.org/abs/2505.07453v3), Appendix A. Multi-table inputs, row counts not given, answers judged by another model.
+- Measured: exact operations over a 101-item list in the prompt (majority of bits, find three numbers matching a condition, graph reachability) are near-perfect for GPT-5.2 with any reasoning effort above none, and at chance with reasoning off — [2602.02909](https://arxiv.org/abs/2602.02909v2), Section 6. This is a list, not a table, but it is the only 2026 frontier result on exact computation over about 100 in-prompt items.
+
+Format, order and shape:
+
+- Measured: same content in several formats, 2025 to 2026 models. GPT-5: CSV 0.816, Markdown 0.816, HTML 0.822, LaTeX 0.809. Gemini 2.5 Pro: 0.823, 0.824, 0.825, 0.822. DeepSeek-R1: 0.827, 0.828, 0.831, 0.825 — [LTEM](https://arxiv.org/abs/2610.29188v2), Figure 5. JSON and prose were not tested.
+- Measured: all 25 tasks pooled, Markdown / CSV / JSON / HTML (chart readings): GPT-5 0.685 / 0.68 / 0.65 / 0.68; GPT-5-Chat 0.555 / 0.52 / 0.60 / 0.545; DeepSeek-R1 0.595 / 0.58 / 0.63 / 0.585 — [MMTU](https://arxiv.org/abs/2506.05587v4), Figure 8. JSON is about 3 points worse than Markdown for GPT-5 and about 4 to 5 points better for the other three models.
+- Measured: for 2024 models on long tables (8K to 128K tokens) Markdown beats JSON by 6.7 to 12.1 F1 points and CSV by 1.2 to 2.8 (GPT-4o, Claude 3.5 Sonnet, DeepSeek-R1, DeepSeek-V3) — [LongTableBench](https://aclanthology.org/2025.findings-emnlp.638), Table 1. This is the opposite sign to the MMTU result for non-reasoning models.
+- Measured: shuffling costs GPT-5 about 3 points for rows, 3.5 for columns and 7 for both, all tasks pooled (chart readings) — [MMTU](https://arxiv.org/abs/2506.05587v4), Figure 7.
+- Measured: for 2022 to 2023 models format mattered a great deal and inconsistently. text-davinci-003 scores 48.71 in Markdown against 71.43 in JSON on returning a cell given its coordinates — [Singha et al.](https://arxiv.org/abs/2310.10358v1), Table 1. For GPT-4 the spread across five formats on cell lookup is 5.0 points — [Sui et al.](https://arxiv.org/abs/2305.13062v5), Table 2.
+- Measured: the largest table-related error category for o4-mini is "row/column index misalignment", 28.3% of the roughly 11,000 questions it got wrong, as labelled by o4-mini itself — [MMTU](https://arxiv.org/abs/2506.05587v4), Appendix F, Table 7.
+- Authors' interpretation (NeedleInATable): models "can retrieve answer cells ... using the attention mechanism, but they struggle in interpreting the basic two-dimensional table structures".
+
+#### Inferences
+- All the measured error rates above are upper bounds for a clean 24 to 48 row menu with a handful of numeric columns, read by a model that is allowed to reason. Each mixes in something the menu does not have: much larger tables, strict string matching, question or label noise, several tables, or a ban on working.
+- The evidence does support an ordering: aggregation over many rows is more error-prone than single-cell lookup in both studies that report the two side by side (LTEM; Wolff and Hulsebos from 2K tokens up), and column count hurts more than row count (MMTU Figure 11).
+- For the menu: a Markdown or CSV table with a header and an explicit option identifier in the first column is the low-variance choice. Refer to options by identifier and to figures by column name, never by ordinal position. Keep the number of columns small; with 4 to 8 figures plus cost this is 6 to 10 columns, which is the range where the one row-by-column map available shows error rising for a 2024-class model. No measured result supports JSON records or prose for reasoning models, and the two recent studies of JSON disagree on the sign.
+- Because the literature cannot supply the number, the table-reading error has to be measured directly: a paired probe on the same menus (state the cost and effects of option K; total the cost and each figure for a given set) run on the same models, by menu size.
+
+#### Gaps
+- No measurement of lookup or summing error for GPT-5-class, Gemini 3-class or Claude models on a clean table of 24, 36 or 48 rows with 5 to 9 numeric columns.
+- No accuracy-by-row-count curve for lookup by key for any current model.
+- No test of sparse effect tables, where each option touches only a few of the columns, which is the planned menu shape.
+- No comparison of a table against prose or a list of records for the same content with current reasoning models.
+- No split of aggregation errors into misread cells and arithmetic slips.
+- LongTableBench, RADAR and LTEM were read in part only (see the source table).
 
 ## 4. Token cap policy
 
