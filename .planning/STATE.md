@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-14
-Stopped at: Plan 01-12 Task 3: Dilemmas 8-10 redesign build, wave 1 running: five builders (exact, cover, text, audit, run) in CivicReason worktrees off calib 83396f2; brief in .planning/phases/01-de-risking-spikes-and-setup/01-12-REDESIGN-BRIEF.md; single 64,000-token cap accepted; no model spend; local pilot Trinity-Mini running; 01-08 on hold
+Stopped at: Plan 01-12 Task 3: Dilemmas 8-10 redesign built and merged on CivicReason branch redesign (8828d49); stage 0 done; full test suite running (artifacts/spike/logs/civic_tests_redesign.log); next is the pilot (model spend, ask first); local pilot Trinity-Mini running; 01-08 on hold
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
