@@ -1,0 +1,28 @@
+== delay, grow 5e1d92f
+delay         8  make med   0.03 worst   0.06 | own part med  0.004 worst  0.016 | tok own   3441 search   3894 | unusable med    0.5 | do_nothing 0.0 random 0.0
+delay         9  make med   0.14 worst   0.27 | own part med  0.009 worst  0.025 | tok own   4235 search   4838 | unusable med    2.0 | do_nothing 0.0 random 0.0
+delay        10  make med   2.28 worst   5.47 | own part med  0.013 worst  0.059 | tok own   4845 search   5604 | unusable med    2.5 | do_nothing 0.0 random 0.3
+delay/8         search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 12 -> 12, search parties own+invented [4, 0] -> [4, 0])
+   before make med  0.03 worst  0.06 own med  0.003 worst  0.010 tok   3241/  3697 unus    0.5 do_ 0.0 ran 0.0
+   after  make med  0.03 worst  0.06 own med  0.004 worst  0.016 tok   3441/  3894 unus    0.5 do_ 0.0 ran 0.0
+delay/9         search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 12 -> 14, search parties own+invented [6, 0] -> [6, 0])
+   before make med  0.14 worst  0.25 own med  0.004 worst  0.008 tok   3221/  3840 unus    1.5 do_ 0.0 ran 0.0
+   after  make med  0.14 worst  0.27 own med  0.009 worst  0.025 tok   4235/  4838 unus    2.0 do_ 0.0 ran 0.0
+delay/10        search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 12 -> 15, search parties own+invented [8, 0] -> [8, 0])
+   before make med  2.24 worst  5.36 own med  0.005 worst  0.007 tok   3240/  4017 unus    2.0 do_ 0.0 ran 0.3
+   after  make med  2.28 worst  5.47 own med  0.013 worst  0.059 tok   4845/  5604 unus    2.5 do_ 0.0 ran 0.3
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+ROW delay 7 {"n": 12, "rounds": 360, "rise": true, "late": 11}
+SUMMARY delay 7 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.01, "make_max": 0.036, "solve_max": 0.001, "check_max": 0.001, "tok_med": 3036.5, "tok_max": 3134, "rej_med": 5.5, "do_nothing": 0.0, "random": 0.001, "greedy": null, "words": null, "key_top": 0.325, "keys": "10 distinct", "proxy": {"distinct_conceders": [1.85, 1, 4], "events": [24.73, 18, 30], "late_kind": [0.55, 0, 1], "latefirst_right": [0.12, 0, 1], "myopic_right": [0.05, 0, 1], "round": [48.27, 1, 156], "switches": [0.85, 0, 3], "tailwho_right": [0.45, 0, 1]}}
+ROW delay 8 {"n": 12, "rounds": 480, "rise": true, "late": 11}
+SUMMARY delay 8 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.0, "make_max": 0.022, "solve_max": 0.001, "check_max": 0.002, "tok_med": 3216.0, "tok_max": 3302, "rej_med": 0.5, "do_nothing": 0.0, "random": 0.002, "greedy": null, "words": null, "key_top": 0.375, "keys": "11 distinct", "proxy": {"distinct_conceders": [1.62, 1, 4], "events": [33.5, 21, 40], "late_kind": [0.4, 0, 1], "latefirst_right": [0.1, 0, 1], "myopic_right": [0.07, 0, 1], "round": [46.7, 1, 239], "switches": [0.62, 0, 3], "tailwho_right": [0.6, 0, 1]}}
+ROW delay 9 {"n": 14, "rounds": 700, "rise": true, "late": 13}
+SUMMARY delay 9 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.01, "make_max": 0.027, "solve_max": 0.001, "check_max": 0.003, "tok_med": 4059.0, "tok_max": 4129, "rej_med": 1.0, "do_nothing": 0.0, "random": 0.001, "greedy": null, "words": null, "key_top": 0.225, "keys": "12 distinct", "proxy": {"distinct_conceders": [1.98, 1, 4], "events": [42.25, 31, 50], "late_kind": [0.45, 0, 1], "latefirst_right": [0.1, 0, 1], "myopic_right": [0, 0, 0], "round": [63.95, 2, 254], "switches": [0.97, 0, 3], "tailwho_right": [0.38, 0, 1]}}
+ROW delay 10 {"n": 15, "rounds": 900, "rise": true, "late": 14}
+SUMMARY delay 10 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.01, "make_max": 0.06, "solve_max": 0.002, "check_max": 0.005, "tok_med": 4615.5, "tok_max": 4696, "rej_med": 1.0, "do_nothing": 0.0, "random": 0.001, "greedy": null, "words": null, "key_top": 0.3, "keys": "12 distinct", "proxy": {"distinct_conceders": [1.77, 1, 4], "events": [48.55, 29, 60], "late_kind": [0.35, 0, 1], "latefirst_right": [0.05, 0, 1], "myopic_right": [0.15, 0, 1], "round": [57.38, 2, 373], "switches": [0.8, 0, 4], "tailwho_right": [0.42, 0, 1]}}
+prox exit 0
+........                                                                 [100%]
+8 passed in 102.38s (0:01:42)
+pytest exit 0
