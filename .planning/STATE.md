@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "01-12: stage 2 passed on the frontier model; per-level band wired on CivicReason redesign, full suite running; next the own-question price pilot"
+stopped_at: "01-12: own-question price pilot done (L7-10: 92, 95, 95, 76 on one scenario per type); check at 5 scenarios per cell running; redesign pushed, 447 tests pass"
 last_updated: "2026-12-10T11:10:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-14
-Stopped at: 01-12: stage 2 passed on the frontier model; per-level band wired on CivicReason redesign, full suite running; next the own-question price pilot
+Stopped at: 01-12: own-question price pilot done (L7-10: 92, 95, 95, 76 on one scenario per type); check at 5 scenarios per cell running; redesign pushed, 447 tests pass
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
