@@ -112,3 +112,22 @@ hash exit 0
 ........                                                                 [100%]
 8 passed in 241.45s (0:04:01)
 pytest exit 0
+== credibility, resize 908311b
+credibility   8  make med   0.90 worst   1.41 | own part med  0.877 worst  1.394 | tok own   3071 search   3350 | unusable med   12.5 | do_nothing 0.0 random 0.0 words 0.0
+credibility   9  make med   0.78 worst   3.27 | own part med  0.637 worst  3.073 | tok own   3047 search   3474 | unusable med   13.5 | do_nothing 0.0 random 0.0 words 0.0
+credibility  10  make med   2.61 worst   5.69 | own part med  0.883 worst  4.482 | tok own   3035 search   3648 | unusable med   13.5 | do_nothing 0.0 random 0.0 words 0.0
+credibility/8   search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 8 -> 12, search parties own+invented [4, 0] -> [4, 0])
+   before make med  0.07 worst  0.11 own med  0.051 worst  0.081 tok   1955/  2375 unus  105.0 do_ 2.0 ran 0.1 wor 0.0
+   after  make med  0.90 worst  1.41 own med  0.877 worst  1.394 tok   3071/  3350 unus   12.5 do_ 0.0 ran 0.0 wor 0.0
+credibility/9   search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 10 (actors 10 -> 12, search parties own+invented [6, 0] -> [6, 0])
+   before make med  0.20 worst  0.23 own med  0.054 worst  0.115 tok   2098/  2685 unus   96.0 do_ 0.0 ran 0.1 wor 0.0
+   after  make med  0.78 worst  3.27 own med  0.637 worst  3.073 tok   3047/  3474 unus   13.5 do_ 0.0 ran 0.0 wor 0.0
+credibility/10  search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 12 -> 12, search parties own+invented [8, 0] -> [8, 0])
+   before make med  1.28 worst  3.97 own med  0.057 worst  0.269 tok   2193/  2935 unus  100.5 do_ 0.0 ran 0.0 wor 0.0
+   after  make med  2.61 worst  5.69 own med  0.883 worst  4.482 tok   3035/  3648 unus   13.5 do_ 0.0 ran 0.0 wor 0.0
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+........                                                                 [100%]
+8 passed in 245.55s (0:04:05)
+pytest exit 0
