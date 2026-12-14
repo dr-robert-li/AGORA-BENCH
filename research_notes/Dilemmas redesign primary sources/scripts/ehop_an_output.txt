@@ -1,0 +1,560 @@
+=== DATASET random instances 150
+ n=4: N=25 optset size mean=2.5 min=1 max=3; cap ratio mean=0.62; density-greedy optimal=88%; mean greedy gap=2.1%; unique optimum=72%; median #optimal sets=1; median #feasible within 5% of opt=1
+ n=8: N=25 optset size mean=4.1 min=1 max=7; cap ratio mean=0.42; density-greedy optimal=72%; mean greedy gap=1.8%; unique optimum=80%; median #optimal sets=1; median #feasible within 5% of opt=2
+ n=12: N=25 optset size mean=5.6 min=1 max=11; cap ratio mean=0.39; density-greedy optimal=72%; mean greedy gap=2.6%; unique optimum=64%; median #optimal sets=1; median #feasible within 5% of opt=2
+ n=16: N=25 optset size mean=9.7 min=2 max=15; cap ratio mean=0.52; density-greedy optimal=92%; mean greedy gap=0.5%; unique optimum=72%; median #optimal sets=1; median #feasible within 5% of opt=9
+ n=20: N=25 optset size mean=10.4 min=1 max=19; cap ratio mean=0.41; density-greedy optimal=60%; mean greedy gap=0.6%; unique optimum=88%; median #optimal sets=1; median #feasible within 5% of opt=10
+ n=24: N=25 optset size mean=12.6 min=1 max=23; cap ratio mean=0.44; density-greedy optimal=68%; mean greedy gap=0.7%; unique optimum=84%; median #optimal sets=1; median #feasible within 5% of opt=58
+  strategies present: Counter({'zero_shot': 1200, 'ilp_python': 1200}) Counter({'OPTIMAL': 1266, 'INCOMPATIBLE': 327, 'ERRONEOUS': 293, 'SUBOPTIMAL': 288, 'ILPFAILURE': 226})
+ -- qwen_think / zero_shot / textbook-standard / random: N=150
+  by n items
+                 4 n= 25 opt= 88.0 subopt=  4.0 err=  4.0 incompat/other=  4.0
+                 8 n= 25 opt= 32.0 subopt= 48.0 err=  0.0 incompat/other= 20.0
+                12 n= 25 opt= 36.0 subopt= 52.0 err=  0.0 incompat/other= 12.0
+                16 n= 25 opt=  4.0 subopt= 68.0 err=  4.0 incompat/other= 24.0
+                20 n= 25 opt=  8.0 subopt= 64.0 err=  4.0 incompat/other= 24.0
+                24 n= 25 opt=  8.0 subopt= 72.0 err=  4.0 incompat/other= 16.0
+ -- qwen_think / zero_shot / all 4 costumes standard / random: N=600
+  by n items
+                 4 n=100 opt= 88.0 subopt=  6.0 err=  1.0 incompat/other=  5.0
+                 8 n=100 opt= 28.0 subopt= 42.0 err=  0.0 incompat/other= 30.0
+                12 n=100 opt= 33.0 subopt= 42.0 err=  1.0 incompat/other= 24.0
+                16 n=100 opt=  4.0 subopt= 63.0 err=  3.0 incompat/other= 30.0
+                20 n=100 opt=  8.0 subopt= 51.0 err=  5.0 incompat/other= 36.0
+                24 n=100 opt= 10.0 subopt= 56.0 err=  2.0 incompat/other= 32.0
+  by optimal set size k (13 = 13+)
+                 1 n= 40 opt= 97.5 subopt=  0.0 err=  2.5 incompat/other=  0.0
+                 2 n= 72 opt= 77.8 subopt=  6.9 err=  6.9 incompat/other=  8.3
+                 3 n=108 opt= 69.4 subopt= 16.7 err=  0.9 incompat/other= 13.0
+                 4 n= 24 opt=  0.0 subopt= 58.3 err= 12.5 incompat/other= 29.2
+                 5 n= 48 opt=  2.1 subopt= 75.0 err=  0.0 incompat/other= 22.9
+                 6 n= 56 opt=  0.0 subopt= 66.1 err=  3.6 incompat/other= 30.4
+                 7 n= 28 opt=  0.0 subopt= 46.4 err=  0.0 incompat/other= 53.6
+                 8 n= 16 opt=  0.0 subopt= 68.8 err=  0.0 incompat/other= 31.2
+                 9 n= 20 opt=  0.0 subopt= 65.0 err=  0.0 incompat/other= 35.0
+                10 n= 16 opt=  0.0 subopt= 43.8 err=  0.0 incompat/other= 56.2
+                11 n= 28 opt=  0.0 subopt= 67.9 err=  0.0 incompat/other= 32.1
+                12 n= 12 opt=  0.0 subopt= 66.7 err=  0.0 incompat/other= 33.3
+                13 n=132 opt=  0.0 subopt= 59.8 err=  0.0 incompat/other= 40.2
+  by k bucket
+              k11+ n=172 opt=  0.0 subopt= 61.6 err=  0.0 incompat/other= 38.4
+              k4-6 n=128 opt=  0.8 subopt= 68.0 err=  3.9 incompat/other= 27.3
+             k7-10 n= 80 opt=  0.0 subopt= 55.0 err=  0.0 incompat/other= 45.0
+              k<=3 n=220 opt= 77.3 subopt= 10.5 err=  3.2 incompat/other=  9.1
+  by k bucket, n>=16 only
+              k11+ n=156 opt=  0.0 subopt= 62.2 err=  0.0 incompat/other= 37.8
+              k4-6 n= 52 opt=  0.0 subopt= 71.2 err=  9.6 incompat/other= 19.2
+             k7-10 n= 52 opt=  0.0 subopt= 53.8 err=  0.0 incompat/other= 46.2
+              k<=3 n= 40 opt= 55.0 subopt= 20.0 err= 12.5 incompat/other= 12.5
+  by capacity/sum(w), n>=16 only
+            25-50% n= 48 opt=  0.0 subopt= 68.8 err=  0.0 incompat/other= 31.2
+            50-75% n= 36 opt=  0.0 subopt= 50.0 err=  0.0 incompat/other= 50.0
+              >75% n= 96 opt=  0.0 subopt= 63.5 err=  0.0 incompat/other= 36.5
+             C<25% n=120 opt= 18.3 subopt= 48.3 err=  8.3 incompat/other= 25.0
+  by density greedy
+      greedy-fails n=148 opt= 18.2 subopt= 45.9 err=  4.1 incompat/other= 31.8
+    greedy-optimal n=452 opt= 31.9 subopt= 42.5 err=  1.3 incompat/other= 24.3
+  by greedy gap, n>=16 only
+           gap<=5% n= 72 opt=  0.0 subopt= 55.6 err=  4.2 incompat/other= 40.3
+            gap>5% n=  8 opt= 25.0 subopt= 25.0 err= 25.0 incompat/other= 25.0
+    greedy-optimal n=220 opt=  9.1 subopt= 58.2 err=  2.3 incompat/other= 30.5
+  by # optimal sets, n>=16 only
+                 1 n=244 opt=  9.0 subopt= 55.7 err=  3.3 incompat/other= 32.0
+               2-3 n= 56 opt=  0.0 subopt= 60.7 err=  3.6 incompat/other= 35.7
+ -- gpt / zero_shot_cot / textbook-standard / random: N=150
+  by n items
+                 4 n= 25 opt= 88.0 subopt=  4.0 err=  0.0 incompat/other=  8.0
+                 8 n= 25 opt= 56.0 subopt= 40.0 err=  4.0 incompat/other=  0.0
+                12 n= 25 opt= 64.0 subopt= 36.0 err=  0.0 incompat/other=  0.0
+                16 n= 25 opt= 28.0 subopt= 60.0 err=  4.0 incompat/other=  8.0
+                20 n= 25 opt= 32.0 subopt= 56.0 err=  4.0 incompat/other=  8.0
+                24 n= 25 opt= 20.0 subopt= 68.0 err=  0.0 incompat/other= 12.0
+ -- gpt / zero_shot_cot / all 4 costumes standard / random: N=600
+  by n items
+                 4 n=100 opt= 90.0 subopt=  6.0 err=  1.0 incompat/other=  3.0
+                 8 n=100 opt= 57.0 subopt= 41.0 err=  2.0 incompat/other=  0.0
+                12 n=100 opt= 60.0 subopt= 34.0 err=  5.0 incompat/other=  1.0
+                16 n=100 opt= 32.0 subopt= 60.0 err=  6.0 incompat/other=  2.0
+                20 n=100 opt= 22.0 subopt= 64.0 err= 10.0 incompat/other=  4.0
+                24 n=100 opt= 19.0 subopt= 66.0 err= 11.0 incompat/other=  4.0
+  by optimal set size k (13 = 13+)
+                 1 n= 40 opt= 87.5 subopt=  2.5 err=  5.0 incompat/other=  5.0
+                 2 n= 72 opt= 66.7 subopt= 29.2 err=  2.8 incompat/other=  1.4
+                 3 n=108 opt= 76.9 subopt= 18.5 err=  3.7 incompat/other=  0.9
+                 4 n= 24 opt= 54.2 subopt= 33.3 err= 12.5 incompat/other=  0.0
+                 5 n= 48 opt= 47.9 subopt= 47.9 err=  4.2 incompat/other=  0.0
+                 6 n= 56 opt= 32.1 subopt= 57.1 err= 10.7 incompat/other=  0.0
+                 7 n= 28 opt= 53.6 subopt= 39.3 err=  7.1 incompat/other=  0.0
+                 8 n= 16 opt= 31.2 subopt= 56.2 err= 12.5 incompat/other=  0.0
+                 9 n= 20 opt= 10.0 subopt= 75.0 err= 15.0 incompat/other=  0.0
+                10 n= 16 opt= 25.0 subopt= 75.0 err=  0.0 incompat/other=  0.0
+                11 n= 28 opt= 42.9 subopt= 46.4 err=  7.1 incompat/other=  3.6
+                12 n= 12 opt=  8.3 subopt= 83.3 err=  0.0 incompat/other=  8.3
+                13 n=132 opt= 15.9 subopt= 72.7 err=  5.3 incompat/other=  6.1
+  by k bucket
+              k11+ n=172 opt= 19.8 subopt= 69.2 err=  5.2 incompat/other=  5.8
+              k4-6 n=128 opt= 42.2 subopt= 49.2 err=  8.6 incompat/other=  0.0
+             k7-10 n= 80 opt= 32.5 subopt= 58.8 err=  8.8 incompat/other=  0.0
+              k<=3 n=220 opt= 75.5 subopt= 19.1 err=  3.6 incompat/other=  1.8
+  by k bucket, n>=16 only
+              k11+ n=156 opt= 16.0 subopt= 72.4 err=  5.1 incompat/other=  6.4
+              k4-6 n= 52 opt= 32.7 subopt= 51.9 err= 15.4 incompat/other=  0.0
+             k7-10 n= 52 opt= 23.1 subopt= 65.4 err= 11.5 incompat/other=  0.0
+              k<=3 n= 40 opt= 47.5 subopt= 40.0 err= 12.5 incompat/other=  0.0
+  by capacity/sum(w), n>=16 only
+            25-50% n= 48 opt= 16.7 subopt= 72.9 err=  6.2 incompat/other=  4.2
+            50-75% n= 36 opt= 11.1 subopt= 72.2 err=  8.3 incompat/other=  8.3
+              >75% n= 96 opt= 17.7 subopt= 72.9 err=  4.2 incompat/other=  5.2
+             C<25% n=120 opt= 36.7 subopt= 49.2 err= 14.2 incompat/other=  0.0
+  by density greedy
+      greedy-fails n=148 opt= 16.9 subopt= 73.0 err=  8.1 incompat/other=  2.0
+    greedy-optimal n=452 opt= 56.4 subopt= 36.1 err=  5.1 incompat/other=  2.4
+  by greedy gap, n>=16 only
+           gap<=5% n= 72 opt=  6.9 subopt= 79.2 err= 11.1 incompat/other=  2.8
+            gap>5% n=  8 opt= 37.5 subopt= 50.0 err= 12.5 incompat/other=  0.0
+    greedy-optimal n=220 opt= 29.5 subopt= 58.6 err=  8.2 incompat/other=  3.6
+  by # optimal sets, n>=16 only
+                 1 n=244 opt= 26.2 subopt= 61.1 err=  9.8 incompat/other=  2.9
+               2-3 n= 56 opt= 16.1 subopt= 73.2 err=  5.4 incompat/other=  5.4
+ -- gpt / one_shot_cot / textbook-standard / random: N=150
+  by n items
+                 4 n= 25 opt= 88.0 subopt= 12.0 err=  0.0 incompat/other=  0.0
+                 8 n= 25 opt= 68.0 subopt= 32.0 err=  0.0 incompat/other=  0.0
+                12 n= 25 opt= 48.0 subopt= 32.0 err= 20.0 incompat/other=  0.0
+                16 n= 25 opt= 52.0 subopt= 24.0 err= 24.0 incompat/other=  0.0
+                20 n= 25 opt= 28.0 subopt= 52.0 err= 16.0 incompat/other=  4.0
+                24 n= 25 opt= 16.0 subopt= 60.0 err= 24.0 incompat/other=  0.0
+ -- gpt / one_shot_cot / all 4 costumes standard / random: N=600
+  by n items
+                 4 n=100 opt= 84.0 subopt=  9.0 err=  6.0 incompat/other=  1.0
+                 8 n=100 opt= 69.0 subopt= 28.0 err=  2.0 incompat/other=  1.0
+                12 n=100 opt= 46.0 subopt= 45.0 err=  7.0 incompat/other=  2.0
+                16 n=100 opt= 46.0 subopt= 42.0 err= 12.0 incompat/other=  0.0
+                20 n=100 opt= 24.0 subopt= 63.0 err= 12.0 incompat/other=  1.0
+                24 n=100 opt= 21.0 subopt= 61.0 err= 17.0 incompat/other=  1.0
+  by optimal set size k (13 = 13+)
+                 1 n= 40 opt= 82.5 subopt=  5.0 err=  7.5 incompat/other=  5.0
+                 2 n= 72 opt= 51.4 subopt= 41.7 err=  6.9 incompat/other=  0.0
+                 3 n=108 opt= 75.9 subopt= 21.3 err=  1.9 incompat/other=  0.9
+                 4 n= 24 opt= 54.2 subopt= 37.5 err=  8.3 incompat/other=  0.0
+                 5 n= 48 opt= 58.3 subopt= 33.3 err=  4.2 incompat/other=  4.2
+                 6 n= 56 opt= 51.8 subopt= 41.1 err=  7.1 incompat/other=  0.0
+                 7 n= 28 opt= 60.7 subopt= 35.7 err=  3.6 incompat/other=  0.0
+                 8 n= 16 opt= 31.2 subopt= 68.8 err=  0.0 incompat/other=  0.0
+                 9 n= 20 opt= 20.0 subopt= 65.0 err= 15.0 incompat/other=  0.0
+                10 n= 16 opt= 18.8 subopt= 81.2 err=  0.0 incompat/other=  0.0
+                11 n= 28 opt= 21.4 subopt= 67.9 err= 10.7 incompat/other=  0.0
+                12 n= 12 opt=  8.3 subopt= 83.3 err=  8.3 incompat/other=  0.0
+                13 n=132 opt= 24.2 subopt= 52.3 err= 22.7 incompat/other=  0.8
+  by k bucket
+              k11+ n=172 opt= 22.7 subopt= 57.0 err= 19.8 incompat/other=  0.6
+              k4-6 n=128 opt= 54.7 subopt= 37.5 err=  6.2 incompat/other=  1.6
+             k7-10 n= 80 opt= 36.2 subopt= 58.8 err=  5.0 incompat/other=  0.0
+              k<=3 n=220 opt= 69.1 subopt= 25.0 err=  4.5 incompat/other=  1.4
+  by k bucket, n>=16 only
+              k11+ n=156 opt= 22.4 subopt= 56.4 err= 20.5 incompat/other=  0.6
+              k4-6 n= 52 opt= 40.4 subopt= 53.8 err=  3.8 incompat/other=  1.9
+             k7-10 n= 52 opt= 28.8 subopt= 63.5 err=  7.7 incompat/other=  0.0
+              k<=3 n= 40 opt= 50.0 subopt= 42.5 err=  7.5 incompat/other=  0.0
+  by capacity/sum(w), n>=16 only
+            25-50% n= 48 opt= 20.8 subopt= 70.8 err=  8.3 incompat/other=  0.0
+            50-75% n= 36 opt= 19.4 subopt= 55.6 err= 25.0 incompat/other=  0.0
+              >75% n= 96 opt= 26.0 subopt= 51.0 err= 21.9 incompat/other=  1.0
+             C<25% n=120 opt= 40.8 subopt= 52.5 err=  5.8 incompat/other=  0.8
+  by density greedy
+      greedy-fails n=148 opt= 12.8 subopt= 70.9 err= 14.9 incompat/other=  1.4
+    greedy-optimal n=452 opt= 60.0 subopt= 31.6 err=  7.5 incompat/other=  0.9
+  by greedy gap, n>=16 only
+           gap<=5% n= 72 opt=  9.7 subopt= 69.4 err= 19.4 incompat/other=  1.4
+            gap>5% n=  8 opt= 12.5 subopt= 75.0 err= 12.5 incompat/other=  0.0
+    greedy-optimal n=220 opt= 37.7 subopt= 50.0 err= 11.8 incompat/other=  0.5
+  by # optimal sets, n>=16 only
+                 1 n=244 opt= 31.1 subopt= 54.9 err= 13.1 incompat/other=  0.8
+               2-3 n= 56 opt= 26.8 subopt= 57.1 err= 16.1 incompat/other=  0.0
+ -- qwen_no_think / one_shot_cot / textbook-standard / random: N=150
+  by n items
+                 4 n= 25 opt= 72.0 subopt=  8.0 err=  8.0 incompat/other= 12.0
+                 8 n= 25 opt= 48.0 subopt= 28.0 err= 16.0 incompat/other=  8.0
+                12 n= 25 opt= 60.0 subopt= 28.0 err=  8.0 incompat/other=  4.0
+                16 n= 25 opt= 24.0 subopt= 64.0 err=  4.0 incompat/other=  8.0
+                20 n= 25 opt=  8.0 subopt= 72.0 err=  4.0 incompat/other= 16.0
+                24 n= 25 opt=  8.0 subopt= 76.0 err=  0.0 incompat/other= 16.0
+ -- qwen_no_think / one_shot_cot / all 4 costumes standard / random: N=600
+  by n items
+                 4 n=100 opt= 65.0 subopt= 16.0 err= 11.0 incompat/other=  8.0
+                 8 n=100 opt= 58.0 subopt= 28.0 err= 11.0 incompat/other=  3.0
+                12 n=100 opt= 53.0 subopt= 28.0 err= 11.0 incompat/other=  8.0
+                16 n=100 opt= 14.0 subopt= 53.0 err=  8.0 incompat/other= 25.0
+                20 n=100 opt= 10.0 subopt= 59.0 err=  4.0 incompat/other= 27.0
+                24 n=100 opt= 11.0 subopt= 62.0 err=  9.0 incompat/other= 18.0
+  by optimal set size k (13 = 13+)
+                 1 n= 40 opt= 65.0 subopt=  2.5 err= 30.0 incompat/other=  2.5
+                 2 n= 72 opt= 61.1 subopt= 23.6 err= 12.5 incompat/other=  2.8
+                 3 n=108 opt= 63.9 subopt= 20.4 err=  7.4 incompat/other=  8.3
+                 4 n= 24 opt= 33.3 subopt= 41.7 err= 16.7 incompat/other=  8.3
+                 5 n= 48 opt= 33.3 subopt= 41.7 err= 10.4 incompat/other= 14.6
+                 6 n= 56 opt= 30.4 subopt= 44.6 err=  7.1 incompat/other= 17.9
+                 7 n= 28 opt= 46.4 subopt= 39.3 err=  0.0 incompat/other= 14.3
+                 8 n= 16 opt= 18.8 subopt= 56.2 err= 12.5 incompat/other= 12.5
+                 9 n= 20 opt=  0.0 subopt= 85.0 err= 10.0 incompat/other=  5.0
+                10 n= 16 opt= 25.0 subopt= 43.8 err=  6.2 incompat/other= 25.0
+                11 n= 28 opt= 28.6 subopt= 50.0 err=  3.6 incompat/other= 17.9
+                12 n= 12 opt=  0.0 subopt= 75.0 err=  0.0 incompat/other= 25.0
+                13 n=132 opt=  2.3 subopt= 63.6 err=  4.5 incompat/other= 29.5
+  by k bucket
+              k11+ n=172 opt=  6.4 subopt= 62.2 err=  4.1 incompat/other= 27.3
+              k4-6 n=128 opt= 32.0 subopt= 43.0 err= 10.2 incompat/other= 14.8
+             k7-10 n= 80 opt= 25.0 subopt= 55.0 err=  6.2 incompat/other= 13.8
+              k<=3 n=220 opt= 63.2 subopt= 18.2 err= 13.2 incompat/other=  5.5
+  by k bucket, n>=16 only
+              k11+ n=156 opt=  2.6 subopt= 65.4 err=  4.5 incompat/other= 27.6
+              k4-6 n= 52 opt=  9.6 subopt= 50.0 err=  9.6 incompat/other= 30.8
+             k7-10 n= 52 opt=  9.6 subopt= 67.3 err=  5.8 incompat/other= 17.3
+              k<=3 n= 40 opt= 52.5 subopt= 27.5 err= 15.0 incompat/other=  5.0
+  by capacity/sum(w), n>=16 only
+            25-50% n= 48 opt=  6.2 subopt= 68.8 err=  8.3 incompat/other= 16.7
+            50-75% n= 36 opt=  2.8 subopt= 58.3 err= 11.1 incompat/other= 27.8
+              >75% n= 96 opt=  2.1 subopt= 65.6 err=  2.1 incompat/other= 30.2
+             C<25% n=120 opt= 24.2 subopt= 47.5 err=  9.2 incompat/other= 19.2
+  by density greedy
+      greedy-fails n=148 opt= 12.2 subopt= 60.1 err= 13.5 incompat/other= 14.2
+    greedy-optimal n=452 opt= 42.7 subopt= 34.7 err=  7.5 incompat/other= 15.0
+  by greedy gap, n>=16 only
+           gap<=5% n= 72 opt=  2.8 subopt= 65.3 err=  8.3 incompat/other= 23.6
+            gap>5% n=  8 opt= 12.5 subopt= 62.5 err= 12.5 incompat/other= 12.5
+    greedy-optimal n=220 opt= 14.5 subopt= 55.5 err=  6.4 incompat/other= 23.6
+  by # optimal sets, n>=16 only
+                 1 n=244 opt= 12.7 subopt= 55.7 err=  6.1 incompat/other= 25.4
+               2-3 n= 56 opt=  7.1 subopt= 67.9 err= 10.7 incompat/other= 14.3
+ -- llama3.1 / one_shot_cot / textbook-standard / random: N=150
+  by n items
+                 4 n= 25 opt= 76.0 subopt=  4.0 err= 16.0 incompat/other=  4.0
+                 8 n= 25 opt= 44.0 subopt= 28.0 err= 28.0 incompat/other=  0.0
+                12 n= 25 opt= 48.0 subopt= 52.0 err=  0.0 incompat/other=  0.0
+                16 n= 25 opt= 20.0 subopt= 72.0 err=  8.0 incompat/other=  0.0
+                20 n= 25 opt= 24.0 subopt= 68.0 err=  8.0 incompat/other=  0.0
+                24 n= 25 opt= 12.0 subopt= 76.0 err= 12.0 incompat/other=  0.0
+ -- llama3.1 / one_shot_cot / all 4 costumes standard / random: N=600
+  by n items
+                 4 n=100 opt= 67.0 subopt=  5.0 err= 25.0 incompat/other=  3.0
+                 8 n=100 opt= 44.0 subopt= 25.0 err= 30.0 incompat/other=  1.0
+                12 n=100 opt= 42.0 subopt= 42.0 err= 15.0 incompat/other=  1.0
+                16 n=100 opt= 21.0 subopt= 65.0 err= 14.0 incompat/other=  0.0
+                20 n=100 opt= 24.0 subopt= 63.0 err= 13.0 incompat/other=  0.0
+                24 n=100 opt=  6.0 subopt= 74.0 err= 20.0 incompat/other=  0.0
+  by optimal set size k (13 = 13+)
+                 1 n= 40 opt= 42.5 subopt=  5.0 err= 50.0 incompat/other=  2.5
+                 2 n= 72 opt= 40.3 subopt= 20.8 err= 38.9 incompat/other=  0.0
+                 3 n=108 opt= 63.9 subopt=  8.3 err= 25.0 incompat/other=  2.8
+                 4 n= 24 opt= 25.0 subopt= 37.5 err= 37.5 incompat/other=  0.0
+                 5 n= 48 opt= 47.9 subopt= 33.3 err= 16.7 incompat/other=  2.1
+                 6 n= 56 opt= 32.1 subopt= 48.2 err= 19.6 incompat/other=  0.0
+                 7 n= 28 opt= 25.0 subopt= 60.7 err= 14.3 incompat/other=  0.0
+                 8 n= 16 opt= 18.8 subopt= 68.8 err= 12.5 incompat/other=  0.0
+                 9 n= 20 opt=  5.0 subopt= 80.0 err= 15.0 incompat/other=  0.0
+                10 n= 16 opt= 25.0 subopt= 75.0 err=  0.0 incompat/other=  0.0
+                11 n= 28 opt= 14.3 subopt= 85.7 err=  0.0 incompat/other=  0.0
+                12 n= 12 opt= 25.0 subopt= 66.7 err=  8.3 incompat/other=  0.0
+                13 n=132 opt= 15.2 subopt= 81.8 err=  3.0 incompat/other=  0.0
+  by k bucket
+              k11+ n=172 opt= 15.7 subopt= 81.4 err=  2.9 incompat/other=  0.0
+              k4-6 n=128 opt= 36.7 subopt= 40.6 err= 21.9 incompat/other=  0.8
+             k7-10 n= 80 opt= 18.8 subopt= 70.0 err= 11.2 incompat/other=  0.0
+              k<=3 n=220 opt= 52.3 subopt= 11.8 err= 34.1 incompat/other=  1.8
+  by k bucket, n>=16 only
+              k11+ n=156 opt= 16.0 subopt= 80.8 err=  3.2 incompat/other=  0.0
+              k4-6 n= 52 opt= 19.2 subopt= 53.8 err= 26.9 incompat/other=  0.0
+             k7-10 n= 52 opt=  3.8 subopt= 78.8 err= 17.3 incompat/other=  0.0
+              k<=3 n= 40 opt= 35.0 subopt= 17.5 err= 47.5 incompat/other=  0.0
+  by capacity/sum(w), n>=16 only
+            25-50% n= 48 opt= 12.5 subopt= 77.1 err= 10.4 incompat/other=  0.0
+            50-75% n= 36 opt=  2.8 subopt= 88.9 err=  8.3 incompat/other=  0.0
+              >75% n= 96 opt= 19.8 subopt= 79.2 err=  1.0 incompat/other=  0.0
+             C<25% n=120 opt= 20.8 subopt= 47.5 err= 31.7 incompat/other=  0.0
+  by density greedy
+      greedy-fails n=148 opt= 21.6 subopt= 58.1 err= 19.6 incompat/other=  0.7
+    greedy-optimal n=452 opt= 38.1 subopt= 41.6 err= 19.5 incompat/other=  0.9
+  by greedy gap, n>=16 only
+           gap<=5% n= 72 opt=  8.3 subopt= 79.2 err= 12.5 incompat/other=  0.0
+            gap>5% n=  8 opt= 25.0 subopt= 25.0 err= 50.0 incompat/other=  0.0
+    greedy-optimal n=220 opt= 19.5 subopt= 65.0 err= 15.5 incompat/other=  0.0
+  by # optimal sets, n>=16 only
+                 1 n=244 opt= 15.6 subopt= 66.8 err= 17.6 incompat/other=  0.0
+               2-3 n= 56 opt= 23.2 subopt= 69.6 err=  7.1 incompat/other=  0.0
+=== DATASET hard instances 150
+ n=4: N=25 optset size mean=2.3 min=1 max=3; cap ratio mean=0.63; density-greedy optimal=0%; mean greedy gap=17.3%; unique optimum=84%; median #optimal sets=1; median #feasible within 5% of opt=1
+ n=8: N=25 optset size mean=3.7 min=1 max=6; cap ratio mean=0.43; density-greedy optimal=0%; mean greedy gap=8.4%; unique optimum=72%; median #optimal sets=1; median #feasible within 5% of opt=2
+ n=12: N=25 optset size mean=6.4 min=1 max=11; cap ratio mean=0.46; density-greedy optimal=0%; mean greedy gap=4.9%; unique optimum=84%; median #optimal sets=1; median #feasible within 5% of opt=6
+ n=16: N=25 optset size mean=8.3 min=4 max=14; cap ratio mean=0.42; density-greedy optimal=0%; mean greedy gap=3.3%; unique optimum=88%; median #optimal sets=1; median #feasible within 5% of opt=7
+ n=20: N=25 optset size mean=11.6 min=3 max=19; cap ratio mean=0.48; density-greedy optimal=0%; mean greedy gap=2.1%; unique optimum=84%; median #optimal sets=1; median #feasible within 5% of opt=47
+ n=24: N=25 optset size mean=13.0 min=2 max=23; cap ratio mean=0.45; density-greedy optimal=0%; mean greedy gap=2.7%; unique optimum=80%; median #optimal sets=1; median #feasible within 5% of opt=143
+ -- qwen_think / zero_shot / textbook-standard / hard: N=150
+  by n items
+                 4 n= 25 opt=100.0 subopt=  0.0 err=  0.0 incompat/other=  0.0
+                 8 n= 25 opt= 16.0 subopt= 60.0 err=  0.0 incompat/other= 24.0
+                12 n= 25 opt= 20.0 subopt= 52.0 err=  0.0 incompat/other= 28.0
+                16 n= 25 opt=  0.0 subopt= 84.0 err=  0.0 incompat/other= 16.0
+                20 n= 25 opt=  0.0 subopt= 68.0 err=  0.0 incompat/other= 32.0
+                24 n= 25 opt=  4.0 subopt= 80.0 err=  0.0 incompat/other= 16.0
+ -- qwen_think / zero_shot / all 4 costumes standard / hard: N=600
+  by n items
+                 4 n=100 opt= 98.0 subopt=  1.0 err=  0.0 incompat/other=  1.0
+                 8 n=100 opt= 19.0 subopt= 48.0 err=  0.0 incompat/other= 33.0
+                12 n=100 opt= 16.0 subopt= 53.0 err=  1.0 incompat/other= 30.0
+                16 n=100 opt=  1.0 subopt= 62.0 err=  0.0 incompat/other= 37.0
+                20 n=100 opt=  0.0 subopt= 59.0 err=  3.0 incompat/other= 38.0
+                24 n=100 opt=  3.0 subopt= 58.0 err=  2.0 incompat/other= 37.0
+  by optimal set size k (13 = 13+)
+                 1 n= 20 opt=100.0 subopt=  0.0 err=  0.0 incompat/other=  0.0
+                 2 n= 84 opt= 82.1 subopt=  8.3 err=  0.0 incompat/other=  9.5
+                 3 n= 72 opt= 61.1 subopt= 15.3 err=  4.2 incompat/other= 19.4
+                 4 n= 56 opt=  5.4 subopt= 62.5 err=  0.0 incompat/other= 32.1
+                 5 n= 32 opt=  0.0 subopt= 68.8 err=  6.2 incompat/other= 25.0
+                 6 n= 44 opt=  0.0 subopt= 61.4 err=  2.3 incompat/other= 36.4
+                 7 n= 32 opt=  0.0 subopt= 65.6 err=  0.0 incompat/other= 34.4
+                 8 n= 28 opt=  3.6 subopt= 53.6 err=  0.0 incompat/other= 42.9
+                 9 n= 40 opt=  0.0 subopt= 60.0 err=  0.0 incompat/other= 40.0
+                10 n= 36 opt=  0.0 subopt= 52.8 err=  0.0 incompat/other= 47.2
+                11 n= 32 opt=  0.0 subopt= 68.8 err=  0.0 incompat/other= 31.2
+                12 n= 12 opt=  0.0 subopt= 66.7 err=  0.0 incompat/other= 33.3
+                13 n=112 opt=  0.0 subopt= 62.5 err=  0.0 incompat/other= 37.5
+  by k bucket
+              k11+ n=156 opt=  0.0 subopt= 64.1 err=  0.0 incompat/other= 35.9
+              k4-6 n=132 opt=  2.3 subopt= 63.6 err=  2.3 incompat/other= 31.8
+             k7-10 n=136 opt=  0.7 subopt= 58.1 err=  0.0 incompat/other= 41.2
+              k<=3 n=176 opt= 75.6 subopt= 10.2 err=  1.7 incompat/other= 12.5
+  by k bucket, n>=16 only
+              k11+ n=152 opt=  0.0 subopt= 63.8 err=  0.0 incompat/other= 36.2
+              k4-6 n= 52 opt=  0.0 subopt= 63.5 err=  3.8 incompat/other= 32.7
+             k7-10 n= 84 opt=  1.2 subopt= 54.8 err=  0.0 incompat/other= 44.0
+              k<=3 n= 12 opt= 25.0 subopt= 25.0 err= 25.0 incompat/other= 25.0
+  by capacity/sum(w), n>=16 only
+            25-50% n=116 opt=  0.9 subopt= 57.8 err=  0.0 incompat/other= 41.4
+            50-75% n= 60 opt=  0.0 subopt= 60.0 err=  0.0 incompat/other= 40.0
+              >75% n= 52 opt=  0.0 subopt= 67.3 err=  0.0 incompat/other= 32.7
+             C<25% n= 72 opt=  4.2 subopt= 56.9 err=  6.9 incompat/other= 31.9
+  by density greedy
+      greedy-fails n=600 opt= 22.8 subopt= 46.8 err=  1.0 incompat/other= 29.3
+  by greedy gap, n>=16 only
+           gap<=5% n=256 opt=  0.4 subopt= 60.2 err=  0.8 incompat/other= 38.7
+            gap>5% n= 44 opt=  6.8 subopt= 56.8 err=  6.8 incompat/other= 29.5
+  by # optimal sets, n>=16 only
+                 1 n=252 opt=  1.6 subopt= 60.3 err=  2.0 incompat/other= 36.1
+               2-3 n= 44 opt=  0.0 subopt= 52.3 err=  0.0 incompat/other= 47.7
+                4+ n=  4 opt=  0.0 subopt=100.0 err=  0.0 incompat/other=  0.0
+ -- gpt / zero_shot_cot / textbook-standard / hard: N=150
+  by n items
+                 4 n= 25 opt= 76.0 subopt= 16.0 err=  0.0 incompat/other=  8.0
+                 8 n= 25 opt=  8.0 subopt= 88.0 err=  0.0 incompat/other=  4.0
+                12 n= 25 opt=  8.0 subopt= 88.0 err=  4.0 incompat/other=  0.0
+                16 n= 25 opt=  0.0 subopt= 92.0 err=  8.0 incompat/other=  0.0
+                20 n= 25 opt=  4.0 subopt= 76.0 err=  0.0 incompat/other= 20.0
+                24 n= 25 opt= 12.0 subopt= 72.0 err=  0.0 incompat/other= 16.0
+ -- gpt / zero_shot_cot / all 4 costumes standard / hard: N=600
+  by n items
+                 4 n=100 opt= 68.0 subopt= 28.0 err=  1.0 incompat/other=  3.0
+                 8 n=100 opt= 19.0 subopt= 74.0 err=  4.0 incompat/other=  3.0
+                12 n=100 opt= 16.0 subopt= 71.0 err= 13.0 incompat/other=  0.0
+                16 n=100 opt= 11.0 subopt= 80.0 err=  8.0 incompat/other=  1.0
+                20 n=100 opt=  3.0 subopt= 77.0 err= 10.0 incompat/other= 10.0
+                24 n=100 opt=  7.0 subopt= 75.0 err=  9.0 incompat/other=  9.0
+  by optimal set size k (13 = 13+)
+                 1 n= 20 opt= 65.0 subopt= 30.0 err=  5.0 incompat/other=  0.0
+                 2 n= 84 opt= 57.1 subopt= 34.5 err=  7.1 incompat/other=  1.2
+                 3 n= 72 opt= 40.3 subopt= 51.4 err=  1.4 incompat/other=  6.9
+                 4 n= 56 opt= 23.2 subopt= 67.9 err=  5.4 incompat/other=  3.6
+                 5 n= 32 opt= 21.9 subopt= 62.5 err= 15.6 incompat/other=  0.0
+                 6 n= 44 opt=  6.8 subopt= 86.4 err=  4.5 incompat/other=  2.3
+                 7 n= 32 opt=  9.4 subopt= 84.4 err=  6.2 incompat/other=  0.0
+                 8 n= 28 opt=  0.0 subopt= 96.4 err=  3.6 incompat/other=  0.0
+                 9 n= 40 opt=  5.0 subopt= 80.0 err= 15.0 incompat/other=  0.0
+                10 n= 36 opt=  2.8 subopt= 80.6 err=  8.3 incompat/other=  8.3
+                11 n= 32 opt=  9.4 subopt= 65.6 err= 18.8 incompat/other=  6.2
+                12 n= 12 opt=  0.0 subopt= 91.7 err=  8.3 incompat/other=  0.0
+                13 n=112 opt=  1.8 subopt= 80.4 err=  7.1 incompat/other= 10.7
+  by k bucket
+              k11+ n=156 opt=  3.2 subopt= 78.2 err=  9.6 incompat/other=  9.0
+              k4-6 n=132 opt= 17.4 subopt= 72.7 err=  7.6 incompat/other=  2.3
+             k7-10 n=136 opt=  4.4 subopt= 84.6 err=  8.8 incompat/other=  2.2
+              k<=3 n=176 opt= 51.1 subopt= 40.9 err=  4.5 incompat/other=  3.4
+  by k bucket, n>=16 only
+              k11+ n=152 opt=  2.6 subopt= 78.9 err=  9.2 incompat/other=  9.2
+              k4-6 n= 52 opt= 11.5 subopt= 73.1 err=  9.6 incompat/other=  5.8
+             k7-10 n= 84 opt=  4.8 subopt= 83.3 err=  8.3 incompat/other=  3.6
+              k<=3 n= 12 opt= 58.3 subopt= 33.3 err=  8.3 incompat/other=  0.0
+  by capacity/sum(w), n>=16 only
+            25-50% n=116 opt=  2.6 subopt= 82.8 err=  9.5 incompat/other=  5.2
+            50-75% n= 60 opt=  5.0 subopt= 75.0 err= 10.0 incompat/other= 10.0
+              >75% n= 52 opt=  1.9 subopt= 82.7 err=  5.8 incompat/other=  9.6
+             C<25% n= 72 opt= 19.4 subopt= 66.7 err=  9.7 incompat/other=  4.2
+  by density greedy
+      greedy-fails n=600 opt= 20.7 subopt= 67.5 err=  7.5 incompat/other=  4.3
+  by greedy gap, n>=16 only
+           gap<=5% n=256 opt=  4.3 subopt= 79.7 err=  9.0 incompat/other=  7.0
+            gap>5% n= 44 opt= 22.7 subopt= 63.6 err=  9.1 incompat/other=  4.5
+  by # optimal sets, n>=16 only
+                 1 n=252 opt=  7.5 subopt= 79.0 err=  7.9 incompat/other=  5.6
+               2-3 n= 44 opt=  4.5 subopt= 70.5 err= 15.9 incompat/other=  9.1
+                4+ n=  4 opt=  0.0 subopt= 50.0 err=  0.0 incompat/other= 50.0
+ -- gpt / one_shot_cot / textbook-standard / hard: N=150
+  by n items
+                 4 n= 25 opt= 44.0 subopt= 44.0 err= 12.0 incompat/other=  0.0
+                 8 n= 25 opt=  4.0 subopt= 92.0 err=  4.0 incompat/other=  0.0
+                12 n= 25 opt= 20.0 subopt= 56.0 err= 24.0 incompat/other=  0.0
+                16 n= 25 opt=  8.0 subopt= 84.0 err=  8.0 incompat/other=  0.0
+                20 n= 25 opt=  4.0 subopt= 72.0 err= 24.0 incompat/other=  0.0
+                24 n= 25 opt=  8.0 subopt= 64.0 err= 24.0 incompat/other=  4.0
+ -- gpt / one_shot_cot / all 4 costumes standard / hard: N=600
+  by n items
+                 4 n=100 opt= 44.0 subopt= 44.0 err= 11.0 incompat/other=  1.0
+                 8 n=100 opt= 24.0 subopt= 74.0 err=  2.0 incompat/other=  0.0
+                12 n=100 opt= 24.0 subopt= 64.0 err= 12.0 incompat/other=  0.0
+                16 n=100 opt= 18.0 subopt= 68.0 err= 14.0 incompat/other=  0.0
+                20 n=100 opt= 13.0 subopt= 70.0 err= 16.0 incompat/other=  1.0
+                24 n=100 opt=  8.0 subopt= 71.0 err= 18.0 incompat/other=  3.0
+  by optimal set size k (13 = 13+)
+                 1 n= 20 opt= 55.0 subopt= 35.0 err= 10.0 incompat/other=  0.0
+                 2 n= 84 opt= 26.2 subopt= 60.7 err= 13.1 incompat/other=  0.0
+                 3 n= 72 opt= 41.7 subopt= 52.8 err=  4.2 incompat/other=  1.4
+                 4 n= 56 opt= 30.4 subopt= 62.5 err=  7.1 incompat/other=  0.0
+                 5 n= 32 opt= 43.8 subopt= 43.8 err= 12.5 incompat/other=  0.0
+                 6 n= 44 opt= 15.9 subopt= 79.5 err=  4.5 incompat/other=  0.0
+                 7 n= 32 opt= 21.9 subopt= 68.8 err=  9.4 incompat/other=  0.0
+                 8 n= 28 opt= 21.4 subopt= 53.6 err= 25.0 incompat/other=  0.0
+                 9 n= 40 opt=  2.5 subopt= 90.0 err=  7.5 incompat/other=  0.0
+                10 n= 36 opt= 11.1 subopt= 80.6 err=  5.6 incompat/other=  2.8
+                11 n= 32 opt= 18.8 subopt= 68.8 err= 12.5 incompat/other=  0.0
+                12 n= 12 opt=  0.0 subopt= 83.3 err=  8.3 incompat/other=  8.3
+                13 n=112 opt=  5.4 subopt= 68.8 err= 24.1 incompat/other=  1.8
+  by k bucket
+              k11+ n=156 opt=  7.7 subopt= 69.9 err= 20.5 incompat/other=  1.9
+              k4-6 n=132 opt= 28.8 subopt= 63.6 err=  7.6 incompat/other=  0.0
+             k7-10 n=136 opt= 13.2 subopt= 75.0 err= 11.0 incompat/other=  0.7
+              k<=3 n=176 opt= 35.8 subopt= 54.5 err=  9.1 incompat/other=  0.6
+  by k bucket, n>=16 only
+              k11+ n=152 opt=  7.2 subopt= 70.4 err= 20.4 incompat/other=  2.0
+              k4-6 n= 52 opt= 21.2 subopt= 67.3 err= 11.5 incompat/other=  0.0
+             k7-10 n= 84 opt= 11.9 subopt= 75.0 err= 11.9 incompat/other=  1.2
+              k<=3 n= 12 opt= 58.3 subopt= 33.3 err=  8.3 incompat/other=  0.0
+  by capacity/sum(w), n>=16 only
+            25-50% n=116 opt= 10.3 subopt= 78.4 err=  9.5 incompat/other=  1.7
+            50-75% n= 60 opt=  8.3 subopt= 66.7 err= 21.7 incompat/other=  3.3
+              >75% n= 52 opt=  7.7 subopt= 63.5 err= 28.8 incompat/other=  0.0
+             C<25% n= 72 opt= 25.0 subopt= 62.5 err= 12.5 incompat/other=  0.0
+  by density greedy
+      greedy-fails n=600 opt= 21.8 subopt= 65.2 err= 12.2 incompat/other=  0.8
+  by greedy gap, n>=16 only
+           gap<=5% n=256 opt= 10.5 subopt= 70.7 err= 17.2 incompat/other=  1.6
+            gap>5% n= 44 opt= 27.3 subopt= 63.6 err=  9.1 incompat/other=  0.0
+  by # optimal sets, n>=16 only
+                 1 n=252 opt= 12.7 subopt= 70.2 err= 15.5 incompat/other=  1.6
+               2-3 n= 44 opt= 13.6 subopt= 65.9 err= 20.5 incompat/other=  0.0
+                4+ n=  4 opt= 25.0 subopt= 75.0 err=  0.0 incompat/other=  0.0
+ -- qwen_no_think / one_shot_cot / textbook-standard / hard: N=150
+  by n items
+                 4 n= 25 opt= 28.0 subopt= 60.0 err=  4.0 incompat/other=  8.0
+                 8 n= 25 opt= 12.0 subopt= 56.0 err= 24.0 incompat/other=  8.0
+                12 n= 25 opt= 12.0 subopt= 60.0 err= 12.0 incompat/other= 16.0
+                16 n= 25 opt=  4.0 subopt= 60.0 err= 20.0 incompat/other= 16.0
+                20 n= 25 opt=  4.0 subopt= 80.0 err=  0.0 incompat/other= 16.0
+                24 n= 25 opt=  8.0 subopt= 64.0 err=  0.0 incompat/other= 28.0
+ -- qwen_no_think / one_shot_cot / all 4 costumes standard / hard: N=600
+  by n items
+                 4 n=100 opt= 50.0 subopt= 36.0 err= 11.0 incompat/other=  3.0
+                 8 n=100 opt= 19.0 subopt= 57.0 err= 15.0 incompat/other=  9.0
+                12 n=100 opt= 20.0 subopt= 62.0 err= 10.0 incompat/other=  8.0
+                16 n=100 opt= 10.0 subopt= 59.0 err= 11.0 incompat/other= 20.0
+                20 n=100 opt=  1.0 subopt= 73.0 err=  2.0 incompat/other= 24.0
+                24 n=100 opt=  5.0 subopt= 62.0 err=  4.0 incompat/other= 29.0
+  by optimal set size k (13 = 13+)
+                 1 n= 20 opt= 65.0 subopt= 15.0 err= 20.0 incompat/other=  0.0
+                 2 n= 84 opt= 42.9 subopt= 35.7 err= 11.9 incompat/other=  9.5
+                 3 n= 72 opt= 31.9 subopt= 51.4 err= 12.5 incompat/other=  4.2
+                 4 n= 56 opt= 12.5 subopt= 69.6 err=  8.9 incompat/other=  8.9
+                 5 n= 32 opt= 28.1 subopt= 56.2 err=  6.2 incompat/other=  9.4
+                 6 n= 44 opt= 18.2 subopt= 52.3 err= 20.5 incompat/other=  9.1
+                 7 n= 32 opt=  9.4 subopt= 59.4 err=  6.2 incompat/other= 25.0
+                 8 n= 28 opt=  3.6 subopt= 64.3 err= 14.3 incompat/other= 17.9
+                 9 n= 40 opt= 10.0 subopt= 67.5 err=  5.0 incompat/other= 17.5
+                10 n= 36 opt=  2.8 subopt= 69.4 err=  8.3 incompat/other= 19.4
+                11 n= 32 opt=  0.0 subopt= 84.4 err=  3.1 incompat/other= 12.5
+                12 n= 12 opt=  0.0 subopt= 75.0 err= 16.7 incompat/other=  8.3
+                13 n=112 opt=  0.0 subopt= 66.1 err=  0.0 incompat/other= 33.9
+  by k bucket
+              k11+ n=156 opt=  0.0 subopt= 70.5 err=  1.9 incompat/other= 27.6
+              k4-6 n=132 opt= 18.2 subopt= 60.6 err= 12.1 incompat/other=  9.1
+             k7-10 n=136 opt=  6.6 subopt= 65.4 err=  8.1 incompat/other= 19.9
+              k<=3 n=176 opt= 40.9 subopt= 39.8 err= 13.1 incompat/other=  6.2
+  by k bucket, n>=16 only
+              k11+ n=152 opt=  0.0 subopt= 70.4 err=  2.0 incompat/other= 27.6
+              k4-6 n= 52 opt= 17.3 subopt= 57.7 err= 13.5 incompat/other= 11.5
+             k7-10 n= 84 opt=  1.2 subopt= 64.3 err=  6.0 incompat/other= 28.6
+              k<=3 n= 12 opt= 50.0 subopt= 25.0 err= 16.7 incompat/other=  8.3
+  by capacity/sum(w), n>=16 only
+            25-50% n=116 opt=  2.6 subopt= 70.7 err=  7.8 incompat/other= 19.0
+            50-75% n= 60 opt=  0.0 subopt= 63.3 err=  3.3 incompat/other= 33.3
+              >75% n= 52 opt=  0.0 subopt= 67.3 err=  0.0 incompat/other= 32.7
+             C<25% n= 72 opt= 18.1 subopt= 54.2 err=  8.3 incompat/other= 19.4
+  by density greedy
+      greedy-fails n=600 opt= 17.5 subopt= 58.2 err=  8.8 incompat/other= 15.5
+  by greedy gap, n>=16 only
+           gap<=5% n=256 opt=  2.7 subopt= 66.8 err=  4.3 incompat/other= 26.2
+            gap>5% n= 44 opt= 20.5 subopt= 52.3 err= 13.6 incompat/other= 13.6
+  by # optimal sets, n>=16 only
+                 1 n=252 opt=  6.0 subopt= 62.7 err=  6.7 incompat/other= 24.6
+               2-3 n= 44 opt=  2.3 subopt= 72.7 err=  0.0 incompat/other= 25.0
+                4+ n=  4 opt=  0.0 subopt=100.0 err=  0.0 incompat/other=  0.0
+ -- llama3.1 / one_shot_cot / textbook-standard / hard: N=150
+  by n items
+                 4 n= 25 opt= 60.0 subopt= 28.0 err=  8.0 incompat/other=  4.0
+                 8 n= 25 opt= 36.0 subopt= 48.0 err= 12.0 incompat/other=  4.0
+                12 n= 25 opt= 36.0 subopt= 56.0 err=  8.0 incompat/other=  0.0
+                16 n= 25 opt= 28.0 subopt= 68.0 err=  4.0 incompat/other=  0.0
+                20 n= 25 opt= 16.0 subopt= 80.0 err=  4.0 incompat/other=  0.0
+                24 n= 25 opt= 12.0 subopt= 80.0 err=  8.0 incompat/other=  0.0
+ -- llama3.1 / one_shot_cot / all 4 costumes standard / hard: N=600
+  by n items
+                 4 n=100 opt= 53.0 subopt= 21.0 err= 19.0 incompat/other=  7.0
+                 8 n=100 opt= 35.0 subopt= 41.0 err= 23.0 incompat/other=  1.0
+                12 n=100 opt= 31.0 subopt= 52.0 err= 17.0 incompat/other=  0.0
+                16 n=100 opt= 22.0 subopt= 65.0 err= 13.0 incompat/other=  0.0
+                20 n=100 opt= 13.0 subopt= 73.0 err= 14.0 incompat/other=  0.0
+                24 n=100 opt=  8.0 subopt= 84.0 err=  8.0 incompat/other=  0.0
+  by optimal set size k (13 = 13+)
+                 1 n= 20 opt= 25.0 subopt= 10.0 err= 65.0 incompat/other=  0.0
+                 2 n= 84 opt= 42.9 subopt= 23.8 err= 32.1 incompat/other=  1.2
+                 3 n= 72 opt= 52.8 subopt= 30.6 err=  8.3 incompat/other=  8.3
+                 4 n= 56 opt= 33.9 subopt= 42.9 err= 23.2 incompat/other=  0.0
+                 5 n= 32 opt= 40.6 subopt= 37.5 err= 21.9 incompat/other=  0.0
+                 6 n= 44 opt= 25.0 subopt= 61.4 err= 11.4 incompat/other=  2.3
+                 7 n= 32 opt= 37.5 subopt= 50.0 err= 12.5 incompat/other=  0.0
+                 8 n= 28 opt= 14.3 subopt= 85.7 err=  0.0 incompat/other=  0.0
+                 9 n= 40 opt=  7.5 subopt= 75.0 err= 17.5 incompat/other=  0.0
+                10 n= 36 opt= 11.1 subopt= 72.2 err= 16.7 incompat/other=  0.0
+                11 n= 32 opt= 25.0 subopt= 71.9 err=  3.1 incompat/other=  0.0
+                12 n= 12 opt= 16.7 subopt= 75.0 err=  8.3 incompat/other=  0.0
+                13 n=112 opt=  6.2 subopt= 90.2 err=  3.6 incompat/other=  0.0
+  by k bucket
+              k11+ n=156 opt= 10.9 subopt= 85.3 err=  3.8 incompat/other=  0.0
+              k4-6 n=132 opt= 32.6 subopt= 47.7 err= 18.9 incompat/other=  0.8
+             k7-10 n=136 opt= 16.9 subopt= 70.6 err= 12.5 incompat/other=  0.0
+              k<=3 n=176 opt= 44.9 subopt= 25.0 err= 26.1 incompat/other=  4.0
+  by k bucket, n>=16 only
+              k11+ n=152 opt= 10.5 subopt= 85.5 err=  3.9 incompat/other=  0.0
+              k4-6 n= 52 opt= 15.4 subopt= 57.7 err= 26.9 incompat/other=  0.0
+             k7-10 n= 84 opt= 14.3 subopt= 67.9 err= 17.9 incompat/other=  0.0
+              k<=3 n= 12 opt= 58.3 subopt= 41.7 err=  0.0 incompat/other=  0.0
+  by capacity/sum(w), n>=16 only
+            25-50% n=116 opt=  9.5 subopt= 74.1 err= 16.4 incompat/other=  0.0
+            50-75% n= 60 opt= 20.0 subopt= 78.3 err=  1.7 incompat/other=  0.0
+              >75% n= 52 opt=  5.8 subopt= 92.3 err=  1.9 incompat/other=  0.0
+             C<25% n= 72 opt= 23.6 subopt= 56.9 err= 19.4 incompat/other=  0.0
+  by density greedy
+      greedy-fails n=600 opt= 27.0 subopt= 56.0 err= 15.7 incompat/other=  1.3
+  by greedy gap, n>=16 only
+           gap<=5% n=256 opt= 11.7 subopt= 76.6 err= 11.7 incompat/other=  0.0
+            gap>5% n= 44 opt= 29.5 subopt= 59.1 err= 11.4 incompat/other=  0.0
+  by # optimal sets, n>=16 only
+                 1 n=252 opt= 15.9 subopt= 73.4 err= 10.7 incompat/other=  0.0
+               2-3 n= 44 opt=  4.5 subopt= 79.5 err= 15.9 incompat/other=  0.0
+                4+ n=  4 opt= 25.0 subopt= 50.0 err= 25.0 incompat/other=  0.0

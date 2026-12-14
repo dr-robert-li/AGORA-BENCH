@@ -1,0 +1,345 @@
+# Long step-by-step computation in text, token limits and long tables: second pass on primary sources
+
+Research date: 2026-12-14. Scope: text-only evaluation without tools or code execution, unless a line says otherwise.
+
+How to read this file:
+
+- Every number comes from a paper's full text, a table, or a figure that was opened and looked at. No search summary or abstract is used as a source.
+- "Plot reading" means the paper gives the value only as a point on a chart and it was read by eye from an enlarged crop. Treat these as accurate to about 2 to 5 points (or about 10% for token counts).
+- "Measured" is what the source reports. "Authors' interpretation" is what the source's authors conclude from it. "Inference" is mine.
+- "Reader" in the source table says who read the source: "main" is the author of these notes, "delegated A/B1/B2/C" is one of four delegated readers working to the same rule (full text, exact numbers with locators). Key numbers from delegated readers were spot-checked against the downloaded paper text.
+- Sections marked PENDING are waiting for a delegated reader's report and contain nothing yet.
+
+## 1. Sources and how much of each was read
+
+| # | Source | Version read | How much was read | Reader |
+|---|---|---|---|---|
+| 1 | Shojaee et al., "The Illusion of Thinking" — [arXiv 2506.06941](https://arxiv.org/abs/2506.06941v3) | v3, 20 Nov 2025 (the first pass cited v1) | Full text and appendix; Figures 5, 6, 18 opened and enlarged | main |
+| 2 | Lawsen, "The Illusion of the Illusion of Thinking" — [arXiv 2506.09250](https://arxiv.org/abs/2506.09250v2) | v2, 16 Jun 2025 | Full text and appendix | main |
+| 3 | Dellibarda Varela et al., "Rethinking the Illusion of Thinking" — [arXiv 2507.01231](https://arxiv.org/abs/2507.01231v1) | v1, 1 Jul 2025 | Full text; Figures 2 to 4 opened and enlarged | main |
+| 4 | Valmeekam, Stechly, Kambhampati, "LLMs Still Can't Plan; Can LRMs?" — [arXiv 2409.13373](https://arxiv.org/abs/2409.13373v1) | v1, 20 Sep 2024 | Body, all tables, Figures 1 to 3; the prompt appendix only in part | main |
+| 5 | Valmeekam et al., "Planning in Strawberry Fields" (extended version of 4) — [arXiv 2410.02162](https://arxiv.org/abs/2410.02162v1) | v1, 3 Oct 2024 | Body and appendices A to F; prompt appendices G to Q not read | main |
+| 6 | Journal version of 5 (TMLR), named in the PlanBench repository | — | Not retrievable: the journal site returned a browser-verification page to both a PDF download and a page fetch. Nothing is recorded from it | main |
+| 7 | PlanBench repository README and leaderboard — [github.com/karthikv792/LLMs-Planning](https://github.com/karthikv792/LLMs-Planning) | fetched 14 Dec 2026 | Full README | main |
+| 8 | Wang et al., "On the Planning Abilities of OpenAI's o1 Models" — [arXiv 2409.19924](https://arxiv.org/abs/2409.19924v4) | v4, 14 Oct 2024 | Body through the results and generalisation sections; closing summary and references not read | main |
+| 9 | Corrêa, Pereira, Seipp, "Frontier Large Language Models Rival State-of-the-Art Planners" — [arXiv 2511.09378](https://arxiv.org/abs/2511.09378v2) | v2, 15 May 2026 | Full text and appendix; Figure 3 opened | main |
+| 10 | Estermann and Wattenhofer, "Reasoning Effort and Problem Complexity" — [arXiv 2503.15113](https://arxiv.org/abs/2503.15113v1) | v1, 19 Mar 2025 | Full text and appendix; all figures opened | main |
+| 11 | Tomlinson, Schnabel et al., "BAPO Bounds on Chain-of-Thought Token Complexity" — [arXiv 2602.02909](https://arxiv.org/abs/2602.02909v2) | v2, 27 May 2026 | Experiments (Section 6) and Appendix E.1 to E.2 only; Figure 2 opened; theory and proofs not read | main |
+| 12 | Goebel and Zips, "Can LLM-Reasoning Models Replace Classical Planning?" — [arXiv 2507.23589](https://arxiv.org/abs/2507.23589v1) | v1, 31 Jul 2025 | Body through Section 4.2; later sections not read | main |
+| 13 | Khan et al., commentary on the Hanoi debate — [arXiv 2506.18957](https://arxiv.org/abs/2506.18957) | v1 | Skimmed only. It uses models with a code tool, which is outside the frame. Nothing is recorded from it | main |
+| 14 | Kazemi et al., "BIG-Bench Extra Hard" — [arXiv 2502.19187](https://arxiv.org/abs/2502.19187) | version dated 7 May 2025 | Passages only: model list, the paragraph under Table 2, footnote 4, and the object-switching task description in the appendix | main |
+| 15 | "Enigmata" — [arXiv 2505.19914](https://arxiv.org/abs/2505.19914) | v-latest on 14 Dec 2026 | Passages only: evaluation setup paragraph and Table 3 | main |
+| 16 | Chollet et al., "ARC-AGI-2" — [arXiv 2505.11831](https://arxiv.org/abs/2505.11831) | v-latest on 14 Dec 2026 | Passages only: Section 6 (state of the art, Table 1) and the leaderboard paragraph | main |
+| 17 | ARC Prize "Official Testing Policy" — [arcprize.org/policy](https://arcprize.org/policy) | page as of 14 Dec 2026 | Full page | main |
+| 18 | ARC-AGI benchmarking repository, model configuration file — [github.com/arcprize/arc-agi-benchmarking](https://github.com/arcprize/arc-agi-benchmarking) | `models.yml` as of 14 Dec 2026 (1,824 lines) | Token-limit fields tallied by script; two blocks read by eye | main |
+| 19 | ARC Prize leaderboard data file — [arcprize.org/media/data/evaluations.json](https://arcprize.org/media/data/evaluations.json) | as of 14 Dec 2026 (1,421 rows) | Parsed by script; the ARC-AGI-2 Semi-Private rows grouped by model family were read | main |
+| 20 | White et al., "LiveBench" — [arXiv 2406.19314](https://arxiv.org/abs/2406.19314) and [repository](https://github.com/LiveBench/LiveBench) | paper v-latest; repository `v1/` tree as of 14 Dec 2026 | Paper: setup passages only. Repository: the `--max-tokens` argument and token fields of the Anthropic, OpenAI and Google model configuration files, tallied by script | main |
+| 21 | Panda et al., "When LLMs Stop Following Steps" — [arXiv 2605.00817](https://arxiv.org/abs/2605.00817v5) | v5, 26 Nov 2026 | Full text and appendices A to J; Figures 2 to 7 opened | delegated A |
+| 22 | Sun et al., "L0-Reasoning Bench" — [arXiv 2503.22832](https://arxiv.org/abs/2503.22832v2) | v2, 10 Apr 2025 | Full text and appendices A to I | delegated A |
+| 23 | Han et al., "DuET" — [arXiv 2604.11514](https://arxiv.org/abs/2604.11514v1) | v1, 13 Apr 2026 | Full text and appendices A to N; Figure 6 opened | delegated A |
+| 24 | Patil et al., "Beyond Accuracy: Diagnosing Algebraic Reasoning Failures" — [arXiv 2604.06799](https://arxiv.org/abs/2604.06799v1) | v1, 8 Apr 2026 | Full text and appendices A to B; result figures opened | delegated A |
+| 25 | Markeeva et al., "CLRS-Text" — [arXiv 2406.04229](https://arxiv.org/abs/2406.04229v1) | v1, 6 Jun 2024 | Full text and appendices A to C; Figures 2 and 6 opened | delegated A |
+| 26 | Hou et al., "A Quantitative Study of Sustained Focus in Large Language Models" — [arXiv 2511.00763](https://arxiv.org/abs/2511.00763v3) | v3, 30 Sep 2026 (the first pass cited v2) | Full text and appendices A to D | delegated A |
+
+| 27 | Jiang et al., "NLCO" — [arXiv 2602.02188](https://arxiv.org/abs/2602.02188v2) | v2, 9 Apr 2026 | Main text Sections 1 to 5; Appendix E (configurations) and F (additional results); Tables 2, 5, 9, 12; Figures 3 and 4 opened. Other appendices skimmed | delegated B2 |
+| 28 | Tso et al., "ConstraintBench" — [arXiv 2602.22465](https://arxiv.org/abs/2602.22465v2) | v2, 27 Feb 2026 | Full text and all appendices | delegated B2 |
+| 29 | Duchnowski, Pavlick, Koller, "A Knapsack by Any Other Name" (EHOP) — [arXiv 2502.13776](https://arxiv.org/abs/2502.13776v2) | v2, 18 Oct 2025 | Main text; Appendix A and E to K; Table 14. Appendices B to D (examples, prompts) skimmed | delegated B2 |
+| 30 | Yang et al., "NPPC" — [arXiv 2504.11239](https://arxiv.org/abs/2504.11239v2) | v2, 8 Feb 2026 | Sections 4.2 to 7; Appendices A.7, C.2 to C.3, F, M; Table 10; token figures 9 and 27 to 34 opened. Sections 1 to 4.1 and other appendices skimmed | delegated B2 |
+| 31 | Lin et al., "ZebraLogic" — [arXiv 2502.01100](https://arxiv.org/abs/2502.01100v2) | v2, 15 Jul 2025 | Sections 1 to 6.1 and all appendices; Figures 4 and 5 opened. Sections 6.2 to 8 partly read | delegated B2 |
+| 32 | Verma, "Solver-Hard Is Not Model-Hard" — [arXiv 2607.17047](https://arxiv.org/abs/2607.17047v1) | v1, 19 Jul 2026 | Full text and all appendices | delegated B2 |
+| 33 | Zhang, Chen, Chen, "Satisfiability Solving with LLMs" — [arXiv 2605.28602](https://arxiv.org/abs/2605.28602v1) | v1, 27 May 2026 | Sections 3.2 to 5.6, 9, 11 to 12. Sections 1 to 2 and 6 to 8 skimmed | delegated B2 |
+| 34 | Pati et al., "MathConstraint" — [arXiv 2605.08498](https://arxiv.org/abs/2605.08498v1) | v1, 8 May 2026 | Sections 1 and 3 to 5; Appendices A to F including Tables 5 to 8 and 10 to 23. Related work, per-type tables and problem catalogue skimmed | delegated B2 |
+| 35 | Waugh, "Pencil Puzzle Bench" — [arXiv 2603.02119](https://arxiv.org/abs/2603.02119v1) | v1, 2 Mar 2026 | Full text and Appendices A to E. The reader also tabulated the paper's published run index (17,032 run records); numbers from that tabulation are marked "run index" and are not in the paper | delegated B1 |
+| 36 | Srivastava et al., "Do LLMs Overthink Basic Math Reasoning?" — [arXiv 2507.04023](https://arxiv.org/abs/2507.04023v3) | v3, 23 Apr 2026 | Full text and Appendices A to U | delegated B1 |
+| 37 | Srivastava et al., "BeyondBench" (ICLR 2026) — [arXiv 2509.24210](https://arxiv.org/abs/2509.24210v2) | v2, 4 Mar 2026 | Full text, 136 pages; reference list not read. The definitional and prompt appendices were read by a second-level reader and every number used from them was re-checked by reader B1 | delegated B1 |
+| 38 | Rodríguez Salgado, "From Pixels to BFS" — [arXiv 2603.26839](https://arxiv.org/abs/2603.26839v2) | v2, 12 May 2026 | Full text and appendix. Main input is an image of a maze; a text-grid variant exists | delegated B1 |
+| 39 | Hazra et al., "Have Large Language Models Learned to Reason? A Characterization via 3-SAT Phase Transition" — [arXiv 2504.03930](https://arxiv.org/abs/2504.03930v1) | v1, 4 Apr 2025 | Full text and Appendices A to D | delegated B1 |
+| 40 | Su et al., "Broken Chains: The Cost of Incomplete Reasoning in LLMs" — [arXiv 2602.14444](https://arxiv.org/abs/2602.14444v1) | v1, 16 Feb 2026 | Full text and appendix (6 pages). Mathematics, not search | delegated B1 |
+| 41 | Wang et al., "NeedleInATable" (NeurIPS 2025) — [arXiv 2504.06560](https://arxiv.org/abs/2504.06560v4) | v4, 28 Oct 2025 | Full text and appendix | delegated C |
+| 42 | Xing et al., "MMTU" (NeurIPS 2025) — [arXiv 2506.05587](https://arxiv.org/abs/2506.05587v4) | v4, 9 Mar 2026 | Full text and appendix; Figures 6, 7, 8, 11 opened | delegated C |
+| 43 | Wolff and Hulsebos, "How well do LLMs reason over tabular data, really?" — [arXiv 2505.07453](https://arxiv.org/abs/2505.07453v3) | v3, 4 Nov 2025 | Full text and appendix | delegated C |
+| 44 | Sui et al., "Table Meets LLM" (WSDM 2024) — [arXiv 2305.13062](https://arxiv.org/abs/2305.13062v5) | v5, 17 Jul 2024 | Body and appendix Tables 8 to 9 | delegated C |
+| 45 | Singha et al., "Tabular Representation, Noisy Operators, and Impacts on Table Structure Understanding Tasks in LLMs" — [arXiv 2310.10358](https://arxiv.org/abs/2310.10358v1) | v1, 16 Oct 2023 | Full text | delegated C |
+| 46 | Kim, Kang, Jung, "LTEM" — [arXiv 2610.29188](https://arxiv.org/abs/2610.29188v2) | v2, 24 Oct 2026 | Body and Appendices A, B, E to J. Appendix D and most of C not read | delegated C |
+| 47 | Gu et al., "RADAR" (NeurIPS 2025) — [arXiv 2506.08249](https://arxiv.org/abs/2506.08249) | v-latest on 14 Dec 2026 | Body; Appendix A task table, C.1 prompts, E results. About 35 pages of case-study appendices not read | delegated C |
+| 48 | Li et al., "LongTableBench" (Findings of EMNLP 2025) — [ACL Anthology](https://aclanthology.org/2025.findings-emnlp.638) | published version | Body only. Appendices with the full per-format tables not read | delegated C |
+
+Downloaded but not read, so nothing is recorded from them: arXiv 2512.19585, 2605.16938, 2603.15617, 2507.07313, 2608.03420, 2601.03969, 2611.10844 (candidate effort and budget studies); 2312.16702, 2411.10541, 2408.09174, 2411.19504, 2509.22983 (candidate table studies).
+
+Sources named in the brief that could not be covered: later replications of the Illusion of Thinking with 2026 frontier models (none found in three searches), and 2025 to 2026 updates of PlanBench beyond the repository leaderboard (none found).
+
+## 2. Corrections to the first pass
+
+Each line is a numeric or factual claim in one of the two first-pass notes that comes from a source in the table above. Status is CONFIRMED (with where it is in the source), CORRECTED (with the right figure and where it is), or UNVERIFIABLE.
+
+### 2.1 Claims in `llm_hardness_evidence.md`
+
+**The Illusion of Thinking (source 1).** The first pass cited v1. The current version is v3 (20 Nov 2025), which changed the experiments: Tower of Hanoi sizes above N=12 were removed, River Crossing analysis was restricted to N below 6, and a temperature-0 ablation and a QwQ-32B comparison were added (Appendix A.1).
+
+| First-pass claim | Status | Detail and locator |
+|---|---|---|
+| "64k token budget; 25 samples per instance" | CONFIRMED | Section 4.1 and Appendix A.3: maximum generation budget 64,000 tokens, 25 samples per size, temperature 1.0 |
+| "Tower of Hanoi ... near zero for N>=8" | CORRECTED (small) | At N=8 accuracy is low but not zero: Claude 3.7 Sonnet thinking about 10%, DeepSeek-R1 18.2% (stated in Appendix A.1), o3-mini high about 4% (Figures 5 and 6, plot readings). It is zero from N=9 (DeepSeek-R1, o3-mini) or N=10 (Claude) |
+| "Claude 3.7 Sonnet thinking is near-perfect at N=5 (31 moves)" | CONFIRMED | Text of Section 4.4; Figure 6 shows about 93% (plot reading) |
+| "its first error at N=10 often comes around move 100" | CONFIRMED | Section 4.4 and Appendix A.1 |
+| "On River Crossing the same model fails at N=3 (11-move solution) with valid moves ending by about move 4" | CONFIRMED, with a limit | True for Claude 3.7 Sonnet thinking (Section 4.4) and DeepSeek-R1. Not true for o3-mini high, which is at about 79% at N=3, 82% at N=4 and 32% at N=5 (Figure 5, plot readings) |
+| "models exceed 50% accuracy on instances needing about 10^2 moves yet fail River Crossing instances needing about 10^1 moves" | CONFIRMED | Appendix A.4.2 |
+| "Supplying the recursive algorithm in the prompt did not meaningfully move the collapse point" | CONFIRMED | Section 4.4, Figure 8 (Hanoi and Checker Jumping) |
+| "token use grows with complexity and then drops near the collapse point although the 64k limit is far from reached, most strongly for o3-mini" | CONFIRMED, with one exception | Section 4.2.2 and Figure 18. Exception: on River Crossing o3-mini high's tokens rise at the largest size (about 40,000 at N=5, plot reading) instead of falling |
+| "Three regimes" | CONFIRMED | Section 4.2.1 |
+
+**Lawsen rebuttal (source 2).**
+
+| First-pass claim | Status | Detail and locator |
+|---|---|---|
+| "the Hanoi collapse coincides with output-token limits" | CONFIRMED as the paper's argument | Sections 2 and 4. The paper has no accuracy measurements of its own on this |
+| "models state in their output that they are stopping to avoid excessive length" | CONFIRMED, but second-hand | Section 2 quotes a replication posted on social media by a third party. It is not the paper's own data |
+| "the collapse before N=9 occurs before the theoretical context limit" | CONFIRMED | Section 4: at about 10 tokens per move the 64,000 limit corresponds to N of 12 to 13, and the paper itself says the collapse comes well before that |
+| "unsolvable River Crossing instances (N>=6 with capacity 3) were scored as failures" | CONFIRMED | Section 3 |
+| "asked for a program instead of a move list, the same models handled 15 disks" | CONFIRMED, weak | Section 5. No numbers are reported ("very high accuracy", "under 5,000 tokens"), and a footnote says there were not enough trials for a powered sample. The test asks for code, which is outside the no-code frame |
+
+**Rethinking the Illusion of Thinking (source 3).** One model only (Gemini 2.5 Pro), 10 trials per configuration, no token cap stated.
+
+| First-pass claim | Status | Detail and locator |
+|---|---|---|
+| "once unsolvable River Crossing configurations are excluded, the model reliably solves very large instances (N=100 pairs, boat capacity 4, up to 200 moves)" | CORRECTED | Success is 9 of 10 trials at N=100, 8 of 10 at N=50 and N=20, 7 of 10 at N=10, 10 of 10 at N=5 with capacity 4 (Figure 3). "Reliably" overstates 70 to 90% on 10 trials |
+| "The hardest cases are small ones, N=4 and especially N=5 with capacity 3, which use the most tokens" | CONFIRMED | Figure 3: N=4, capacity 3 is 20%; N=5, capacity 3 is 0%; N=3, capacity 2 is 50%. Mean tokens peak at about 30,000 at N=5, capacity 3 (plot reading) |
+| "with stepwise prompting Hanoi still fails consistently around N=8" | CONFIRMED | Figure 2: stepwise success 20% at N=8, 0% at N=9 and N=10 |
+| "The authors conclude difficulty is not driven by size or output length but by structure" | CORRECTED (wording) | The paper's statement on Hanoi is that failure is "not purely result of output constraints, but also partly a result of cognition limitations" (abstract and Section V). The structure argument is made for River Crossing only |
+| "Gemini 2.5 Pro on stepwise Hanoi shows per-request tokens rising while it still succeeds and dropping once it fails (around N=8)" | CONFIRMED | Figure 4 (plot reading): per-request tokens of about 3,000 to 4,500, falling once the model fails |
+
+**PlanBench with o1 (sources 4, 5, 7).**
+
+| First-pass claim | Status | Detail and locator |
+|---|---|---|
+| "97.8% on standard Blocksworld" | CONFIRMED | 2409.13373 Table 2: o1-preview zero-shot 587/600 |
+| "a secondary write-up reports 23.63% on problems needing 20-40 steps" | CONFIRMED in the primary | 2409.13373 Section 3 and Figure 3: 110 instances, 6 to 20 blocks, optimal plans of 20 to 40 steps |
+| "Mystery Blocksworld is reported as 41.6% in one reading of the paper and 52.8% (37.3% randomised) in secondary coverage; the exact figure is unsettled" | SETTLED: both figures are correct | 2409.13373 Table 2 and 2410.02162 Table 2: o1-preview Mystery Blocksworld one-shot 247/600 = 41.6%; zero-shot 317/600 = 52.8%; Randomized Mystery zero-shot 224/600 = 37.3%. They are different prompting conditions, not conflicting readings |
+| "performance degrades quickly with length" | CONFIRMED | 2409.13373 Figure 1 caption and Section 3 |
+
+**Other sources read by the main reader.**
+
+| First-pass claim | Status | Detail and locator |
+|---|---|---|
+| o1 planning study: "strong feasibility on Blocksworld but weaker optimality and generalisation" (2409.19924) | CONFIRMED, weak | Table 1: each domain has 10 problems. o1-preview solves 10 of 10 Blocksworld; Grippers 90% success with 70% optimal; Tyreworld falls from 100% to 20% when symbols are randomised |
+
+**Procedural execution papers (sources 21 to 26, delegated reader A; spot-checked).**
+
+| First-pass claim | Status | Detail and locator |
+|---|---|---|
+| 2605.00817: "15 models"; "63% on 5-step procedures to 20% on 95-step procedures" | CONFIRMED | Table 1; abstract and Section 1 |
+| 2605.00817: "errors at high step counts are attributed mainly to incomplete execution of the procedure, not wrong arithmetic" | CORRECTED | Section 5.3.4: "Arithmetic slips are the most common first error". What rises with length is the share of incorrect answers with no parseable answer (28.8% at 5 steps to 43.1% at 95) and the share of first errors that are state-tracking errors (22.5% to 36.3%). No commercial frontier model was tested |
+| L0-Bench: "all models degrade as trace steps increase" | CONFIRMED, with a limit | Tables 7 and 8. The best models degrade little: Claude 3.7 Sonnet thinking 98.6% on 13-step traces to 87.8% on 246-step traces |
+| L0-Bench: "trace accuracy falls from about 75% on short traces to about 1.5% on extra-long ones (about 3.1K tokens)" | CORRECTED | These are 75.3 and 1.5 in the 64-shot column of Table 2 for Llama-3.1-70B-Instruct only. The 64-shot extra-long prompt is 208K input tokens, beyond that model's 128K context. It is a context-overflow artefact, not a trace-length result. 3.1K is the target trace length. The same model with 4 demonstrations goes from 58.2% to 34.6% |
+| DuET: "LLM pseudocode execution stays effective for traces up to roughly 100 steps" | CONFIRMED as the authors' sentence; overstated | Section 6.3 and Figure 6 (plot readings): about 81.5% at about 82 steps, 72% at 103, 65.5% at 165. One non-reasoning model (GPT-4-Turbo), 76 problems, 10-sample voting |
+| 2604.06799: "most models failing by about seven dependent steps and none retaining accuracy at twelve" | CORRECTED | The sentence is in Section 4.2, but the paper's own Figures 3 and A3 show Qwen3 235B at 25% at level 12 and 50% at level 10. Cells hold about 4 items, a "level" is several operations (level 4 is 10 operations), and no reasoning model was tested |
+| Hou et al.: "a sharp double-exponential drop beyond a characteristic length scale" | CORRECTED for v3 | Section 3.1 and Table 2: independent per-step errors are rejected on all 19 curves, but the data "do not discriminate between crossover forms"; a stretched exponential fits best on 14 of 19 curves |
+| Hou et al.: models gpt-5, gemini-2.5-pro, gemini-2.5-flash, grok-4, claude-4-sonnet, tools disabled | CONFIRMED | Section 2. gpt-5 was run on one task only |
+| Hou et al.: "a divide-and-conquer prompt extends the cliff length" | CONFIRMED on one task | Section 4, Pauli-string task only: Gemini 2.5 Pro 50% length about 80 to 136 to 155 for 1, 2, 3 levels of splitting |
+
+**Optimisation and satisfaction benchmarks (sources 27 to 34, delegated reader B2; spot-checked).**
+
+| First-pass claim | Status | Detail and locator |
+|---|---|---|
+| NLCO accuracy and feasibility by tier (for example Gemini-3-Flash 91.6 to 60.9, feasibility 98.8 to 95.4; best Set-M 76.8%); tier sizes (knapsack 5-10 / 11-20 / 21-30 items; set covering 8-12 / 13-18 / 19-25 elements) | CONFIRMED | Table 2; Table 5 |
+| NLCO output tokens: Gemini-3-Flash about 17,000 (Set-S) and 27,700 (Set-L); DeepSeek-V3.2 about 9,000 to 19,400; Qwen3-14B 2,500 to 3,300 | CONFIRMED | Table 2: 16,993 / 24,325 / 27,700; 9,262 / 15,484 / 19,403; 2,492 / 3,053 / 3,328 |
+| NLCO: "instances unsolved because the token budget ran out account for 12.6% of failures" | CONFIRMED, with the denominator | Section 4.3 and Figure 3. The denominator is infeasible outputs pooled over all 16 model configurations and tiers. That is about 2.4% of all runs (derived from the per-model infeasible counts in Figure 6). How "unsolved under the token limit" was detected is not stated |
+| NLCO token limit (the first pass gave none) | CORRECTED | Appendix E: there is no single limit. Each model got its API maximum: 8,192 (DeepSeek-V3.2 standard, Llama-4-Maverick), 16,384 (Qwen3-14B, Qwen3-235B), 30K (Grok-4.1-Fast), 64K with a 60k thinking budget (Claude-Sonnet-4.5), 65,536 (Ministral, Nemotron, MiMo), and unset for DeepSeek-V3.2 reasoning, o4-mini, GPT-5.1 and Gemini-3-Flash |
+| ZebraLogic accuracy by search-space tier (o1 97.2 / 92.1 / 78.0 / 42.5 and the other rows) | CONFIRMED | Table 1 |
+| ZebraLogic: o1-preview about 400 hidden reasoning tokens per Z3 conflict below 20 conflicts, plateau beyond 30; o1 models average about 5,000 hidden tokens | CONFIRMED | Section 6.1, Figure 4; means 5,144.6 (o1-mini) and 5,346.3 (o1-preview) |
+| MathConstraint medians (17.5 variables, 16.5 constraints, log10 search space 8.68 on Easy; 46, 154 and 18.7 on the hard split) and no-tools accuracies (gpt-5.5 87.6 to 66.9 and the other rows read) | CONFIRMED | Table 5; Tables 2 and 3 |
+| MathConstraint token cap and truncation (the first pass recorded none) | CORRECTED | Appendix E: max_tokens 16,384 for every model. Table 22 has a "Length" failure bucket: 607 of 3,948 no-tools runs (15.4%, derived), from 0 of 329 (GPT-OSS-120B) to 163 of 329 (Kimi-K2.6); GPT-5.5 55 of 329, Claude-Opus-4.7 128 of 329. The bucket is not defined or discussed in the paper's prose |
+| 3-SAT study: GPT-5 pair accuracy 0.79 at N=25 and 0.35 at N=50, where only about 20% of runs completed | CONFIRMED | Figure 3 caption. The stated cause is timeouts. No timeout value and no token cap are given, and the N=50 point was left out of the plot |
+| Solver-Hard: a reasoning model hit a 16,384-token cap on all 28 non-abstained random-UNSAT rows, scoring .036; 26.3% of rows censored; the API's length flag marked none | CONFIRMED | Section 7 and Appendix C. 26.3% is 45 of 171 rows with a token count; the rule is finish reason "length" or tokens at 95% of the cap or more |
+| NPPC: token use of Claude-3.7-Sonnet and DeepSeek-R1 "first increases and then decreases" | CONFIRMED as the authors' sentence, with limits | Abstract and Section 5.2. These are completion tokens, and the paper classes Claude-3.7-Sonnet as non-reasoning. It is not universal: DeepSeek-R1 plateaus on Bin Packing and o3-mini plateaus on 3SAT (plot readings, Figures 9 and 34) |
+| NPPC: "failed attempts usually use more tokens than successes" | CORRECTED | The sentence is about the two offline models (QwQ-32B, DeepSeek-R1-32B). For API models the figures do not show it uniformly: o1-mini's failures on 3SAT at levels 6 to 10 sit near 0 to 2,000 tokens, below its successes (plot reading) |
+| NPPC: DeepSeek-R1 about 10,000 to 20,000 tokens on successful 3-SAT solutions; o-series outliers above 40,000 | CONFIRMED as text | Section 5.2. The outliers above 40,000 are on other problems (for example Vertex Cover, Figure 28), not in the 3SAT panels |
+| NPPC: QwQ-32B with a 7,500-token cap often hit the limit | CONFIRMED, with the share | Section 5.3 and Appendix M: the limit is reached in 64.53% of cases. Raising it to 32,768 "did not significantly improve overall reasoning success rates" (no numbers) |
+| NPPC and ZebraLogic maximum-token settings for API models | UNVERIFIABLE | Not stated in either paper. NPPC lists max_tokens 7,500 for offline models only (Table 9) |
+
+**Effort and budget papers (sources 35 to 37, delegated reader B1; spot-checked).**
+
+| First-pass claim | Status | Detail and locator |
+|---|---|---|
+| Pencil Puzzle Bench: 51 models; 300 puzzles, median 54 moves, median area 100; move count adjusted R² 0.092, compression ratio 0.385, with area 0.415 | CONFIRMED | Section 4.3; Table 1; Section 6.1 |
+| Pencil Puzzle Bench: GPT-5.2 without tools none 0.33%, low 2.3%, medium 9.3%, high 20.7%, xhigh 27.0%; Opus 4.6 0.3% default against 27.3% with thinking; Gemini 3.1 Pro 20.0% | CONFIRMED | Tables 5 and 6. Opus "default" is effort high without extended thinking |
+| "about 35% of GPT-5.2 xhigh single-shot requests failed before returning a response, clustering at 2-3 hours" | CORRECTED | Table 6 and the bar label in Figure 3 give 132 of 300 = 44.0% (81 correct, 87 incorrect, 132 failed). The Figure 3 caption and Section 6.2 say 35%, an inconsistency inside the paper. Section 6.2: all failures fall between 1 and 4 hours, 62% between 2 and 3 hours |
+| "GPT-5.2 at its highest reasoning effort solved about a third of Sudoku puzzles" | CORRECTED for the no-tools frame | Table 2's 33.3% is the best rate "across all strategies". In the run index, GPT-5.2 xhigh solved 3 of 15 Sudoku puzzles without tools (20%) and 3 of 3 with tools |
+| "Opus 4.6 at default effort beat its maximum-effort setting on the baseline puzzles in the agentic mode" | CONFIRMED; outside the frame | Section 5.2, Table 6: 9 against 7 solved of 30, with 20 and 18 runs ending in errors. The agentic mode uses tools |
+| Pencil Puzzle Bench: 15 puzzles per variety, single runs, no confidence intervals | CONFIRMED | Section 7 |
+| BeyondBench: "GPT-5 and o3 stay near 97% regardless of thinking budget while weaker models such as GPT-5-nano gain up to 42 points on hard tasks" | CORRECTED | Appendix O.5 to O.6, Figures 8 to 10. "Near 97% regardless" holds for the Easy suite only, and for GPT-5 only from low effort up (minimal effort is 84.0% in the same group's Table 9 of 2507.04023). Gains from minimum to maximum budget: GPT-5 +13 Easy, +10 Medium, +24 Hard; o3 0, 0, +4; GPT-5-nano +44, +35, +42. The Table 3 note says GPT-5 family results "include tool-augmented evaluation", so this is not clean no-tool evidence. Without tools GPT-5 scores 88.4 / 61.6 / 50.3 on Easy / Medium / Hard (Table 40) |
+| 2507.04023: "with output capped, reasoning models suffer sharp drops while non-reasoning models stay stable" | CORRECTED (half supported) | The reasoning half is measured: at a 1,024-token cap nine open-weight reasoning models lose 18.75 to 53.91 points (Table 11). The non-reasoning half is asserted only: no non-reasoning model was run with a cap (Appendix E.1). No frontier model was capped |
+
+**Table papers (sources 41 and 42, delegated reader C; spot-checked).** See 2.2.
+
+### 2.2 Claims in `benchmark_design_pitfalls.md`
+
+| First-pass claim | Status | Detail and locator |
+|---|---|---|
+| Lawsen: "at about 10 tokens per move, a full Tower of Hanoi move list fits only up to 12 or 13 disks in 64,000 tokens" | CONFIRMED | Section 4, equations 3 and 4 |
+| Lawsen: "models state they are stopping 'to avoid making this too long'" | CONFIRMED, second-hand | Section 2, quoting a third party's replication |
+| Lawsen: "asked instead for a generating function they succeed at 15 disks in under 5,000 tokens (described as preliminary)" | CONFIRMED, weak | Section 5; no numbers reported; asks for code |
+| Lawsen: Tower of Hanoi has branching factor 1 and an O(1) decision per move; Blocks World has branching factor O(N^2) | CONFIRMED | Table 1 |
+| Dellibarda Varela et al.: failures are "not purely result of output constraints, but also partly a result of cognition limitations" (marked snippet only) | CONFIRMED from the full text | Abstract and Section V |
+| BBEH: some scores fall below random because models "started degenerating after a point, so no final answer could be extracted"; one task excluded from an analysis because models ran out of tokens | CONFIRMED | Paragraph under Table 2; footnote 4. Addition: the appendix description of the object-switching task says Gemini 2.0 Flash "runs out of output tokens for 25% of the problems". The paper states no token cap |
+| ARC-AGI-2: "cost per task reported with score" (marked snippet only) | CONFIRMED | Leaderboard paragraph: "organized as a 2×2 matrix with axes for cost per task and score". Other ARC-AGI-2 claims in that line (participant counts and so on) were not checked in this pass |
+| Enigmata, KORGym, NPHardEval, DyVal, LiveBench lines marked snippet only | NOT CHECKED in this pass | Outside this pass's question except for token caps (see section 4) |
+| Hou et al. and the algebra study (2604.06799) | See 2.1 | |
+
+Further claims in `benchmark_design_pitfalls.md`, checked by delegated readers B2 and C:
+
+| First-pass claim | Status | Detail and locator |
+|---|---|---|
+| ConstraintBench: 64,000 max output tokens; 55,000 reasoning tokens for OpenAI models at high effort; temperature 0; one trial; 18 of 22 errors were max-token stops; Claude Opus 4.6 accounts for 13 errors; errors scored infeasible | CONFIRMED | Tables 3, 7 and 8; Sections 4.3 and 6.1. Additions: up to 3 retries on a parse failure; the paper does not say how many of the 13 Opus 4.6 errors were token exhaustion. 18 of 1,200 model-task runs is 1.5% (derived) |
+| Section 4 takeaway: "93% of reviewed DeepSeek-R1 knapsack failures in EHOP hit the token limit" | CORRECTED | Section 5.6: the review covers 100 non-optimal zero-shot DeepSeek-R1 traces and does not say they are knapsack traces. In Table 14 DeepSeek-R1's zero-shot knapsack failures are classed as suboptimal answers (37.3% and 51.3%), with 0% "incompatible" (unparseable); the "incompatible" rate is 65 to 68% on TSP. The paper does not say which class a null response falls in. The 93% figure should not be tied to knapsack |
+| EHOP: "token limits were scaled up by a factor of 4 for thinking models" | CORRECTED | Appendix A: a factor of 10 for DeepSeek R1 (base 1,024, so 10,240, derived), because "performance was near zero without this extension". The factor of 4 applies only to Qwen3 32B in thinking mode |
+| EHOP: DeepSeek-R1 knapsack 62.7% (random) and 48.7% (hard); 98.0% and 97.3% when writing solver code; sizes 4 to 24 items | CONFIRMED | Table 3; Section 4.1 |
+| NLCO: Gemini-3-Flash 60.9% end-to-end against 83.77% writing solver code on the large tier | CONFIRMED | Tables 2 and 3 |
+| NPPC, ZebraLogic and NLCO token statements in Section 4 | See 2.1 | |
+| NeedleInATable: "models do much better on cell-lookup than on cell-locating questions in long tables" (marked snippet only) | CONFIRMED in direction; CORRECTED on "long" | Table 1: locating against lookup accuracy is 26.00 against 68.30 (GPT-4o) and 65.91 against 80.99 (DeepSeek-R1). The tables are of ordinary size: flat tables average 26.24 rows by 6.38 columns (Table 5). Accuracy by table size exists for cell-locating only (Table 7) |
+| MMTU: "row/column index misalignment is the largest table-related error category for o4-mini, with numerical errors about 1.4% of incorrect answers" (marked snippet only) | CONFIRMED, with limits | Appendix F, Table 7: 28.3% and 1.4% of the roughly 11,000 questions o4-mini got wrong, labelled by o4-mini itself. "Numerical errors" there means an imprecise imputed value, not an addition slip. The parent category is given as 25.6% (Table 6), lower than its own sub-category, which the paper does not explain |
+
+## 3. Findings
+
+### 3.1 At what number of exact sequential steps does accuracy fall below 50%, and is the limit about steps, output length or state size?
+
+#### Takeaway
+There is no single step limit. For the strongest models tested in each study the 50% point runs from about 7 plan steps (o1-preview on obfuscated Blocksworld, September 2024) through about 100 to 250 moves (Tower of Hanoi, 2025 models) to beyond 246 trace steps (program execution with thinking, early 2025) and valid plans of several hundred steps (Gemini 3.1 Pro, May 2026). The step count at failure depends far more on how much state each step must track and how many alternatives each step has than on the length of the output.
+
+#### Cited findings
+
+Fifty-percent points for the strongest model in each study. "Step" is defined per row.
+
+| Study (date) | Strongest model tested | Task and what one step is | Where accuracy crosses 50% | Locator |
+|---|---|---|---|---|
+| Valmeekam et al. (Sep 2024) | o1-preview, zero-shot | Mystery Blocksworld (obfuscated names); one plan action | Between 6 and 8 plan steps: about 66% at 6, 45% at 8, 24% at 10, 16% at 12, 0% at 14 | [2409.13373](https://arxiv.org/abs/2409.13373v1) Figure 1, plot readings |
+| Valmeekam et al. (Sep 2024) | o1-preview | Plain Blocksworld, 6 to 20 blocks; one plan action | Between 22 and 24 plan steps: about 60 to 70% at 20 to 22 steps, 40% at 24 to 26, 10% or less from 28. About 10 instances per length. Overall 23.63% on the 110 instances | [2409.13373](https://arxiv.org/abs/2409.13373v1) Figure 3 and Section 3 |
+| Shojaee et al. (Jun 2025, v3 Nov 2025) | Claude 3.7 Sonnet thinking | Tower of Hanoi; one disk move in a full move list | Between N=7 (127 moves, about 72%) and N=8 (255 moves, about 10%) | [2506.06941](https://arxiv.org/abs/2506.06941v3) Figure 6, plot readings |
+| same | o3-mini high | Tower of Hanoi | Between N=6 (63 moves, about 75%) and N=7 (127 moves, about 46%) | same, Figure 5 |
+| same | DeepSeek-R1 | Tower of Hanoi | Between N=5 (31 moves, about 85%) and N=6 (63 moves, about 35%) | same, Figure 6 |
+| same | o3-mini high | Checker Jumping; one move | At about N=8 (80 moves, about 50%); about 59% at N=7 (63 moves), 11% at N=10 (120 moves) | same, Figure 5 |
+| same | Claude 3.7 Sonnet thinking | Checker Jumping | Between N=2 (8 moves, about 58%) and N=3 (15 moves, about 7%) | same, Figure 6 |
+| same | o3-mini high | River Crossing, capacity 3 | Between N=4 (about 82%) and N=5 (about 32%) | same, Figure 5 |
+| same | Claude 3.7 Sonnet thinking, DeepSeek-R1 | River Crossing | Between N=2 (about 83 to 90%) and N=3 (11 moves, 0%) | same, Figure 6 |
+| same | o3-mini high | Blocks World | About 50% at N=15 to 20 blocks, 29% at N=30, 5% at N=40 | same, Figure 5 |
+| Dellibarda Varela et al. (Jul 2025) | Gemini 2.5 Pro | Tower of Hanoi, moves requested in batches | Between N=7 (127 moves, 50 to 60%) and N=8 (255 moves, 20%); 0% at N=9 and N=10. The paper's Figure 2a and Figure 4a disagree on N=7 (about 50% and about 60%) | [2507.01231](https://arxiv.org/abs/2507.01231v1) Figures 2 and 4 |
+| same | Gemini 2.5 Pro | River Crossing, solvable configurations only | Not a function of length: 90% at N=100 (up to 200 moves), but 0% at N=5 with capacity 3 and 20% at N=4 with capacity 3 | same, Figure 3 |
+| L0-Bench (Apr 2025) | Claude 3.7 Sonnet thinking | Write the full execution trace of a small program; one trace line | Not reached: 87.8% on traces averaging 246 steps (o1 82.6%, DeepSeek-R1 77.0%). o3-mini crosses 50% between 80 and 164 steps (67.2% to 46.2%) | [2503.22832](https://arxiv.org/abs/2503.22832v2) Tables 7 and 8 |
+| Goebel and Zips (Jul 2025) | o1, Claude 3.7 Sonnet thinking | Five classical planning domains; one plan action | Both 63.44% overall; 100% on Blocks (reference plan about 27 steps) and Elevator, 5.3% on Tidybot (about 40 steps), 7 to 29% on Barman (about 99 steps). About 19 to 20 valid actions on average before the first violation | [2507.23589](https://arxiv.org/abs/2507.23589v1) Table 3 |
+| Hou et al. (Nov 2025, v3 Sep 2026) | gpt-5 | Shift each letter of a string; one output position | 167 positions (letter task, 13-letter alphabet). Other models on the same task: grok-4 55, gemini-2.5-pro 21, claude-4-sonnet 16 | [2511.00763](https://arxiv.org/abs/2511.00763v3) Table 2 |
+| same | gemini-2.5-pro | Add two N-digit integers; one digit | 344 digits (claude-4-sonnet 244, grok-4 73) | same |
+| Panda et al. (2026, v5 Nov 2026) | Kimi-K2.5, gpt-oss-120b, DeepSeek-V3.2 (open models only) | Chained arithmetic; one binary operation | Pooled over all 55 datasets: between 45 and 65 steps (plot reading). On addition-only and subtraction-only chains: never, 97.5 to 100% across 5 to 95 steps | [2605.00817](https://arxiv.org/abs/2605.00817v5) Figures 2 and 6 |
+| Corrêa, Pereira, Seipp (Nov 2025, v2 May 2026) | Gemini 3.1 Pro | Eight planning-competition domains, any valid plan accepted; one plan action | No accuracy-by-length curve is reported. 245 of 360 tasks solved (best classical planner 234); 231 of 360 with obfuscated names. Valid plans of up to about 800 to 900 steps for Gemini 3.1 Pro (plot reading), and one 1,729-step valid plan from GPT-5 | [2511.09378](https://arxiv.org/abs/2511.09378v2) Tables 1 and 2, Figure 3 |
+| Estermann and Wattenhofer (Mar 2025) | o3-mini | Tents puzzle; size is grid cells, not steps | 100% up to about 50 cells, about 35 to 65% at 64 to 81 cells, 0% at 100 cells and above (plot readings). Instances per size not stated | [2503.15113](https://arxiv.org/abs/2503.15113v1) Figures 2 to 4 |
+| Tomlinson, Schnabel et al. (Feb 2026, v2 May 2026) | GPT-5.2, any reasoning effort above none | Majority, three-number match and graph reachability over a list of n items in the prompt, n up to 101 | Not reached: near-perfect at every size up to 101 items, 250 positive and 250 negative instances per size | [2602.02909](https://arxiv.org/abs/2602.02909v2) Section 6, Figure 2 |
+
+Evidence on what the limit is about:
+
+- Measured: the same model fails at very different lengths on different puzzles. Claude 3.7 Sonnet thinking produces about 100 correct Tower of Hanoi moves at N=10 before its first error but produces only about 4 valid River Crossing moves at N=3 — [The Illusion of Thinking](https://arxiv.org/abs/2506.06941v3), Section 4.4.
+- Measured: the position of the first wrong Hanoi move is not a fixed number. It is around move 100 at N=10 and below move 50 at N=12 (Figure 9); for N=8 the paper gives about move 40 in Appendix A.1 and about move 50 in Appendix A.6 — [The Illusion of Thinking](https://arxiv.org/abs/2506.06941v3).
+- Measured: giving the solving algorithm in the prompt does not move the collapse size on Hanoi or Checker Jumping — [The Illusion of Thinking](https://arxiv.org/abs/2506.06941v3), Figure 8.
+- Measured: sampling settings move the collapse. DeepSeek-R1 at temperature 0 collapses at Hanoi N=8 (18.2% with sampling) and at Blocks World N=4 (44.1% with sampling; collapse at N=30 with sampling) — [The Illusion of Thinking](https://arxiv.org/abs/2506.06941v3), Appendix A.1, Figure 13.
+- Measured: hiding the meaning of names costs much more than adding steps. o1-preview is 97.8% on Blocksworld and 52.8% on the obfuscated version of the same instances (plans of 2 to 16 steps) — [2409.13373](https://arxiv.org/abs/2409.13373v1), Table 2. Twenty months later the cost of obfuscation is small for the best model: Gemini 3.1 Pro 245 to 231 solved; GPT-5 205 to 152 — [2511.09378](https://arxiv.org/abs/2511.09378v2), Tables 1 and 2.
+- Measured: state size has its own effect. In L0-Bench, indexing a 50 to 55 element list defeats gpt-4o early (3.2 of 5.3 target steps) although the trace is short — [L0-Bench](https://arxiv.org/abs/2503.22832v2), Appendix B, Table 5. In the arithmetic study, accuracy by distance of the operands falls from 79.4% (operand is the previous result) to 36.7% (operand up to seven results back) for Kimi-K2.5, and accuracy averaged over 13 models falls from 59.6% to 18.9% at 5 to 15 steps as the largest intermediate value grows from under 10^2 to above 10^13 — [2605.00817](https://arxiv.org/abs/2605.00817v5), Figure 17 and Table 13.
+- Measured: with thinking switched off the same model fails the same traces. QwQ-32B scores 86.6% with thinking and 23.3% without — [L0-Bench](https://arxiv.org/abs/2503.22832v2), Table 3.
+- Authors' interpretation (Lawsen): solution length "poorly predicts problem difficulty"; Hanoi has one legal sensible move per step, Blocks World has O(N^2) — [2506.09250](https://arxiv.org/abs/2506.09250v2), Table 1.
+- Authors' interpretation (Dellibarda Varela et al.): River Crossing difficulty comes from configurations with few valid solutions, not from size, and they compare these to "phase transition" regions — [2507.01231](https://arxiv.org/abs/2507.01231v1), Section V.
+- Authors' interpretation (Hou et al.): errors along a long output are correlated, not independent per step, and the mechanism "remains open"; context length is ruled out as the main cause because the 50% lengths are far inside the context window — [2511.00763](https://arxiv.org/abs/2511.00763v3), Sections 1 and 3.2.
+
+#### Inferences
+- Read as "exact steps with a small tracked state and one obvious next step", late-2025 and 2026 frontier models sustain a few hundred steps: 246-step traces at 83 to 88% in early 2025, 100-item list operations near-perfect in early 2026, valid plans of several hundred steps in May 2026.
+- Read as "steps that each require choosing among alternatives under interacting constraints", the 2024 to 2025 evidence puts the 50% point at 10 to 25 steps (Blocksworld) or fewer (River Crossing, Mystery Blocksworld). No 2026 study retrieved reports a per-length curve for this kind of step with a current frontier model.
+- For a covering item with a short set answer the relevant quantity is therefore not output length. It is how many candidate combinations must be checked with a running total over 4 to 8 figures each. The Hanoi-style evidence (hundreds of mechanical steps) is the optimistic bound for that; the Blocksworld and River Crossing evidence (tens of steps with choice) is the pessimistic one.
+- Every study before late 2025 used models now two generations old. The planning result of May 2026 shows the limits moved a long way, so the 2025 cliffs should not be used to set difficulty for 2026 frontier models without a pilot.
+
+#### Gaps
+- No replication of the Illusion of Thinking puzzles with GPT-5, Gemini 3 or Claude 4.5 and later was found in three searches. The Hanoi and River Crossing cliffs are known only for Claude 3.7 Sonnet, DeepSeek-R1, o3-mini and Gemini 2.5 Pro.
+- No o3, GPT-5 or Gemini 2.5 and later results on Mystery Blocksworld were found; the PlanBench leaderboard's newest entry is DeepSeek-R1 (99.1% Blocksworld, 43.3% Mystery, 53.6% on the 110 hard instances) — [PlanBench repository](https://github.com/karthikv792/LLMs-Planning).
+- No study read traces a reasoning model doing dynamic programming or systematic subset enumeration and reports the step at which it breaks.
+- The 2026 planning study reports no accuracy by plan length and accepts any valid plan, not an optimal one.
+
+### 3.2 What separates "ran out of tokens" from "reasoned wrongly", and what shares are reported?
+
+#### Takeaway
+Few studies separate the two, and those that do report shares that depend on the cap and above all on the model: about 1.5% of runs at a 64,000 cap (ConstraintBench), 15% of runs and a quarter of failures at 16,384 (MathConstraint, with single models from 0% to 50%), and most failures of a verbose model at about 10,000 or below (EHOP, NPPC). In the Illusion of Thinking, where token use peaks at a third to a half of the 64,000 cap, the collapse is a reasoning failure, sometimes with the model stopping early. At the highest effort settings the limit that binds is request time, not tokens.
+
+#### Cited findings
+- Measured: in the Illusion of Thinking no model's mean thinking-token use approaches the 64,000 cap. Peaks (Figure 18, plot readings): Claude 3.7 Sonnet thinking about 20,000 on Hanoi (at N=10), about 30,500 on Checker Jumping, about 27,000 on River Crossing, about 23,000 on Blocks World; DeepSeek-R1 about 6,800, 11,500, 13,500 and 13,000; o3-mini high about 19,500, 24,500, 40,000 and 22,000. Accuracy has already collapsed at sizes where token use is at or below its peak — [The Illusion of Thinking](https://arxiv.org/abs/2506.06941v3), Section 4.2.2, Figure 18.
+- Measured (arithmetic in the rebuttal): a full Hanoi move list costs about 10 tokens per move, so the answer alone exceeds 64,000 tokens only from N of 12 to 13. The collapse at N=8 to 9 therefore cannot be a hard-limit effect, which the rebuttal itself states — [2506.09250](https://arxiv.org/abs/2506.09250v2), Section 4. The answer at N=8 is about 2,550 tokens and at N=10 about 10,230 tokens (my arithmetic from the 10 tokens per move figure).
+- Authors' interpretation (Lawsen): models decide to stop writing long outputs; the evidence offered is a quoted third-party replication, not a measurement — [2506.09250](https://arxiv.org/abs/2506.09250v2), Section 2.
+- Measured: asking for the moves in batches, which removes the long single answer, leaves the Hanoi cliff in the same place for Gemini 2.5 Pro (20% at N=8, 0% at N=9) — [2507.01231](https://arxiv.org/abs/2507.01231v1), Figure 2. Authors' interpretation: failure is "not purely result of output constraints, but also partly a result of cognition limitations".
+- Measured: o1-preview's reasoning tokens level off at about 8,000 on Mystery Blocksworld plans of 10 to 12 steps and stay near 6,200 to 8,800 on Blocksworld plans of 20 to 40 steps, while accuracy falls to zero (Figure 2, plot readings). Authors' interpretation: the model "seems to be limited in the number of reasoning tokens it uses per problem", which "may be artificially deflating both the total cost and maximum performance" — [2409.13373](https://arxiv.org/abs/2409.13373v1), Section 3.
+- Measured: on unsolvable Blocksworld instances o1-preview said so 27% of the time, returned an empty plan 19% and a full (necessarily invalid) plan 54%; on solvable Randomized Mystery instances it wrongly declared 11.5% unsolvable — [2409.13373](https://arxiv.org/abs/2409.13373v1), Table 3. This is a third outcome besides truncation and wrong work: wrongly giving up.
+- Measured: BBEH states no cap but reports that below-random scores are "mostly cases where models could not solve the problem in their effective output token lengths and started degenerating after a point", and that on the object-switching task "Gemini 2.0 Flash runs out of output tokens for 25% of the problems" — [BBEH](https://arxiv.org/abs/2502.19187), paragraph under Table 2 and appendix task description.
+- Measured: in the planning comparison of July 2025, "the two Gemini models failed to generate plans in some cases due to their limited maximum output tokens"; no share is given — [2507.23589](https://arxiv.org/abs/2507.23589v1), Section 4.
+- Measured: in May 2026 Gemini 3.1 Pro's reasoning on obfuscated planning tasks is "sometimes even reaching the reasoning token limit of 65 536 tokens"; Figure 3b shows a visible cluster of runs at the limit. No share is given and those runs are not separated in the solved counts — [2511.09378](https://arxiv.org/abs/2511.09378v2), Section 5.
+- Measured: in the arithmetic study (cap 32,768 tokens, rerun at maximum context if the cap is hit with no answer), responses with no parseable answer are 28.8% of incorrect answers at 5 steps and 43.1% at 95 steps; the share of runs that hit the cap is not reported — [2605.00817](https://arxiv.org/abs/2605.00817v5), Sections 4.3 and 5.3.4.
+- Measured: in L0-Bench (cap set at 20 times the target trace length) one small model "often fails to exit the 'thought' process" and scores 0.00 on the longest traces; no shares — [L0-Bench](https://arxiv.org/abs/2503.22832v2), Section 3 footnote 2.
+- Measured: Hou et al. exclude unparseable or empty replies, which are 0 to 9% of batches depending on model and mostly at large N; counting them as wrong moves the 50% lengths by at most 5% — [2511.00763](https://arxiv.org/abs/2511.00763v3), Section 2.
+
+
+Shares reported by benchmarks of search and optimisation items (all without tools):
+
+| Benchmark (date) | Cap | Share that ran out of budget | Denominator and how detected | Locator |
+|---|---|---|---|---|
+| NPPC (2025), QwQ-32B | 7,500 | 64.53% | All runs of that model; token count at the limit | [NPPC](https://arxiv.org/abs/2504.11239v2), Appendix M |
+| EHOP (2025), DeepSeek-R1, zero-shot | 10,240 (derived: 1,024 × 10) | 93% | 100 manually reviewed non-optimal traces | [EHOP](https://arxiv.org/abs/2502.13776v2), Section 5.6 |
+| From Pixels to BFS (May 2026), GPT-5.5 medium, ten 20×20 mazes | 8,192 | 2 of 10 items (of the 6 failures: 2 truncated, 3 wrong path, 1 wrongly "unreachable") | All ten items | [2603.26839](https://arxiv.org/abs/2603.26839v2), Section 5.6, Table 4 |
+| Solver-Hard (Jul 2026), Nemotron 3 Ultra | 16,384 | 26.3% (45 of 171); 28 of 28 on one family | Rows with a token count; finish reason "length" or tokens at 95% of cap or more. The API's own length flag marked 0 of 171 | [2607.17047](https://arxiv.org/abs/2607.17047v1), Section 7, Appendix C |
+| MathConstraint (May 2026), 12 models, hard split | 16,384 | 15.4% of runs; 25.2% of failures (both derived). By model: Kimi-K2.6 49.5% of runs, DeepSeek-V4-Pro 41.0%, Claude-Opus-4.7 38.9%, GPT-5.5 16.7%, Gemini-3.1-Pro 9.4%, Grok-4.20 0.3% | 329 items per model; "Length" failure bucket, not defined in the prose | [MathConstraint](https://arxiv.org/abs/2605.08498v1), Table 22 |
+| NLCO (Feb 2026), 16 model configurations | Per-model API maximum, 8,192 to 65,536 or unset | 12.6% of infeasible outputs, about 2.4% of all runs (derived) | Infeasible outputs pooled over models and tiers; detection not stated | [NLCO](https://arxiv.org/abs/2602.02188v2), Section 4.3, Figures 3 and 6 |
+| ConstraintBench (Feb 2026), 6 models | 64,000 (55,000 reasoning) | 18 of 1,200 runs (1.5%, derived); 18 of 22 errors | Stop reason "max tokens". One model (Claude Opus 4.6) has 13 of the 22 errors | [ConstraintBench](https://arxiv.org/abs/2602.22465v2), Section 6.1, Table 3 |
+
+- Measured: the limit that binds can be time, not tokens. With GPT-5.2 at the highest effort and no reported token cap, 132 of 300 single-shot puzzle requests (44.0%) failed before returning anything, all between 1 and 4 hours; 27.0% were correct and 29.0% returned a wrong answer — [Pencil Puzzle Bench](https://arxiv.org/abs/2603.02119v1), Table 6 and Section 6.2. In the paper's published run index, the request-failure share rises with puzzle length: 12% for puzzles of under 30 moves, 37% for 30 to 59, 64% for 60 to 119 and 75% for 120 or more (delegated reader's tabulation of the run index; not in the paper).
+- Measured: GPT-5 on matched 3-SAT pairs completed only about 20% of runs at 50 variables because of timeouts, and the authors left that point out of the plot — [2605.28602](https://arxiv.org/abs/2605.28602v1), Figure 3 caption.
+- Measured (run index, not in the paper): a returned but empty answer is the main failure of OpenAI models below the highest effort on the puzzle benchmark. Of 300 responses, empty move lists number 136 for GPT-5.2 medium, 82 for GPT-5.2 high, 3 for GPT-5.2 xhigh, 0 for Claude Opus 4.6 with thinking and 2 for Gemini 3.1 Pro. For GPT-5.2 medium the empty share rises from 9 of 75 on the shortest puzzles to 26 of 28 on the longest while median response time falls from 660 s (30 to 59 moves) to 171 s (120 or more) — [Pencil Puzzle Bench run index](https://arxiv.org/abs/2603.02119v1).
+- Measured: the same nominal cap does not bind equally across providers. Under max_tokens 16,384, six models have mean completion tokens above 16,384 on the hard split (for example Qwen3.6-Plus 51,783 and Grok-4.20 20,991) and yet Qwen3.6-Plus and Grok-4.20 have one "Length" failure each, while Kimi-K2.6 (mean 24,743) has 163 — [MathConstraint](https://arxiv.org/abs/2605.08498v1), Tables 16 and 22.
+- Measured: a provider's length flag can be silent. At a 16,384 cap "the provider returned no length flags even when counts reached the cap" — [2607.17047](https://arxiv.org/abs/2607.17047v1), Appendix C.
+
+#### Inferences
+- Budget exhaustion is model-specific far more than benchmark-specific: at one cap on one item set it ranges from 0% to 50% of runs (MathConstraint). A pooled share hides this.
+- Three outcomes need separate counting, not two: (a) the response hit the cap before an answer; (b) the model stopped early or declared the task impossible well inside the cap; (c) the model finished and was wrong. The 2024 to 2025 puzzle literature mostly shows (b) and (c); (a) appears when the cap is within about twice the model's typical use.
+- A drop in reasoning tokens at sizes where accuracy is near zero is the signature of (b). It was observed for o3-mini and, more weakly, Claude 3.7 Sonnet and DeepSeek-R1 in 2025. Whether 2026 frontier models still do this is not reported in anything read.
+
+#### Gaps
+- No study read reports, for a current frontier model, the share of failures that are cap hits as a function of instance size.
+- Several studies mention truncation without a count (2507.23589, 2511.09378, L0-Bench).
+
+### 3.3 How do reasoning tokens scale with instance size up to the cliff, and what happens after?
+
+#### Takeaway
+While a model is still solving, reasoning tokens grow about linearly with instance size, with a slope that differs by an order of magnitude between models and effort settings. At the cliff the curve either flattens or falls; in the one study that shows it clearly (o3-mini on a grid puzzle) token use peaks at the first unsolvable size and then drops by a factor of four or more.
+
+#### Cited findings
+- Measured: Tents puzzle, successful runs only, reasoning tokens against grid cells are fitted by a line with R² of 0.833 for o3-mini medium, 0.813 for o3-mini high, 0.667 for DeepSeek-R1, 0.489 for o3-mini low and 0.087 for QwQ-32B-Preview. For o3-mini medium the fitted line runs from about 3,000 tokens at 16 to 20 cells to about 15,000 to 19,000 at about 80 cells (plot reading) — [2503.15113](https://arxiv.org/abs/2503.15113v1), Section 4, Figures 2 and 5.
+- Measured: after the largest solvable size, o3-mini's reasoning tokens on failed Tents runs peak at about 40,000 to 52,000 around 100 cells and then fall to about 5,000 to 12,000 at 150 to 400 cells (plot readings). The authors call this a "frustration" effect and say the "same behavior could not be observed for other models" — [2503.15113](https://arxiv.org/abs/2503.15113v1), Section 4.
+- Measured: higher reasoning effort for o3-mini extends the largest solvable Tents size (to 10 by 10) and gives a steeper token slope — [2503.15113](https://arxiv.org/abs/2503.15113v1), Section 4.
+- Measured: GPT-5.2 reasoning tokens grow linearly with list length n on three exact tasks. At n=101 (plot readings): majority about 730 (low effort), 790 (medium), 1,330 (high); three-number match about 520, 730, 2,150; reachability about 920, 1,430, 3,180. Accuracy is near-perfect at all three efforts. Gemini 2.5 Pro uses 8,000 to 9,000 tokens at n=101 on two of the tasks and falls to about 0.75 accuracy on majority — [2602.02909](https://arxiv.org/abs/2602.02909v2), Section 6, Figure 2.
+- Measured: o1-preview on Mystery Blocksworld, reasoning tokens rise from about 3,100 at plan length 2 to about 7,000 at length 8 and level off near 8,100 at lengths 10 to 12 (Figure 2a, plot readings) — [2409.13373](https://arxiv.org/abs/2409.13373v1).
+- Measured: Illusion of Thinking, mean thinking tokens by size (Figure 18, plot readings). Hanoi: Claude 3.7 Sonnet thinking rises to about 20,000 at N=10 then falls to about 14,000 at N=12 (accuracy collapsed at N=8); o3-mini high peaks at about 19,500 at N=7 and falls to about 8,500 at N=8 and about 2,500 at N=11 to 12; DeepSeek-R1 is flat at about 5,000 to 6,800 from N=4 to N=12. River Crossing: all three jump between N=2 and N=3 (Claude about 14,500 to 27,000; DeepSeek-R1 about 3,900 to 13,500; o3-mini high about 4,000 to 26,000) — [The Illusion of Thinking](https://arxiv.org/abs/2506.06941v3).
+- Measured: Gemini 2.5 Pro on River Crossing uses the most tokens at the hardest small configuration (about 30,000 at N=5, capacity 3, 0% success) and fewer at much larger easy ones (about 21,000 to 24,500 at N=20 to 100, 80 to 90% success) (Figure 3, plot readings) — [2507.01231](https://arxiv.org/abs/2507.01231v1).
+- Measured: thought tokens of open reasoning models on L0-Bench do not grow with trace length beyond the medium bin: QwQ-32B 3,360 / 7,388 / 6,793 / 6,830 for traces of 13 / 80 / 164 / 246 steps — [L0-Bench](https://arxiv.org/abs/2503.22832v2), Table 10.
+- Measured: Gemini 3.1 Pro uses more reasoning tokens on obfuscated planning tasks than on the standard ones, up to the 65,536 limit — [2511.09378](https://arxiv.org/abs/2511.09378v2), Figure 3b.
+
+PENDING-Q3-B1-B2
+
+#### Inferences
+- Slopes derived from the plots (my arithmetic): o3-mini medium on Tents about 200 to 250 tokens per grid cell; o1-preview on Mystery Blocksworld about 600 to 700 tokens per plan step up to 8 steps; GPT-5.2 on list tasks about 5 to 30 tokens per list item. A newer frontier model spends one to two orders of magnitude fewer reasoning tokens per unit of problem size than the 2025 reasoning models did.
+- Token use tracks difficulty, not size: the peak sits at the hardest configuration, which is not the largest one (River Crossing).
+- After the cliff, a falling token count is model-specific (strong for o3-mini, weak or absent for DeepSeek-R1 and QwQ). It cannot be assumed as a general "giving up" signal.
+
+#### Gaps
+- No token-against-size curve was found for any late-2026 frontier model on a search or optimisation task.
+- Token counts for Claude models are not comparable with the others in at least one study, which notes that Claude models "do not expose the number of reasoning tokens" and require a minimum thinking budget of 1,024 — [2602.02909](https://arxiv.org/abs/2602.02909v2), Appendix E.
+
+### 3.4 What token caps do comparable benchmarks set, and what do they recommend reporting?
+
+See section 4, "Token cap policy", which answers this in full.
+
+### 3.5 How large is table-lookup error at 30 to 60 rows, and which format minimises it?
+
+PENDING-Q5-C
+
+## 4. Token cap policy
+
+PENDING-CAP-POLICY
