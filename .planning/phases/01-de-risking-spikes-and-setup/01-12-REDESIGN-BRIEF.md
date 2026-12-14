@@ -115,3 +115,12 @@ def relaxation(inst) -> dict                  # {"value": float, "fractional": i
 
 End with: what is committed (hashes), what was measured (numbers), what is not done, and anything in the recipe
 that the code showed to be wrong or infeasible. Say plainly what you did not verify.
+
+## Added 14 Dec: sixth builder [wire] (user: "At the same time clear out tests which are no longer relevant given the redesign")
+
+| Files | Owner | Contents |
+|---|---|---|
+| `civicreason/dilemmas/engine.py`, the 13 type modules, `tests/test_civicreason.py` (Dilemmas parts), Dilemmas samples for levels 8-10 | wire | remove the old levels 8-10 search (code and tests), wire every type to `cover` / `covertext` |
+
+Worktree `../CivicReason-wt-d`, branch `redesign` (the [text] builder's three files are already there). The [run]
+builder may touch runner and scorer assertions in `tests/test_civicreason.py`; [wire] keeps to the Dilemmas tests.
