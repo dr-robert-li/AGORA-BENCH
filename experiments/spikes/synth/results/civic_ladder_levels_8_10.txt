@@ -222,3 +222,31 @@ prox exit 0
 ........                                                                 [100%]
 8 passed in 144.15s (0:02:24)
 pytest exit 0
+== robust, grow 35f5da2
+robust        8  make med   0.12 worst   0.15 | own part med  0.087 worst  0.128 | tok own   3157 search   3648 | unusable med    1.5 | do_nothing 0.0 random 0.0
+robust        9  make med   0.24 worst   0.37 | own part med  0.124 worst  0.162 | tok own   3206 search   3871 | unusable med    2.0 | do_nothing 0.0 random 0.0
+robust       10  make med   0.85 worst   5.49 | own part med  0.138 worst  0.173 | tok own   3394 search   4221 | unusable med    1.5 | do_nothing 0.0 random 0.0
+robust/8        search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 14 -> 14, search parties own+invented [4, 0] -> [4, 0])
+   before make med  0.07 worst  0.08 own med  0.051 worst  0.062 tok   3018/  3509 unus    3.0 do_ 0.0 ran 0.1
+   after  make med  0.12 worst  0.15 own med  0.087 worst  0.128 tok   3157/  3648 unus    1.5 do_ 0.0 ran 0.0
+robust/9        search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 14 -> 14, search parties own+invented [6, 0] -> [6, 0])
+   before make med  0.19 worst  0.28 own med  0.052 worst  0.084 tok   2923/  3579 unus    3.0 do_ 0.0 ran 0.0
+   after  make med  0.24 worst  0.37 own med  0.124 worst  0.162 tok   3206/  3871 unus    2.0 do_ 0.0 ran 0.0
+robust/10       search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 14 -> 14, search parties own+invented [8, 0] -> [8, 0])
+   before make med  0.74 worst  5.33 own med  0.051 worst  0.085 tok   3035/  3862 unus    2.0 do_ 0.0 ran 0.1
+   after  make med  0.85 worst  5.49 own med  0.138 worst  0.173 tok   3394/  4221 unus    1.5 do_ 0.0 ran 0.0
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+ROW robust 7 {"n": 14, "k": 8, "plans": 16, "width": 6, "reactions": [3, 3, 3, 3, 2], "links": 20, "cross": 12, "rules": ["worst_case", "regret", "weighted", "safe"], "differ": 3}
+SUMMARY robust 7 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.05, "make_max": 0.1, "solve_max": 0.004, "check_max": 0.036, "tok_med": 2719.0, "tok_max": 2926, "rej_med": 2.0, "do_nothing": 0.0, "random": 0.001, "greedy": null, "words": null, "key_top": 0.15, "keys": "16 distinct", "proxy": {"plans": [16, 16, 16], "plans_sep_min_wrong": [9.7, 3, 16], "results": [2592, 2592, 2592], "sel_change_no_cross": [1.23, 0, 4], "sel_change_no_links": [1.93, 0, 4], "states": [162, 162, 162]}}
+ROW robust 8 {"n": 14, "k": 8, "plans": 18, "width": 6, "reactions": [3, 3, 3, 3, 3], "links": 22, "cross": 16, "rules": ["worst_case", "regret", "weighted", "safe"], "differ": 3}
+SUMMARY robust 8 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.09, "make_max": 0.133, "solve_max": 0.006, "check_max": 0.067, "tok_med": 2865.5, "tok_max": 3007, "rej_med": 2.0, "do_nothing": 0.0, "random": 0.001, "greedy": null, "words": null, "key_top": 0.15, "keys": "15 distinct", "proxy": {"plans": [18, 18, 18], "plans_sep_min_wrong": [10.3, 3, 14], "results": [4374, 4374, 4374], "sel_change_no_cross": [1.25, 0, 4], "sel_change_no_links": [1.5, 0, 4], "states": [243, 243, 243]}}
+ROW robust 9 {"n": 14, "k": 8, "plans": 22, "width": 7, "reactions": [3, 3, 3, 3, 3], "links": 26, "cross": 22, "rules": ["worst_case", "regret", "weighted", "safe"], "differ": 3}
+SUMMARY robust 9 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.12, "make_max": 0.186, "solve_max": 0.008, "check_max": 0.092, "tok_med": 2973.0, "tok_max": 3182, "rej_med": 1.0, "do_nothing": 0.0, "random": 0.001, "greedy": null, "words": null, "key_top": 0.125, "keys": "15 distinct", "proxy": {"plans": [22, 22, 22], "plans_sep_min_wrong": [13.1, 7, 19], "results": [5346, 5346, 5346], "sel_change_no_cross": [1.2, 0, 4], "sel_change_no_links": [1.6, 0, 4], "states": [243, 243, 243]}}
+ROW robust 10 {"n": 14, "k": 8, "plans": 26, "width": 8, "reactions": [3, 3, 3, 3, 3], "links": 28, "cross": 28, "rules": ["worst_case", "regret", "weighted", "safe"], "differ": 3}
+SUMMARY robust 10 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.14, "make_max": 0.201, "solve_max": 0.01, "check_max": 0.115, "tok_med": 3076.0, "tok_max": 3287, "rej_med": 1.0, "do_nothing": 0.0, "random": 0.001, "greedy": null, "words": null, "key_top": 0.1, "keys": "19 distinct", "proxy": {"plans": [26, 26, 26], "plans_sep_min_wrong": [15.65, 8, 23], "results": [6318, 6318, 6318], "sel_change_no_cross": [1.8, 0, 4], "sel_change_no_links": [1.8, 0, 4], "states": [243, 243, 243]}}
+prox exit 0
+........                                                                 [100%]
+8 passed in 131.75s (0:02:11)
+pytest exit 0
