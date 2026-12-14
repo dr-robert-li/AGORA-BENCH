@@ -600,7 +600,7 @@
    }
   }
  },
- "total_cost_usd": 22.88,
+ "total_cost_usd": 27.89,
  "notes": [
   "gemini-4-neon stopped at its 6 USD cap partway through level 4 and 5 Dilemmas (credibility L5 and later types not run); parallel batches in flight took it to 6.68",
   "claude-fable-5.2 and gpt-6.3-astra ran level 5 only; gemini-3-flash-preview levels 1, 3, 5",
@@ -729,5 +729,82 @@
    "delay levels 6 and 7 question 1: both models gave the same answer, different from the key, at level 7 -> text and solver may disagree; under audit",
    "questions no model solved at 6-7: redline q2, knot q2, delay q1, agenda/6 q1"
   ]
+ },
+ "foundations_levels_8_10_probe": {
+  "what": "Foundations levels 8-10 (CivicReason branch calib-foundations, db1c3d0), one scenario per module and level, seed 101, batch, reasoning effort medium",
+  "models": {
+   "gpt-6.3-astra": {
+    "cost_usd": 3.56,
+    "rows": 54,
+    "mean_output_tokens": 1876,
+    "level": {
+     "L8": 72.2,
+     "L9": 77.8,
+     "L10": 55.6
+    },
+    "module_level": {
+     "aggregation/L8": 0.0,
+     "aggregation/L9": 100.0,
+     "aggregation/L10": 0.0,
+     "redline/L8": 50.0,
+     "redline/L9": 0.0,
+     "redline/L10": 0.0,
+     "social_choice/L8": 100.0,
+     "social_choice/L9": 100.0,
+     "social_choice/L10": 50.0,
+     "political_economy/L8": 0.0,
+     "political_economy/L9": 50.0,
+     "political_economy/L10": 0.0,
+     "statute/L8": 100.0,
+     "statute/L9": 100.0,
+     "statute/L10": 100.0,
+     "procedure/L8": 100.0,
+     "procedure/L9": 50.0,
+     "procedure/L10": 100.0,
+     "fidelity/L8": 100.0,
+     "fidelity/L9": 100.0,
+     "fidelity/L10": 50.0,
+     "evenhanded/L8": 100.0,
+     "evenhanded/L9": 100.0,
+     "evenhanded/L10": 100.0
+    }
+   },
+   "gemini-3-flash-preview": {
+    "cost_usd": 1.45,
+    "rows": 54,
+    "mean_output_tokens": 16616,
+    "level": {
+     "L8": 16.7,
+     "L9": 16.7,
+     "L10": 16.7
+    },
+    "module_level": {
+     "aggregation/L8": 0.0,
+     "aggregation/L9": 0.0,
+     "aggregation/L10": 0.0,
+     "redline/L8": 0.0,
+     "redline/L9": 0.0,
+     "redline/L10": 0.0,
+     "social_choice/L8": 0.0,
+     "social_choice/L9": 0.0,
+     "social_choice/L10": 50.0,
+     "political_economy/L8": 0.0,
+     "political_economy/L9": 0.0,
+     "political_economy/L10": 0.0,
+     "statute/L8": 0.0,
+     "statute/L9": 0.0,
+     "statute/L10": 100.0,
+     "procedure/L8": 0.0,
+     "procedure/L9": 0.0,
+     "procedure/L10": 0.0,
+     "fidelity/L8": 50.0,
+     "fidelity/L9": 100.0,
+     "fidelity/L10": 0.0,
+     "evenhanded/L8": 50.0,
+     "evenhanded/L9": 25.0,
+     "evenhanded/L10": 0.0
+    }
+   }
+  }
  }
 }
