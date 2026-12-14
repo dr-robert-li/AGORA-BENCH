@@ -306,3 +306,31 @@ prox exit 0
 ........                                                                 [100%]
 8 passed in 209.28s (0:03:29)
 pytest exit 0
+== stability, grow 2c743b8
+stability     8  make med   0.69 worst   5.75 | own part med  0.671 worst  5.725 | tok own   4903 search   5289 | unusable med   23.0 | do_nothing 0.0 random 0.0 words 0.0
+stability     9  make med   0.85 worst   4.95 | own part med  0.785 worst  4.810 | tok own   5319 search   5878 | unusable med   35.0 | do_nothing 0.0 random 0.0 words 0.0
+stability    10  make med   2.87 worst   6.89 | own part med  0.726 worst  3.560 | tok own   5529 search   6253 | unusable med   70.5 | do_nothing 0.0 random 0.0 words 0.0
+stability/8     search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 20 -> 20, search parties own+invented [4, 0] -> [4, 0])
+   before make med  0.23 worst  1.96 own med  0.194 worst  1.938 tok   4474/  4869 unus   20.5 do_ 0.0 ran 0.0 wor 0.0
+   after  make med  0.69 worst  5.75 own med  0.671 worst  5.725 tok   4903/  5289 unus   23.0 do_ 0.0 ran 0.0 wor 0.0
+stability/9     search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 20 -> 20, search parties own+invented [6, 0] -> [6, 0])
+   before make med  0.53 worst  2.03 own med  0.464 worst  1.951 tok   4500/  5061 unus   31.0 do_ 0.0 ran 0.0 wor 0.0
+   after  make med  0.85 worst  4.95 own med  0.785 worst  4.810 tok   5319/  5878 unus   35.0 do_ 0.0 ran 0.0 wor 0.0
+stability/10    search items differing: 0 of 10; scenarios whose party count (so the parties named) changed: 0 (actors 20 -> 20, search parties own+invented [8, 0] -> [8, 0])
+   before make med  2.34 worst  4.55 own med  0.384 worst  1.639 tok   4613/  5359 unus   43.5 do_ 0.0 ran 0.0 wor 0.0
+   after  make med  2.87 worst  6.89 own med  0.726 worst  3.560 tok   5529/  6253 unus   70.5 do_ 0.0 ran 0.0 wor 0.0
+compare exit 0
+692 items, 0 differ from the baseline []
+hash exit 0
+ROW stability 7 {"n": 20, "k": 8, "links": 14, "groups": 48, "size": 7, "cond": 20, "most": 14, "walk": 0.05, "spread": 6}
+SUMMARY stability 7 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.13, "make_max": 2.299, "solve_max": 0.252, "check_max": 0.135, "tok_med": 4291.5, "tok_max": 4404, "rej_med": 18.0, "do_nothing": 0.0, "random": 0.002, "greedy": null, "words": 0.015, "key_top": 0.625, "keys": {"False": 25, "True": 15}, "proxy": {"a_single_party_shows_it": [0.45, 0, 1], "greedy_over": [1.68, 1, 7], "repair": [10.9, 6, 14], "short_of_margin": [10.57, 6, 17], "short_parties": [18.82, 15, 20], "walkers": [1.5, 0, 3]}}
+ROW stability 8 {"n": 20, "k": 8, "links": 14, "groups": 60, "size": 7, "cond": 26, "most": 14, "walk": 0.05, "spread": 6}
+SUMMARY stability 8 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.43, "make_max": 7.924, "solve_max": 0.359, "check_max": 0.795, "tok_med": 4666.5, "tok_max": 4840, "rej_med": 36.0, "do_nothing": 0.0, "random": 0.0, "greedy": null, "words": 0.0, "key_top": 0.6, "keys": {"False": 24, "True": 16}, "proxy": {"a_single_party_shows_it": [0.3, 0, 1], "greedy_over": [1.5, 1, 3], "repair": [11.38, 6, 14], "short_of_margin": [11.45, 3, 21], "short_parties": [18.6, 11, 20], "walkers": [1.43, 0, 3]}}
+ROW stability 9 {"n": 20, "k": 8, "links": 14, "groups": 72, "size": 7, "cond": 32, "most": 14, "walk": 0.05, "spread": 6}
+SUMMARY stability 9 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.76, "make_max": 16.641, "solve_max": 3.023, "check_max": 1.308, "tok_med": 5054.0, "tok_max": 5225, "rej_med": 48.0, "do_nothing": 0.0, "random": 0.001, "greedy": null, "words": 0.0, "key_top": 0.575, "keys": {"False": 23, "True": 17}, "proxy": {"a_single_party_shows_it": [0.28, 0, 1], "greedy_over": [1.52, 1, 4], "repair": [10.85, 5, 14], "short_of_margin": [13.8, 6, 24], "short_parties": [19.6, 16, 20], "walkers": [1.38, 0, 3]}}
+ROW stability 10 {"n": 20, "k": 8, "links": 14, "groups": 78, "size": 7, "cond": 35, "most": 14, "walk": 0.05, "spread": 6}
+SUMMARY stability 10 {"n": 40, "ok": 40, "agree": 40, "make_med": 0.89, "make_max": 14.575, "solve_max": 0.397, "check_max": 0.343, "tok_med": 5218.0, "tok_max": 5380, "rej_med": 73.5, "do_nothing": 0.0, "random": 0.0, "greedy": null, "words": 0.0, "key_top": 0.675, "keys": {"False": 27, "True": 13}, "proxy": {"a_single_party_shows_it": [0.33, 0, 1], "greedy_over": [1.6, 1, 5], "repair": [11.3, 5, 14], "short_of_margin": [14.93, 6, 31], "short_parties": [19.23, 16, 20], "walkers": [1.68, 0, 3]}}
+prox exit 0
+........                                                                 [100%]
+8 passed in 221.69s (0:03:41)
+pytest exit 0
