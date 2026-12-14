@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "Plan 01-12 Task 3: Dilemmas 8-10 redesign built and merged on CivicReason branch redesign (8828d49); stage 0 done (cover_stage0_full.json); full test suite running (artifacts/spike/logs/civic_tests_redesign.log); next is the pilot (model spend, ask first); local pilot Trinity-Mini running; 01-08 on hold"
+stopped_at: "Plan 01-12 Task 3: Dilemmas 8-10 redesign. Stage 1 pilot done (cover_pilot_stage1.json: astra ladder 76/59/24, flash at floor); awaiting user on stage 2 size, second model and budget (46.95 of 70 USD spent). [ladder] builder running in ../CivicReason-wt-grow (branch grow off resize 1b4ca1d); merge grow into redesign then run the whole suite; local pilot Trinity-Mini running; 01-08 on hold"
 last_updated: "2026-12-10T11:10:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-14
-Stopped at: Plan 01-12 Task 3: Dilemmas 8-10 redesign built and merged on CivicReason branch redesign (8828d49); stage 0 done; full test suite running (artifacts/spike/logs/civic_tests_redesign.log); next is the pilot (model spend, ask first); local pilot Trinity-Mini running; 01-08 on hold
+Stopped at: Plan 01-12 Task 3: Dilemmas 8-10 redesign. Stage 1 pilot done (cover_pilot_stage1.json: astra ladder 76/59/24, flash at floor); awaiting user on stage 2 size, second model and budget (46.95 of 70 USD spent). [ladder] builder running in ../CivicReason-wt-grow (branch grow off resize 1b4ca1d); merge grow into redesign then run the whole suite; local pilot Trinity-Mini running; 01-08 on hold
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
