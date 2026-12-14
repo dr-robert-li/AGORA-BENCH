@@ -1,0 +1,1542 @@
+{
+ "note": "Stage 0 probes of the covering item with the REAL solver and checker (CivicReason redesign-exact eeee8ca, loaded by path; cover at redesign-cover b0f8f04..f166562, same generator), recipe defaults, seed 0, 4 workers. level8_lead: 200 kept, and all 318 draws and 200 items are identical to the stand-in run. level9_*: 40 kept each. level10_*: stopped by a 500 s wall-clock cap (32 and 192 attempts), so small samples. In these files the reason 'budget' covers both the solver and the checker (split since f166562 into budget / check_budget): checker 7 and solver 0 at level 9 lead; none at level 9 contrast; checker 14 and solver 4 at level 10 lead; checker 8 and solver 0 at level 10 contrast. The 5% listing for the log ran out of budget on 13 of 40 kept items at level 9 lead, 3 of 3 at level 10 lead, 7 of 24 at level 10 contrast. Times are with a GPU job running on the same host.",
+ "runs": {
+  "level8_lead": {
+   "level": 8,
+   "band": "lead",
+   "params": {
+    "touch": 2,
+    "amount": [
+     8,
+     20
+    ],
+    "fixed": 100,
+    "rate": 20,
+    "noise": [
+     -10,
+     10
+    ],
+    "slack": [
+     0,
+     4
+    ],
+    "refs": 1,
+    "blend": "max",
+    "near_pct": 2,
+    "near_floor": 20,
+    "gap_min": 1,
+    "gap_pct": 1,
+    "reach": 6,
+    "log_pct": [
+     1,
+     2,
+     5
+    ],
+    "ref_share": 0.2,
+    "measures": 24,
+    "figures": 4,
+    "size": {
+     "lead": [
+      9,
+      10
+     ],
+     "contrast": [
+      5,
+      6
+     ]
+    },
+    "distance": 2,
+    "menu": 12,
+    "nodes": 2000000
+   },
+   "attempts": 318,
+   "accepted": 200,
+   "acceptance": 0.6289,
+   "rejected_first": {
+    "reach": [
+     4,
+     0.0126
+    ],
+    "alone": [
+     31,
+     0.0975
+    ],
+    "tied": [
+     3,
+     0.0094
+    ],
+    "gap": [
+     10,
+     0.0314
+    ],
+    "near": [
+     55,
+     0.173
+    ],
+    "hit": [
+     14,
+     0.044
+    ],
+    "close": [
+     1,
+     0.0031
+    ]
+   },
+   "failed_any": {
+    "reach": 4,
+    "alone": 33,
+    "tied": 3,
+    "gap": 10,
+    "near": 65,
+    "hit": 20,
+    "close": 2,
+    "menu": 9
+   },
+   "reached_search": 283,
+   "tie_rate": 0.0106,
+   "tie_rate_poisson": 0.2981,
+   "before_gates": {
+    "near": {
+     "n": 283,
+     "min": 1,
+     "median": 38,
+     "p90": 107,
+     "max": 311
+    },
+    "gap": {
+     "n": 282,
+     "min": 0,
+     "median": 16,
+     "p90": 41,
+     "max": 129
+    },
+    "size": {
+     "n": 283,
+     "min": 7,
+     "median": 9,
+     "p90": 10,
+     "max": 10
+    },
+    "forced": {
+     "n": 283,
+     "min": 0,
+     "median": 0,
+     "p90": 2,
+     "max": 8
+    },
+    "excluded": {
+     "n": 283,
+     "min": 0,
+     "median": 1,
+     "p90": 6,
+     "max": 16
+    },
+    "lead": {
+     "n": 283,
+     "min": 0,
+     "median": 4,
+     "p90": 6,
+     "max": 10
+    },
+    "nodes": {
+     "n": 283,
+     "min": 2767,
+     "median": 22706,
+     "p90": 46490,
+     "max": 85321
+    },
+    "fractional": {
+     "n": 283,
+     "min": 3,
+     "median": 4,
+     "p90": 4,
+     "max": 4
+    },
+    "menu": {
+     "n": 283,
+     "min": 0,
+     "median": 23,
+     "p90": 24,
+     "max": 24
+    },
+    "menus": {
+     "0": 2,
+     "2": 2,
+     "6": 1,
+     "9": 1,
+     "10": 1,
+     "11": 2,
+     "12": 2,
+     "13": 4,
+     "14": 1,
+     "15": 6,
+     "16": 6,
+     "17": 5,
+     "18": 2,
+     "19": 17,
+     "20": 14,
+     "21": 14,
+     "22": 30,
+     "23": 41,
+     "24": 132
+    },
+    "is_ref": 0.0212,
+    "inside_ref": 0.5051,
+    "hit_any": 0.0707,
+    "hit": {
+     "ratio": 0.0318,
+     "reverse": 0.0318,
+     "scarcity": 0.0141
+    },
+    "size_in_band": 0.7668,
+    "sizes": {
+     "7": 5,
+     "8": 61,
+     "9": 154,
+     "10": 63
+    }
+   },
+   "kept": {
+    "near": {
+     "n": 200,
+     "min": 20,
+     "median": 51,
+     "p90": 123,
+     "max": 311
+    },
+    "gap": {
+     "n": 200,
+     "min": 1,
+     "median": 12,
+     "p90": 33,
+     "max": 68
+    },
+    "size": {
+     "n": 200,
+     "min": 7,
+     "median": 9,
+     "p90": 10,
+     "max": 10
+    },
+    "forced": {
+     "n": 200,
+     "min": 0,
+     "median": 0,
+     "p90": 1,
+     "max": 3
+    },
+    "excluded": {
+     "n": 200,
+     "min": 0,
+     "median": 0,
+     "p90": 2,
+     "max": 6
+    },
+    "lead": {
+     "n": 200,
+     "min": 2,
+     "median": 5,
+     "p90": 7,
+     "max": 9
+    },
+    "nodes": {
+     "n": 200,
+     "min": 6143,
+     "median": 25645,
+     "p90": 50620,
+     "max": 85321
+    },
+    "fractional": {
+     "n": 200,
+     "min": 3,
+     "median": 4,
+     "p90": 4,
+     "max": 4
+    },
+    "menu": {
+     "n": 200,
+     "min": 16,
+     "median": 24,
+     "p90": 24,
+     "max": 24
+    },
+    "menus": {
+     "16": 3,
+     "17": 2,
+     "19": 7,
+     "20": 7,
+     "21": 6,
+     "22": 20,
+     "23": 37,
+     "24": 118
+    },
+    "is_ref": 0.01,
+    "inside_ref": 0.4957,
+    "hit_any": 0.0,
+    "hit": {},
+    "size_in_band": 0.855,
+    "sizes": {
+     "7": 1,
+     "8": 28,
+     "9": 117,
+     "10": 54
+    }
+   },
+   "ref_share": 0.01,
+   "ref_share_cap": 0.2,
+   "ref_share_over_cap": false,
+   "seconds": {
+    "per_draw": {
+     "n": 318,
+     "min": 0.00026086397701874375,
+     "median": 0.07591311499709263,
+     "p90": 0.19020386395277455,
+     "max": 0.4776154709979892
+    },
+    "per_kept": {
+     "n": 200,
+     "min": 0.03102320700418204,
+     "median": 0.1100260770181194,
+     "p90": 0.221298141987063,
+     "max": 0.4776154709979892
+    },
+    "solve": {
+     "n": 283,
+     "min": 0.0015636369935236871,
+     "median": 0.009589391993358731,
+     "p90": 0.019108606968075037,
+     "max": 0.034104192978702486
+    },
+    "check": {
+     "n": 200,
+     "min": 0.003884380974341184,
+     "median": 0.04060578200733289,
+     "p90": 0.13402878097258508,
+     "max": 0.38260951096890494
+    },
+    "lp": {
+     "n": 283,
+     "min": 0.0015664220554754138,
+     "median": 0.0029880899819545448,
+     "p90": 0.003889181010890752,
+     "max": 0.006278532033320516
+    },
+    "portfolio": {
+     "n": 283,
+     "min": 0.0035801079939119518,
+     "median": 0.005350754014216363,
+     "p90": 0.006257445027586073,
+     "max": 0.00898860499728471
+    }
+   }
+  },
+  "level9_lead": {
+   "level": 9,
+   "band": "lead",
+   "params": {
+    "touch": 2,
+    "amount": [
+     8,
+     20
+    ],
+    "fixed": 100,
+    "rate": 20,
+    "noise": [
+     -10,
+     10
+    ],
+    "slack": [
+     0,
+     4
+    ],
+    "refs": 1,
+    "blend": "max",
+    "near_pct": 2,
+    "near_floor": 20,
+    "gap_min": 1,
+    "gap_pct": 1,
+    "reach": 6,
+    "log_pct": [
+     1,
+     2,
+     5
+    ],
+    "ref_share": 0.2,
+    "measures": 36,
+    "figures": 6,
+    "size": {
+     "lead": [
+      13,
+      15
+     ],
+     "contrast": [
+      8,
+      10
+     ]
+    },
+    "distance": 3,
+    "menu": 18,
+    "nodes": 10000000
+   },
+   "attempts": 67,
+   "accepted": 40,
+   "acceptance": 0.597,
+   "rejected_first": {
+    "alone": [
+     17,
+     0.2537
+    ],
+    "budget": [
+     7,
+     0.1045
+    ],
+    "tied": [
+     2,
+     0.0299
+    ],
+    "hit": [
+     1,
+     0.0149
+    ]
+   },
+   "failed_any": {
+    "alone": 17,
+    "budget": 7,
+    "tied": 2,
+    "hit": 1
+   },
+   "reached_search": 50,
+   "tie_rate": 0.04,
+   "tie_rate_poisson": 0.7361,
+   "before_gates": {
+    "near": {
+     "n": 50,
+     "min": 35,
+     "median": 300,
+     "p90": 886,
+     "max": 2166
+    },
+    "gap": {
+     "n": 50,
+     "min": 0,
+     "median": 12,
+     "p90": 35,
+     "max": 85
+    },
+    "size": {
+     "n": 50,
+     "min": 11,
+     "median": 13,
+     "p90": 15,
+     "max": 15
+    },
+    "forced": {
+     "n": 50,
+     "min": 0,
+     "median": 0,
+     "p90": 0,
+     "max": 4
+    },
+    "excluded": {
+     "n": 50,
+     "min": 0,
+     "median": 0,
+     "p90": 2,
+     "max": 9
+    },
+    "lead": {
+     "n": 50,
+     "min": 0,
+     "median": 7,
+     "p90": 9,
+     "max": 11
+    },
+    "nodes": {
+     "n": 50,
+     "min": 165337,
+     "median": 680901,
+     "p90": 1427465,
+     "max": 4548327
+    },
+    "fractional": {
+     "n": 50,
+     "min": 4,
+     "median": 6,
+     "p90": 6,
+     "max": 6
+    },
+    "menu": {
+     "n": 50,
+     "min": 24,
+     "median": 36,
+     "p90": 36,
+     "max": 36
+    },
+    "menus": {
+     "24": 1,
+     "29": 1,
+     "31": 2,
+     "33": 1,
+     "34": 3,
+     "35": 3,
+     "36": 39
+    },
+    "is_ref": 0.0,
+    "inside_ref": 0.5062,
+    "hit_any": 0.02,
+    "hit": {
+     "scarcity": 0.02
+    },
+    "size_in_band": 0.8,
+    "sizes": {
+     "11": 2,
+     "12": 8,
+     "13": 18,
+     "14": 16,
+     "15": 6
+    }
+   },
+   "kept": {
+    "near": {
+     "n": 40,
+     "min": 35,
+     "median": 284,
+     "p90": 886,
+     "max": 2166
+    },
+    "gap": {
+     "n": 40,
+     "min": 1,
+     "median": 12,
+     "p90": 37,
+     "max": 85
+    },
+    "size": {
+     "n": 40,
+     "min": 11,
+     "median": 13,
+     "p90": 14,
+     "max": 15
+    },
+    "forced": {
+     "n": 40,
+     "min": 0,
+     "median": 0,
+     "p90": 0,
+     "max": 3
+    },
+    "excluded": {
+     "n": 40,
+     "min": 0,
+     "median": 0,
+     "p90": 2,
+     "max": 9
+    },
+    "lead": {
+     "n": 40,
+     "min": 3,
+     "median": 7,
+     "p90": 9,
+     "max": 11
+    },
+    "nodes": {
+     "n": 40,
+     "min": 165337,
+     "median": 633268,
+     "p90": 1632185,
+     "max": 4548327
+    },
+    "fractional": {
+     "n": 40,
+     "min": 4,
+     "median": 6,
+     "p90": 6,
+     "max": 6
+    },
+    "menu": {
+     "n": 40,
+     "min": 24,
+     "median": 36,
+     "p90": 36,
+     "max": 36
+    },
+    "menus": {
+     "24": 1,
+     "29": 1,
+     "31": 1,
+     "33": 1,
+     "34": 3,
+     "35": 3,
+     "36": 30
+    },
+    "is_ref": 0.0,
+    "inside_ref": 0.5164,
+    "hit_any": 0.0,
+    "hit": {},
+    "size_in_band": 0.75,
+    "sizes": {
+     "11": 2,
+     "12": 8,
+     "13": 13,
+     "14": 13,
+     "15": 4
+    }
+   },
+   "ref_share": 0.0,
+   "ref_share_cap": 0.2,
+   "ref_share_over_cap": false,
+   "seconds": {
+    "per_draw": {
+     "n": 67,
+     "min": 0.0005151369841769338,
+     "median": 3.54140466399258,
+     "p90": 9.66833651199704,
+     "max": 12.882770302996505
+    },
+    "per_kept": {
+     "n": 40,
+     "min": 0.6607889870065264,
+     "median": 5.80067477299599,
+     "p90": 10.042115652002394,
+     "max": 12.882770302996505
+    },
+    "solve": {
+     "n": 50,
+     "min": 0.073977702006232,
+     "median": 0.3085000849678181,
+     "p90": 0.6560465650400147,
+     "max": 2.0853353639831766
+    },
+    "check": {
+     "n": 40,
+     "min": 0.07543164497474208,
+     "median": 1.3766877489979379,
+     "p90": 5.480064768984448,
+     "max": 7.744516008009668
+    },
+    "lp": {
+     "n": 50,
+     "min": 0.0050134240300394595,
+     "median": 0.008309500000905246,
+     "p90": 0.012516778020653874,
+     "max": 0.020484868029598147
+    },
+    "portfolio": {
+     "n": 50,
+     "min": 0.014877473004162312,
+     "median": 0.019957890966907144,
+     "p90": 0.024085793003905565,
+     "max": 0.0280154210049659
+    }
+   }
+  },
+  "level9_contrast": {
+   "level": 9,
+   "band": "contrast",
+   "params": {
+    "touch": 2,
+    "amount": [
+     8,
+     20
+    ],
+    "fixed": 100,
+    "rate": 20,
+    "noise": [
+     -10,
+     10
+    ],
+    "slack": [
+     0,
+     4
+    ],
+    "refs": 1,
+    "blend": "max",
+    "near_pct": 2,
+    "near_floor": 20,
+    "gap_min": 1,
+    "gap_pct": 1,
+    "reach": 6,
+    "log_pct": [
+     1,
+     2,
+     5
+    ],
+    "ref_share": 0.2,
+    "measures": 36,
+    "figures": 6,
+    "size": {
+     "lead": [
+      13,
+      15
+     ],
+     "contrast": [
+      8,
+      10
+     ]
+    },
+    "distance": 3,
+    "menu": 18,
+    "nodes": 10000000
+   },
+   "attempts": 247,
+   "accepted": 40,
+   "acceptance": 0.1619,
+   "rejected_first": {
+    "reach": [
+     14,
+     0.0567
+    ],
+    "alone": [
+     179,
+     0.7247
+    ],
+    "tied": [
+     1,
+     0.004
+    ],
+    "gap": [
+     3,
+     0.0121
+    ],
+    "near": [
+     7,
+     0.0283
+    ],
+    "close": [
+     3,
+     0.0121
+    ]
+   },
+   "failed_any": {
+    "reach": 14,
+    "alone": 190,
+    "tied": 1,
+    "gap": 3,
+    "near": 10,
+    "close": 4,
+    "menu": 2
+   },
+   "reached_search": 54,
+   "tie_rate": 0.0185,
+   "tie_rate_poisson": 0.3393,
+   "before_gates": {
+    "near": {
+     "n": 54,
+     "min": 5,
+     "median": 49,
+     "p90": 124,
+     "max": 283
+    },
+    "gap": {
+     "n": 54,
+     "min": 0,
+     "median": 12,
+     "p90": 46,
+     "max": 87
+    },
+    "size": {
+     "n": 54,
+     "min": 8,
+     "median": 9,
+     "p90": 10,
+     "max": 10
+    },
+    "forced": {
+     "n": 54,
+     "min": 0,
+     "median": 0,
+     "p90": 1,
+     "max": 2
+    },
+    "excluded": {
+     "n": 54,
+     "min": 0,
+     "median": 3,
+     "p90": 13,
+     "max": 18
+    },
+    "lead": {
+     "n": 54,
+     "min": 1,
+     "median": 5,
+     "p90": 8,
+     "max": 9
+    },
+    "nodes": {
+     "n": 54,
+     "min": 13509,
+     "median": 104301,
+     "p90": 262796,
+     "max": 448825
+    },
+    "fractional": {
+     "n": 54,
+     "min": 5,
+     "median": 6,
+     "p90": 6,
+     "max": 6
+    },
+    "menu": {
+     "n": 54,
+     "min": 16,
+     "median": 32,
+     "p90": 36,
+     "max": 36
+    },
+    "menus": {
+     "16": 1,
+     "17": 1,
+     "19": 1,
+     "20": 1,
+     "21": 1,
+     "22": 1,
+     "25": 1,
+     "26": 1,
+     "27": 3,
+     "28": 4,
+     "29": 3,
+     "30": 1,
+     "31": 4,
+     "32": 5,
+     "33": 4,
+     "34": 7,
+     "35": 7,
+     "36": 8
+    },
+    "is_ref": 0.0,
+    "inside_ref": 0.3849,
+    "hit_any": 0.0,
+    "hit": {},
+    "size_in_band": 1.0,
+    "sizes": {
+     "8": 18,
+     "9": 17,
+     "10": 19
+    }
+   },
+   "kept": {
+    "near": {
+     "n": 40,
+     "min": 22,
+     "median": 63,
+     "p90": 126,
+     "max": 283
+    },
+    "gap": {
+     "n": 40,
+     "min": 1,
+     "median": 10,
+     "p90": 25,
+     "max": 46
+    },
+    "size": {
+     "n": 40,
+     "min": 8,
+     "median": 9,
+     "p90": 10,
+     "max": 10
+    },
+    "forced": {
+     "n": 40,
+     "min": 0,
+     "median": 0,
+     "p90": 0,
+     "max": 1
+    },
+    "excluded": {
+     "n": 40,
+     "min": 0,
+     "median": 2,
+     "p90": 8,
+     "max": 11
+    },
+    "lead": {
+     "n": 40,
+     "min": 3,
+     "median": 6,
+     "p90": 8,
+     "max": 9
+    },
+    "nodes": {
+     "n": 40,
+     "min": 28142,
+     "median": 145826,
+     "p90": 268071,
+     "max": 448825
+    },
+    "fractional": {
+     "n": 40,
+     "min": 5,
+     "median": 6,
+     "p90": 6,
+     "max": 6
+    },
+    "menu": {
+     "n": 40,
+     "min": 25,
+     "median": 34,
+     "p90": 36,
+     "max": 36
+    },
+    "menus": {
+     "25": 1,
+     "27": 2,
+     "28": 2,
+     "29": 1,
+     "30": 1,
+     "31": 3,
+     "32": 5,
+     "33": 4,
+     "34": 7,
+     "35": 6,
+     "36": 8
+    },
+    "is_ref": 0.0,
+    "inside_ref": 0.4033,
+    "hit_any": 0.0,
+    "hit": {},
+    "size_in_band": 1.0,
+    "sizes": {
+     "8": 9,
+     "9": 13,
+     "10": 18
+    }
+   },
+   "ref_share": 0.0,
+   "ref_share_cap": 0.2,
+   "ref_share_over_cap": false,
+   "seconds": {
+    "per_draw": {
+     "n": 247,
+     "min": 0.0004960339865647256,
+     "median": 0.0005871059838682413,
+     "p90": 0.8540760059840977,
+     "max": 6.629075502976775
+    },
+    "per_kept": {
+     "n": 40,
+     "min": 0.13770805503008887,
+     "median": 0.9042615270009264,
+     "p90": 2.9986971329781227,
+     "max": 6.629075502976775
+    },
+    "solve": {
+     "n": 54,
+     "min": 0.006488198006991297,
+     "median": 0.04683742404449731,
+     "p90": 0.11637299199355766,
+     "max": 0.20157459302572533
+    },
+    "check": {
+     "n": 40,
+     "min": 0.049909371009562165,
+     "median": 0.39651283400598913,
+     "p90": 1.868830949999392,
+     "max": 6.431563992984593
+    },
+    "lp": {
+     "n": 54,
+     "min": 0.003709005017299205,
+     "median": 0.006064901011995971,
+     "p90": 0.008038956031668931,
+     "max": 0.016106295050121844
+    },
+    "portfolio": {
+     "n": 54,
+     "min": 0.007250728027429432,
+     "median": 0.009896481991745532,
+     "p90": 0.012423338019289076,
+     "max": 0.019022672961000353
+    }
+   }
+  },
+  "level10_lead": {
+   "level": 10,
+   "band": "lead",
+   "params": {
+    "touch": 2,
+    "amount": [
+     8,
+     20
+    ],
+    "fixed": 100,
+    "rate": 20,
+    "noise": [
+     -10,
+     10
+    ],
+    "slack": [
+     0,
+     4
+    ],
+    "refs": 1,
+    "blend": "max",
+    "near_pct": 2,
+    "near_floor": 20,
+    "gap_min": 1,
+    "gap_pct": 1,
+    "reach": 6,
+    "log_pct": [
+     1,
+     2,
+     5
+    ],
+    "ref_share": 0.2,
+    "measures": 48,
+    "figures": 8,
+    "size": {
+     "lead": [
+      17,
+      20
+     ],
+     "contrast": [
+      11,
+      14
+     ]
+    },
+    "distance": 3,
+    "menu": 24,
+    "nodes": 50000000
+   },
+   "attempts": 32,
+   "accepted": 3,
+   "acceptance": 0.0938,
+   "rejected_first": {
+    "reach": [
+     1,
+     0.0312
+    ],
+    "alone": [
+     10,
+     0.3125
+    ],
+    "budget": [
+     18,
+     0.5625
+    ]
+   },
+   "failed_any": {
+    "reach": 1,
+    "alone": 11,
+    "budget": 18
+   },
+   "reached_search": 17,
+   "tie_rate": 0.0,
+   "tie_rate_poisson": 0.9024,
+   "before_gates": {
+    "near": {
+     "n": 17,
+     "min": 89,
+     "median": 2059,
+     "p90": 5311,
+     "max": 6323
+    },
+    "gap": {
+     "n": 17,
+     "min": 1,
+     "median": 10,
+     "p90": 47,
+     "max": 65
+    },
+    "size": {
+     "n": 17,
+     "min": 15,
+     "median": 17,
+     "p90": 19,
+     "max": 19
+    },
+    "forced": {
+     "n": 17,
+     "min": 0,
+     "median": 0,
+     "p90": 0,
+     "max": 0
+    },
+    "excluded": {
+     "n": 17,
+     "min": 0,
+     "median": 0,
+     "p90": 2,
+     "max": 3
+    },
+    "lead": {
+     "n": 17,
+     "min": 3,
+     "median": 9,
+     "p90": 11,
+     "max": 12
+    },
+    "nodes": {
+     "n": 17,
+     "min": 1735545,
+     "median": 18160116,
+     "p90": 48012606,
+     "max": 48504491
+    },
+    "fractional": {
+     "n": 17,
+     "min": 7,
+     "median": 8,
+     "p90": 8,
+     "max": 8
+    },
+    "menu": {
+     "n": 17,
+     "min": 45,
+     "median": 48,
+     "p90": 48,
+     "max": 48
+    },
+    "menus": {
+     "45": 1,
+     "46": 1,
+     "47": 1,
+     "48": 14
+    },
+    "is_ref": 0.0,
+    "inside_ref": 0.4525,
+    "hit_any": 0.0,
+    "hit": {},
+    "size_in_band": 0.7059,
+    "sizes": {
+     "15": 1,
+     "16": 4,
+     "17": 5,
+     "18": 4,
+     "19": 3
+    }
+   },
+   "kept": {
+    "near": {
+     "n": 3,
+     "min": 817,
+     "median": 3392,
+     "p90": 3482,
+     "max": 3482
+    },
+    "gap": {
+     "n": 3,
+     "min": 2,
+     "median": 10,
+     "p90": 18,
+     "max": 18
+    },
+    "size": {
+     "n": 3,
+     "min": 16,
+     "median": 18,
+     "p90": 19,
+     "max": 19
+    },
+    "forced": {
+     "n": 3,
+     "min": 0,
+     "median": 0,
+     "p90": 0,
+     "max": 0
+    },
+    "excluded": {
+     "n": 3,
+     "min": 0,
+     "median": 0,
+     "p90": 0,
+     "max": 0
+    },
+    "lead": {
+     "n": 3,
+     "min": 5,
+     "median": 7,
+     "p90": 8,
+     "max": 8
+    },
+    "nodes": {
+     "n": 3,
+     "min": 13981604,
+     "median": 14506109,
+     "p90": 18160116,
+     "max": 18160116
+    },
+    "fractional": {
+     "n": 3,
+     "min": 7,
+     "median": 7,
+     "p90": 8,
+     "max": 8
+    },
+    "menu": {
+     "n": 3,
+     "min": 48,
+     "median": 48,
+     "p90": 48,
+     "max": 48
+    },
+    "menus": {
+     "48": 3
+    },
+    "is_ref": 0.0,
+    "inside_ref": 0.4661,
+    "hit_any": 0.0,
+    "hit": {},
+    "size_in_band": 0.6667,
+    "sizes": {
+     "16": 1,
+     "18": 1,
+     "19": 1
+    }
+   },
+   "ref_share": 0.0,
+   "ref_share_cap": 0.2,
+   "ref_share_over_cap": false,
+   "seconds": {
+    "per_draw": {
+     "n": 32,
+     "min": 0.0008357150363735855,
+     "median": 40.628474960976746,
+     "p90": 69.86878050200175,
+     "max": 83.26249383098911
+    },
+    "per_kept": {
+     "n": 3,
+     "min": 40.628474960976746,
+     "median": 61.286301838001236,
+     "p90": 83.26249383098911,
+     "max": 83.26249383098911
+    },
+    "solve": {
+     "n": 17,
+     "min": 0.8694993890239857,
+     "median": 9.013844707980752,
+     "p90": 23.867731908976566,
+     "max": 24.345998629985843
+    },
+    "check": {
+     "n": 3,
+     "min": 6.342945373966359,
+     "median": 28.932134494010825,
+     "p90": 50.18777603900526,
+     "max": 50.18777603900526
+    },
+    "lp": {
+     "n": 21,
+     "min": 0.010480581026058644,
+     "median": 0.018162830965593457,
+     "p90": 0.026742575981188565,
+     "max": 0.03661836602259427
+    },
+    "portfolio": {
+     "n": 21,
+     "min": 0.04473111603874713,
+     "median": 0.05426881002495065,
+     "p90": 0.061028552998322994,
+     "max": 0.06678533501690254
+    }
+   }
+  },
+  "level10_contrast": {
+   "level": 10,
+   "band": "contrast",
+   "params": {
+    "touch": 2,
+    "amount": [
+     8,
+     20
+    ],
+    "fixed": 100,
+    "rate": 20,
+    "noise": [
+     -10,
+     10
+    ],
+    "slack": [
+     0,
+     4
+    ],
+    "refs": 1,
+    "blend": "max",
+    "near_pct": 2,
+    "near_floor": 20,
+    "gap_min": 1,
+    "gap_pct": 1,
+    "reach": 6,
+    "log_pct": [
+     1,
+     2,
+     5
+    ],
+    "ref_share": 0.2,
+    "measures": 48,
+    "figures": 8,
+    "size": {
+     "lead": [
+      17,
+      20
+     ],
+     "contrast": [
+      11,
+      14
+     ]
+    },
+    "distance": 3,
+    "menu": 24,
+    "nodes": 50000000
+   },
+   "attempts": 192,
+   "accepted": 24,
+   "acceptance": 0.125,
+   "rejected_first": {
+    "reach": [
+     17,
+     0.0885
+    ],
+    "alone": [
+     141,
+     0.7344
+    ],
+    "budget": [
+     8,
+     0.0417
+    ],
+    "tied": [
+     2,
+     0.0104
+    ]
+   },
+   "failed_any": {
+    "reach": 17,
+    "alone": 157,
+    "budget": 8,
+    "tied": 2,
+    "near": 1
+   },
+   "reached_search": 34,
+   "tie_rate": 0.0588,
+   "tie_rate_poisson": 0.6597,
+   "before_gates": {
+    "near": {
+     "n": 34,
+     "min": 18,
+     "median": 217,
+     "p90": 797,
+     "max": 1617
+    },
+    "gap": {
+     "n": 34,
+     "min": 0,
+     "median": 9,
+     "p90": 44,
+     "max": 57
+    },
+    "size": {
+     "n": 34,
+     "min": 10,
+     "median": 12,
+     "p90": 13,
+     "max": 14
+    },
+    "forced": {
+     "n": 34,
+     "min": 0,
+     "median": 0,
+     "p90": 0,
+     "max": 1
+    },
+    "excluded": {
+     "n": 34,
+     "min": 0,
+     "median": 1,
+     "p90": 8,
+     "max": 21
+    },
+    "lead": {
+     "n": 34,
+     "min": 4,
+     "median": 8,
+     "p90": 11,
+     "max": 12
+    },
+    "nodes": {
+     "n": 34,
+     "min": 259117,
+     "median": 2097379,
+     "p90": 6660119,
+     "max": 8896412
+    },
+    "fractional": {
+     "n": 34,
+     "min": 7,
+     "median": 8,
+     "p90": 8,
+     "max": 8
+    },
+    "menu": {
+     "n": 34,
+     "min": 26,
+     "median": 47,
+     "p90": 48,
+     "max": 48
+    },
+    "menus": {
+     "26": 1,
+     "36": 1,
+     "38": 1,
+     "40": 1,
+     "42": 1,
+     "43": 2,
+     "44": 2,
+     "45": 2,
+     "46": 3,
+     "47": 7,
+     "48": 13
+    },
+    "is_ref": 0.0,
+    "inside_ref": 0.4242,
+    "hit_any": 0.0,
+    "hit": {},
+    "size_in_band": 0.9118,
+    "sizes": {
+     "10": 3,
+     "11": 3,
+     "12": 14,
+     "13": 13,
+     "14": 1
+    }
+   },
+   "kept": {
+    "near": {
+     "n": 24,
+     "min": 38,
+     "median": 205,
+     "p90": 871,
+     "max": 1617
+    },
+    "gap": {
+     "n": 24,
+     "min": 1,
+     "median": 8,
+     "p90": 24,
+     "max": 45
+    },
+    "size": {
+     "n": 24,
+     "min": 10,
+     "median": 12,
+     "p90": 13,
+     "max": 14
+    },
+    "forced": {
+     "n": 24,
+     "min": 0,
+     "median": 0,
+     "p90": 0,
+     "max": 1
+    },
+    "excluded": {
+     "n": 24,
+     "min": 0,
+     "median": 1,
+     "p90": 8,
+     "max": 11
+    },
+    "lead": {
+     "n": 24,
+     "min": 4,
+     "median": 8,
+     "p90": 11,
+     "max": 12
+    },
+    "nodes": {
+     "n": 24,
+     "min": 494372,
+     "median": 2097379,
+     "p90": 6660119,
+     "max": 8896412
+    },
+    "fractional": {
+     "n": 24,
+     "min": 7,
+     "median": 8,
+     "p90": 8,
+     "max": 8
+    },
+    "menu": {
+     "n": 24,
+     "min": 36,
+     "median": 47,
+     "p90": 48,
+     "max": 48
+    },
+    "menus": {
+     "36": 1,
+     "38": 1,
+     "40": 1,
+     "42": 1,
+     "43": 1,
+     "44": 2,
+     "45": 2,
+     "46": 1,
+     "47": 4,
+     "48": 10
+    },
+    "is_ref": 0.0,
+    "inside_ref": 0.4218,
+    "hit_any": 0.0,
+    "hit": {},
+    "size_in_band": 0.9167,
+    "sizes": {
+     "10": 2,
+     "11": 3,
+     "12": 9,
+     "13": 9,
+     "14": 1
+    }
+   },
+   "ref_share": 0.0,
+   "ref_share_cap": 0.2,
+   "ref_share_over_cap": false,
+   "seconds": {
+    "per_draw": {
+     "n": 192,
+     "min": 0.000800931011326611,
+     "median": 0.000900579965673387,
+     "p90": 29.084245625010226,
+     "max": 57.54809939401457
+    },
+    "per_kept": {
+     "n": 24,
+     "min": 4.6310327089740895,
+     "median": 21.703046147013083,
+     "p90": 53.585393478977494,
+     "max": 55.21908855601214
+    },
+    "solve": {
+     "n": 34,
+     "min": 0.12601388903567567,
+     "median": 1.0381341319880448,
+     "p90": 3.25206283404259,
+     "max": 4.442151430004742
+    },
+    "check": {
+     "n": 24,
+     "min": 1.6633453610120341,
+     "median": 8.643624862015713,
+     "p90": 28.994761921989266,
+     "max": 31.434096372977365
+    },
+    "lp": {
+     "n": 34,
+     "min": 0.005670148006174713,
+     "median": 0.011805387039203197,
+     "p90": 0.021885201043915004,
+     "max": 0.026668849983252585
+    },
+    "portfolio": {
+     "n": 34,
+     "min": 0.01726383902132511,
+     "median": 0.026966803008690476,
+     "p90": 0.03258591401390731,
+     "max": 0.038585631002206355
+    }
+   }
+  }
+ }
+}
