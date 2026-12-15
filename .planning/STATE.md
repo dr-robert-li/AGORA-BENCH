@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-14
-Stopped at: 01-12: CivicReason redesign merged into main (15ceb6e, draft 0.3) and branches cleaned up; 19.75 USD left; next: plan the 12-candidate runs with the user before anything runs
+Stopped at: 01-12: 12-candidate CivicReason runs started (option A: levels 1-5, one scenario per cell, 64,000 cap), gpt-oss-20b first; log artifacts/spike/logs/civic_candidates_v03.log; same command resumes
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md

@@ -23,8 +23,10 @@ from civicreason import run, score
 SRC, OUT = "artifacts/spike/civicreason", "experiments/spikes/synth/results"
 WHAT = {"ref": "hosted reference pilot, one scenario per module and level, five-level design",
         "ref67": "hosted probes of levels 6-7 and of levels 8-10 as first built (d810: the search that was replaced)",
-        "gpt-oss-20b": "local model, one scenario per module and level, levels 1-5", "Trinity-Mini": "local model, one scenario per module and level, levels 1-5",
-        "Inkling-2-Mini": "local model, levels 1-5, stopped after 5 requests when the benchmark moved to draft 0.3",
+        "gpt-oss-20b-v02": "local model at draft 0.2, one scenario per module and level, levels 1-5, 32,000 cap",
+        "Trinity-Mini-v02": "local model at draft 0.2, one scenario per module and level, levels 1-5, 32,000 cap",
+        "Inkling-2-Mini-v02": "local model at draft 0.2, stopped after 5 requests when the benchmark moved to draft 0.3",
+        "*": "synthesizer candidate, local, draft 0.3: one scenario per module and level, levels 1-5, 64,000 cap",
         "pilot_cover": "search item pilot (probe, stage1, stage2: the search question alone) own-*: the question of the type alone, levels 7-10; ctx-*: the search question inside its scenario, levels 8-10"}
 MODS = {name: mod for _, name, mod in score.modules(run.CONFIG)}
 
@@ -54,7 +56,7 @@ def main():
             shutil.copyfileobj(a, b)
         rows = score.load(path)
         s = score.summarize(rows, resamples=2000, seed=1)
-        head = {"run": f"{folder}/{name}", "what": WHAT.get(folder, ""), "model": s["served_model"] or s["model"], "spec_version": s["spec_version"],
+        head = {"run": f"{folder}/{name}", "what": WHAT.get(folder, WHAT["*"]), "model": s["served_model"] or s["model"], "spec_version": s["spec_version"],
                 "max_tokens": "/".join(map(str, s["max_tokens"])) if isinstance(s["max_tokens"], dict) else s["max_tokens"], "items_current": current(list(rows.values())), "cost_usd": s["cost_usd"]}
         for lv in s["levels"]:
             levels.append({**head, "row": lv["row"], "responses": lv["responses"], "items": lv["items"], "score": lv["score"],
