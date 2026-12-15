@@ -3,8 +3,8 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "01-12: session resumed 2026-12-15 19:30; 12-candidate CivicReason run healthy (pid 1326581, 128,000 window, CivicReason c735d80), gpt-oss-20b at 86 of 248 rows; log artifacts/spike/logs/civic_candidates_v03.log; if the launcher is gone resume with artifacts/spike/candidates_v03.sh"
-last_updated: "2026-12-15T09:30:00.000Z"
+stopped_at: "01-12: gpt-oss-20b done 2026-12-15 23:28 (candidate 1 of 12, headline 56.03, commit 55601d5); launcher pid 1326581 now on Trinity-Mini (128,000 window, CivicReason c735d80); log artifacts/spike/logs/civic_candidates_v03.log; if the launcher is gone resume with artifacts/spike/candidates_v03.sh"
+last_updated: "2026-12-15T13:35:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
 progress:
@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-15
-Stopped at: 01-12: session resumed 2026-12-15 19:30; 12-candidate CivicReason run healthy (pid 1326581, 128,000 window, CivicReason c735d80), gpt-oss-20b at 86 of 248 rows; log artifacts/spike/logs/civic_candidates_v03.log; if the launcher is gone resume with artifacts/spike/candidates_v03.sh
+Stopped at: 01-12: gpt-oss-20b done 2026-12-15 23:28 (candidate 1 of 12, headline 56.03, commit 55601d5); launcher pid 1326581 now on Trinity-Mini (128,000 window, CivicReason c735d80); log artifacts/spike/logs/civic_candidates_v03.log; if the launcher is gone resume with artifacts/spike/candidates_v03.sh
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
