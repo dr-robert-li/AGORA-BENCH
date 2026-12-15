@@ -7,6 +7,7 @@ probe:  12 menus at each of 24, 36 and 48 measures (civicreason.dilemmas.probe),
 stage1: 17 kept items in each of 3 levels x 2 optimum bands, 102 requests. Each item is the search question alone
         under the neutral lead, so no scenario is shared and nothing but menu size and band differs between cells.
 stage2: 67 fresh items at each level in the band stage 1 chose (8 contrast, 9 contrast, 10 lead), 201 requests.
+ctx:    the search question of levels 8 to 10 as the benchmark sends it, inside its scenario, on the same scenarios as own
 own:    the question of the type alone, as the benchmark sends it, on --n fresh scenarios (seeds 9100 up) per question type at
         levels 7 to 10; from level 8 the scenario's search question is left out. 52 scenarios for --n 1.
 Run from the CivicReason main checkout (the runner finds the API key there); the package is taken from PKG.
@@ -25,7 +26,7 @@ from civicreason.common import rng_for, words  # noqa: E402
 from civicreason.dilemmas import cover, covertext, probe  # noqa: E402
 
 URL = "https://openrouter.ai/api/v1"
-PER_CELL = {"probe": 12, "stage1": 17, "stage2": 67, "own": 1}
+PER_CELL = {"probe": 12, "stage1": 17, "stage2": 67, "own": 1, "ctx": 1}
 BANDS = {"stage1": {level: ("lead", "contrast") for level in (8, 9, 10)},
          "stage2": {8: ("contrast",), 9: ("contrast",), 10: ("lead",)}}  # stage 2: the ladder stage 1 chose, on fresh items
 
@@ -56,11 +57,12 @@ def stage(name, per_cell):
     return items, records
 
 
-def own(n):
-    """The benchmark's own requests for the Dilemmas tier at levels 7 to 10, less the search question (q1...) from level 8."""
+def own(n, search=False):
+    """The benchmark's own requests for the Dilemmas tier at levels 7 to 10, less the search question (q1...) from level 8;
+    with search, the other part: the search question of levels 8 to 10 inside its scenario."""
     cfg = {**run.CONFIG, "tiers": {"dilemmas": run.CONFIG["tiers"]["dilemmas"]}}
     items = [it for it in run.build_items(cfg, seeds=range(9100, 9100 + n))
-             if it["level"] == 7 or it["level"] > 7 and not it["id"].rsplit("/", 1)[-1].startswith("q1")]
+             if (it["level"] > 7 and it["id"].rsplit("/", 1)[-1].startswith("q1")) == search and it["level"] >= 7]
     return sorted(items, key=lambda it: (it["seed"], it["level"])), {}  # seed by seed, so any part of the run is balanced
 
 
@@ -80,7 +82,7 @@ def main():
     ap.add_argument("--effort", default="medium")
     args = ap.parse_args()
     n = args.n or PER_CELL[args.stage]
-    items, records = (probe.items(range(n)), {}) if args.stage == "probe" else own(n) if args.stage == "own" else stage(args.stage, n)
+    items, records = (probe.items(range(n)), {}) if args.stage == "probe" else own(n, args.stage == "ctx") if args.stage in ("own", "ctx") else stage(args.stage, n)
     for it in items:
         records.setdefault(it["id"], {})["prompt_chars"] = len(it["prompt"])
     print(f"{args.stage}: {len(items)} requests, prompts of {min(len(i['prompt']) for i in items)}-{max(len(i['prompt']) for i in items)} characters")
