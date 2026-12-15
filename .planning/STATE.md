@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-14
-Stopped at: 01-12: own-question price pilot done (L7-10: 92, 95, 95, 76 on one scenario per type); check at 5 scenarios per cell running; redesign pushed, 447 tests pass
+Stopped at: 01-12: own-question check done on Astra (L7-10: 86.6, 86.0, 86.9, 76.8; gate condition not met); about 16.9 USD left; next: search-in-context check, then merge
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md

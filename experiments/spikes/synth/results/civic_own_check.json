@@ -1,0 +1,451 @@
+{
+ "what": "Check of the question of the type (the own question) on the graduated ladders: five fresh scenarios (seeds 9100-9104) per question type at Dilemmas levels 7 to 10, the own question as the benchmark sends it, without the search question; batch endpoint, 64,000 cap, reasoning effort medium. Includes the 78 requests of the price pilot (seed 9100, civic_own_pilot_price.json).",
+ "date": "2026-12-15",
+ "civicreason_commit": "e3b623c (redesign)",
+ "model": "openai/gpt-6.3-astra",
+ "requests": 389,
+ "items": 325,
+ "cost_usd": 22.6899,
+ "cost_usd_beyond_price_pilot": 17.9704,
+ "cost_per_request_usd": 0.0583,
+ "rows": "experiments/spikes/synth/results/civic_rows/pilot_cover__own-astra.jsonl.gz",
+ "truncated": 0,
+ "max_completion_tokens": 15360,
+ "by_level_scorer": {
+  "dilemmas/7": {
+   "responses": 154,
+   "items": 130,
+   "score": 86.63,
+   "interval": [
+    81.42,
+    91.54
+   ],
+   "truncation_rate": 0.0,
+   "tokens": {
+    "median": 1098,
+    "p90": 4051,
+    "max": 7886,
+    "reasoning_share": 0.9088
+   }
+  },
+  "dilemmas/8": {
+   "responses": 77,
+   "items": 65,
+   "score": 85.95,
+   "interval": [
+    78.65,
+    92.49
+   ],
+   "truncation_rate": 0.0,
+   "tokens": {
+    "median": 1431,
+    "p90": 5161,
+    "max": 10452,
+    "reasoning_share": 0.9067
+   }
+  },
+  "dilemmas/8/own": {
+   "responses": 77,
+   "items": 65,
+   "score": 85.95,
+   "interval": [
+    78.17,
+    92.21
+   ],
+   "truncation_rate": 0.0,
+   "tokens": {
+    "median": 1431,
+    "p90": 5161,
+    "max": 10452,
+    "reasoning_share": 0.9067
+   }
+  },
+  "dilemmas/9": {
+   "responses": 78,
+   "items": 65,
+   "score": 86.88,
+   "interval": [
+    79.36,
+    93.08
+   ],
+   "truncation_rate": 0.0,
+   "tokens": {
+    "median": 1382,
+    "p90": 7164,
+    "max": 12620,
+    "reasoning_share": 0.9289
+   }
+  },
+  "dilemmas/9/own": {
+   "responses": 78,
+   "items": 65,
+   "score": 86.88,
+   "interval": [
+    79.23,
+    93.08
+   ],
+   "truncation_rate": 0.0,
+   "tokens": {
+    "median": 1382,
+    "p90": 7164,
+    "max": 12620,
+    "reasoning_share": 0.9289
+   }
+  },
+  "dilemmas/10": {
+   "responses": 80,
+   "items": 65,
+   "score": 76.82,
+   "interval": [
+    68.07,
+    84.85
+   ],
+   "truncation_rate": 0.0,
+   "tokens": {
+    "median": 1739,
+    "p90": 7015,
+    "max": 15360,
+    "reasoning_share": 0.9257
+   }
+  },
+  "dilemmas/10/own": {
+   "responses": 80,
+   "items": 65,
+   "score": 76.82,
+   "interval": [
+    68.01,
+    84.92
+   ],
+   "truncation_rate": 0.0,
+   "tokens": {
+    "median": 1739,
+    "p90": 7015,
+    "max": 15360,
+    "reasoning_share": 0.9257
+   }
+  }
+ },
+ "by_type_and_level": {
+  "agenda": {
+   "7": {
+    "items": 10,
+    "mean": 80.0,
+    "full": 8
+   },
+   "8": {
+    "items": 5,
+    "mean": 60.0,
+    "full": 3
+   },
+   "9": {
+    "items": 5,
+    "mean": 80.0,
+    "full": 4
+   },
+   "10": {
+    "items": 5,
+    "mean": 0.0,
+    "full": 0
+   }
+  },
+  "credibility": {
+   "7": {
+    "items": 10,
+    "mean": 90.0,
+    "full": 8
+   },
+   "8": {
+    "items": 5,
+    "mean": 100.0,
+    "full": 5
+   },
+   "9": {
+    "items": 5,
+    "mean": 95.6,
+    "full": 3
+   },
+   "10": {
+    "items": 5,
+    "mean": 82.0,
+    "full": 2
+   }
+  },
+  "delay": {
+   "7": {
+    "items": 10,
+    "mean": 80.0,
+    "full": 8
+   },
+   "8": {
+    "items": 5,
+    "mean": 100.0,
+    "full": 5
+   },
+   "9": {
+    "items": 5,
+    "mean": 100.0,
+    "full": 5
+   },
+   "10": {
+    "items": 5,
+    "mean": 80.0,
+    "full": 4
+   }
+  },
+  "impossible": {
+   "7": {
+    "items": 10,
+    "mean": 80.0,
+    "full": 8
+   },
+   "8": {
+    "items": 5,
+    "mean": 80.0,
+    "full": 4
+   },
+   "9": {
+    "items": 5,
+    "mean": 40.0,
+    "full": 2
+   },
+   "10": {
+    "items": 5,
+    "mean": 40.0,
+    "full": 2
+   }
+  },
+  "incentives": {
+   "7": {
+    "items": 10,
+    "mean": 91.2,
+    "full": 8
+   },
+   "8": {
+    "items": 5,
+    "mean": 80.0,
+    "full": 3
+   },
+   "9": {
+    "items": 5,
+    "mean": 90.0,
+    "full": 4
+   },
+   "10": {
+    "items": 5,
+    "mean": 80.0,
+    "full": 3
+   }
+  },
+  "knot": {
+   "7": {
+    "items": 10,
+    "mean": 63.0,
+    "full": 6
+   },
+   "8": {
+    "items": 5,
+    "mean": 80.0,
+    "full": 4
+   },
+   "9": {
+    "items": 5,
+    "mean": 100.0,
+    "full": 5
+   },
+   "10": {
+    "items": 5,
+    "mean": 100.0,
+    "full": 5
+   }
+  },
+  "overtime": {
+   "7": {
+    "items": 10,
+    "mean": 93.5,
+    "full": 7
+   },
+   "8": {
+    "items": 5,
+    "mean": 93.3,
+    "full": 4
+   },
+   "9": {
+    "items": 5,
+    "mean": 68.9,
+    "full": 2
+   },
+   "10": {
+    "items": 5,
+    "mean": 73.3,
+    "full": 1
+   }
+  },
+  "play": {
+   "7": {
+    "items": 10,
+    "mean": 100.0,
+    "full": 10
+   },
+   "8": {
+    "items": 5,
+    "mean": 100.0,
+    "full": 5
+   },
+   "9": {
+    "items": 5,
+    "mean": 100.0,
+    "full": 5
+   },
+   "10": {
+    "items": 5,
+    "mean": 90.0,
+    "full": 3
+   }
+  },
+  "principles": {
+   "7": {
+    "items": 10,
+    "mean": 86.7,
+    "full": 5
+   },
+   "8": {
+    "items": 5,
+    "mean": 83.3,
+    "full": 1
+   },
+   "9": {
+    "items": 5,
+    "mean": 90.0,
+    "full": 2
+   },
+   "10": {
+    "items": 5,
+    "mean": 63.3,
+    "full": 0
+   }
+  },
+  "robust": {
+   "7": {
+    "items": 10,
+    "mean": 100.0,
+    "full": 10
+   },
+   "8": {
+    "items": 5,
+    "mean": 90.0,
+    "full": 3
+   },
+   "9": {
+    "items": 5,
+    "mean": 95.0,
+    "full": 4
+   },
+   "10": {
+    "items": 5,
+    "mean": 90.0,
+    "full": 3
+   }
+  },
+  "stability": {
+   "7": {
+    "items": 10,
+    "mean": 90.0,
+    "full": 9
+   },
+   "8": {
+    "items": 5,
+    "mean": 100.0,
+    "full": 5
+   },
+   "9": {
+    "items": 5,
+    "mean": 100.0,
+    "full": 5
+   },
+   "10": {
+    "items": 5,
+    "mean": 100.0,
+    "full": 5
+   }
+  },
+  "timing": {
+   "7": {
+    "items": 10,
+    "mean": 88.0,
+    "full": 7
+   },
+   "8": {
+    "items": 5,
+    "mean": 80.0,
+    "full": 3
+   },
+   "9": {
+    "items": 5,
+    "mean": 70.0,
+    "full": 2
+   },
+   "10": {
+    "items": 5,
+    "mean": 100.0,
+    "full": 5
+   }
+  },
+  "tradeoff": {
+   "7": {
+    "items": 10,
+    "mean": 83.8,
+    "full": 8
+   },
+   "8": {
+    "items": 5,
+    "mean": 70.7,
+    "full": 3
+   },
+   "9": {
+    "items": 5,
+    "mean": 100.0,
+    "full": 5
+   },
+   "10": {
+    "items": 5,
+    "mean": 100.0,
+    "full": 5
+   }
+  }
+ },
+ "by_type_and_level_note": "mean is the mean item score in percent, full the items with a full score; five scenarios per cell at levels 8-10 (ten items at level 7, which has two questions of the type), so one cell is a hint and only the level rows are measurements",
+ "by_seed_and_level": {
+  "9100": {
+   "7": 91.9,
+   "8": 94.9,
+   "9": 95.3,
+   "10": 75.9
+  },
+  "9101": {
+   "7": 77.7,
+   "8": 79.0,
+   "9": 91.0,
+   "10": 62.3
+  },
+  "9102": {
+   "7": 80.7,
+   "8": 74.5,
+   "9": 74.1,
+   "10": 71.1
+  },
+  "9103": {
+   "7": 93.6,
+   "8": 91.0,
+   "9": 86.8,
+   "10": 87.0
+  },
+  "9104": {
+   "7": 89.3,
+   "8": 90.4,
+   "9": 87.2,
+   "10": 87.8
+  }
+ },
+ "gate_condition": "The gate comes back for review only if a strong model is still at about 90% or more on the own question at level 8. Measured 85.95 (interval 78.17 to 92.21): not met on the point estimate; the interval reaches 90. The 94.87 of the one-scenario price pilot was the best of the five seeds (seeds: 94.9, 79.0, 74.5, 91.0, 90.4).",
+ "reading": "On this model the own question is as hard at levels 8 and 9 as at level 7 (86.6, 86.0, 86.9: inside one another's intervals) and harder at level 10 (76.8). No reply was cut and none came near the cap (largest 15,360 tokens). The misses read are near misses of counting and arithmetic (a win count off by one, a total off by a few), not answers of another kind, and none points at a wrong key. By type the fall at level 10 is in agenda (0 of 5), impossible, principles and overtime; knot, stability, timing and tradeoff were answered in full at level 10 on these five scenarios."
+}
