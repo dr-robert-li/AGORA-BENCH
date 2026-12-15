@@ -18,7 +18,7 @@ import json
 import sys
 from pathlib import Path
 
-PKG = "/home/rli/Desktop/projects/CivicReason-wt-d"  # branch redesign
+PKG = "/home/rli/Desktop/projects/CivicReason"  # the main checkout (the redesign branch is merged)
 sys.path.insert(0, PKG)
 
 from civicreason import batch, run  # noqa: E402

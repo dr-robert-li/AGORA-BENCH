@@ -1,6 +1,8 @@
 {
   "repository": "https://github.com/dr-robert-li/CivicReason",
-  "commit": "7fda315c1b931b4d30dd52708740945eace4880b",
+  "commit": "15ceb6e42ea2fac6285f9ad0560d91655c2c2035",
   "local_path": "../CivicReason",
-  "note": "CivicReason is developed in its own repository (a git submodule is not possible: this repository uses SHA-256 object names, GitHub uses SHA-1). 'commit' is the version this project's recorded results were produced with; it is a record, not a lock. The launcher imports the benchmark from local_path (override with CIVICREASON_PATH), writes the commit it actually used into every result file, and prints a warning if that differs from this pin or the tree has uncommitted changes. Anyone re-running with other models or a newer benchmark version is free to; results are comparable only within one benchmark version."
+  "note": "CivicReason is developed in its own repository (a git submodule is not possible: this repository uses SHA-256 object names, GitHub uses SHA-1). 'commit' is the version this project's recorded results were produced with; it is a record, not a lock. The launcher imports the benchmark from local_path (override with CIVICREASON_PATH), writes the commit it actually used into every result file, and prints a warning if that differs from this pin or the tree has uncommitted changes. Anyone re-running with other models or a newer benchmark version is free to; results are comparable only within one benchmark version.",
+  "spec_version": "0.3 (draft)",
+  "earlier_results": "The local runs on record from before this pin (gpt-oss-20b, Trinity-Mini, 5 requests of Inkling-2-Mini) and the hosted reference pilot were made at commit 4b31028 and earlier (specification 0.2, levels 1 to 5); each result file names the commit it used. They are not comparable with runs at this pin."
 }

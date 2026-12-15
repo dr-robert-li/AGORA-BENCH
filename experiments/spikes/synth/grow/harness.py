@@ -8,7 +8,7 @@ import statistics
 import sys
 import time
 
-sys.path.insert(0, "/home/rli/Desktop/projects/CivicReason-wt-d")
+sys.path.insert(0, "/home/rli/Desktop/projects/CivicReason")
 from civicreason.dilemmas import engine  # noqa: E402
 
 # the search question is left alone: stub it out so that only the own question is drawn and timed

@@ -2,7 +2,7 @@
 import itertools
 import sys
 
-sys.path.insert(0, "/home/rli/Desktop/projects/CivicReason-wt-d")
+sys.path.insert(0, "/home/rli/Desktop/projects/CivicReason")
 from civicreason.dilemmas import (agenda, credibility, delay, engine, impossible, incentives, knot, overtime, play, principles, robust,  # noqa: E402
                                   stability, timing, tradeoff)
 

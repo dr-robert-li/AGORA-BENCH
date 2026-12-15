@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-14
-Stopped at: 01-12: own-question and search-in-context checks done on Astra; 19.75 USD left; next: merge redesign into CivicReason main and clean up branches
+Stopped at: 01-12: CivicReason redesign merged into main (15ceb6e, draft 0.3) and branches cleaned up; 19.75 USD left; next: plan the 12-candidate runs with the user before anything runs
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
