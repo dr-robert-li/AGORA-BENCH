@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-14
-Stopped at: 01-12: 12-candidate CivicReason runs started (option A: levels 1-5, one scenario per cell, 64,000 cap), gpt-oss-20b first; log artifacts/spike/logs/civic_candidates_v03.log; same command resumes
+Stopped at: 01-12: 12-candidate CivicReason runs going (option A, 128,000 window, CivicReason c735d80), gpt-oss-20b first; log artifacts/spike/logs/civic_candidates_v03.log; resume with artifacts/spike/candidates_v03.sh or the command in .continue-here.md
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
