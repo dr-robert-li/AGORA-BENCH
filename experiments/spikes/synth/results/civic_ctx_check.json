@@ -1,0 +1,261 @@
+{
+ "what": "The search question of Dilemmas levels 8 to 10 as the benchmark sends it, inside its scenario: one scenario per question type and level (seed 9100, the scenarios of the own-question check), 48 requests on 39 items (a mirrored scenario sends two copies); batch endpoint, 64,000 cap, reasoning effort medium. A check of the pipeline for the one request of draft 0.3 that had only run outside a scenario.",
+ "date": "2026-12-15",
+ "civicreason_commit": "e6c0b78 (redesign; code as e3b623c)",
+ "model": "openai/gpt-6.3-astra",
+ "requests": 48,
+ "items": 39,
+ "cost_usd": 5.5265,
+ "cost_per_request_usd": 0.1151,
+ "rows": "experiments/spikes/synth/results/civic_rows/pilot_cover__ctx-astra.jsonl.gz",
+ "answered": 48,
+ "truncated": 0,
+ "no_answer": 0,
+ "max_completion_tokens": 10620,
+ "prompt_tokens": [
+  2318,
+  11068
+ ],
+ "by_level_scorer": {
+  "dilemmas/8/search": {
+   "responses": 17,
+   "items": 13,
+   "score": 92.31,
+   "interval": [
+    66.69,
+    98.63
+   ],
+   "tokens": {
+    "median": 2177,
+    "p90": 3057,
+    "max": 3140,
+    "reasoning_share": 0.9564
+   }
+  },
+  "dilemmas/9/search": {
+   "responses": 15,
+   "items": 13,
+   "score": 46.15,
+   "interval": [
+    23.21,
+    70.86
+   ],
+   "tokens": {
+    "median": 4831,
+    "p90": 7228,
+    "max": 9120,
+    "reasoning_share": 0.9804
+   }
+  },
+  "dilemmas/10/search": {
+   "responses": 16,
+   "items": 13,
+   "score": 30.77,
+   "interval": [
+    12.68,
+    57.63
+   ],
+   "tokens": {
+    "median": 7171,
+    "p90": 9807,
+    "max": 10620,
+    "reasoning_share": 0.9839
+   }
+  }
+ },
+ "by_level_counts": {
+  "8": {
+   "right": 16,
+   "requests": 17,
+   "wilson": [
+    73.0,
+    99.0
+   ],
+   "wrong": [
+    "credibility/8/9100/q1"
+   ]
+  },
+  "9": {
+   "right": 7,
+   "requests": 15,
+   "wilson": [
+    24.8,
+    69.9
+   ],
+   "wrong": [
+    "delay/9/9100/q1",
+    "impossible/9/9100/q1a",
+    "impossible/9/9100/q1b",
+    "incentives/9/9100/q1",
+    "overtime/9/9100/q1",
+    "principles/9/9100/q1",
+    "robust/9/9100/q1",
+    "timing/9/9100/q1"
+   ]
+  },
+  "10": {
+   "right": 6,
+   "requests": 16,
+   "wilson": [
+    18.5,
+    61.4
+   ],
+   "wrong": [
+    "credibility/10/9100/q1",
+    "delay/10/9100/q1",
+    "impossible/10/9100/q1",
+    "knot/10/9100/q1a",
+    "knot/10/9100/q1b",
+    "overtime/10/9100/q1",
+    "play/10/9100/q1",
+    "robust/10/9100/q1",
+    "timing/10/9100/q1b",
+    "tradeoff/10/9100/q1"
+   ]
+  }
+ },
+ "alone_stage2": {
+  "8": "54/67 (80.6%, 69.6-88.3)",
+  "9": "31/67 (46.3%, 34.9-58.1)",
+  "10": "12/67 (17.9%, 10.6-28.7)"
+ },
+ "wrong_answers": {
+  "credibility/8/9100/q1": "feasible, dearer by 0.23%",
+  "delay/9/9100/q1": "feasible, dearer by 1.18%",
+  "impossible/9/9100/q1a": "feasible, dearer by 0.50%",
+  "impossible/9/9100/q1b": "feasible, dearer by 0.24%",
+  "incentives/9/9100/q1": "feasible, dearer by 0.02%",
+  "overtime/9/9100/q1": "feasible, dearer by 0.21%",
+  "principles/9/9100/q1": "feasible, dearer by 0.61%",
+  "robust/9/9100/q1": "infeasible",
+  "timing/9/9100/q1": "feasible, dearer by 2.63%",
+  "credibility/10/9100/q1": "feasible, dearer by 0.22%",
+  "delay/10/9100/q1": "feasible, dearer by 0.24%",
+  "impossible/10/9100/q1": "feasible, dearer by 0.07%",
+  "knot/10/9100/q1a": "feasible, dearer by 0.55%",
+  "knot/10/9100/q1b": "feasible, dearer by 1.52%",
+  "overtime/10/9100/q1": "feasible, dearer by 0.64%",
+  "play/10/9100/q1": "feasible, dearer by 0.64%",
+  "robust/10/9100/q1": "feasible, dearer by 0.15%",
+  "timing/10/9100/q1b": "feasible, dearer by 0.90%",
+  "tradeoff/10/9100/q1": "feasible, dearer by 0.43%"
+ },
+ "wrong_answers_note": "each wrong set tested against the scenario's own instance; the key was re-tested with it and is feasible at its stated cost in all 19 cases. 18 of 19 wrong answers are feasible sets 0.02% to 2.63% dearer than the cheapest; one is not feasible.",
+ "both_parts_seed_9100": {
+  "all": {
+   "responses": 126,
+   "items": 104,
+   "score": 77.39,
+   "interval": [
+    77.39,
+    77.39
+   ]
+  },
+  "dilemmas": {
+   "responses": 126,
+   "items": 104,
+   "score": 77.39,
+   "interval": [
+    77.39,
+    77.39
+   ]
+  },
+  "dilemmas/7": {
+   "responses": 30,
+   "items": 26,
+   "score": 91.94,
+   "interval": [
+    82.97,
+    98.72
+   ]
+  },
+  "dilemmas/8": {
+   "responses": 34,
+   "items": 26,
+   "score": 93.59,
+   "interval": [
+    84.62,
+    100.0
+   ]
+  },
+  "dilemmas/8/own": {
+   "responses": 17,
+   "items": 13,
+   "score": 94.87,
+   "interval": [
+    87.18,
+    100.0
+   ]
+  },
+  "dilemmas/8/search": {
+   "responses": 17,
+   "items": 13,
+   "score": 92.31,
+   "interval": [
+    66.69,
+    98.63
+   ]
+  },
+  "dilemmas/9": {
+   "responses": 30,
+   "items": 26,
+   "score": 70.73,
+   "interval": [
+    55.77,
+    84.83
+   ]
+  },
+  "dilemmas/9/own": {
+   "responses": 15,
+   "items": 13,
+   "score": 95.3,
+   "interval": [
+    87.61,
+    100.0
+   ]
+  },
+  "dilemmas/9/search": {
+   "responses": 15,
+   "items": 13,
+   "score": 46.15,
+   "interval": [
+    23.21,
+    70.86
+   ]
+  },
+  "dilemmas/10": {
+   "responses": 32,
+   "items": 26,
+   "score": 53.31,
+   "interval": [
+    38.78,
+    67.95
+   ]
+  },
+  "dilemmas/10/own": {
+   "responses": 16,
+   "items": 13,
+   "score": 75.85,
+   "interval": [
+    54.06,
+    93.8
+   ]
+  },
+  "dilemmas/10/search": {
+   "responses": 16,
+   "items": 13,
+   "score": 30.77,
+   "interval": [
+    12.68,
+    57.63
+   ]
+  }
+ },
+ "both_parts_note": "the own-question rows of seed 9100 scored together with these: one scenario per type and level with both of its questions, the nearest thing on record to a whole-tier run of levels 7 to 10 at draft 0.3",
+ "wallet": {
+  "before_usd": 25.27,
+  "after_usd": 19.75,
+  "note": "read from the provider's credits endpoint; the drop equals the cost on the rows. The earlier bookkeeping figure of about 16.9 USD was too low."
+ },
+ "reading": "The pipeline holds: all 48 replies were answered in the asked format and scored, none was cut, the largest was 10,620 tokens. The scores inside a scenario agree with the search question alone within what 13 scenarios per level can show (92/46/31 by item against 81/46/18): no sign that the scenario around it makes the search harder. Wrong answers are of the same kind as alone: feasible sets a fraction of a percent dearer than the cheapest."
+}

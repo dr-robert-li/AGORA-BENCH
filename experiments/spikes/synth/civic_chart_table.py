@@ -25,7 +25,7 @@ WHAT = {"ref": "hosted reference pilot, one scenario per module and level, five-
         "ref67": "hosted probes of levels 6-7 and of levels 8-10 as first built (d810: the search that was replaced)",
         "gpt-oss-20b": "local model, one scenario per module and level, levels 1-5", "Trinity-Mini": "local model, levels 1-5, stopped early",
         "Inkling-2-Mini": "local model, levels 1-5",
-        "pilot_cover": "search item pilot (probe, stage1, stage2: the search question alone) and own-*: the question of the type alone, levels 7-10"}
+        "pilot_cover": "search item pilot (probe, stage1, stage2: the search question alone) own-*: the question of the type alone, levels 7-10; ctx-*: the search question inside its scenario, levels 8-10"}
 MODS = {name: mod for _, name, mod in score.modules(run.CONFIG)}
 
 
