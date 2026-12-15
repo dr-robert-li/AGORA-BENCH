@@ -6,7 +6,8 @@
 
 The benchmark is imported from the checkout named in configs/civicreason.lock.json (`local_path`, or CIVICREASON_PATH).
 The pin there is a record, not a lock: another commit or uncommitted changes are warned about and written into the result.
-Server start, pacing, thermal governor, watchdog and their limits are stage0's, imported; nothing is set here.
+Server start, pacing, thermal governor, watchdog and their limits are stage0's, imported. One thing is set here: the
+window, WINDOW tokens as CivicReason requires and not stage0's 65,536, or the model's own if it is trained for less.
 Rows and traces go to artifacts/spike/civicreason/<model>/ (git-ignored); experiments/spikes/synth/results/civic_<model>.json
 is the tracked record. Resumable: the same command carries on from the rows on record. A model the watchdog killed for
 heat is cooled and resumed once on the fallback governor row, as in stage0, and keeps that row in later runs.
@@ -28,6 +29,7 @@ LOCK = ROOT / "configs" / "civicreason.lock.json"
 RESULTS = stage0.HERE / "results"
 LOCKED = ("Muse-Glimmer-30B", "gpt-oss-20b", "Inkling-2-Mini", "Olmo-3.1-32B-Instruct", "AI21-Jamba2-Mini", "Trinity-Mini", "Ripple-65B-Preview",
           "Falcon-H1-34B-Instruct", "Seed-OSS-36B-Instruct", "K2-Horizon-32B", "Xing4.0-29B-A4B", "Nanbeige4.3-33B")  # SELECTION.md Addendum 4, in its order
+WINDOW = 96000  # CivicReason's rule (SPEC, output cap): the served window holds the 64,000 cap and the longest prompt
 COOL_S, COOL_C = 300, 56  # between models and before the fallback retry: stage0's wait before its retry
 now = lambda: time.strftime("%Y-%m-%dT%H:%M:%S")  # the form stage0's thermal_profile and watchdog_heat_kill compare with
 
@@ -49,6 +51,17 @@ def checkout(lock_path=None):
     if info["dirty"]:
         print(f"warning: CivicReason at {path} has uncommitted changes under civicreason/, so the commit recorded does not describe the code that runs", file=sys.stderr)
     return path, info
+
+
+def window(name, items):
+    """-> (the window to serve this model at, the output cap to send or None for the benchmark's own). A model trained
+    for a shorter window than WINDOW is served at its own and sent a cap that leaves room for the longest prompt here,
+    which CivicReason's summary then flags as a run below the benchmark cap."""
+    trained = json.loads((stage0.HERE / "results" / f"stage0_{name}.json").read_text())["model_meta"]["n_ctx_train"]
+    if trained >= WINDOW:
+        return WINDOW, None
+    # ponytail: prompt tokens taken as characters / 3 (measured 3.7 on the largest prompt); ask the server's /tokenize if a cut by the window shows up
+    return trained, trained - max(len(i["prompt"]) for i in items) // 3
 
 
 def rows_file(name):
@@ -88,12 +101,14 @@ def run_model(entry, bench, opts, items, full, cool_s=0, dry=False):
     out, res = rows_file(name), RESULTS / f"civic_{name}.json"
     runs = json.loads(res.read_text())["runs"] if res.exists() else []
     left = len({i["id"] for i in items} - cr.done_ids(out))
+    stage0.CTX, cap = window(name, items)  # stage0.start and write_result read it there
     gov = stage0.governor_settings()
     if any(r.get("watchdog_heat_kill") for r in runs):  # only after the watchdog killed this model's run, as in stage0
         gov = {**gov, **gov["fallback"], "fallback_after_watchdog_kill": True}
     gdir, files, args = stage0.MODELS / g["repo"].replace("/", "__"), sorted(f["name"] for f in g["files"]), g.get("server_args", [])
     print(f"{name}: {len(items)} of {len(full)} items selected, {len(items) - left} on record, {left} to send\n"
           f"  model    {gdir / files[0]}{'' if (gdir / files[0]).exists() else '  (MISSING)'}  server args {args}\n"
+          f"  window   {stage0.CTX} tokens, output cap {cap or cr.CONFIG['max_tokens']}{' (the model is trained for a shorter window than ' + str(WINDOW) + ')' if cap else ''}\n"
           f"  governor pause {gov['pause_c']} C, resume {gov['resume_c']} C{' (fallback after a watchdog kill)' if 'fallback_after_watchdog_kill' in gov else ''};"
           f" first wait {cool_s} s, then until under {COOL_C} C\n"
           f"  rows     {out}\n  traces   {trace.path_for(out)}\n  result   {res}", flush=True)
@@ -105,7 +120,8 @@ def run_model(entry, bench, opts, items, full, cool_s=0, dry=False):
     time.sleep(cool_s)
     while stage0.hottest() >= COOL_C:
         time.sleep(30)
-    run = {"from": now(), "commit": bench["commit"], "dirty": bench["dirty"], "governor": gov, "to_send": left}
+    run = {"from": now(), "commit": bench["commit"], "dirty": bench["dirty"], "governor": gov, "to_send": left, "ctx": stage0.CTX,
+           "max_tokens": cap or cr.CONFIG["max_tokens"]}
     runs.append(run)
     write_result(entry, bench, opts, items, full, runs)
     (ART / "logs").mkdir(parents=True, exist_ok=True)
@@ -115,7 +131,7 @@ def run_model(entry, bench, opts, items, full, cool_s=0, dry=False):
         run["load"] = stage0.start(gdir, files[0], args)
         if run["load"]:
             threading.Thread(target=stage0.governor, args=(gov, events, stop), daemon=True).start()
-            run["sent"] = cr.run(items, stage0.URL + "/v1", name, out, before=stage0.pace)
+            run["sent"] = cr.run(items, stage0.URL + "/v1", name, out, before=stage0.pace, **({"extra": {"max_tokens": cap}} if cap else {}))
             stage0.pace("end")  # a kill during the last request must also be recorded as one
     except RuntimeError as e:
         run["aborted"] = str(e)

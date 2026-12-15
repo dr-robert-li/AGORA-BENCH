@@ -13,7 +13,7 @@ from experiments.spikes.synth import civic_launch, stage0
 FAKE_RUN = '''
 import hashlib, json
 from pathlib import Path
-CONFIG = {"spec_version": "fake"}
+CONFIG = {"spec_version": "fake", "max_tokens": 64000}
 def build_items():
     return [{"id": f"m/{lv}/{s}/q0", "module": "m", "level": lv, "seed": s, "prompt": f"p{lv}{s}"} for lv in (1, 2) for s in (101, 102)]
 def subset(items, tiers=None, modules=None, levels=None, per_cell=None):
@@ -163,3 +163,9 @@ def test_run_resumes_and_falls_back_after_a_watchdog_kill(bench, monkeypatch, ca
     with pytest.raises(SystemExit, match="4 rows .* were written for other prompts"):
         civic_launch.main(["gpt-oss-20b"])
     assert len(starts) == 2
+
+
+def test_window_is_the_benchmarks_unless_the_model_is_trained_for_less():
+    items = [{"prompt": "x" * 30000}]
+    assert civic_launch.window("gpt-oss-20b", items) == (civic_launch.WINDOW, None)
+    assert civic_launch.window("Olmo-3.1-32B-Instruct", items) == (65536, 55536)  # its own window, less the longest prompt at 3 characters a token
