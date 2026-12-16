@@ -1,6 +1,7 @@
 """Throughput test on one synthesizer candidate: parallel slots and n-gram speculative decoding against its one-slot run.
 
-    python -m experiments.spikes.synth.throughput_test Muse-Glimmer-30B
+    python -m experiments.spikes.synth.throughput_test Muse-Glimmer-30B            # the three first arms
+    python -m experiments.spikes.synth.throughput_test Muse-Glimmer-30B np8 np16   # further arms, added to the result
     python -m experiments.spikes.synth.throughput_test --demo
 
 Each arm serves the model as civic_launch does (stage0.start, governor, watchdog, the full window for every slot),
@@ -19,7 +20,8 @@ from experiments.spikes.serving.server import ART, _docker
 from experiments.spikes.synth import civic_launch as cl, stage0
 
 SECONDS = 360
-ARMS = {"np1_ngram": (1, ["--spec-type", "ngram-mod"]), "np4": (4, []), "np4_ngram": (4, ["--spec-type", "ngram-mod"])}
+ARMS = {"np1_ngram": (1, ["--spec-type", "ngram-mod"]), "np4": (4, []), "np4_ngram": (4, ["--spec-type", "ngram-mod"]), "np8": (8, []), "np16": (16, [])}
+FIRST = ("np1_ngram", "np4", "np4_ngram")
 KEEP = re.compile(r"n_slots|n_ctx_slot|statistics|acceptance|speculative|spec[_ ]|error|failed", re.I)
 
 
@@ -113,7 +115,7 @@ def baseline(name):
             "tokens_per_s": round(n / ms * 1000, 2) if ms else None, "note": "server eval time of finished requests; thermal pauses included"}
 
 
-def main(name):
+def main(name, labels=()):
     path, bench = cl.checkout()
     sys.path.insert(0, str(path))
     from civicreason import run as cr
@@ -121,13 +123,15 @@ def main(name):
     selected = cr.subset(cr.build_items(), levels=[1, 2, 3, 4, 5], per_cell=1)  # the candidate run's subset
     ctx, cap = cl.window(name, selected)
     done = cr.done_ids(cl.rows_file(name)) if cl.rows_file(name).exists() else set()
-    items = [i for i in selected if i["id"] not in done][:16]
+    items = [i for i in selected if i["id"] not in done][:32]
     out = cl.RESULTS / f"throughput_{name}.json"
     rec = {"candidate": entry["base"], "image": stage0.IMAGE, "benchmark": bench, "window_per_slot": ctx, "seconds_per_arm": SECONDS,
            "governor": {k: stage0.governor_settings()[k] for k in ("pause_c", "resume_c", "poll_s")},
            "items": [i["id"] for i in items], "baseline_np1": baseline(name), "arms": []}
+    if labels:  # further arms go into the result the first ones wrote
+        rec = json.loads(out.read_text())
     print(f"{name}: window {ctx} per slot, {len(items)} items queued from {items[0]['id']}; baseline {rec['baseline_np1']}", flush=True)
-    for label in ARMS:
+    for label in labels or FIRST:
         rec["arms"].append(arm(label, name, entry, items, ctx, cap))
         out.write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n")
         print("arm", label, {k: rec["arms"][-1].get(k) for k in ("load", "tokens", "wall_s", "tokens_per_s", "thermal_pauses", "watchdog_heat_kill",
@@ -143,4 +147,4 @@ def demo():
 
 
 if __name__ == "__main__":
-    demo() if sys.argv[1:] == ["--demo"] else main(sys.argv[1])
+    demo() if sys.argv[1:] == ["--demo"] else main(sys.argv[1], sys.argv[2:])
