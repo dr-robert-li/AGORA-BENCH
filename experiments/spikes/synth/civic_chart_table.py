@@ -26,7 +26,7 @@ WHAT = {"ref": "hosted reference pilot, one scenario per module and level, five-
         "gpt-oss-20b-v02": "local model at draft 0.2, one scenario per module and level, levels 1-5, 32,000 cap",
         "Trinity-Mini-v02": "local model at draft 0.2, one scenario per module and level, levels 1-5, 32,000 cap",
         "Inkling-2-Mini-v02": "local model at draft 0.2, stopped after 5 requests when the benchmark moved to draft 0.3",
-        "hosted": "synthesizer candidate, hosted through OpenRouter (the provider's own weights, precision not declared; not the local 4-bit file), draft 0.3: one scenario per module and level, levels 1-5, 64,000 cap",
+        "hosted": "synthesizer candidate, hosted through OpenRouter (the provider's own weights, not the local 4-bit GGUF file: Ripple-65B-Preview by Together, precision not declared; Inkling-2-Mini by DeepInfra, declared fp4), draft 0.3: one scenario per module and level, levels 1-5, 64,000 cap",
         "*": "synthesizer candidate, local, draft 0.3: one scenario per module and level, levels 1-5, 64,000 cap",
         "pilot_cover": "search item pilot (probe, stage1, stage2: the search question alone) own-*: the question of the type alone, levels 7-10; ctx-*: the search question inside its scenario, levels 8-10"}
 MODS = {name: mod for _, name, mod in score.modules(run.CONFIG)}
