@@ -3,8 +3,8 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "01-12: candidate run STOPPED 2026-12-16 17:49 for a throughput test (Muse-Glimmer-30B at 4 of 248 rows, kept); first result: four slots 42.8 tokens/s against 11.15 on one, n-gram speculation no gain on ordinary text; further arms (np8, np16, then a reply-text comparison) running detached, logs artifacts/spike/logs/throughput_Muse-Glimmer-30B_more.log and _text.log, result experiments/spikes/synth/results/throughput_Muse-Glimmer-30B.json; CivicReason branch concurrency at 24a5166 in ../CivicReason-concurrency, local only; the candidate run is NOT running, the user decides how it resumes"
-last_updated: "2026-12-16T08:05:00.000Z"
+stopped_at: "01-12: candidate run RESTARTED 2026-12-16 20:10 with up to eight slots a model (--slots 8, 40 GB memory floor), CivicReason v0.3.2 (daaccd9, pushed and pinned); Muse-Glimmer-30B resumes from 4 of 248 rows, nine more models after it; done before: gpt-oss-20b 56.03, Trinity-Mini 11.56; log artifacts/spike/logs/civic_candidates_v03.log; if the launcher is gone resume with artifacts/spike/candidates_v03.sh"
+last_updated: "2026-12-16T10:10:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
 progress:
@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-16
-Stopped at: 01-12: candidate run STOPPED 2026-12-16 17:49 for a throughput test (Muse-Glimmer-30B at 4 of 248 rows, kept); first result: four slots 42.8 tokens/s against 11.15 on one, n-gram speculation no gain on ordinary text; further arms (np8, np16, then a reply-text comparison) running detached, logs artifacts/spike/logs/throughput_Muse-Glimmer-30B_more.log and _text.log, result experiments/spikes/synth/results/throughput_Muse-Glimmer-30B.json; CivicReason branch concurrency at 24a5166 in ../CivicReason-concurrency, local only; the candidate run is NOT running, the user decides how it resumes
+Stopped at: 01-12: candidate run RESTARTED 2026-12-16 20:10 with up to eight slots a model (--slots 8, 40 GB memory floor), CivicReason v0.3.2 (daaccd9, pushed and pinned); Muse-Glimmer-30B resumes from 4 of 248 rows, nine more models after it; done before: gpt-oss-20b 56.03, Trinity-Mini 11.56; log artifacts/spike/logs/civic_candidates_v03.log; if the launcher is gone resume with artifacts/spike/candidates_v03.sh
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
