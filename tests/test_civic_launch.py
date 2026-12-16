@@ -165,19 +165,38 @@ def test_run_resumes_and_falls_back_after_a_watchdog_kill(bench, monkeypatch, ca
     assert len(starts) == 2
 
 
-def test_slots_give_every_slot_the_window_and_keep_that_many_requests_in_flight(bench, monkeypatch):
-    starts = []
+def test_slots_are_a_ceiling_that_memory_lowers(bench, monkeypatch, capsys):
+    """--slots 8: the model is loaded with one slot, then with as many as leave FLOOR_GB available, each slot with the
+    whole window; the runner keeps that many requests in flight. A model whose windows are large gets fewer slots."""
+    starts, free = [], []
     docker = lambda *a, **k: types.SimpleNamespace(stdout="", stderr="", returncode=0)
     for mod, name, fake in ((civic_launch, "_docker", docker), (stage0, "_docker", docker), (stage0, "start", lambda *a: starts.append(a) or True),
                             (stage0, "governor", lambda g, events, stop: None), (stage0, "pace", lambda name: None), (stage0, "hottest", lambda: 40.0),
-                            (stage0, "thermal_profile", lambda t0, t1: {}), (stage0, "watchdog_heat_kill", lambda t0: False), (civic_launch.time, "sleep", lambda s: None)):
+                            (stage0, "thermal_profile", lambda t0, t1: {}), (stage0, "watchdog_heat_kill", lambda t0: False),
+                            (civic_launch.time, "sleep", lambda s: None), (civic_launch, "avail_gb", lambda: free.pop(0))):
         monkeypatch.setattr(mod, name, fake)
+    record = lambda m: json.loads((bench.tmp / "results" / f"civic_{m}.json").read_text())["runs"][0]
+    rows = lambda m: [json.loads(ln) for ln in (bench.tmp / "art" / "civicreason" / m / f"{m}.jsonl").read_text().splitlines()]
+    free[:] = [113.0, 93.0, 80.0]  # before, with one slot, with eight: a window is at most 20 GB less the file, so eight fit above the floor only if the file is large
+    monkeypatch.setattr(civic_launch, "FLOOR_GB", 40)
+    monkeypatch.setattr(stage0, "MODELS", bench.tmp / "no-models")  # no model files here: the whole 20 GB counts as the window
     with pytest.raises(SystemExit) as done:
         civic_launch.main(["gpt-oss-20b", "--slots", "8"])
-    assert done.value.code == 0 and starts[0][2] == ["-np", "8", "-c", str(8 * civic_launch.WINDOW)], "the window is the benchmark's for every slot"
-    rec = json.loads((bench.tmp / "results" / "civic_gpt-oss-20b.json").read_text())
-    rows = [json.loads(ln) for ln in (bench.tmp / "art" / "civicreason" / "gpt-oss-20b" / "gpt-oss-20b.jsonl").read_text().splitlines()]
-    assert rec["runs"][0]["slots"] == 8 and rec["complete"] and {r["concurrency"] for r in rows} == {8}
+    run = record("gpt-oss-20b")
+    assert done.value.code == 0 and run["memory"]["window_gb_upper_bound"] == 20.0 and run["slots"] == 3, "1 + (93 - 40) // 20 slots"
+    assert [s[2] for s in starts] == [[], ["-np", "3", "-c", str(3 * civic_launch.WINDOW)]] and {r["concurrency"] for r in rows("gpt-oss-20b")} == {3}
+    assert "slots    3 of 8 asked" in capsys.readouterr().out
+    starts.clear()
+    free[:] = [113.0, 111.0, 96.0]  # a small window: all eight
+    with pytest.raises(SystemExit):
+        civic_launch.main(["Trinity-Mini", "--slots", "8"])
+    assert record("Trinity-Mini")["slots"] == 8 and [s[2] for s in starts] == [[], ["-np", "8", "-c", str(8 * civic_launch.WINDOW)]]
+    starts.clear()
+    free[:] = [113.0, 111.0, 30.0, 70.0]  # eight looked right and landed under the floor: halved and loaded again
+    with pytest.raises(SystemExit):
+        civic_launch.main(["Inkling-2-Mini", "--slots", "8"])
+    run = record("Inkling-2-Mini")
+    assert run["slots"] == 4 and [x["slots"] for x in run["memory"]["slots_tried"]] == [8, 4] and [s[2][:2] for s in starts[1:]] == [["-np", "8"], ["-np", "4"]]
     with pytest.raises(SystemExit):
         civic_launch.main(["gpt-oss-20b", "--slots", "0"])
 

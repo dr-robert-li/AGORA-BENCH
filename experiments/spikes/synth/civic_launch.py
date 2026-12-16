@@ -9,8 +9,10 @@ The benchmark is imported from the checkout named in configs/civicreason.lock.js
 The pin there is a record, not a lock: another commit or uncommitted changes are warned about and written into the result.
 Server start, pacing, thermal governor, watchdog and their limits are stage0's, imported. One thing is set here: the
 window, WINDOW tokens as CivicReason requires and not stage0's 65,536, or the model's own if it is trained for less.
-With --slots N the server gets N slots of that window each and the runner keeps N requests in flight (measured on
-Muse-Glimmer-30B, results/throughput_Muse-Glimmer-30B.json: 11 tokens/s on one slot, 43 on four, 68 on eight).
+With --slots N the server gets up to N slots of that window each and the runner keeps as many requests in flight
+(measured on Muse-Glimmer-30B, results/throughput_Muse-Glimmer-30B.json: 11 tokens/s on one slot, 43 on four, 68 on
+eight). N is a ceiling: every model is first loaded with one slot, and it gets only as many slots as leave FLOOR_GB
+of memory available, counting each further window at what the first slot took beyond the model file.
 Rows and traces go to artifacts/spike/civicreason/<model>/ (git-ignored); experiments/spikes/synth/results/civic_<model>.json
 is the tracked record. Resumable: the same command carries on from the rows on record. A model the watchdog killed for
 heat is cooled and resumed once on the fallback governor row, as in stage0, and keeps that row in later runs.
@@ -34,6 +36,7 @@ LOCKED = ("Muse-Glimmer-30B", "gpt-oss-20b", "Inkling-2-Mini", "Olmo-3.1-32B-Ins
           "Falcon-H1-34B-Instruct", "Seed-OSS-36B-Instruct", "K2-Horizon-32B", "Xing4.0-29B-A4B", "Nanbeige4.3-33B")  # SELECTION.md Addendum 4, in its order
 WINDOW = 128000  # CivicReason's rule (SPEC, output cap): the served window holds the 64,000 cap and any prompt (user ruling 2026-12-15: 128,000, not 96,000)
 COOL_S, COOL_C = 300, 56  # between models and before the fallback retry: stage0's wait before its retry
+FLOOR_GB = 40  # --slots: memory to leave available once the server is loaded (the watchdog kills the server at 16; user ruling 2026-12-16: be conservative)
 now = lambda: time.strftime("%Y-%m-%dT%H:%M:%S")  # the form stage0's thermal_profile and watchdog_heat_kill compare with
 
 
@@ -65,6 +68,41 @@ def window(name, items):
         return WINDOW, None
     # ponytail: prompt tokens taken as characters / 3 (measured 3.7 on the largest prompt); ask the server's /tokenize if a cut by the window shows up
     return trained, trained - max(len(i["prompt"]) for i in items) // 3
+
+
+def avail_gb():
+    return next(int(ln.split()[1]) for ln in open("/proc/meminfo") if ln.startswith("MemAvailable")) / 1e6
+
+
+def start_slots(gdir, files, args, want):
+    """Start the server with as many slots, up to `want`, as leave FLOOR_GB available -> (loaded, slots, what was
+    measured). The model is loaded with one slot first; a further window is counted at what that slot took beyond the
+    model file, which is more than it takes (the compute buffers are in it), so the choice errs towards fewer slots.
+    If the load with several slots still ends under the floor, or fails, the number is halved and loaded again."""
+    before = avail_gb()
+    if not stage0.start(gdir, files[0], args):
+        return False, 1, {"available_gb_before": round(before, 1)}
+    one = avail_gb()
+    file_gb = sum((gdir / f).stat().st_size for f in files if (gdir / f).exists()) / 1e9
+    window = max(before - one - file_gb, 0.5)
+    n = max(1, min(want, 1 + int((one - FLOOR_GB) / window)))
+    mem = {"available_gb_before": round(before, 1), "available_gb_one_slot": round(one, 1), "model_file_gb": round(file_gb, 1),
+           "window_gb_upper_bound": round(window, 1), "floor_gb": FLOOR_GB, "slots_asked": want, "slots_tried": []}
+    ok = True
+    while n > 1:
+        _docker("rm", "-f", stage0.NAME, check=False)
+        time.sleep(3)  # the watchdog of the container just removed sees it gone and exits
+        ok = stage0.start(gdir, files[0], [*args, "-np", str(n), "-c", str(stage0.CTX * n)])
+        got = avail_gb()
+        mem["slots_tried"].append({"slots": n, "loaded": ok, "available_gb": round(got, 1)})
+        if ok and got >= FLOOR_GB:
+            break
+        n //= 2
+        if n == 1:  # back to the one slot that is known to fit
+            _docker("rm", "-f", stage0.NAME, check=False)
+            time.sleep(3)
+            ok = stage0.start(gdir, files[0], args)
+    return ok, n, mem
 
 
 def rows_file(name):
@@ -109,11 +147,9 @@ def run_model(entry, bench, opts, items, full, cool_s=0, dry=False, slots=1):
     if any(r.get("watchdog_heat_kill") for r in runs):  # only after the watchdog killed this model's run, as in stage0
         gov = {**gov, **gov["fallback"], "fallback_after_watchdog_kill": True}
     gdir, files, args = stage0.MODELS / g["repo"].replace("/", "__"), sorted(f["name"] for f in g["files"]), g.get("server_args", [])
-    if slots > 1:  # llama.cpp divides -c among its -np slots, so every slot gets the whole window; later flags win over stage0's own
-        args = [*args, "-np", str(slots), "-c", str(stage0.CTX * slots)]
     print(f"{name}: {len(items)} of {len(full)} items selected, {len(items) - left} on record, {left} to send\n"
           f"  model    {gdir / files[0]}{'' if (gdir / files[0]).exists() else '  (MISSING)'}  server args {args}\n"
-          f"  window   {stage0.CTX} tokens for each of {slots} slot(s), output cap {cap or cr.CONFIG['max_tokens']}{' (the model is trained for a shorter window than ' + str(WINDOW) + ')' if cap else ''}\n"
+          f"  window   {stage0.CTX} tokens a slot, {'one slot' if slots == 1 else f'up to {slots} slots as memory allows'}, output cap {cap or cr.CONFIG['max_tokens']}{' (the model is trained for a shorter window than ' + str(WINDOW) + ')' if cap else ''}\n"
           f"  governor pause {gov['pause_c']} C, resume {gov['resume_c']} C{' (fallback after a watchdog kill)' if 'fallback_after_watchdog_kill' in gov else ''};"
           f" first wait {cool_s} s, then until under {COOL_C} C\n"
           f"  rows     {out}\n  traces   {trace.path_for(out)}\n  result   {res}", flush=True)
@@ -125,7 +161,7 @@ def run_model(entry, bench, opts, items, full, cool_s=0, dry=False, slots=1):
     time.sleep(cool_s)
     while stage0.hottest() >= COOL_C:
         time.sleep(30)
-    run = {"from": now(), "commit": bench["commit"], "dirty": bench["dirty"], "governor": gov, "to_send": left, "ctx": stage0.CTX, "slots": slots,
+    run = {"from": now(), "commit": bench["commit"], "dirty": bench["dirty"], "governor": gov, "to_send": left, "ctx": stage0.CTX,
            "max_tokens": cap or cr.CONFIG["max_tokens"]}
     runs.append(run)
     write_result(entry, bench, opts, items, full, runs)
@@ -133,7 +169,12 @@ def run_model(entry, bench, opts, items, full, cool_s=0, dry=False, slots=1):
     events, stop, t0 = [], threading.Event(), time.time()
     try:
         run["image_digest"] = _docker("image", "inspect", stage0.IMAGE, "--format", "{{index .RepoDigests 0}}", check=False).stdout.strip()
-        run["load"] = stage0.start(gdir, files[0], args)
+        if slots > 1:  # llama.cpp divides -c among its -np slots, so every slot gets the whole window; later flags win over stage0's own
+            run["load"], slots, run["memory"] = start_slots(gdir, files, args, slots)
+            print(f"  slots    {slots} of {run['memory'].get('slots_asked', slots)} asked; memory {run['memory']}", flush=True)
+        else:
+            run["load"] = stage0.start(gdir, files[0], args)
+        run["slots"] = slots
         if run["load"]:
             threading.Thread(target=stage0.governor, args=(gov, events, stop), daemon=True).start()
             run["sent"] = cr.run(items, stage0.URL + "/v1", name, out, before=stage0.pace, **({"extra": {"max_tokens": cap}} if cap else {}),
