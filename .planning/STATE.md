@@ -3,8 +3,8 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "01-12: candidate run RESTARTED 2026-12-16 20:10 with up to eight slots a model (--slots 8, 40 GB memory floor), CivicReason v0.3.2 (daaccd9, pushed and pinned); Muse-Glimmer-30B resumes from 4 of 248 rows, nine more models after it; done before: gpt-oss-20b 56.03, Trinity-Mini 11.56; log artifacts/spike/logs/civic_candidates_v03.log; if the launcher is gone resume with artifacts/spike/candidates_v03.sh"
-last_updated: "2026-12-16T10:10:00.000Z"
+stopped_at: "01-12: candidate run on eight slots (CivicReason v0.3.2, daaccd9), launcher started 2026-12-16 20:08; done: gpt-oss-20b 56.03, Trinity-Mini 11.56, Muse-Glimmer-30B 87.76 (30af194); running from 2026-12-17 07:24: Inkling-2-Mini, then eight more; log artifacts/spike/logs/civic_candidates_v03.log; if the launcher is gone, take the finished models out of artifacts/spike/candidates_v03.sh and start it again"
+last_updated: "2026-12-16T21:28:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
 progress:
@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-16
-Stopped at: 01-12: candidate run RESTARTED 2026-12-16 20:10 with up to eight slots a model (--slots 8, 40 GB memory floor), CivicReason v0.3.2 (daaccd9, pushed and pinned); Muse-Glimmer-30B resumes from 4 of 248 rows, nine more models after it; done before: gpt-oss-20b 56.03, Trinity-Mini 11.56; log artifacts/spike/logs/civic_candidates_v03.log; if the launcher is gone resume with artifacts/spike/candidates_v03.sh
+Stopped at: 01-12: candidate run on eight slots (CivicReason v0.3.2, daaccd9), launcher started 2026-12-16 20:08; done: gpt-oss-20b 56.03, Trinity-Mini 11.56, Muse-Glimmer-30B 87.76 (30af194); running from 2026-12-17 07:24: Inkling-2-Mini, then eight more; log artifacts/spike/logs/civic_candidates_v03.log; if the launcher is gone, take the finished models out of artifacts/spike/candidates_v03.sh and start it again
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
