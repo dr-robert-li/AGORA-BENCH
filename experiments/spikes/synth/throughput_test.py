@@ -2,13 +2,18 @@
 
     python -m experiments.spikes.synth.throughput_test Muse-Glimmer-30B            # the three first arms
     python -m experiments.spikes.synth.throughput_test Muse-Glimmer-30B np8 np16   # further arms, added to the result
+    python -m experiments.spikes.synth.throughput_test Muse-Glimmer-30B np1_text np1_ngram_text   # does speculation change the reply?
     python -m experiments.spikes.synth.throughput_test --demo
 
 Each arm serves the model as civic_launch does (stage0.start, governor, watchdog, the full window for every slot),
 keeps every slot busy for SECONDS with CivicReason items not yet on record, then cuts the requests. The replies are
 discarded: nothing is written to the model's rows, only token counts and timings are kept. The baseline is read from
 the server log of the model's own one-slot run. Result: results/throughput_<model>.json, rewritten after every arm.
+An arm whose name ends in _text sends the first item alone, capped at TEXT_TOKENS, and keeps the reply text under
+artifacts/spike/throughput_text/ (git-ignored; the result has its size, hash and share of repeated text), so that
+the same request with and without speculation can be laid side by side.
 """
+import hashlib
 import json
 import re
 import sys
@@ -20,7 +25,9 @@ from experiments.spikes.serving.server import ART, _docker
 from experiments.spikes.synth import civic_launch as cl, stage0
 
 SECONDS = 360
-ARMS = {"np1_ngram": (1, ["--spec-type", "ngram-mod"]), "np4": (4, []), "np4_ngram": (4, ["--spec-type", "ngram-mod"]), "np8": (8, []), "np16": (16, [])}
+TEXT_TOKENS, TEXT_SECONDS = 6000, 1200
+ARMS = {"np1_ngram": (1, ["--spec-type", "ngram-mod"]), "np4": (4, []), "np4_ngram": (4, ["--spec-type", "ngram-mod"]), "np8": (8, []), "np16": (16, []),
+        "np1_text": (1, []), "np1_ngram_text": (1, ["--spec-type", "ngram-mod"])}
 FIRST = ("np1_ngram", "np4", "np4_ngram")
 KEEP = re.compile(r"n_slots|n_ctx_slot|statistics|acceptance|speculative|spec[_ ]|error|failed", re.I)
 
@@ -34,6 +41,13 @@ def tokens(rec):
     return (rec.get("timings") or {}).get("predicted_n") or (rec.get("usage") or {}).get("completion_tokens") or rec["chunks"]
 
 
+def repeated(text, n=100):
+    """Share of the text's consecutive n-character pieces that already stand somewhere before them: near 0 for
+    ordinary prose, near 1 for a reply stuck in a loop."""
+    pieces = [i for i in range(n, len(text) - n, n)]
+    return round(sum(text[i:i + n] in text[:i] for i in pieces) / len(pieces), 3) if pieces else 0.0
+
+
 def stream(body, deadline, rec):
     req = urllib.request.Request(stage0.URL + "/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=300) as resp:  # leaving the block closes the socket, which cancels the task
@@ -44,18 +58,20 @@ def stream(body, deadline, rec):
                 rec["chunks"] += 1
                 rec.update({k: chunk[k] for k in ("timings", "usage") if chunk.get(k)})
                 rec.update({"finish_reason": c["finish_reason"] for c in chunk.get("choices") or [] if c.get("finish_reason")})
+                if "text" in rec:
+                    rec["text"] += [(c.get("delta") or {}).get(k) or "" for c in chunk.get("choices") or [] for k in ("reasoning_content", "content")]
             if time.time() >= deadline:
                 break
 
 
-def worker(queue, lock, name, cap, t0, deadline, out):
+def worker(queue, lock, name, cap, t0, deadline, out, keep=None):
     from civicreason import run as cr
     while time.time() < deadline:
         with lock:
             if not queue:
                 return
             it = queue.pop(0)
-        rec = {"id": it["id"], "start_s": round(time.time() - t0, 1), "chunks": 0}
+        rec = {"id": it["id"], "start_s": round(time.time() - t0, 1), "chunks": 0, **({"text": []} if keep else {})}
         out.append(rec)
         try:  # the body civicreason.run sends, plus the server's running token count in every chunk
             stream({**cr.request_body(it, name), "stream": True, "stream_options": {"include_usage": True},
@@ -63,6 +79,12 @@ def worker(queue, lock, name, cap, t0, deadline, out):
         except Exception as e:  # a dropped connection (the watchdog killed the server) ends this slot, on record
             rec["error"] = repr(e)[:200]
         rec.update({"end_s": round(time.time() - t0, 1), "tokens": tokens(rec)})
+        if keep:
+            text = "".join(rec["text"])
+            keep.parent.mkdir(parents=True, exist_ok=True)
+            keep.write_text(text)
+            rec["text"] = {"file": str(keep.relative_to(ART.parent.parent)), "chars": len(text), "sha256": hashlib.sha256(text.encode()).hexdigest(),
+                           "repeated_share": repeated(text)}
         if "error" in rec:
             return
 
@@ -82,8 +104,10 @@ def arm(label, name, entry, items, ctx, cap):
         if rec["load"]:
             rec.update({"avail_gb_loaded": avail_gb(), "from": cl.now()})
             threading.Thread(target=stage0.governor, args=(stage0.governor_settings(), events, stop), daemon=True).start()
-            queue, lock, t0 = list(items), threading.Lock(), time.time()
-            threads = [threading.Thread(target=worker, args=(queue, lock, name, cap, t0, t0 + SECONDS, rec["requests"])) for _ in range(slots)]
+            keep = ART / "throughput_text" / f"{name}_{label}.txt" if label.endswith("_text") else None
+            queue, lock, t0 = list(items[:1] if keep else items), threading.Lock(), time.time()
+            threads = [threading.Thread(target=worker, args=(queue, lock, name, TEXT_TOKENS if keep else cap, t0, t0 + (TEXT_SECONDS if keep else SECONDS),
+                                                             rec["requests"], keep)) for _ in range(slots)]
             for t in threads:
                 t.start()
             for t in threads:
@@ -143,6 +167,7 @@ def demo():
     assert tokens({"timings": {"predicted_n": 7}, "usage": {"completion_tokens": 5}, "chunks": 9}) == 7
     assert tokens({"usage": {"completion_tokens": 5}, "chunks": 9}) == 5
     assert tokens({"chunks": 9}) == 9
+    assert repeated("abcdefghij" * 50, 10) == 1.0 and repeated(" ".join(map(str, range(400))), 50) == 0.0 and repeated("short") == 0.0
     print("ok")
 
 
