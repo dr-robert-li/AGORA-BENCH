@@ -20,14 +20,14 @@ def subset(items, tiers=None, modules=None, levels=None, per_cell=None):
     return [i for i in items if (not levels or i["level"] in levels) and (per_cell is None or i["seed"] < 101 + per_cell)]
 def done_ids(out):
     return {json.loads(ln)["id"] for ln in Path(out).read_text().splitlines()} if Path(out).exists() else set()
-def run(items, url, model, out, before=None):
+def run(items, url, model, out, before=None, concurrency=1):
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     sent = 0
     for it in items:
         if it["id"] not in done_ids(out):
             before(it["id"])
             with open(out, "a") as f:
-                f.write(json.dumps({"id": it["id"], "url": url, "prompt_sha256": hashlib.sha256(it["prompt"].encode()).hexdigest()}) + "\\n")
+                f.write(json.dumps({"id": it["id"], "url": url, "concurrency": concurrency, "prompt_sha256": hashlib.sha256(it["prompt"].encode()).hexdigest()}) + "\\n")
             with open(Path(out).with_suffix(".traces.jsonl.gz"), "ab") as f:
                 f.write(b"trace")
             sent += 1
@@ -163,6 +163,23 @@ def test_run_resumes_and_falls_back_after_a_watchdog_kill(bench, monkeypatch, ca
     with pytest.raises(SystemExit, match="4 rows .* were written for other prompts"):
         civic_launch.main(["gpt-oss-20b"])
     assert len(starts) == 2
+
+
+def test_slots_give_every_slot_the_window_and_keep_that_many_requests_in_flight(bench, monkeypatch):
+    starts = []
+    docker = lambda *a, **k: types.SimpleNamespace(stdout="", stderr="", returncode=0)
+    for mod, name, fake in ((civic_launch, "_docker", docker), (stage0, "_docker", docker), (stage0, "start", lambda *a: starts.append(a) or True),
+                            (stage0, "governor", lambda g, events, stop: None), (stage0, "pace", lambda name: None), (stage0, "hottest", lambda: 40.0),
+                            (stage0, "thermal_profile", lambda t0, t1: {}), (stage0, "watchdog_heat_kill", lambda t0: False), (civic_launch.time, "sleep", lambda s: None)):
+        monkeypatch.setattr(mod, name, fake)
+    with pytest.raises(SystemExit) as done:
+        civic_launch.main(["gpt-oss-20b", "--slots", "8"])
+    assert done.value.code == 0 and starts[0][2] == ["-np", "8", "-c", str(8 * civic_launch.WINDOW)], "the window is the benchmark's for every slot"
+    rec = json.loads((bench.tmp / "results" / "civic_gpt-oss-20b.json").read_text())
+    rows = [json.loads(ln) for ln in (bench.tmp / "art" / "civicreason" / "gpt-oss-20b" / "gpt-oss-20b.jsonl").read_text().splitlines()]
+    assert rec["runs"][0]["slots"] == 8 and rec["complete"] and {r["concurrency"] for r in rows} == {8}
+    with pytest.raises(SystemExit):
+        civic_launch.main(["gpt-oss-20b", "--slots", "0"])
 
 
 def test_window_is_the_benchmarks_unless_the_model_is_trained_for_less():

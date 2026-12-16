@@ -3,11 +3,14 @@
     python -m experiments.spikes.synth.civic_launch gpt-oss-20b --tiers dilemmas --levels 4,5 --per-cell 1   # a pilot on one model
     python -m experiments.spikes.synth.civic_launch --all             # the 12 locked candidates, in order
     python -m experiments.spikes.synth.civic_launch --all --dry-run   # the plan, item counts and paths; nothing is started or written
+    python -m experiments.spikes.synth.civic_launch --all --slots 8   # eight requests in flight, each slot with the whole window
 
 The benchmark is imported from the checkout named in configs/civicreason.lock.json (`local_path`, or CIVICREASON_PATH).
 The pin there is a record, not a lock: another commit or uncommitted changes are warned about and written into the result.
 Server start, pacing, thermal governor, watchdog and their limits are stage0's, imported. One thing is set here: the
 window, WINDOW tokens as CivicReason requires and not stage0's 65,536, or the model's own if it is trained for less.
+With --slots N the server gets N slots of that window each and the runner keeps N requests in flight (measured on
+Muse-Glimmer-30B, results/throughput_Muse-Glimmer-30B.json: 11 tokens/s on one slot, 43 on four, 68 on eight).
 Rows and traces go to artifacts/spike/civicreason/<model>/ (git-ignored); experiments/spikes/synth/results/civic_<model>.json
 is the tracked record. Resumable: the same command carries on from the rows on record. A model the watchdog killed for
 heat is cooled and resumed once on the fallback governor row, as in stage0, and keeps that row in later runs.
@@ -94,7 +97,7 @@ def write_result(entry, bench, opts, items, full, runs):
     (RESULTS / f"civic_{name}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n")
 
 
-def run_model(entry, bench, opts, items, full, cool_s=0, dry=False):
+def run_model(entry, bench, opts, items, full, cool_s=0, dry=False, slots=1):
     """Run what is left of `items` on one model -> the record of this run, or None when nothing was started."""
     from civicreason import run as cr, trace
     name, g = entry["base"].split("/")[1], entry["gguf"]
@@ -106,9 +109,11 @@ def run_model(entry, bench, opts, items, full, cool_s=0, dry=False):
     if any(r.get("watchdog_heat_kill") for r in runs):  # only after the watchdog killed this model's run, as in stage0
         gov = {**gov, **gov["fallback"], "fallback_after_watchdog_kill": True}
     gdir, files, args = stage0.MODELS / g["repo"].replace("/", "__"), sorted(f["name"] for f in g["files"]), g.get("server_args", [])
+    if slots > 1:  # llama.cpp divides -c among its -np slots, so every slot gets the whole window; later flags win over stage0's own
+        args = [*args, "-np", str(slots), "-c", str(stage0.CTX * slots)]
     print(f"{name}: {len(items)} of {len(full)} items selected, {len(items) - left} on record, {left} to send\n"
           f"  model    {gdir / files[0]}{'' if (gdir / files[0]).exists() else '  (MISSING)'}  server args {args}\n"
-          f"  window   {stage0.CTX} tokens, output cap {cap or cr.CONFIG['max_tokens']}{' (the model is trained for a shorter window than ' + str(WINDOW) + ')' if cap else ''}\n"
+          f"  window   {stage0.CTX} tokens for each of {slots} slot(s), output cap {cap or cr.CONFIG['max_tokens']}{' (the model is trained for a shorter window than ' + str(WINDOW) + ')' if cap else ''}\n"
           f"  governor pause {gov['pause_c']} C, resume {gov['resume_c']} C{' (fallback after a watchdog kill)' if 'fallback_after_watchdog_kill' in gov else ''};"
           f" first wait {cool_s} s, then until under {COOL_C} C\n"
           f"  rows     {out}\n  traces   {trace.path_for(out)}\n  result   {res}", flush=True)
@@ -120,7 +125,7 @@ def run_model(entry, bench, opts, items, full, cool_s=0, dry=False):
     time.sleep(cool_s)
     while stage0.hottest() >= COOL_C:
         time.sleep(30)
-    run = {"from": now(), "commit": bench["commit"], "dirty": bench["dirty"], "governor": gov, "to_send": left, "ctx": stage0.CTX,
+    run = {"from": now(), "commit": bench["commit"], "dirty": bench["dirty"], "governor": gov, "to_send": left, "ctx": stage0.CTX, "slots": slots,
            "max_tokens": cap or cr.CONFIG["max_tokens"]}
     runs.append(run)
     write_result(entry, bench, opts, items, full, runs)
@@ -131,7 +136,8 @@ def run_model(entry, bench, opts, items, full, cool_s=0, dry=False):
         run["load"] = stage0.start(gdir, files[0], args)
         if run["load"]:
             threading.Thread(target=stage0.governor, args=(gov, events, stop), daemon=True).start()
-            run["sent"] = cr.run(items, stage0.URL + "/v1", name, out, before=stage0.pace, **({"extra": {"max_tokens": cap}} if cap else {}))
+            run["sent"] = cr.run(items, stage0.URL + "/v1", name, out, before=stage0.pace, **({"extra": {"max_tokens": cap}} if cap else {}),
+                                 **({"concurrency": slots} if slots > 1 else {}))
             stage0.pace("end")  # a kill during the last request must also be recorded as one
     except RuntimeError as e:
         run["aborted"] = str(e)
@@ -158,8 +164,11 @@ def main(argv=None):
     ap.add_argument("--modules", help="comma-separated modules or question types")
     ap.add_argument("--levels", help="comma-separated levels")
     ap.add_argument("--per-cell", type=int, metavar="N", help="at most N scenarios per module and level")
+    ap.add_argument("--slots", type=int, default=1, metavar="N", help="server slots, each with the whole window, and requests in flight at once (default 1)")
     args = ap.parse_args(argv)
     names = list(LOCKED) if args.all else args.models
+    if args.slots < 1:
+        ap.error("--slots is 1 or more")
     if not names or set(names) - set(LOCKED):
         ap.error(f"name one or more of the locked candidates, or --all: {', '.join(LOCKED)}")
     path, bench = checkout()
@@ -182,10 +191,10 @@ def main(argv=None):
     print(f"CivicReason {bench['path']} at {bench['commit']}{' with uncommitted changes' if bench['dirty'] else ''}; subset {opts}; {len(names)} model(s)", flush=True)
     started = 0
     for name in names:
-        run = run_model(manifest[name], bench, opts, items, full, COOL_S if started else 0, args.dry_run)
+        run = run_model(manifest[name], bench, opts, items, full, COOL_S if started else 0, args.dry_run, args.slots)
         if run and run["watchdog_heat_kill"] and "fallback_after_watchdog_kill" not in run["governor"]:
             print("watchdog kill", name, "peak", run["thermal"].get("peak_c"), "-> cool down and resume on the fallback governor", flush=True)
-            run = run_model(manifest[name], bench, opts, items, full, COOL_S)  # its record now has the kill, so it takes the fallback row
+            run = run_model(manifest[name], bench, opts, items, full, COOL_S, slots=args.slots)  # its record now has the kill, so it takes the fallback row
         if run:
             started += 1
             print("civic", name, {k: run.get(k) for k in ("sent", "wall_s", "thermal_pauses", "watchdog_heat_kill", "aborted")}, flush=True)
