@@ -3,8 +3,8 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "01-12: session resumed 2026-12-16 17:35; candidate run healthy, launcher pid 1326581 on Muse-Glimmer-30B (candidate 3 of 12, 4 of 248 rows at 17:26, all 4 answered and correct, 128,000 window, CivicReason c735d80); done so far gpt-oss-20b 56.03, Trinity-Mini 11.56; log artifacts/spike/logs/civic_candidates_v03.log; if the launcher is gone resume with artifacts/spike/candidates_v03.sh"
-last_updated: "2026-12-16T07:35:00.000Z"
+stopped_at: "01-12: candidate run STOPPED by the user 2026-12-16 17:49 for a throughput test (Muse-Glimmer-30B at 4 of 248 rows, kept; gpt-oss-20b 56.03 and Trinity-Mini 11.56 done); test = experiments/spikes/synth/throughput_test.py, log artifacts/spike/logs/throughput_Muse-Glimmer-30B.log, result experiments/spikes/synth/results/throughput_Muse-Glimmer-30B.json; the candidate run is NOT running, artifacts/spike/candidates_v03.sh resumes it once the user has decided on slots"
+last_updated: "2026-12-16T08:05:00.000Z"
 last_activity: 2026-12-10
 last_activity_desc: Phase 01 execution started
 progress:
@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-16
-Stopped at: 01-12: session resumed 2026-12-16 17:35; candidate run healthy, launcher pid 1326581 on Muse-Glimmer-30B (candidate 3 of 12, 4 of 248 rows at 17:26, all 4 answered and correct, 128,000 window, CivicReason c735d80); done so far gpt-oss-20b 56.03, Trinity-Mini 11.56; log artifacts/spike/logs/civic_candidates_v03.log; if the launcher is gone resume with artifacts/spike/candidates_v03.sh
+Stopped at: 01-12: candidate run STOPPED by the user 2026-12-16 17:49 for a throughput test (Muse-Glimmer-30B at 4 of 248 rows, kept; gpt-oss-20b 56.03 and Trinity-Mini 11.56 done); test = experiments/spikes/synth/throughput_test.py, log artifacts/spike/logs/throughput_Muse-Glimmer-30B.log, result experiments/spikes/synth/results/throughput_Muse-Glimmer-30B.json; the candidate run is NOT running, artifacts/spike/candidates_v03.sh resumes it once the user has decided on slots
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md

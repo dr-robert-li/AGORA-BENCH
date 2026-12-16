@@ -1,0 +1,352 @@
+{
+ "candidate": "meta-models/Muse-Glimmer-30B",
+ "base_sha": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+ "gguf_repo": "bartowski/Muse-Glimmer-30B-GGUF",
+ "gguf_sha": "01e1b7c30e19e1823ee9a73dec51d12f59ec4857",
+ "image": "ghcr.io/ggml-org/llama.cpp:server-cuda13-b13186",
+ "ctx": 128000,
+ "server_args": [],
+ "benchmark": {
+  "repository": "https://github.com/dr-robert-li/CivicReason",
+  "path": "../CivicReason",
+  "commit": "c735d801a7d2613cd0c59e118b6b916c266fc8e2",
+  "dirty": false,
+  "pinned_commit": "c735d801a7d2613cd0c59e118b6b916c266fc8e2",
+  "matches_pin": true,
+  "spec_version": "0.3"
+ },
+ "subset": {
+  "tiers": null,
+  "modules": null,
+  "levels": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "per_cell": 1
+ },
+ "items": {
+  "benchmark": 978,
+  "selected": 248,
+  "on_record": 4
+ },
+ "complete": false,
+ "wall_s": 3083.5,
+ "watchdog_heat_kill": false,
+ "runs": [
+  {
+   "from": "2026-12-16T16:58:17",
+   "commit": "c735d801a7d2613cd0c59e118b6b916c266fc8e2",
+   "dirty": false,
+   "governor": {
+    "pause_c": 82,
+    "resume_c": 70,
+    "poll_s": 0.1,
+    "note": "Read at the start of each model's run. SET to 82/70 by the user on 2026-12-12 (about 23:00): peaks around 93 C are accepted, since the watchdog permits up to 95 C, and 75/65 cost too much wall-clock time (K2-Horizon: 1107 pauses, 84 min). Measured peaks: 85/70 -> 90.9 C (Ripple-65B), 82/70 at 0.25 s -> 93.3 C (Seed-OSS), 75/65 at 0.1 s -> 86.1 C (K2-Horizon). The hottest zone rises about 16 C per second in prefill and keeps rising about 8.5 C after docker pause. Polling stays at 0.1 s. pause_c above 90 is refused. The watchdog kill at 95 C is separate and unchanged. 'fallback' is used only to retry a model whose run the watchdog killed for temperature on the normal setting; the next model returns to the normal setting (user ruling 2026-12-12).",
+    "fallback": {
+     "pause_c": 75,
+     "resume_c": 65
+    }
+   },
+   "to_send": 248,
+   "ctx": 128000,
+   "max_tokens": 64000,
+   "image_digest": "ghcr.io/ggml-org/llama.cpp@sha256:bb35e42ee004c2a292877b6a514b0dc682d0b8f49f0142438ab08c2300ba6d84",
+   "load": true,
+   "to": "2026-12-16T17:49:40",
+   "wall_s": 3083.5,
+   "thermal_pauses": 49,
+   "thermal": {
+    "from": "2026-12-16T16:58:17",
+    "to": "2026-12-16T17:49:40",
+    "samples": 29003,
+    "peak_c": 83.3,
+    "median_c": 78.2,
+    "p99_c": 81.8,
+    "share_paused": 0.018,
+    "samples_at_or_above_85": 0,
+    "samples_at_or_above_88": 0,
+    "samples_at_or_above_90": 0,
+    "samples_at_or_above_93": 0
+   },
+   "watchdog_heat_kill": false
+  }
+ ],
+ "rows": {
+  "path": "artifacts/spike/civicreason/Muse-Glimmer-30B/Muse-Glimmer-30B.jsonl",
+  "bytes": 4673,
+  "sha256": "c3cac9277da878de078de7dbe39a167031c305384837c9f1fbc78c0d46420328"
+ },
+ "traces": {
+  "path": "artifacts/spike/civicreason/Muse-Glimmer-30B/Muse-Glimmer-30B.traces.jsonl.gz",
+  "bytes": 16060,
+  "sha256": "0535fa31d5720ca3a68b3873d33cf84b870b3af77242c278056bf7f83f885c36"
+ },
+ "summary": {
+  "model": "Muse-Glimmer-30B",
+  "served_model": "/models/Muse-Glimmer-30B-Q4_K_M.gguf",
+  "served_provider": null,
+  "spec_version": "0.3",
+  "max_tokens": {
+   "64000": 4
+  },
+  "reasoning": {
+   "not set": 4
+  },
+  "headline": 100.0,
+  "headline_ci": [
+   100.0,
+   100.0
+  ],
+  "no_answer_rate": 0.0,
+  "answered_only": 100.0,
+  "tier_weights": {
+   "foundations": 1.0
+  },
+  "sensitivity": [],
+  "tree": {
+   "path": "",
+   "score": 100.0,
+   "ci": [
+    100.0,
+    100.0
+   ],
+   "weight": 1.0,
+   "items": 4,
+   "no_answer_rate": 0.0,
+   "answered_only": 100.0,
+   "children": {
+    "foundations": {
+     "path": "foundations",
+     "score": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ],
+     "weight": 1.0,
+     "items": 4,
+     "no_answer_rate": 0.0,
+     "answered_only": 100.0,
+     "children": {
+      "aggregation": {
+       "path": "foundations/aggregation",
+       "score": 100.0,
+       "ci": [
+        100.0,
+        100.0
+       ],
+       "weight": 1.0,
+       "items": 4,
+       "no_answer_rate": 0.0,
+       "answered_only": 100.0,
+       "children": {
+        "1": {
+         "path": "foundations/aggregation/1",
+         "score": 100.0,
+         "ci": [
+          100.0,
+          100.0
+         ],
+         "weight": 0.5,
+         "items": 2,
+         "no_answer_rate": 0.0,
+         "answered_only": 100.0,
+         "children": {
+          "101": {
+           "path": "foundations/aggregation/1/101",
+           "score": 100.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.0,
+           "answered_only": 100.0,
+           "item_ids": [
+            "aggregation/1/101/q0",
+            "aggregation/1/101/q1"
+           ]
+          }
+         }
+        },
+        "2": {
+         "path": "foundations/aggregation/2",
+         "score": 100.0,
+         "ci": [
+          100.0,
+          100.0
+         ],
+         "weight": 0.5,
+         "items": 2,
+         "no_answer_rate": 0.0,
+         "answered_only": 100.0,
+         "children": {
+          "101": {
+           "path": "foundations/aggregation/2/101",
+           "score": 100.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.0,
+           "answered_only": 100.0,
+           "item_ids": [
+            "aggregation/2/101/q0",
+            "aggregation/2/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "levels": [
+   {
+    "row": "all",
+    "responses": 4,
+    "items": 4,
+    "score": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "interval": "bootstrap",
+    "completed_only": 100.0,
+    "truncation_rate": 0.0,
+    "censored": false,
+    "complete_no_answer_rate": 0.0,
+    "timeout_rate": 0.0,
+    "tokens": {
+     "median": 2489,
+     "p90": 8997,
+     "max": 8997,
+     "reasoning_share": null
+    },
+    "within": {
+     "16000": 100.0,
+     "32000": 100.0,
+     "64000": 100.0
+    }
+   },
+   {
+    "row": "foundations",
+    "responses": 4,
+    "items": 4,
+    "score": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "interval": "bootstrap",
+    "completed_only": 100.0,
+    "truncation_rate": 0.0,
+    "censored": false,
+    "complete_no_answer_rate": 0.0,
+    "timeout_rate": 0.0,
+    "tokens": {
+     "median": 2489,
+     "p90": 8997,
+     "max": 8997,
+     "reasoning_share": null
+    },
+    "within": {
+     "16000": 100.0,
+     "32000": 100.0,
+     "64000": 100.0
+    }
+   },
+   {
+    "row": "foundations/1",
+    "responses": 2,
+    "items": 2,
+    "score": 100.0,
+    "ci": [
+     34.24,
+     100.0
+    ],
+    "interval": "wilson",
+    "completed_only": 100.0,
+    "truncation_rate": 0.0,
+    "censored": false,
+    "complete_no_answer_rate": 0.0,
+    "timeout_rate": 0.0,
+    "tokens": {
+     "median": 2206,
+     "p90": 2489,
+     "max": 2489,
+     "reasoning_share": null
+    },
+    "within": {
+     "16000": 100.0,
+     "32000": 100.0,
+     "64000": 100.0
+    }
+   },
+   {
+    "row": "foundations/2",
+    "responses": 2,
+    "items": 2,
+    "score": 100.0,
+    "ci": [
+     34.24,
+     100.0
+    ],
+    "interval": "wilson",
+    "completed_only": 100.0,
+    "truncation_rate": 0.0,
+    "censored": false,
+    "complete_no_answer_rate": 0.0,
+    "timeout_rate": 0.0,
+    "tokens": {
+     "median": 5021,
+     "p90": 8997,
+     "max": 8997,
+     "reasoning_share": null
+    },
+    "within": {
+     "16000": 100.0,
+     "32000": 100.0,
+     "64000": 100.0
+    }
+   }
+  ],
+  "themes": {},
+  "items": 4,
+  "requests": 4,
+  "outcomes": {
+   "answered": 4,
+   "no_answer": 0,
+   "truncated": 0,
+   "timeout": 0,
+   "api_error": 0
+  },
+  "causes": {},
+  "reasoning_available": {
+   "full": 4
+  },
+  "truncation_rate": 0.0,
+  "cut_below_cap": 0,
+  "tokens_per_request": {
+   "prompt": 918.2,
+   "completion": 4678.2
+  },
+  "cost_usd": 0,
+  "seconds_total": 1682.6,
+  "calibration": {
+   "expected_calibration_error": 2.75,
+   "with_confidence": 4,
+   "without_confidence": 0,
+   "mean_confidence": 97.25,
+   "share_correct": 100.0
+  },
+  "paired_items_consistent": null,
+  "bootstrap": {
+   "resamples": 2000,
+   "seed": 0,
+   "unit": "scenario within tier, module and level",
+   "interval": "95% percentile"
+  }
+ }
+}
