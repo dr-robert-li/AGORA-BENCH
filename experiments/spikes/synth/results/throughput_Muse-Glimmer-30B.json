@@ -1,0 +1,136 @@
+{
+ "candidate": "meta-models/Muse-Glimmer-30B",
+ "image": "ghcr.io/ggml-org/llama.cpp:server-cuda13-b13186",
+ "benchmark": {
+  "repository": "https://github.com/dr-robert-li/CivicReason",
+  "path": "../CivicReason",
+  "commit": "c735d801a7d2613cd0c59e118b6b916c266fc8e2",
+  "dirty": false,
+  "pinned_commit": "c735d801a7d2613cd0c59e118b6b916c266fc8e2",
+  "matches_pin": true
+ },
+ "window_per_slot": 128000,
+ "seconds_per_arm": 360,
+ "governor": {
+  "pause_c": 82,
+  "resume_c": 70,
+  "poll_s": 0.1
+ },
+ "items": [
+  "aggregation/3/101/q0",
+  "aggregation/3/101/q1",
+  "aggregation/4/101/q0",
+  "aggregation/4/101/q1",
+  "aggregation/5/101/q0",
+  "aggregation/5/101/q1",
+  "redline/1/101/q0",
+  "redline/1/101/q1",
+  "redline/2/101/q0",
+  "redline/2/101/q1",
+  "redline/3/101/q0",
+  "redline/3/101/q1",
+  "redline/4/101/q0",
+  "redline/4/101/q1",
+  "redline/5/101/q0",
+  "redline/5/101/q1"
+ ],
+ "baseline_np1": {
+  "source": "artifacts/spike/logs/civic_llama_Muse-Glimmer-30B.log",
+  "requests": 4,
+  "tokens": 18713,
+  "tokens_per_s": 11.15,
+  "note": "server eval time of finished requests; thermal pauses included"
+ },
+ "arms": [
+  {
+   "arm": "np1_ngram",
+   "slots": 1,
+   "server_args": [
+    "-np",
+    "1",
+    "-c",
+    "128000",
+    "--spec-type",
+    "ngram-mod"
+   ],
+   "avail_gb_before": 113.2,
+   "requests": [
+    {
+     "id": "aggregation/3/101/q0",
+     "start_s": 0.0,
+     "chunks": 64000,
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 2788,
+      "prompt_ms": 2946.857,
+      "prompt_per_token_ms": 1.056978837876614,
+      "prompt_per_second": 946.0927354126786,
+      "predicted_n": 64000,
+      "predicted_ms": 260547.876,
+      "predicted_per_token_ms": 4.071124173815216,
+      "predicted_per_second": 245.63239962854274,
+      "draft_n": 62127,
+      "draft_n_accepted": 62003
+     },
+     "finish_reason": "length",
+     "usage": {
+      "completion_tokens": 64000,
+      "prompt_tokens": 2788,
+      "total_tokens": 66788,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "end_s": 263.6,
+     "tokens": 64000
+    },
+    {
+     "id": "aggregation/3/101/q1",
+     "start_s": 263.6,
+     "chunks": 1059,
+     "timings": {
+      "cache_n": 2271,
+      "prompt_n": 472,
+      "prompt_ms": 629.146,
+      "prompt_per_token_ms": 1.332936440677966,
+      "prompt_per_second": 750.2233185937764,
+      "predicted_n": 1061,
+      "predicted_ms": 95569.568,
+      "predicted_per_token_ms": 90.15996981132075,
+      "predicted_per_second": 11.091396792753109,
+      "draft_n": 64,
+      "draft_n_accepted": 15
+     },
+     "end_s": 360.0,
+     "tokens": 1061
+    }
+   ],
+   "load": true,
+   "avail_gb_loaded": 93.3,
+   "from": "2026-12-16T17:59:30",
+   "wall_s": 360.0,
+   "avail_gb_end": 91.9,
+   "server_log": [
+    "0.18.489.522 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 128000, kv_unified = 'false'",
+    "4.43.591.303 I slot print_timing: id  0 | task 0 | draft acceptance = 0.99800 (62003 accepted / 62127 generated), mean len = 64.85"
+   ],
+   "tokens": 65061,
+   "tokens_per_s": 180.72,
+   "thermal_pauses": 13,
+   "thermal": {
+    "from": "2026-12-16T17:59:30",
+    "to": "2026-12-16T18:05:33",
+    "samples": 3414,
+    "peak_c": 82.1,
+    "median_c": 77.1,
+    "p99_c": 81.8,
+    "share_paused": 0.045,
+    "samples_at_or_above_85": 0,
+    "samples_at_or_above_88": 0,
+    "samples_at_or_above_90": 0,
+    "samples_at_or_above_93": 0
+   },
+   "watchdog_heat_kill": false
+  }
+ ]
+}
