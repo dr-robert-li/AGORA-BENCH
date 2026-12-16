@@ -1,0 +1,61 @@
+{
+ "candidate": "thinkingmachines/Inkling-2-Mini",
+ "base_sha": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+ "gguf_repo": "bartowski/Inkling-2-Mini-GGUF",
+ "gguf_sha": "ad66863fd3b7f3236c0b7a0862412c9e00f78a6e",
+ "image": "ghcr.io/ggml-org/llama.cpp:server-cuda13-b13186",
+ "ctx": 128000,
+ "server_args": [],
+ "benchmark": {
+  "repository": "https://github.com/dr-robert-li/CivicReason",
+  "path": "../CivicReason",
+  "commit": "daaccd9a502a7528bffdd74229c2e3dd34359237",
+  "dirty": false,
+  "pinned_commit": "daaccd9a502a7528bffdd74229c2e3dd34359237",
+  "matches_pin": true,
+  "spec_version": "0.3"
+ },
+ "subset": {
+  "tiers": null,
+  "modules": null,
+  "levels": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "per_cell": 1
+ },
+ "items": {
+  "benchmark": 978,
+  "selected": 248,
+  "on_record": 0
+ },
+ "complete": false,
+ "wall_s": 0,
+ "watchdog_heat_kill": false,
+ "runs": [
+  {
+   "from": "2026-12-17T07:28:51",
+   "commit": "daaccd9a502a7528bffdd74229c2e3dd34359237",
+   "dirty": false,
+   "governor": {
+    "pause_c": 82,
+    "resume_c": 70,
+    "poll_s": 0.1,
+    "note": "Read at the start of each model's run. SET to 82/70 by the user on 2026-12-12 (about 23:00): peaks around 93 C are accepted, since the watchdog permits up to 95 C, and 75/65 cost too much wall-clock time (K2-Horizon: 1107 pauses, 84 min). Measured peaks: 85/70 -> 90.9 C (Ripple-65B), 82/70 at 0.25 s -> 93.3 C (Seed-OSS), 75/65 at 0.1 s -> 86.1 C (K2-Horizon). The hottest zone rises about 16 C per second in prefill and keeps rising about 8.5 C after docker pause. Polling stays at 0.1 s. pause_c above 90 is refused. The watchdog kill at 95 C is separate and unchanged. 'fallback' is used only to retry a model whose run the watchdog killed for temperature on the normal setting; the next model returns to the normal setting (user ruling 2026-12-12).",
+    "fallback": {
+     "pause_c": 75,
+     "resume_c": 65
+    }
+   },
+   "to_send": 248,
+   "ctx": 128000,
+   "max_tokens": 64000
+  }
+ ],
+ "rows": null,
+ "traces": null,
+ "summary": null
+}
