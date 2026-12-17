@@ -20,6 +20,8 @@ AI21-Jamba2-Mini/AI21-Jamba2-Mini,/models/ai21labs_AI21-Jamba2-Mini-Q4_K_M.gguf,
 AI21-Jamba2-Mini/AI21-Jamba2-Mini,/models/ai21labs_AI21-Jamba2-Mini-Q4_K_M.gguf,0.3,foundations,redline,5,,2,0.0
 AI21-Jamba2-Mini/AI21-Jamba2-Mini,/models/ai21labs_AI21-Jamba2-Mini-Q4_K_M.gguf,0.3,foundations,social_choice,5,,2,0.0
 AI21-Jamba2-Mini/AI21-Jamba2-Mini,/models/ai21labs_AI21-Jamba2-Mini-Q4_K_M.gguf,0.3,foundations,statute,5,,2,0.0
+Apertus-v1.5-8B/Apertus-v1.5-8B,/models/apertus-v1.5-8b-text-q4_k_m.gguf,0.3,foundations,aggregation,5,,2,0.0
+Apertus-v1.5-8B/Apertus-v1.5-8B,/models/apertus-v1.5-8b-text-q4_k_m.gguf,0.3,foundations,redline,5,,1,0.0
 Falcon-H1-34B-Instruct/Falcon-H1-34B-Instruct,/models/Falcon-H1-34B-Instruct-Q4_K_M.gguf,0.3,dilemmas,agenda,5,,2,25.0
 Falcon-H1-34B-Instruct/Falcon-H1-34B-Instruct,/models/Falcon-H1-34B-Instruct-Q4_K_M.gguf,0.3,dilemmas,credibility,5,,2,10.0
 Falcon-H1-34B-Instruct/Falcon-H1-34B-Instruct,/models/Falcon-H1-34B-Instruct-Q4_K_M.gguf,0.3,dilemmas,delay,5,,2,0.0

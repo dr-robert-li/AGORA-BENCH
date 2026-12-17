@@ -1,0 +1,60 @@
+{
+ "candidate": "swiss-ai/Apertus-v1.5-8B",
+ "base_sha": "1519de0ae7f3d114879291810a58259966f64c99",
+ "gguf_repo": "Colby/apertus-v1.5-8b-text-Q4_K_M-GGUF",
+ "gguf_sha": "248ec68a63e219e3f061e4c946fc8a20d63b9975",
+ "image": "ghcr.io/ggml-org/llama.cpp:server-cuda13-b13186",
+ "ctx": 128000,
+ "server_args": [
+  "--override-kv",
+  "tokenizer.ggml.eos_token_id=int:68"
+ ],
+ "benchmark": {
+  "repository": "https://github.com/dr-robert-li/CivicReason",
+  "path": "../CivicReason",
+  "commit": "f15354486d9bf9a502a4708be55faf298dad5505",
+  "dirty": false,
+  "pinned_commit": "f15354486d9bf9a502a4708be55faf298dad5505",
+  "matches_pin": true,
+  "spec_version": "0.3"
+ },
+ "subset": {
+  "tiers": null,
+  "modules": null,
+  "levels": [
+   5
+  ],
+  "per_cell": 1
+ },
+ "items": {
+  "benchmark": 978,
+  "selected": 48,
+  "on_record": 0
+ },
+ "complete": false,
+ "wall_s": 0,
+ "watchdog_heat_kill": false,
+ "runs": [
+  {
+   "from": "2026-12-18T02:40:59",
+   "commit": "f15354486d9bf9a502a4708be55faf298dad5505",
+   "dirty": false,
+   "governor": {
+    "pause_c": 82,
+    "resume_c": 70,
+    "poll_s": 0.1,
+    "note": "Read at the start of each model's run. SET to 82/70 by the user on 2026-12-12 (about 23:00): peaks around 93 C are accepted, since the watchdog permits up to 95 C, and 75/65 cost too much wall-clock time (K2-Horizon: 1107 pauses, 84 min). Measured peaks: 85/70 -> 90.9 C (Ripple-65B), 82/70 at 0.25 s -> 93.3 C (Seed-OSS), 75/65 at 0.1 s -> 86.1 C (K2-Horizon). The hottest zone rises about 16 C per second in prefill and keeps rising about 8.5 C after docker pause. Polling stays at 0.1 s. pause_c above 90 is refused. The watchdog kill at 95 C is separate and unchanged. 'fallback' is used only to retry a model whose run the watchdog killed for temperature on the normal setting; the next model returns to the normal setting (user ruling 2026-12-12).",
+    "fallback": {
+     "pause_c": 75,
+     "resume_c": 65
+    }
+   },
+   "to_send": 48,
+   "ctx": 128000,
+   "max_tokens": 64000
+  }
+ ],
+ "rows": null,
+ "traces": null,
+ "summary": null
+}
