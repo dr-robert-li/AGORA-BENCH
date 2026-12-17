@@ -298,5 +298,25 @@
     }
    ]
   }
+ },
+ {
+  "base": "swiss-ai/Apertus-v1.5-70B",
+  "base_sha": "b212ebf8758bcd8200cc26b83a3f14759a94aa56",
+  "gguf": {
+   "repo": "katya228/Apertus-v1.5-70B-text-GGUF",
+   "sha": "602f2f01c1e3ed4f8e3da4c56fb52c7b593f43ab",
+   "files": [
+    {
+     "name": "apertus-70b-Q4_K_M.gguf",
+     "gb": 43.72,
+     "sha256": "8507a6c4ef21a41848db84cdc8cd687b10a90fb9e7edbe94d08e05b228265de2"
+    }
+   ],
+   "server_args": [
+    "--override-kv",
+    "tokenizer.ggml.eos_token_id=int:68"
+   ],
+   "server_args_reason": "Added 2026-12-18 at the user's request, outside the pool of SELECTION.md (72.0B stored, above the 70B ceiling). The only GGUF of v1.5 is this community text-only conversion, which its card calls a test quant: vision and audio towers dropped, vocabulary cut to the 131,072 text entries, converted as the 'apertus' architecture that llama.cpp b13186 has. The card states the file marks token 2 as end of sequence while an assistant turn ends with token 68, so without the override the model never stops. The card's second flag (-sp, to show the thinking markers) is left to the first load to decide."
+  }
  }
 ]
