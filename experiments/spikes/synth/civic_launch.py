@@ -34,6 +34,7 @@ LOCK = ROOT / "configs" / "civicreason.lock.json"
 RESULTS = stage0.HERE / "results"
 LOCKED = ("Muse-Glimmer-30B", "gpt-oss-20b", "Inkling-2-Mini", "Olmo-3.1-32B-Instruct", "AI21-Jamba2-Mini", "Trinity-Mini", "Ripple-65B-Preview",
           "Falcon-H1-34B-Instruct", "Seed-OSS-36B-Instruct", "K2-Horizon-32B", "Xing4.0-29B-A4B", "Nanbeige4.3-33B")  # SELECTION.md Addendum 4, in its order
+ADDED = ("Apertus-v1.5-8B", "Apertus-v1.5-70B")  # SELECTION.md Addendum 5 (user ruling 2026-12-18): run by name, not part of --all
 WINDOW = 128000  # CivicReason's rule (SPEC, output cap): the served window holds the 64,000 cap and any prompt (user ruling 2026-12-15: 128,000, not 96,000)
 COOL_S, COOL_C = 300, 56  # between models and before the fallback retry: stage0's wait before its retry
 FLOOR_GB = 40  # --slots: memory to leave available once the server is loaded (the watchdog kills the server at 16; user ruling 2026-12-16: be conservative)
@@ -210,7 +211,7 @@ def main(argv=None):
     names = list(LOCKED) if args.all else args.models
     if args.slots < 1:
         ap.error("--slots is 1 or more")
-    if not names or set(names) - set(LOCKED):
+    if not names or set(names) - set(LOCKED) - set(ADDED):
         ap.error(f"name one or more of the locked candidates, or --all: {', '.join(LOCKED)}")
     path, bench = checkout()
     sys.path.insert(0, str(path))

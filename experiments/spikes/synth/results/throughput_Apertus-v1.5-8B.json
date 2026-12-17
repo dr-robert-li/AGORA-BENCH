@@ -1,0 +1,279 @@
+{
+ "candidate": "swiss-ai/Apertus-v1.5-8B",
+ "image": "ghcr.io/ggml-org/llama.cpp:server-cuda13-b13186",
+ "benchmark": {
+  "repository": "https://github.com/dr-robert-li/CivicReason",
+  "path": "../CivicReason",
+  "commit": "f15354486d9bf9a502a4708be55faf298dad5505",
+  "dirty": false,
+  "pinned_commit": "daaccd9a502a7528bffdd74229c2e3dd34359237",
+  "matches_pin": false
+ },
+ "window_per_slot": 128000,
+ "seconds_per_arm": 360,
+ "governor": {
+  "pause_c": 82,
+  "resume_c": 70,
+  "poll_s": 0.1
+ },
+ "items": [
+  "aggregation/1/101/q0",
+  "aggregation/1/101/q1",
+  "aggregation/2/101/q0",
+  "aggregation/2/101/q1",
+  "aggregation/3/101/q0",
+  "aggregation/3/101/q1",
+  "aggregation/4/101/q0",
+  "aggregation/4/101/q1",
+  "aggregation/5/101/q0",
+  "aggregation/5/101/q1",
+  "redline/1/101/q0",
+  "redline/1/101/q1",
+  "redline/2/101/q0",
+  "redline/2/101/q1",
+  "redline/3/101/q0",
+  "redline/3/101/q1",
+  "redline/4/101/q0",
+  "redline/4/101/q1",
+  "redline/5/101/q0",
+  "redline/5/101/q1",
+  "social_choice/1/101/q0",
+  "social_choice/1/101/q1",
+  "social_choice/2/101/q0",
+  "social_choice/2/101/q1",
+  "social_choice/3/101/q0",
+  "social_choice/3/101/q1",
+  "social_choice/4/101/q0",
+  "social_choice/4/101/q1",
+  "social_choice/5/101/q0",
+  "social_choice/5/101/q1",
+  "political_economy/1/101/q0",
+  "political_economy/1/101/q1"
+ ],
+ "baseline_np1": {
+  "source": "artifacts/spike/logs/civic_llama_Apertus-v1.5-8B.log",
+  "requests": 0,
+  "tokens": 0,
+  "tokens_per_s": null,
+  "note": "server eval time of finished requests; thermal pauses included"
+ },
+ "arms": [
+  {
+   "arm": "fit8",
+   "slots": 3,
+   "server_args": [
+    "--override-kv",
+    "tokenizer.ggml.eos_token_id=int:68",
+    "-np",
+    "3",
+    "-c",
+    "384000"
+   ],
+   "avail_gb_before": 111.1,
+   "requests": [
+    {
+     "id": "aggregation/1/101/q0",
+     "start_s": 0.0,
+     "chunks": 1497,
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 647,
+      "prompt_ms": 486.544,
+      "prompt_per_token_ms": 0.752,
+      "prompt_per_second": 1329.7872340425533,
+      "predicted_n": 1497,
+      "predicted_ms": 43807.112,
+      "predicted_per_token_ms": 29.282828877005347,
+      "predicted_per_second": 34.14970610251596
+     },
+     "finish_reason": "stop",
+     "usage": {
+      "completion_tokens": 1497,
+      "prompt_tokens": 647,
+      "total_tokens": 2144,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "end_s": 44.3,
+     "tokens": 1497
+    },
+    {
+     "id": "aggregation/1/101/q1",
+     "start_s": 0.0,
+     "chunks": 3245,
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 593,
+      "prompt_ms": 486.121,
+      "prompt_per_token_ms": 0.8197655986509275,
+      "prompt_per_second": 1219.8608988297153,
+      "predicted_n": 3245,
+      "predicted_ms": 101043.549,
+      "predicted_per_token_ms": 31.147826448828607,
+      "predicted_per_second": 32.104968917906874
+     },
+     "finish_reason": "stop",
+     "usage": {
+      "completion_tokens": 3245,
+      "prompt_tokens": 593,
+      "total_tokens": 3838,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "end_s": 101.5,
+     "tokens": 3245
+    },
+    {
+     "id": "aggregation/2/101/q0",
+     "start_s": 0.0,
+     "chunks": 3060,
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 1302,
+      "prompt_ms": 453.519,
+      "prompt_per_token_ms": 0.34832488479262674,
+      "prompt_per_second": 2870.883028053951,
+      "predicted_n": 3060,
+      "predicted_ms": 93611.404,
+      "predicted_per_token_ms": 30.601962732919255,
+      "predicted_per_second": 32.677642565856615
+     },
+     "finish_reason": "stop",
+     "usage": {
+      "completion_tokens": 3060,
+      "prompt_tokens": 1302,
+      "total_tokens": 4362,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "end_s": 94.6,
+     "tokens": 3060
+    },
+    {
+     "id": "aggregation/2/101/q1",
+     "start_s": 44.3,
+     "chunks": 8403,
+     "timings": {
+      "cache_n": 110,
+      "prompt_n": 1133,
+      "prompt_ms": 435.852,
+      "prompt_per_token_ms": 0.3846884377758164,
+      "prompt_per_second": 2599.5062544166367,
+      "predicted_n": 8600,
+      "predicted_ms": 315217.615,
+      "predicted_per_token_ms": 36.65747354343528,
+      "predicted_per_second": 27.279566847810838
+     },
+     "end_s": 360.1,
+     "tokens": 8600
+    },
+    {
+     "id": "aggregation/3/101/q0",
+     "start_s": 94.6,
+     "chunks": 6891,
+     "timings": {
+      "cache_n": 110,
+      "prompt_n": 2762,
+      "prompt_ms": 991.683,
+      "prompt_per_token_ms": 0.3590452570601014,
+      "prompt_per_second": 2785.164210740731,
+      "predicted_n": 6891,
+      "predicted_ms": 255128.213,
+      "predicted_per_token_ms": 37.02876821480406,
+      "predicted_per_second": 27.006029317502414
+     },
+     "finish_reason": "stop",
+     "usage": {
+      "completion_tokens": 6891,
+      "prompt_tokens": 2872,
+      "total_tokens": 9763,
+      "prompt_tokens_details": {
+       "cached_tokens": 110
+      }
+     },
+     "end_s": 350.9,
+     "tokens": 6891
+    },
+    {
+     "id": "aggregation/3/101/q1",
+     "start_s": 101.5,
+     "chunks": 6849,
+     "timings": {
+      "cache_n": 110,
+      "prompt_n": 2714,
+      "prompt_ms": 962.197,
+      "prompt_per_token_ms": 0.35453095062638174,
+      "prompt_per_second": 2820.6282081528,
+      "predicted_n": 6850,
+      "predicted_ms": 257394.797,
+      "predicted_per_token_ms": 37.581369104978826,
+      "predicted_per_second": 26.608929472649756
+     },
+     "end_s": 360.0,
+     "tokens": 6850
+    },
+    {
+     "id": "aggregation/4/101/q0",
+     "start_s": 350.9,
+     "chunks": 139,
+     "timings": {
+      "cache_n": 110,
+      "prompt_n": 7839,
+      "prompt_ms": 2910.12,
+      "prompt_per_token_ms": 0.3712361270570226,
+      "prompt_per_second": 2693.703352439075,
+      "predicted_n": 139,
+      "predicted_ms": 5970.441,
+      "predicted_per_token_ms": 43.264065217391305,
+      "predicted_per_second": 23.113870482934175
+     },
+     "end_s": 360.0,
+     "tokens": 139
+    }
+   ],
+   "load": true,
+   "memory": {
+    "available_gb_before": 111.1,
+    "available_gb_one_slot": 88.5,
+    "model_file_gb": 5.1,
+    "window_gb_upper_bound": 17.5,
+    "floor_gb": 40,
+    "slots_asked": 8,
+    "slots_tried": [
+     {
+      "slots": 3,
+      "loaded": true,
+      "available_gb": 55.1
+     }
+    ]
+   },
+   "avail_gb_loaded": 55.1,
+   "from": "2026-12-18T02:25:43",
+   "wall_s": 360.1,
+   "avail_gb_end": 53.9,
+   "server_log": [
+    "0.08.824.105 I srv    load_model: initializing, n_slots = 3, n_ctx_slot = 128000, kv_unified = 'false'"
+   ],
+   "tokens": 30282,
+   "tokens_per_s": 84.09,
+   "thermal_pauses": 0,
+   "thermal": {
+    "from": "2026-12-18T02:25:43",
+    "to": "2026-12-18T02:31:47",
+    "samples": 3418,
+    "peak_c": 77.8,
+    "median_c": 72.0,
+    "p99_c": 76.9,
+    "share_paused": 0.0,
+    "samples_at_or_above_85": 0,
+    "samples_at_or_above_88": 0,
+    "samples_at_or_above_90": 0,
+    "samples_at_or_above_93": 0
+   },
+   "watchdog_heat_kill": false
+  }
+ ]
+}

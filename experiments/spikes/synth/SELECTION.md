@@ -219,3 +219,23 @@ User decisions, 2026-12-13.
 - Frontier models are run as reference points through an outside API; only generated items are sent.
 
 The Stage 0 checks are concluded. Stage 0 as a whole ends when the supplement's scored run and report are done. No pick is made here.
+
+
+## Addendum 5 (2026-12-18): the level 5 screen, the three kept, and two models added outside the pool
+
+User decisions, 2026-12-17 and 2026-12-18.
+
+**The supplement became a level 5 screen.** After full runs of levels 1 to 5 on five candidates, the remaining
+ones were run on level 5 only (48 requests). Xing4.0-29B-A4B, Nanbeige4.3-33B, K2-Horizon-32B and
+Seed-OSS-36B-Instruct were stopped as abnormally slow on this machine (replies running to the output cap, or one
+slot only because one 128,000-token window takes 28 to 34 GB) and then dropped without a full screen.
+
+**Kept: Inkling-2-Mini, Muse-Glimmer-30B, Ripple-65B-Preview.** Everything else scored under 16 at level 5.
+
+**Added outside the pool: `swiss-ai/Apertus-v1.5-8B` and `swiss-ai/Apertus-v1.5-70B`.** Neither meets pool rule 1
+(8.9B is under the 20B floor; 72.0B is over the 70B ceiling), and Apertus-70B-Instruct-2509 had been removed at
+the licence reading for its uncapped indemnity. The user accepted the Apertus terms on both repositories and
+ruled that both are tested as candidates beside the three kept, at level 5 and for throughput, so that two of
+the five can be cut. Both run from community text-only Q4_K_M conversions (no official GGUF exists; pins and the
+reasons are in `gguf_manifest.json`); if one misbehaves, the official weights are converted here instead
+(pre-approved). The licence of v1.5 has not been read in full for this project.
