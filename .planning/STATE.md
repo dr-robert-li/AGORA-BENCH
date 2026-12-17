@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-16
-Stopped at: 01-12: LEVEL 5 SCREEN of the fast local models finished 2026-12-17 23:59; NOTHING RUNNING. Level 5 (dilemmas, foundations): Inkling-2-Mini hosted 88.46, 70.42; Muse-Glimmer-30B local 87.69, 62.50; Ripple-65B-Preview hosted 85.51, 64.58; gpt-oss-20b 15.13, 15.00; Olmo-3.1-32B-Instruct 11.63, 7.01; Falcon-H1-34B-Instruct 4.20, 5.97; AI21-Jamba2-Mini 2.50, 0.00; Trinity-Mini 0.55, 1.04. HELD as abnormally slow, partial: Xing4.0-29B-A4B (12 of 48), Seed-OSS-36B-Instruct (1 of 48), Nanbeige4.3-33B (0), K2-Horizon-32B (0). WAITING FOR THE USER: cutoff, and whether the four held models are tested at all; start nothing before that; see .continue-here.md
+Stopped at: 01-12: user ruling 2026-12-18: top three kept (Inkling-2-Mini, Muse-Glimmer-30B, Ripple-65B-Preview), the four held models dropped; running: local throughput pilot artifacts/spike/throughput_top3.sh (throughput_test fit8 on Inkling-2-Mini then Ripple-65B-Preview, log artifacts/spike/logs/throughput_top3.log); next: commit results/throughput_<model>.json, rank the three by throughput, report; see .continue-here.md
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md

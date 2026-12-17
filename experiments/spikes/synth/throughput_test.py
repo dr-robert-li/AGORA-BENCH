@@ -3,6 +3,7 @@
     python -m experiments.spikes.synth.throughput_test Muse-Glimmer-30B            # the three first arms
     python -m experiments.spikes.synth.throughput_test Muse-Glimmer-30B np8 np16   # further arms, added to the result
     python -m experiments.spikes.synth.throughput_test Muse-Glimmer-30B np1_text np1_ngram_text   # does speculation change the reply?
+    python -m experiments.spikes.synth.throughput_test Ripple-65B-Preview fit8     # up to eight slots as memory allows
     python -m experiments.spikes.synth.throughput_test --demo
 
 Each arm serves the model as civic_launch does (stage0.start, governor, watchdog, the full window for every slot),
@@ -27,7 +28,8 @@ from experiments.spikes.synth import civic_launch as cl, stage0
 SECONDS = 360
 TEXT_TOKENS, TEXT_SECONDS = 6000, 1200
 ARMS = {"np1_ngram": (1, ["--spec-type", "ngram-mod"]), "np4": (4, []), "np4_ngram": (4, ["--spec-type", "ngram-mod"]), "np8": (8, []), "np16": (16, []),
-        "np1_text": (1, []), "np1_ngram_text": (1, ["--spec-type", "ngram-mod"])}
+        "np1_text": (1, []), "np1_ngram_text": (1, ["--spec-type", "ngram-mod"]),
+        "fit8": (8, [])}  # up to eight slots as memory allows, chosen as the candidate run chooses them (civic_launch.start_slots)
 FIRST = ("np1_ngram", "np4", "np4_ngram")
 KEEP = re.compile(r"n_slots|n_ctx_slot|statistics|acceptance|speculative|spec[_ ]|error|failed", re.I)
 
@@ -100,7 +102,11 @@ def arm(label, name, entry, items, ctx, cap):
     rec = {"arm": label, "slots": slots, "server_args": extra, "avail_gb_before": avail_gb(), "requests": []}
     events, stop, t0 = [], threading.Event(), time.time()
     try:
-        rec["load"] = stage0.start(gdir, first, extra)
+        if label == "fit8":
+            rec["load"], slots, rec["memory"] = cl.start_slots(gdir, sorted(f["name"] for f in g["files"]), g.get("server_args", []), slots)
+            rec.update({"slots": slots, "server_args": [*g.get("server_args", []), "-np", str(slots), "-c", str(ctx * slots)]})
+        else:
+            rec["load"] = stage0.start(gdir, first, extra)
         if rec["load"]:
             rec.update({"avail_gb_loaded": avail_gb(), "from": cl.now()})
             threading.Thread(target=stage0.governor, args=(stage0.governor_settings(), events, stop), daemon=True).start()
@@ -152,7 +158,7 @@ def main(name, labels=()):
     rec = {"candidate": entry["base"], "image": stage0.IMAGE, "benchmark": bench, "window_per_slot": ctx, "seconds_per_arm": SECONDS,
            "governor": {k: stage0.governor_settings()[k] for k in ("pause_c", "resume_c", "poll_s")},
            "items": [i["id"] for i in items], "baseline_np1": baseline(name), "arms": []}
-    if labels:  # further arms go into the result the first ones wrote
+    if labels and out.exists():  # further arms go into the result the first ones wrote
         rec = json.loads(out.read_text())
     print(f"{name}: window {ctx} per slot, {len(items)} items queued from {items[0]['id']}; baseline {rec['baseline_np1']}", flush=True)
     for label in labels or FIRST:
