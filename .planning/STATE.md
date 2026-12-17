@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-16
-Stopped at: 01-12: candidate run on eight slots (CivicReason v0.3.2, daaccd9), launcher started 2026-12-16 20:08; done: gpt-oss-20b 56.03, Trinity-Mini 11.56, Muse-Glimmer-30B 87.76 (30af194); running from 2026-12-17 07:24: Inkling-2-Mini, then eight more; log artifacts/spike/logs/civic_candidates_v03.log; if the launcher is gone, take the finished models out of artifacts/spike/candidates_v03.sh and start it again
+Stopped at: 01-12: LEVEL 5 SCREEN of the local queue (CivicReason v0.3.2, daaccd9, 8 slots, --levels 5 --per-cell 1), launcher pid 3959444 started 2026-12-17 10:44, log artifacts/spike/logs/civic_candidates_v03.log; full levels 1-5 done: Muse-Glimmer-30B 87.76 local, Ripple-65B-Preview 89.45 and Inkling-2-Mini 92.51 hosted (OpenRouter), gpt-oss-20b 56.03, Trinity-Mini 11.56; level 5 done: Olmo-3.1-32B-Instruct dilemmas 11.63, foundations 7.01; running from 14:00: Xing4.0-29B-A4B, then Falcon-H1-34B-Instruct, Nanbeige4.3-33B, K2-Horizon-32B, Seed-OSS-36B-Instruct, AI21-Jamba2-Mini; then present all candidates at level 5 to the user for the cutoff (none dropped before); see .continue-here.md
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
