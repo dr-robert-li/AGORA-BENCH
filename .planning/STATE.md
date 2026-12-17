@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-16
-Stopped at: 01-12: user ruling 2026-12-18: top three kept (Inkling-2-Mini, Muse-Glimmer-30B, Ripple-65B-Preview), the four held models dropped; running: local throughput pilot artifacts/spike/throughput_top3.sh (throughput_test fit8 on Inkling-2-Mini then Ripple-65B-Preview, log artifacts/spike/logs/throughput_top3.log); next: commit results/throughput_<model>.json, rank the three by throughput, report; see .continue-here.md
+Stopped at: 01-12: top three kept (Inkling-2-Mini, Muse-Glimmer-30B, Ripple-65B-Preview); local throughput pilot done 2026-12-18: 67.96 / 56.62 / 12.86 tokens/s (Muse 8 slots, Inkling 8, Ripple 3); nothing running. In progress: mini leaderboard in ../CivicReason (docs/leaderboard.md, README table, SPEC sentence allowing labelled pilot tables, draft stays 0.3), by user request; then commit and push there; see .continue-here.md
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
