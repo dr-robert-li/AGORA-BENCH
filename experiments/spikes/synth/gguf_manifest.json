@@ -318,5 +318,25 @@
    ],
    "server_args_reason": "Added 2026-12-18 at the user's request, outside the pool of SELECTION.md (72.0B stored, above the 70B ceiling). The only GGUF of v1.5 is this community text-only conversion, which its card calls a test quant: vision and audio towers dropped, vocabulary cut to the 131,072 text entries, converted as the 'apertus' architecture that llama.cpp b13186 has. The card states the file marks token 2 as end of sequence while an assistant turn ends with token 68, so without the override the model never stops. The card's second flag (-sp, to show the thinking markers) is left to the first load to decide."
   }
+ },
+ {
+  "base": "swiss-ai/Apertus-v1.5-8B",
+  "base_sha": "1519de0ae7f3d114879291810a58259966f64c99",
+  "gguf": {
+   "repo": "Colby/apertus-v1.5-8b-text-Q4_K_M-GGUF",
+   "sha": "248ec68a63e219e3f061e4c946fc8a20d63b9975",
+   "files": [
+    {
+     "name": "apertus-v1.5-8b-text-q4_k_m.gguf",
+     "gb": 5.06,
+     "sha256": "a037df8d87ff6caacee794ee85f55342f2152e0d359b7389033300c3bee5f299"
+    }
+   ],
+   "server_args": [
+    "--override-kv",
+    "tokenizer.ggml.eos_token_id=int:68"
+   ],
+   "server_args_reason": "Added 2026-12-18 at the user's request, outside the pool of SELECTION.md (8.9B stored, below the 20B floor). A community text-only conversion (via andreasmartin/apertus-v1.5-8b-text), chosen over faruk-zahiragic/Apertus-v1.5-8B-GGUF because that one was converted with a llama.cpp fork. The end-of-sequence override is the one the 70B conversion's card gives for Apertus v1.5 (an assistant turn ends with token 68, the file may mark token 2); to be confirmed at the first load."
+  }
  }
 ]
