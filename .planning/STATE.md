@@ -114,5 +114,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-16
-Stopped at: 01-12: top three kept (Inkling-2-Mini, Muse-Glimmer-30B, Ripple-65B-Preview); local throughput pilot done 2026-12-18: 67.96 / 56.62 / 12.86 tokens/s (Muse 8 slots, Inkling 8, Ripple 3); nothing running. In progress: mini leaderboard in ../CivicReason (docs/leaderboard.md, README table, SPEC sentence allowing labelled pilot tables, draft stays 0.3), by user request; then commit and push there; see .continue-here.md
+Stopped at: 01-12: top three kept (Inkling-2-Mini, Muse-Glimmer-30B, Ripple-65B-Preview); local throughput pilot done 2026-12-18: 67.96 / 56.62 / 12.86 tokens/s (Muse 8 slots, Inkling 8, Ripple 3); nothing running. Pilot leaderboard published in ../CivicReason (152bfc9, docs only, draft stays 0.3, lock stays daaccd9). Next: user decides what follows the synthesizer selection (pin the three per SETUP-01; Ripple is the throughput bottleneck); see .continue-here.md
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
