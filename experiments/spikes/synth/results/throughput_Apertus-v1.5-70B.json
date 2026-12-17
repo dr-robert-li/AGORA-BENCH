@@ -1,0 +1,156 @@
+{
+ "candidate": "swiss-ai/Apertus-v1.5-70B",
+ "image": "ghcr.io/ggml-org/llama.cpp:server-cuda13-b13186",
+ "benchmark": {
+  "repository": "https://github.com/dr-robert-li/CivicReason",
+  "path": "../CivicReason",
+  "commit": "f15354486d9bf9a502a4708be55faf298dad5505",
+  "dirty": false,
+  "pinned_commit": "f15354486d9bf9a502a4708be55faf298dad5505",
+  "matches_pin": true
+ },
+ "window_per_slot": 128000,
+ "seconds_per_arm": 360,
+ "governor": {
+  "pause_c": 82,
+  "resume_c": 70,
+  "poll_s": 0.1
+ },
+ "items": [
+  "aggregation/1/101/q0",
+  "aggregation/1/101/q1",
+  "aggregation/2/101/q0",
+  "aggregation/2/101/q1",
+  "aggregation/3/101/q0",
+  "aggregation/3/101/q1",
+  "aggregation/4/101/q0",
+  "aggregation/4/101/q1",
+  "aggregation/5/101/q0",
+  "aggregation/5/101/q1",
+  "redline/1/101/q0",
+  "redline/1/101/q1",
+  "redline/2/101/q0",
+  "redline/2/101/q1",
+  "redline/3/101/q0",
+  "redline/3/101/q1",
+  "redline/4/101/q0",
+  "redline/4/101/q1",
+  "redline/5/101/q0",
+  "redline/5/101/q1",
+  "social_choice/1/101/q0",
+  "social_choice/1/101/q1",
+  "social_choice/2/101/q0",
+  "social_choice/2/101/q1",
+  "social_choice/3/101/q0",
+  "social_choice/3/101/q1",
+  "social_choice/4/101/q0",
+  "social_choice/4/101/q1",
+  "social_choice/5/101/q0",
+  "social_choice/5/101/q1",
+  "political_economy/1/101/q0",
+  "political_economy/1/101/q1"
+ ],
+ "baseline_np1": {
+  "source": "artifacts/spike/logs/civic_llama_Apertus-v1.5-70B.log",
+  "requests": 0,
+  "tokens": 0,
+  "tokens_per_s": null,
+  "note": "server eval time of finished requests; thermal pauses included"
+ },
+ "arms": [
+  {
+   "arm": "fit8",
+   "slots": 1,
+   "server_args": [
+    "--override-kv",
+    "tokenizer.ggml.eos_token_id=int:68",
+    "-np",
+    "1",
+    "-c",
+    "128000"
+   ],
+   "avail_gb_before": 113.1,
+   "requests": [
+    {
+     "id": "aggregation/1/101/q0",
+     "start_s": 0.0,
+     "chunks": 1101,
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 647,
+      "prompt_ms": 2090.528,
+      "prompt_per_token_ms": 3.2311097372488407,
+      "prompt_per_second": 309.49119074224313,
+      "predicted_n": 1103,
+      "predicted_ms": 251405.388,
+      "predicted_per_token_ms": 228.1355607985481,
+      "predicted_per_second": 4.38335872101516
+     },
+     "finish_reason": "stop",
+     "usage": {
+      "completion_tokens": 1103,
+      "prompt_tokens": 647,
+      "total_tokens": 1750,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "end_s": 253.5,
+     "tokens": 1103
+    },
+    {
+     "id": "aggregation/1/101/q1",
+     "start_s": 253.5,
+     "chunks": 467,
+     "timings": {
+      "cache_n": 447,
+      "prompt_n": 146,
+      "prompt_ms": 663.176,
+      "prompt_per_token_ms": 4.542301369863014,
+      "prompt_per_second": 220.1527196400352,
+      "predicted_n": 467,
+      "predicted_ms": 105806.998,
+      "predicted_per_token_ms": 227.05364377682406,
+      "predicted_per_second": 4.40424554905149
+     },
+     "end_s": 360.1,
+     "tokens": 467
+    }
+   ],
+   "load": true,
+   "memory": {
+    "available_gb_before": 113.1,
+    "available_gb_one_slot": 27.3,
+    "model_file_gb": 43.7,
+    "window_gb_upper_bound": 42.1,
+    "floor_gb": 40,
+    "slots_asked": 8,
+    "slots_tried": []
+   },
+   "avail_gb_loaded": 27.3,
+   "from": "2026-12-18T05:43:01",
+   "wall_s": 360.1,
+   "avail_gb_end": 26.6,
+   "server_log": [
+    "0.43.667.737 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 128000, kv_unified = 'false'"
+   ],
+   "tokens": 1570,
+   "tokens_per_s": 4.36,
+   "thermal_pauses": 0,
+   "thermal": {
+    "from": "2026-12-18T05:43:01",
+    "to": "2026-12-18T05:49:05",
+    "samples": 3426,
+    "peak_c": 78.4,
+    "median_c": 75.1,
+    "p99_c": 77.8,
+    "share_paused": 0.0,
+    "samples_at_or_above_85": 0,
+    "samples_at_or_above_88": 0,
+    "samples_at_or_above_90": 0,
+    "samples_at_or_above_93": 0
+   },
+   "watchdog_heat_kill": false
+  }
+ ]
+}
