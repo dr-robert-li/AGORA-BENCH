@@ -338,5 +338,31 @@
    ],
    "server_args_reason": "Added 2026-12-18 at the user's request, outside the pool of SELECTION.md (8.9B stored, below the 20B floor). A community text-only conversion (via andreasmartin/apertus-v1.5-8b-text), chosen over faruk-zahiragic/Apertus-v1.5-8B-GGUF because that one was converted with a llama.cpp fork. The end-of-sequence override is the one the 70B conversion's card gives for Apertus v1.5 (an assistant turn ends with token 68, the file may mark token 2); to be confirmed at the first load."
   }
+ },
+ {
+  "base": "Qwen/Qwen4-35B-A3B",
+  "base_sha": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "gguf": {
+   "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+   "sha": "3491e7cd686ae33d406931faf76db98fc6cb9c06",
+   "files": [
+    {
+     "name": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+     "gb": 0.01,
+     "sha256": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c"
+    },
+    {
+     "name": "Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+     "gb": 27.99,
+     "sha256": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634"
+    },
+    {
+     "name": "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+     "gb": 4.9,
+     "sha256": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7"
+    }
+   ],
+   "note": "Added 2026-12-18 by user ruling, which amends pool rule 2 for this model: same lab as the Qwen citizens but not direct lineage (fresh language-model weights; .planning/reports/Qwen generations and judge favouritism.md). The llama.cpp organisation's own conversion, text model only (no mmproj, no MTP sidecar); the card says the 20B n-gram table is at IQ4_NL and lazy-loaded from disk. b13186 contains the qwen4 architecture (checked in libllama.so)."
+  }
  }
 ]

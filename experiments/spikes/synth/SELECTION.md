@@ -239,3 +239,22 @@ ruled that both are tested as candidates beside the three kept, at level 5 and f
 the five can be cut. Both run from community text-only Q4_K_M conversions (no official GGUF exists; pins and the
 reasons are in `gguf_manifest.json`); if one misbehaves, the official weights are converted here instead
 (pre-approved). The licence of v1.5 has not been read in full for this project.
+
+## Addendum 6 (2026-12-18): Apertus dropped, Qwen4-35B-A3B admitted
+
+User rulings of 2026-12-18.
+
+- **Both Apertus v1.5 models are dropped from the candidate list.** At the 128,000-token window the 70B fits one
+  slot (4.36 tokens/s, 27 GB left after load, no finished request in two hours of its level 5 screen, which was
+  stopped) and the 8B fits three slots and thinks up to the 64,000-token cap (3 of 48 requests in two hours, all
+  scored 0). The 8B's level 5 screen is allowed to finish, for the pilot leaderboard only.
+- **Qwen/Qwen4-35B-A3B is admitted and tested.** This amends pool rule 2 for this one model: it is from the lab of
+  a citizen lineage but is not direct lineage. Basis: `.planning/reports/Qwen generations and judge favouritism.md`
+  (fresh language-model weights against Qwen3.5 on sampled tensors; same tokenizer and lab; training data not
+  disclosed; expected same-family favour from Qwen3.5 judges about 1 to 2 points, extrapolated, not measured).
+  Ornith-1.5-35B-A3B is not admitted (built on pretrained Qwen weights).
+- Conditions proposed with the admission and not yet ruled on: at most one Qwen-derived synthesizer among the
+  three, and the same-family diagnostic (section 3.3) reported for it.
+- File: the llama.cpp organisation's conversion `ggml-org/Qwen4-35B-A3B-GGUF`, plain Q4_K_M, text model only; the
+  pinned build b13186 contains the architecture. Apache-2.0 by the card; the licence text was not read in full
+  for this project.
