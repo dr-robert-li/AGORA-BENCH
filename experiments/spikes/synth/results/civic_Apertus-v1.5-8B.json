@@ -29,7 +29,7 @@
  "items": {
   "benchmark": 978,
   "selected": 48,
-  "on_record": 0
+  "on_record": 3
  },
  "complete": false,
  "wall_s": 0,
@@ -52,9 +52,287 @@
    "to_send": 48,
    "ctx": 128000,
    "max_tokens": 64000
+  },
+  {
+   "from": "2026-12-18T12:09:53",
+   "commit": "f15354486d9bf9a502a4708be55faf298dad5505",
+   "dirty": false,
+   "governor": {
+    "pause_c": 82,
+    "resume_c": 70,
+    "poll_s": 0.1,
+    "note": "Read at the start of each model's run. SET to 82/70 by the user on 2026-12-12 (about 23:00): peaks around 93 C are accepted, since the watchdog permits up to 95 C, and 75/65 cost too much wall-clock time (K2-Horizon: 1107 pauses, 84 min). Measured peaks: 85/70 -> 90.9 C (Ripple-65B), 82/70 at 0.25 s -> 93.3 C (Seed-OSS), 75/65 at 0.1 s -> 86.1 C (K2-Horizon). The hottest zone rises about 16 C per second in prefill and keeps rising about 8.5 C after docker pause. Polling stays at 0.1 s. pause_c above 90 is refused. The watchdog kill at 95 C is separate and unchanged. 'fallback' is used only to retry a model whose run the watchdog killed for temperature on the normal setting; the next model returns to the normal setting (user ruling 2026-12-12).",
+    "fallback": {
+     "pause_c": 75,
+     "resume_c": 65
+    }
+   },
+   "to_send": 45,
+   "ctx": 128000,
+   "max_tokens": 64000
   }
  ],
- "rows": null,
- "traces": null,
- "summary": null
+ "rows": {
+  "path": "artifacts/spike/civicreason/Apertus-v1.5-8B/Apertus-v1.5-8B.jsonl",
+  "bytes": 4109,
+  "sha256": "349adb20526449b9bf6ccdae8da63690746c0095a9c6f8d2868657227be12451"
+ },
+ "traces": {
+  "path": "artifacts/spike/civicreason/Apertus-v1.5-8B/Apertus-v1.5-8B.traces.jsonl.gz",
+  "bytes": 57414,
+  "sha256": "6f68081662abe8b13d35606eb395ace167949c07dbc39a41b082cf31ccb1c757"
+ },
+ "summary": {
+  "model": "Apertus-v1.5-8B",
+  "served_model": "/models/apertus-v1.5-8b-text-q4_k_m.gguf",
+  "served_provider": null,
+  "spec_version": "0.3",
+  "max_tokens": {
+   "64000": 3
+  },
+  "reasoning": {
+   "not set": 3
+  },
+  "headline": 0.0,
+  "headline_ci": [
+   0.0,
+   0.0
+  ],
+  "no_answer_rate": 0.6667,
+  "answered_only": 0.0,
+  "tier_weights": {
+   "foundations": 1.0
+  },
+  "sensitivity": [],
+  "tree": {
+   "path": "",
+   "score": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "weight": 1.0,
+   "items": 3,
+   "no_answer_rate": 0.6667,
+   "answered_only": 0.0,
+   "children": {
+    "foundations": {
+     "path": "foundations",
+     "score": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "weight": 1.0,
+     "items": 3,
+     "no_answer_rate": 0.6667,
+     "answered_only": 0.0,
+     "children": {
+      "aggregation": {
+       "path": "foundations/aggregation",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.5,
+       "items": 2,
+       "no_answer_rate": 0.5,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "foundations/aggregation/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.5,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "foundations/aggregation/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.5,
+           "answered_only": 0.0,
+           "item_ids": [
+            "aggregation/5/101/q0",
+            "aggregation/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "redline": {
+       "path": "foundations/redline",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.5,
+       "items": 1,
+       "no_answer_rate": 1.0,
+       "answered_only": null,
+       "children": {
+        "5": {
+         "path": "foundations/redline/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 1,
+         "no_answer_rate": 1.0,
+         "answered_only": null,
+         "children": {
+          "101": {
+           "path": "foundations/redline/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 1,
+           "no_answer_rate": 1.0,
+           "answered_only": null,
+           "item_ids": [
+            "redline/5/101/q0"
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "levels": [
+   {
+    "row": "all",
+    "responses": 3,
+    "items": 3,
+    "score": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "interval": "bootstrap",
+    "completed_only": 0.0,
+    "truncation_rate": 0.6667,
+    "censored": true,
+    "complete_no_answer_rate": 0.0,
+    "timeout_rate": 0.0,
+    "tokens": {
+     "median": 64000,
+     "p90": 64000,
+     "max": 64000,
+     "reasoning_share": null
+    },
+    "within": {
+     "16000": 0.0,
+     "32000": 0.0,
+     "64000": 0.0
+    }
+   },
+   {
+    "row": "foundations",
+    "responses": 3,
+    "items": 3,
+    "score": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "interval": "bootstrap",
+    "completed_only": 0.0,
+    "truncation_rate": 0.6667,
+    "censored": true,
+    "complete_no_answer_rate": 0.0,
+    "timeout_rate": 0.0,
+    "tokens": {
+     "median": 64000,
+     "p90": 64000,
+     "max": 64000,
+     "reasoning_share": null
+    },
+    "within": {
+     "16000": 0.0,
+     "32000": 0.0,
+     "64000": 0.0
+    }
+   },
+   {
+    "row": "foundations/5",
+    "responses": 3,
+    "items": 3,
+    "score": 0.0,
+    "ci": [
+     0.0,
+     56.15
+    ],
+    "interval": "wilson",
+    "completed_only": 0.0,
+    "truncation_rate": 0.6667,
+    "censored": true,
+    "complete_no_answer_rate": 0.0,
+    "timeout_rate": 0.0,
+    "tokens": {
+     "median": 64000,
+     "p90": 64000,
+     "max": 64000,
+     "reasoning_share": null
+    },
+    "within": {
+     "16000": 0.0,
+     "32000": 0.0,
+     "64000": 0.0
+    }
+   }
+  ],
+  "themes": {},
+  "items": 3,
+  "requests": 3,
+  "outcomes": {
+   "answered": 1,
+   "no_answer": 0,
+   "truncated": 2,
+   "timeout": 0,
+   "api_error": 0
+  },
+  "causes": {
+   "length": 2
+  },
+  "reasoning_available": {
+   "full": 3
+  },
+  "truncation_rate": 0.6667,
+  "cut_below_cap": 0,
+  "tokens_per_request": {
+   "prompt": 14047.0,
+   "completion": 51231.3
+  },
+  "cost_usd": 0,
+  "seconds_total": 15923.6,
+  "calibration": {
+   "expected_calibration_error": 95.0,
+   "with_confidence": 1,
+   "without_confidence": 2,
+   "mean_confidence": 95.0,
+   "share_correct": 0.0
+  },
+  "paired_items_consistent": null,
+  "bootstrap": {
+   "resamples": 2000,
+   "seed": 0,
+   "unit": "scenario within tier, module and level",
+   "interval": "95% percentile"
+  }
+ }
 }
