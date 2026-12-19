@@ -258,3 +258,18 @@ User rulings of 2026-12-18.
 - File: the llama.cpp organisation's conversion `ggml-org/Qwen4-35B-A3B-GGUF`, plain Q4_K_M, text model only; the
   pinned build b13186 contains the architecture. Apache-2.0 by the card; the licence text was not read in full
   for this project.
+
+## Addendum 7 (2026-12-19): Ripple dropped, the three synthesizers, conditions on Qwen4 moot
+
+User rulings of 2026-12-19.
+
+- **Ripple-65B-Preview is dropped.** Lowest level 5 score of the four (77.5) and the slowest (13 tokens/s on 3
+  slots).
+- **The three synthesizers** (level 5 score; tokens/s at the 128,000-token window):
+  `thinkingmachines/Inkling-2-Mini` (81.6; 57 on 8 slots), `Qwen/Qwen4-35B-A3B` (78.8; 166 on 8 slots),
+  `meta-models/Muse-Glimmer-30B` (78.1; 68 on 8 slots).
+- **The conditions proposed in Addendum 6 are moot** (at most one Qwen-derived synthesizer; the same-family
+  diagnostic as a condition): Qwen4 did not start from the Qwen3.5 checkpoint. The same-family diagnostic
+  (section 3.3) is kept as a diagnostic only, described in `docs/SAME_FAMILY_DIAGNOSTIC.md`.
+- The Apertus v1.5 8B finished its level 5 screen at 2.1 (pilot leaderboard only).
+- Not yet done: pinning the three for SETUP-01.
