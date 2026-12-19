@@ -5,8 +5,10 @@ results. It is not a selection criterion and places no condition on which synthe
 
 ## Why it is kept
 
-One synthesizer, `Qwen/Qwen4-35B-A3B`, comes from the lab of a citizen lineage (Qwen3.5). It was admitted because
-it did not start from the Qwen3.5 checkpoint: on 15 sampled language-model tensors its weights have a cosine
+Synthesizers are chosen one per lineage, and none shares a lineage with a citizen model. A lineage is the set of
+models descended from the same trained weights; a family is a lab's named series. One synthesizer,
+`Qwen/Qwen4-35B-A3B`, is in the same family as a citizen model (Qwen3.5) and in a different lineage: it did not
+start from the Qwen3.5 checkpoint. The risk of overlap is accepted as lower than within a lineage, and measured: on 15 sampled language-model tensors its weights have a cosine
 similarity of about 0.00 with Qwen3.5 (Qwen3.6 against Qwen3.5: 0.95 to 1.00). It shares the tokenizer and the
 lab, and its training data is not disclosed. Published work puts the favour a judge shows a model of its own
 family at about 0 to 8 points, and less for a different series of the same family. Extrapolated to this case the

@@ -273,3 +273,20 @@ User rulings of 2026-12-19.
   (section 3.3) is kept as a diagnostic only, described in `docs/SAME_FAMILY_DIAGNOSTIC.md`.
 - The Apertus v1.5 8B finished its level 5 screen at 2.1 (pilot leaderboard only).
 - Not yet done: pinning the three for SETUP-01.
+
+## Addendum 8 (2026-12-19): lineage defined, the three pinned
+
+User rulings of 2026-12-19.
+
+- **Lineage** means the set of models descended from the same trained weights (a base model or checkpoint and
+  everything fine-tuned, merged or post-trained from it), whatever lab or family name they carry. A **family** is a
+  lab's named series. The rule is one synthesizer per lineage, none sharing a lineage with a citizen model.
+  Qwen4-35B-A3B is in the Qwen family and not in the Qwen3.5 lineage; Ornith-1.5-35B-A3B is another lab's model in
+  the Qwen3.6 lineage. Pool rule 2 and the earlier text use "lineage" for a lab's family; read them with this
+  definition. Same family with a different lineage is accepted as a lower risk of overlap and is measured
+  (`docs/SAME_FAMILY_DIAGNOSTIC.md`).
+- **Pinned:** `configs/synthesizers.yaml` holds the model revision, the GGUF repository revision and the sha256 of
+  each local file for the three; `python -m experiments.spikes.synth.verify_pins` checks the local files (all pass,
+  2026-12-19). Inkling-2-Mini is pinned as its local 4-bit file (`bartowski/Inkling-2-Mini-GGUF`).
+- Open: Inkling's level 5 score of 81.6 was measured on a hosted run (DeepInfra, fp4), not on the pinned local
+  file. The citizen-model part of SETUP-01 is not done here.
