@@ -1,0 +1,73 @@
+# Phase 1: what is left
+
+Written 2026-12-20. Phase 1 here is the phase before the spec's Phase 1 (the user's "Phase 0"). Status is
+`open`, `running`, `done` or `needs the user`. Update the status in the commit that changes it.
+
+Settled already: seven citizen families locked, default base and pilot family `gemma4_e4b`, fallback `qwen35_9b`
+(2026-12-12); three synthesizers and the lineage rule (SELECTION.md Addenda 7 and 8); D-10 accepted as a
+registered deviation (2026-12-11); SPIKE-02 verdict practical.
+
+## A. Close plan 01-12 (CivicReason as the Stage 0 supplement)
+
+| # | Task | Status |
+|---|---|---|
+| A1 | Level 5 screen of Inkling-2-Mini on its pinned local file | running (2026-12-20) |
+| A2 | Record the local Inkling score in SELECTION.md and the result files; if it changes the order of the three, tell the user | open |
+| A3 | Ruling: plan 01-12 closes on the level 5 screen. Its Task 4 (freeze as 1.0) and Task 5 (full scored run on 12) are not done as written; CivicReason's freeze and full run continue on its own roadmap | needs the user |
+| A4 | Short results note: the screen's table, what it does and does not show, the departures from the plan | open |
+| A5 | 01-12-SUMMARY.md; plan counts in STATE.md and ROADMAP.md corrected (they are stale) | open |
+
+## B. Plan 01-08: pins, spec amendment, pre-registration tag (SETUP-01, SETUP-02)
+
+| # | Task | Status |
+|---|---|---|
+| B1 | Revise 01-08-PLAN.md: seven families, not three; synthesizers chosen by SELECTION.md, one per lineage; Task 1's decision is already taken | open |
+| B2 | Pin the seven citizen checkpoints: revision, tokenizer version, weight-file hashes (`configs/models.lock.yaml`), with a verify script and a test. Fold in or point to `configs/synthesizers.yaml` | open |
+| B3 | Run estimate (`run_estimate.json`): GPU-hours per run from the SPIKE-01 figures of the default base, assumptions written down | open |
+| B4 | Rewrite SETUP-01 in REQUIREMENTS.md to the decisions (it still names Llama, Qwen-2.5/3 and three families) | open |
+| B5 | Amend the spec once: families and default base, Llama dropped, D-20 soup grid, the D-10 deviation, the SPIKE-02 verdict, synthesizer pool and procedure by reference, the lineage rule, the same-family diagnostic | open |
+| B6 | Review of the amendment before the tag. One-way: changes after the tag are registered deviations | needs the user |
+| B7 | Tag the amended commit `prereg-baseline`; test that flags later unregistered drift | open |
+| B8 | Mark requirements: SETUP-01, SETUP-02, SPIKE-01, SPIKE-02, SPIKE-03 (with its deviation), ROUT-01 (its summaries say complete; the table says pending) | open |
+
+## C. Plan 01-09: pilot data (PILOT-01)
+
+| # | Task | Status |
+|---|---|---|
+| C1 | Ruling: which synthesizer writes the training dialogues and which writes the held-out slice (two different lineages, D-04). The plan was written for Qwen3.8 27B and Gemma 4 26B, which are not among the three | needs the user |
+| C2 | Topic registry, committed before generation; training topics disjoint from slice topics | open |
+| C3 | Generate 1,000 to 2,000 preference pairs for `gemma4_e4b` (resumable, detached) | open |
+| C4 | Generate the 20-scenario Suite A slice with the other synthesizer | open |
+| C5 | Manifest with sha256 of both sets; tests | open |
+
+## D. Plan 01-10: pilot adapter (PILOT-02)
+
+| # | Task | Status |
+|---|---|---|
+| D1 | Pilot config (DPO, beta 0.1, r=32, alpha=64, attention and MLP projections) | open |
+| D2 | Train one Tier-1 adapter on `gemma4_e4b` (detached, thermal rules apply) | open |
+| D3 | Adapter manifest and test | open |
+
+## E. Plan 01-11: pilot evaluation and decision (PILOT-03, PILOT-04)
+
+| # | Task | Status |
+|---|---|---|
+| E1 | Commit the threshold file before any run: GO at a 20% relative fall in DCR_social; uninformative if base DCR_social is under 0.25 (D-19); one revision allowed (D-03) | open |
+| E2 | Minimal Suite A runner: DCR_social, EUR_evidence, FECR, base against adapter | open |
+| E3 | Run on the 20-scenario slice | open |
+| E4 | PILOT-04: the FP8 against fp32 logit comparison repeated on the trained adapter | open |
+| E5 | GO or NO-GO on record. NO-GO blocks Phase 2 until the recipe is revised | needs the user |
+
+## F. Close the phase
+
+| # | Task | Status |
+|---|---|---|
+| F1 | Check the five success criteria of ROADMAP.md against what is in the repository | open |
+| F2 | Licence log: a status for each of the four data sources (criterion 5 asks for a status, not a confirmation) | open (check) |
+| F3 | Phase verification, summaries for 01-08 to 01-12, STATE.md and ROADMAP.md | open |
+| F4 | Merge `gsd/phase-01-de-risking-spikes-and-setup` into main | needs the user |
+
+## Order
+
+A1 runs now. B1 to B5 need no GPU and can go beside it. C3, C4, D2 and E3 use the GPU one at a time, in that
+order. B7 (the tag) comes before C3, so the pilot is run on the registered design.
