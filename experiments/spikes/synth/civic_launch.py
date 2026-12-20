@@ -106,8 +106,15 @@ def start_slots(gdir, files, args, want):
     return ok, n, mem
 
 
+RESAMPLE = None  # --sampling-seed: same items, another sampling seed, kept in its own rows and result files
+
+
+def tag(name):
+    return name if RESAMPLE is None else f"{name}-s{RESAMPLE}"
+
+
 def rows_file(name):
-    return ART / "civicreason" / name / f"{name}.jsonl"
+    return ART / "civicreason" / tag(name) / f"{tag(name)}.jsonl"
 
 
 def _file(path):
@@ -133,14 +140,14 @@ def write_result(entry, bench, opts, items, full, runs):
            "runs": runs,  # one entry per server start: governor settings used, thermal profile, heat kill. No `to`: it died with the process
            "rows": _file(out), "traces": _file(trace.path_for(out)), "summary": score.summarize(rows) if rows else None}
     RESULTS.mkdir(exist_ok=True)
-    (RESULTS / f"civic_{name}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n")
+    (RESULTS / f"civic_{tag(name)}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n")
 
 
 def run_model(entry, bench, opts, items, full, cool_s=0, dry=False, slots=1):
     """Run what is left of `items` on one model -> the record of this run, or None when nothing was started."""
     from civicreason import run as cr, trace
     name, g = entry["base"].split("/")[1], entry["gguf"]
-    out, res = rows_file(name), RESULTS / f"civic_{name}.json"
+    out, res = rows_file(name), RESULTS / f"civic_{tag(name)}.json"
     runs = json.loads(res.read_text())["runs"] if res.exists() else []
     left = len({i["id"] for i in items} - cr.done_ids(out))
     stage0.CTX, cap = window(name, items)  # stage0.start and write_result read it there
@@ -178,7 +185,7 @@ def run_model(entry, bench, opts, items, full, cool_s=0, dry=False, slots=1):
         run["slots"] = slots
         if run["load"]:
             threading.Thread(target=stage0.governor, args=(gov, events, stop), daemon=True).start()
-            run["sent"] = cr.run(items, stage0.URL + "/v1", name, out, before=stage0.pace, **({"extra": {"max_tokens": cap}} if cap else {}),
+            run["sent"] = cr.run(items, stage0.URL + "/v1", name, out, before=stage0.pace, **({"extra": x} if (x := {**({"max_tokens": cap} if cap else {}), **({} if RESAMPLE is None else {"seed": RESAMPLE})}) else {}),
                                  **({"concurrency": slots} if slots > 1 else {}))
             stage0.pace("end")  # a kill during the last request must also be recorded as one
     except RuntimeError as e:
@@ -207,7 +214,10 @@ def main(argv=None):
     ap.add_argument("--levels", help="comma-separated levels")
     ap.add_argument("--per-cell", type=int, metavar="N", help="at most N scenarios per module and level")
     ap.add_argument("--slots", type=int, default=1, metavar="N", help="server slots, each with the whole window, and requests in flight at once (default 1)")
+    ap.add_argument("--sampling-seed", type=int, metavar="N", help="send N as the sampling seed for every item, not the item's own; rows and result go to <name>-sN")
     args = ap.parse_args(argv)
+    global RESAMPLE
+    RESAMPLE = args.sampling_seed
     names = list(LOCKED) if args.all else args.models
     if args.slots < 1:
         ap.error("--slots is 1 or more")
@@ -229,7 +239,7 @@ def main(argv=None):
         stale = [i["id"] for i in items if i["id"] in rows and rows[i["id"]].get("prompt_sha256") != hashlib.sha256(i["prompt"].encode()).hexdigest()]
         if stale:
             sys.exit(f"{name}: {len(stale)} rows in {rows_file(name)} were written for other prompts (another benchmark version), first {stale[0]}. "
-                     f"Move that directory and {RESULTS / f'civic_{name}.json'} aside to run this model afresh.")
+                     f"Move that directory and {RESULTS / f'civic_{tag(name)}.json'} aside to run this model afresh.")
     print(f"CivicReason {bench['path']} at {bench['commit']}{' with uncommitted changes' if bench['dirty'] else ''}; subset {opts}; {len(names)} model(s)", flush=True)
     started = 0
     for name in names:
