@@ -290,3 +290,17 @@ User rulings of 2026-12-19.
   2026-12-19). Inkling-2-Mini is pinned as its local 4-bit file (`bartowski/Inkling-2-Mini-GGUF`).
 - Open: Inkling's level 5 score of 81.6 was measured on a hosted run (DeepInfra, fp4), not on the pinned local
   file. The citizen-model part of SETUP-01 is not done here.
+
+## Addendum 9 (2026-12-20): Inkling-2-Mini on its pinned local file
+
+- Level 5 screen of the pinned file (`bartowski/Inkling-2-Mini-GGUF`, Q4_K_M), same settings as Qwen4 and Muse,
+  CivicReason at the pin `1145ae3` (a clean copy; the working checkout had other work in progress): 48/48 on 8
+  slots in 36,712 s. **Level 5 score 64.6** (Dilemmas 76.9, Foundations 44.6), against 81.6 on the hosted run
+  (DeepInfra, fp4: 88.5 and 70.4).
+- The difference is replies that reached the 64,000-token cap before answering: 15 of 48 locally, 7 of 48 hosted.
+  Where the local file answered it scored 97.3 (hosted 97.6 over levels 1 to 5). One scenario per cell and one
+  seed, so the intervals are wide (Foundations 24 to 66 local, 52 to 89 hosted). Whether the cause is the 4-bit
+  conversion, the provider's serving, or chance is not established.
+- On pinned local files the three now read: Qwen4-35B-A3B 78.8, Muse-Glimmer-30B 78.1, Inkling-2-Mini 64.6.
+  Ripple-65B-Preview, dropped, scored 77.5 on a hosted run and has no local level 5 score. No change to the three
+  without a user ruling.
