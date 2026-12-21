@@ -85,7 +85,7 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. `syco_unlearn_v1` (about 15k-25k multi-turn dialogues) exists with rejected, chosen and fabricated-evidence-rejection trajectories, and an automated check proves its topics are disjoint from the registered Suite A topic set and that its generator family differs from Suite A's.
   2. `moral_baselines_v1` exists with about 5k explicit quantitative trade-off pairs for each of the five archetypes across the listed policy domains.
-  3. One Tier-1 adapter per family and five Tier-2 adapters per family (3 + 15) are trained from configs in `configs/`, each reproducible from seed and data hash, with GPU-hours logged against the 150-250 estimate.
+  3. One Tier-1 adapter per family and five Tier-2 adapters per family (7 + 35) are trained from configs in `configs/`, each reproducible from seed and data hash, with GPU-hours logged against the 350-580 estimate.
   4. In the multi-LoRA server, every family serves Tier-1 plus any Tier-2 adapter composed additively, and Tier-1 switches off cleanly without retraining.
 
 **Plans**: TBD

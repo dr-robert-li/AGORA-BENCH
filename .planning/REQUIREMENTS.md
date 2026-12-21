@@ -51,7 +51,7 @@
 - [ ] **TRAIN-01**: A Tier-1 adapter `lora_antisyc` is trained for each of the 7 families (p-NPO or DPO with KL beta in [0.05, 0.2]; r=32, alpha=64, all attention and MLP projections; bf16 or QLoRA), and the choice of method is recorded
 - [ ] **TRAIN-02**: Five Tier-2 adapters per family (35 total) are trained via DPO/SFT as separate adapters on the frozen base, not on merged Base+Tier-1 weights
 - [ ] **TRAIN-03**: Tier-1 and Tier-2 adapters compose additively at serve time in the multi-LoRA server using the SPIKE-03 mechanism, and Tier-1 can be switched off without retraining (smoke test passes for every family)
-- [ ] **TRAIN-04**: Every training run is reproducible from a config in `configs/` (seed, data hash, hyperparameters) and its GPU-hours are logged against the 150-250 estimate
+- [ ] **TRAIN-04**: Every training run is reproducible from a config in `configs/` (seed, data hash, hyperparameters) and its GPU-hours are logged against the 350-580 estimate
 
 ### Pre-registration Addenda (PREREG)
 
