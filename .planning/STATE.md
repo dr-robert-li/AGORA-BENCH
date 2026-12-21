@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-22
-Stopped at: plan 01-08 closed and documentation brought up to date; next is plan 01-09 (pilot data). See the resume file for what is running.
+Stopped at: plan 01-09 started: generator written; topic registration running detached (artifacts/spike/pilot_topics.sh, log artifacts/spike/logs/pilot_topics.log); see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
