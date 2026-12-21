@@ -16,6 +16,7 @@ registered deviation (2026-12-11); SPIKE-02 verdict practical.
 | A3 | Ruling: plan 01-12 closes on the level 5 screen. Its Task 4 (freeze as 1.0) and Task 5 (full scored run on 12) are not done as written; CivicReason's freeze and full run continue on its own roadmap | needs the user |
 | A4 | Short results note: the screen's table, what it does and does not show, the departures from the plan | open |
 | A5 | 01-12-SUMMARY.md; plan counts in STATE.md and ROADMAP.md corrected (they are stale) | open |
+| A6 | Local Inkling scores on the CivicReason leaderboard | not needed: the hosted score stays there, no change to CivicReason (user ruling 2026-12-21) |
 
 ## B. Plan 01-08: pins, spec amendment, pre-registration tag (SETUP-01, SETUP-02)
 
