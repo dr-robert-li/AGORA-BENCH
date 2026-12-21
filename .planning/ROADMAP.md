@@ -63,7 +63,7 @@ Plans:
 - [x] 01-07-PLAN.md — SPIKE-03 D-10 logit equivalence and variant count; SPIKE-02 500 distinct adapters, D-11 verdict (W4)
 
 **Wave 5** *(blocked on Wave 4 completion)*
-- [ ] 01-08-PLAN.md — D-08 family decision (checkpoint), model pins, spec amendment, prereg-baseline tag (W5)
+- [x] 01-08-PLAN.md — D-08 family decision (checkpoint), model pins, spec amendment, prereg-baseline tag (W5)
 - [x] 01-12-PLAN.md — CivicReason: standalone civic-reasoning benchmark; Stage 0 supplement on the 12 synthesizer candidates (W5, added 2026-12-13)
 
 **Wave 6** *(blocked on Wave 5 completion)*

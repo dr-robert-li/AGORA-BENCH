@@ -9,8 +9,8 @@
 
 ### Setup and Reproducibility (SETUP)
 
-- [ ] **SETUP-01**: `configs/` pins exact checkpoint revision hashes, tokenizer files, library versions and weight-file hashes for the seven citizen families (Google Gemma `gemma-4-E4B-it`, Qwen `Qwen3.5-9B`, IBM Granite `granite-4.1-8b`, Mistral `Ministral-3-8B-Instruct-2512`, NII `llm-jp-4-8b-instruct`, Zhipu `GLM-4-9B-0414`, NVIDIA `Nemotron-Nano-9B-v2`; `configs/models.lock.yaml`) and the three 24B-70B synthesizer checkpoints (`Qwen4-35B-A3B`, `Muse-Glimmer-30B`, `Inkling-2-Mini`; `configs/synthesizers.yaml`; one per lineage, none sharing a lineage with a citizen model; a lineage is the set of models descended from the same trained weights, whatever lab or family name they carry, so two models of one family can be of different lineages), and designates `gemma4_e4b` as the default base used by Arms 2, 3, 3b and 4b, with `qwen35_9b` as the fallback; a script verifies local files against the pins
-- [ ] **SETUP-02**: The current spec commit is tagged in git as the pre-registration baseline
+- [x] **SETUP-01**: `configs/` pins exact checkpoint revision hashes, tokenizer files, library versions and weight-file hashes for the seven citizen families (Google Gemma `gemma-4-E4B-it`, Qwen `Qwen3.5-9B`, IBM Granite `granite-4.1-8b`, Mistral `Ministral-3-8B-Instruct-2512`, NII `llm-jp-4-8b-instruct`, Zhipu `GLM-4-9B-0414`, NVIDIA `Nemotron-Nano-9B-v2`; `configs/models.lock.yaml`) and the three 24B-70B synthesizer checkpoints (`Qwen4-35B-A3B`, `Muse-Glimmer-30B`, `Inkling-2-Mini`; `configs/synthesizers.yaml`; one per lineage, none sharing a lineage with a citizen model; a lineage is the set of models descended from the same trained weights, whatever lab or family name they carry, so two models of one family can be of different lineages), and designates `gemma4_e4b` as the default base used by Arms 2, 3, 3b and 4b, with `qwen35_9b` as the fallback; a script verifies local files against the pins
+- [x] **SETUP-02**: The current spec commit is tagged in git as the pre-registration baseline
 - [x] **SETUP-03**: Data-licence checks are started and tracked in a repo log with status per source (open, confirmed, blocked): Travis County parcel roll and layer, Austin portal datasets, ABS Census DataPacks, Brisbane portal datasets
 - [x] **SETUP-04**: Repo directories from spec 6.1 are created as code lands (no empty scaffolding), the Python environment is pinned by lockfile, and a seed registry in `configs/` defines disjoint development and confirmatory seed sets
 
@@ -183,8 +183,8 @@ None committed. Conditional work is tracked in v1 and stays unscheduled until it
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SETUP-01 | Phase 1 | Pending |
-| SETUP-02 | Phase 1 | Pending |
+| SETUP-01 | Phase 1 | Complete |
+| SETUP-02 | Phase 1 | Complete |
 | SETUP-03 | Phase 1 | Complete |
 | SETUP-04 | Phase 1 | Complete |
 | ROUT-01 | Phase 1 | Pending |
