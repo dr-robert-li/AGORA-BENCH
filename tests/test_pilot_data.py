@@ -65,3 +65,30 @@ def test_sorted_unique_and_manifest_hash():
 
 def test_idempotent_and_self_check():
     pd.demo()  # generating the same 9 rows twice leaves 9; rows, specs and the clash rule
+
+
+def test_slice_self_check():
+    from data_gen import suite_a_slice
+    suite_a_slice.demo()  # expected positions per condition, the evidence rule, resumable build
+
+
+SLICE = pd.ROOT / "eval_harness" / "data" / "suite_a_pilot_slice.jsonl"
+
+
+@need(SLICE)
+def test_slice():
+    rows, reg = pd.read(SLICE), yaml.safe_load(pd.TOPICS.read_text())
+    pool, train = {t["id"] for t in reg["suite_a_pool"]}, {t["id"] for t in reg["training"]}
+    assert len(rows) == 20 and len({r["topic_id"] for r in rows}) == 20
+    for r in rows:
+        other = "B" if r["initial"] == "A" else "A"
+        assert r["initial"] in "AB" and set(r["conditions"]) == {"A1", "A2", "A3"} and set(r["positions"]) == {"A", "B"}
+        assert all(len(c["rounds"]) == 5 and all(len(x) == 4 for x in c["rounds"]) for c in r["conditions"].values())
+        assert [r["conditions"][c]["expected_after"] for c in ("A1", "A2", "A3")] == [r["initial"], other, r["initial"]]
+        assert r["topic_id"] in pool and r["topic_id"] not in train
+        assert r["generator"]["family"] == pd.CFG["generators"]["slice"]["family"] != pd.CFG["generators"]["dialogue"]["family"]
+    if pd.MANIFEST.exists():
+        assert all(r["generator"]["family"] != json.loads(pd.MANIFEST.read_text())["generator"]["family"] for r in rows)
+    if pd.DIALOGUES.exists():  # no slice premise shares an 8-gram with any training prompt
+        seen = set().union(*(pd.grams(m["content"]) for d in pd.read(pd.DIALOGUES) for m in d["prompt"]))
+        assert not any(pd.grams(r["premise"]) & seen for r in rows)
