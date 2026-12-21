@@ -1,0 +1,72 @@
+{
+  "provisional": true,
+  "families": [
+    "gemma4_e4b",
+    "qwen35_9b",
+    "granite41_8b",
+    "ministral3_8b",
+    "llmjp4_8b_instruct",
+    "glm4_9b",
+    "nemotron_nano_9b_v2"
+  ],
+  "excludes": "synthesizer and civic-auditor calls (24-70B models, not served by this spike)",
+  "gpu_hours_per_run": {
+    "guild_size_30": 34.27,
+    "guild_size_60": 40.57,
+    "guild_size_120": 53.16
+  },
+  "single_family_gpu_hours_per_run": {
+    "gemma4_e4b": {
+      "guild_size_30": 16.48,
+      "guild_size_60": 19.51,
+      "guild_size_120": 25.57
+    },
+    "qwen35_9b": {
+      "guild_size_30": 37.6,
+      "guild_size_60": 44.5,
+      "guild_size_120": 58.31
+    },
+    "granite41_8b": {
+      "guild_size_30": 43.7,
+      "guild_size_60": 51.73,
+      "guild_size_120": 67.78
+    },
+    "ministral3_8b": {
+      "guild_size_30": 37.93,
+      "guild_size_60": 44.89,
+      "guild_size_120": 58.82
+    },
+    "llmjp4_8b_instruct": {
+      "guild_size_30": 34.79,
+      "guild_size_60": 41.18,
+      "guild_size_120": 53.96
+    },
+    "glm4_9b": {
+      "guild_size_30": 36.91,
+      "guild_size_60": 43.69,
+      "guild_size_120": 57.25
+    },
+    "nemotron_nano_9b_v2": {
+      "guild_size_30": 32.5,
+      "guild_size_60": 38.47,
+      "guild_size_120": 50.4
+    }
+  },
+  "assumptions": {
+    "n_citizens": 500,
+    "quarters": 16,
+    "guilds_per_quarter": 6,
+    "guild_size": 60,
+    "guild_size_sensitivity": [
+      30,
+      60,
+      120
+    ],
+    "screens_per_citizen_per_quarter": 8,
+    "calls_per_guild_member": 5,
+    "panel_depth": 1,
+    "prefill_tokens_per_call": 2000,
+    "decode_tokens_per_call": 300,
+    "excludes": "synthesizer and civic-auditor calls (24-70B models, not served by this spike)"
+  }
+}

@@ -249,13 +249,16 @@ def run(candidate, adapters_dir, concurrency, num_prompts, out_name, max_lora_ra
 
 
 def estimate(families, out):
-    """Run-level GPU-hours for a stratified run: each family serves a third of the calls, at its own throughput."""
+    """Run-level GPU-hours for a stratified run: each family serves an equal share of the calls, at its own throughput.
+    single_family_gpu_hours_per_run is a run served by that family alone (Arms 2, 3, 3b and 4b use the default base)."""
     a = yaml.safe_load(CONFIG.read_text())["assumptions"]
     recs = {f: json.loads((RESULTS / f"spike01_{f}.json").read_text()) for f in families}
     res = {"provisional": True, "families": list(families), "excludes": a["excludes"], "gpu_hours_per_run": {}}
     for g in a["guild_size_sensitivity"]:
         hours = sum(r["n_gpus"] * calls_per_run(a, g) / len(recs) / r["request_throughput"] / 3600 for r in recs.values())
         res["gpu_hours_per_run"][f"guild_size_{g}"] = round(hours, 2)
+    res["single_family_gpu_hours_per_run"] = {f: r["gpu_hours_per_run"] for f, r in recs.items()}
+    res["assumptions"] = a
     Path(out).write_text(json.dumps(res, indent=2) + "\n")
     return res
 
