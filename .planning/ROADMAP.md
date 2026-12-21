@@ -44,7 +44,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. The Tier-1 pilot (1-2k dialogues, one adapter, one family) reports DCR_social, EUR_evidence and FECR on a 20-scenario held-out Suite A slice, base vs adapter, against a go/no-go threshold written down before the run, and a GO or NO-GO decision for the full dataset build is on record.
   5. `configs/` pins exact hashes and tokenizer versions for 3 citizen families and 3 synthesizers (verified by a script), the spec commit is tagged as the pre-registration baseline, and the licence log shows a status for each of the four data sources.
 
-**Plans:** 7/12 plans executed in 8 waves (router track W2-W4 runs alongside the GPU track; GPU jobs are sequential)
+**Plans:** 8/12 plans executed in 8 waves (router track W2-W4 runs alongside the GPU track; GPU jobs are sequential)
 
 Plans:
 **Wave 1**
@@ -64,7 +64,7 @@ Plans:
 
 **Wave 5** *(blocked on Wave 4 completion)*
 - [ ] 01-08-PLAN.md — D-08 family decision (checkpoint), model pins, spec amendment, prereg-baseline tag (W5)
-- [ ] 01-12-PLAN.md — CivicReason: standalone civic-reasoning benchmark; Stage 0 supplement on the 12 synthesizer candidates (W5, added 2026-12-13)
+- [x] 01-12-PLAN.md — CivicReason: standalone civic-reasoning benchmark; Stage 0 supplement on the 12 synthesizer candidates (W5, added 2026-12-13)
 
 **Wave 6** *(blocked on Wave 5 completion)*
 - [ ] 01-09-PLAN.md — Pilot topics, 1-2k preference pairs, held-out 20-scenario Suite A slice (W6)
@@ -157,7 +157,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 (decimal insert
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. De-risking Spikes and Setup | 4/11 | In Progress | - |
+| 1. De-risking Spikes and Setup | 8/12 | In Progress | - |
 | 2. Data and Finetuning | 0/TBD | Not started | - |
 | 3. Eval-Harness Validation | 0/TBD | Not started | - |
 | 4. Simulator, Router and Guild Engine Build | 0/TBD | Not started | - |

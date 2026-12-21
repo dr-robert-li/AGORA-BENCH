@@ -14,8 +14,8 @@ registered deviation (2026-12-11); SPIKE-02 verdict practical.
 | A1 | Level 5 screen of Inkling-2-Mini on its pinned local file | done: 64.6, and 64.3 on a second sampling seed (hosted 81.6); SELECTION.md Addenda 9 and 10 |
 | A2 | Record the local Inkling score in SELECTION.md and the result files; if it changes the order of the three, tell the user | done; Inkling is now third. Second seed shows it is not chance; the three stay as they are (user ruling 2026-12-20) |
 | A3 | Ruling: plan 01-12 closes on the level 5 screen. Its Task 4 (freeze as 1.0) and Task 5 (full scored run on 12) are not done as written; CivicReason's freeze and full run continue on its own roadmap | done: closes on the level 5 screen (user ruling 2026-12-21) |
-| A4 | Short results note: the screen's table, what it does and does not show, the departures from the plan | open |
-| A5 | 01-12-SUMMARY.md; plan counts in STATE.md and ROADMAP.md corrected (they are stale) | open |
+| A4 | Short results note: the screen's table, what it does and does not show, the departures from the plan | done: experiments/spikes/synth/LEVEL5_SCREEN.md |
+| A5 | 01-12-SUMMARY.md; plan counts in STATE.md and ROADMAP.md corrected (they are stale) | done |
 | A6 | Local Inkling scores on the CivicReason leaderboard | not needed: the hosted score stays there, no change to CivicReason (user ruling 2026-12-21) |
 
 ## B. Plan 01-08: pins, spec amendment, pre-registration tag (SETUP-01, SETUP-02)
