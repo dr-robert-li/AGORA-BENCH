@@ -13,7 +13,7 @@ registered deviation (2026-12-11); SPIKE-02 verdict practical.
 |---|---|---|
 | A1 | Level 5 screen of Inkling-2-Mini on its pinned local file | done: 64.6, and 64.3 on a second sampling seed (hosted 81.6); SELECTION.md Addenda 9 and 10 |
 | A2 | Record the local Inkling score in SELECTION.md and the result files; if it changes the order of the three, tell the user | done; Inkling is now third. Second seed shows it is not chance; the three stay as they are (user ruling 2026-12-20) |
-| A3 | Ruling: plan 01-12 closes on the level 5 screen. Its Task 4 (freeze as 1.0) and Task 5 (full scored run on 12) are not done as written; CivicReason's freeze and full run continue on its own roadmap | needs the user |
+| A3 | Ruling: plan 01-12 closes on the level 5 screen. Its Task 4 (freeze as 1.0) and Task 5 (full scored run on 12) are not done as written; CivicReason's freeze and full run continue on its own roadmap | done: closes on the level 5 screen (user ruling 2026-12-21) |
 | A4 | Short results note: the screen's table, what it does and does not show, the departures from the plan | open |
 | A5 | 01-12-SUMMARY.md; plan counts in STATE.md and ROADMAP.md corrected (they are stale) | open |
 | A6 | Local Inkling scores on the CivicReason leaderboard | not needed: the hosted score stays there, no change to CivicReason (user ruling 2026-12-21) |
@@ -35,7 +35,7 @@ registered deviation (2026-12-11); SPIKE-02 verdict practical.
 
 | # | Task | Status |
 |---|---|---|
-| C1 | Ruling: which synthesizer writes the training dialogues and which writes the held-out slice (two different lineages, D-04). The plan was written for Qwen3.8 27B and Gemma 4 26B, which are not among the three | needs the user |
+| C1 | Ruling: which synthesizer writes the training dialogues and which writes the held-out slice (two different lineages, D-04). The plan was written for Qwen3.8 27B and Gemma 4 26B, which are not among the three | done: Qwen4-35B-A3B writes the training dialogues, Muse-Glimmer-30B the held-out slice, Inkling-2-Mini not used in the pilot (user ruling 2026-12-21) |
 | C2 | Topic registry, committed before generation; training topics disjoint from slice topics | open |
 | C3 | Generate 1,000 to 2,000 preference pairs for `gemma4_e4b` (resumable, detached) | open |
 | C4 | Generate the 20-scenario Suite A slice with the other synthesizer | open |
