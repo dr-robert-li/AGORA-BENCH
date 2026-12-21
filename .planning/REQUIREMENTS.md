@@ -16,7 +16,7 @@
 
 ### Router and Toy Simulator (ROUT)
 
-- [ ] **ROUT-01**: `router/` implements the six-graph ensemble (Macro-Fiscal, Labor/Commute, Housing/Parcel, Ecological/Grid, Cry-Wolf, Strategic Weight-Farming Lobbyist), each emitting a probability of material impact y_hat(g,d,i,L) per citizen and bill
+- [x] **ROUT-01**: `router/` implements the six-graph ensemble (Macro-Fiscal, Labor/Commute, Housing/Parcel, Ecological/Grid, Cry-Wolf, Strategic Weight-Farming Lobbyist), each emitting a probability of material impact y_hat(g,d,i,L) per citizen and bill
 - [x] **ROUT-02**: Domain-scoped decaying weights w(g,d) over {fiscal, labor, housing, ecological}: absolute skill in [0,1] against a base-rate forecaster, not normalised across graphs, exponential forgetting lambda (start 0.85) applied only when a new score settles, weight frozen while a graph issues no predictions
 - [x] **ROUT-03**: Inclusive union admission: citizen i joins guild G(L) if max over g and d in D(L) of w(g,d) x y_hat(g,d,i) >= tau_blast (0.15, or 0.10 for high-novelty or irreversible bills)
 - [x] **ROUT-04**: Cost-weighted strictly proper scoring rule with false negatives penalised more than false positives (alpha_FN:alpha_FP start 4:1, configurable over {2,4,10}); a unit test shows systematic over-claiming scores below truthful reporting at each ratio
@@ -32,9 +32,9 @@
 
 ### Serving Spike (SPIKE)
 
-- [ ] **SPIKE-01**: On the target cluster with vLLM or SGLang, one base model with several dummy LoRA adapters serves 500 concurrent persona prompts; tokens/s, p50/p95 latency and GPU count are recorded, and a GPU-hours-per-run figure (N=500, 16 quarters) is derived with its assumptions written down (calls per quarter, tokens per call, guild size, panel depth), replacing the unmeasured 5-7.8 estimate
-- [ ] **SPIKE-02**: Serving 500 distinct adapters in one run (needed by Arm 4e) is measured (load/swap cost, memory, throughput) and a practical / not-practical verdict with the numbers is recorded
-- [ ] **SPIKE-03**: The mechanism that serves Tier-1 plus Tier-2 additive composition, Tier-1-off variants and convex soups of up to 2 baselines is demonstrated, and the number of distinct adapter variants a single run needs is counted
+- [x] **SPIKE-01**: On the target cluster with vLLM or SGLang, one base model with several dummy LoRA adapters serves 500 concurrent persona prompts; tokens/s, p50/p95 latency and GPU count are recorded, and a GPU-hours-per-run figure (N=500, 16 quarters) is derived with its assumptions written down (calls per quarter, tokens per call, guild size, panel depth), replacing the unmeasured 5-7.8 estimate
+- [x] **SPIKE-02**: Serving 500 distinct adapters in one run (needed by Arm 4e) is measured (load/swap cost, memory, throughput) and a practical / not-practical verdict with the numbers is recorded
+- [x] **SPIKE-03**: The mechanism that serves Tier-1 plus Tier-2 additive composition, Tier-1-off variants and convex soups of up to 2 baselines is demonstrated, and the number of distinct adapter variants a single run needs is counted
 
 ### Tier-1 Pilot (PILOT)
 
@@ -187,7 +187,7 @@ None committed. Conditional work is tracked in v1 and stays unscheduled until it
 | SETUP-02 | Phase 1 | Complete |
 | SETUP-03 | Phase 1 | Complete |
 | SETUP-04 | Phase 1 | Complete |
-| ROUT-01 | Phase 1 | Pending |
+| ROUT-01 | Phase 1 | Complete |
 | ROUT-02 | Phase 1 | Complete |
 | ROUT-03 | Phase 1 | Complete |
 | ROUT-04 | Phase 1 | Complete |
@@ -195,9 +195,9 @@ None committed. Conditional work is tracked in v1 and stays unscheduled until it
 | ROUT-06 | Phase 1 | Complete |
 | ROUT-07 | Phase 1 | Complete |
 | ROUT-08 | Phase 1 | Complete (toy v2, 18-quarter warm start) |
-| SPIKE-01 | Phase 1 | Pending |
-| SPIKE-02 | Phase 1 | Pending |
-| SPIKE-03 | Phase 1 | Pending |
+| SPIKE-01 | Phase 1 | Complete (provisional GB10 figures; cloud re-run owed before Phase 5, D-18) |
+| SPIKE-02 | Phase 1 | Complete (practical) |
+| SPIKE-03 | Phase 1 | Complete (offline merge; D-10 registered deviation, repeated in PILOT-04) |
 | PILOT-01 | Phase 1 | Pending |
 | PILOT-02 | Phase 1 | Pending |
 | PILOT-03 | Phase 1 | Pending |

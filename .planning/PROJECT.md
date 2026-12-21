@@ -4,7 +4,7 @@
 
 AGORA-BENCH (Agentic Governance, Open Routing, and Anti-Sycophantic Deliberation) is a pre-registered research benchmark and the engineering stack that runs it. It tests whether an agentic direct representative democracy can outperform an LLM-proxy representative council and naive multi-agent debate in a closed-loop synthetic municipality. The stack combines plural sycophancy-unlearned open-weights models, composable moral-baseline LoRAs, an anti-capture federated N-order causal router and a four-state guild convergence protocol. It has four parts: the model/LoRA pipeline, the open-source `agora-eval` harness, the router plus guild engine, and the `CivisSim` municipality simulator (Austin primary, Brisbane held-out replication).
 
-The user is the sole researcher and product owner; Claude is the builder. Target venues are NeurIPS (Main or Datasets & Benchmarks), ACM FAccT, AAMAS or ACM EAAMO. The authoritative spec is the repo-root `PROJECT.md` (amended once after the Phase 1 spikes; the amended commit is tagged `prereg-baseline`). The repo contains only that spec today; no code exists yet.
+The user is the sole researcher and product owner; Claude is the builder. Target venues are NeurIPS (Main or Datasets & Benchmarks), ACM FAccT, AAMAS or ACM EAAMO. The authoritative spec is the repo-root `PROJECT.md` (amended once after the Phase 1 spikes; the amended commit is tagged `prereg-baseline`). Phase 1 has added the router core, the serving and persona spikes, the model pins and the tag; the simulator, guild engine, evaluation harness and analysis are not built.
 
 ## Core Value
 
@@ -16,7 +16,7 @@ Full list with IDs and phase mapping: `.planning/REQUIREMENTS.md` (103 v1 requir
 
 ### Validated
 
-(None yet. Nothing is built.)
+- Phase 1 so far: router core and toy Scenario 2 (ROUT-01 to ROUT-08), serving spikes (SPIKE-01 to SPIKE-03; SPIKE-01 provisional on GB10), setup, pins and the pre-registration tag (SETUP-01 to SETUP-04). The pilot (PILOT-01 to PILOT-04) is open.
 
 ### Active
 

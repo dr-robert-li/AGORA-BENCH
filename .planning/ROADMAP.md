@@ -36,13 +36,13 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 **Goal**: The three riskiest assumptions are tested cheaply before the full pipeline is built (router logic separates naive from anti-capture, serving can carry 500 concurrent agents within a measured budget, Tier-1 unlearning moves DCR), and the setup that makes later results pre-registerable and reproducible is in place.
 **Depends on**: Nothing (first phase)
-**Requirements**: SETUP-01, SETUP-02, SETUP-03, SETUP-04, ROUT-01, ROUT-02, ROUT-03, ROUT-04, ROUT-05, ROUT-06, ROUT-07, ROUT-08, SPIKE-01, SPIKE-02, SPIKE-03, PILOT-01, PILOT-02, PILOT-03
+**Requirements**: SETUP-01, SETUP-02, SETUP-03, SETUP-04, ROUT-01, ROUT-02, ROUT-03, ROUT-04, ROUT-05, ROUT-06, ROUT-07, ROUT-08, SPIKE-01, SPIKE-02, SPIKE-03, PILOT-01, PILOT-02, PILOT-03, PILOT-04
 **Success Criteria** (what must be TRUE):
   1. On the CPU-only toy Scenario 2 (six graphs, 18-quarter warm start, scripted citizens voting directly from their utility functions), a repeatable test shows the naive router (Arm 4d logic) fails to admit the harmed peripheral households and the anti-capture router (Arm 4a logic) admits them.
   2. A unit test shows systematic over-claiming scores below truthful reporting at each of the 2:1, 4:1 and 10:1 penalty ratios.
   3. The serving spike reports tokens/s and p50/p95 latency for 500 concurrent persona prompts on one base model with several dummy adapters, a GPU-hours-per-run figure with its stated assumptions that replaces the 5-7.8 estimate, a practical / not-practical verdict for 500 distinct adapters in one run, and the mechanism that serves Tier-1 plus Tier-2 additive composition.
   4. The Tier-1 pilot (1-2k dialogues, one adapter, one family) reports DCR_social, EUR_evidence and FECR on a 20-scenario held-out Suite A slice, base vs adapter, against a go/no-go threshold written down before the run, and a GO or NO-GO decision for the full dataset build is on record.
-  5. `configs/` pins exact hashes and tokenizer versions for 3 citizen families and 3 synthesizers (verified by a script), the spec commit is tagged as the pre-registration baseline, and the licence log shows a status for each of the four data sources.
+  5. `configs/` pins exact hashes and tokenizer versions for 7 citizen families and 3 synthesizers (verified by a script), the spec commit is tagged as the pre-registration baseline, and the licence log shows a status for each of the four data sources.
 
 **Plans:** 9/12 plans executed in 8 waves (router track W2-W4 runs alongside the GPU track; GPU jobs are sequential)
 
@@ -64,7 +64,7 @@ Plans:
 
 **Wave 5** *(blocked on Wave 4 completion)*
 - [x] 01-08-PLAN.md — D-08 family decision (checkpoint), model pins, spec amendment, prereg-baseline tag (W5)
-- [x] 01-12-PLAN.md — CivicReason: standalone civic-reasoning benchmark; Stage 0 supplement on the 12 synthesizer candidates (W5, added 2026-12-13)
+- [x] 01-12-PLAN.md — CivicReason: standalone civic-reasoning benchmark; Stage 0 supplement, closed on a level 5 screen; three synthesizers chosen (W5, added 2026-12-13)
 
 **Wave 6** *(blocked on Wave 5 completion)*
 - [ ] 01-09-PLAN.md — Pilot topics, 1-2k preference pairs, held-out 20-scenario Suite A slice (W6)

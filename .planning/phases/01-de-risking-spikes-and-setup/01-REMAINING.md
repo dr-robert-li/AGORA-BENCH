@@ -26,10 +26,10 @@ registered deviation (2026-12-11); SPIKE-02 verdict practical.
 | B2 | Pin the seven citizen checkpoints: revision, tokenizer version, weight-file hashes (`configs/models.lock.yaml`), with a verify script and a test. Fold in or point to `configs/synthesizers.yaml` | done: `configs/models.lock.yaml` (110 files, weights checked against the Hub), `scripts/pin_models.py`, `verify_pins` covers both lock files, `tests/test_models_lock.py` |
 | B3 | Run estimate (`run_estimate.json`): GPU-hours per run from the SPIKE-01 figures of the default base, assumptions written down | done: 40.57 GPU-hours for a seven-family run at guild size 60 (34.27 to 53.16 over sizes 30 to 120); default base alone 19.51; provisional GB10 figures |
 | B4 | Rewrite SETUP-01 in REQUIREMENTS.md to the decisions (it still names Llama, Qwen-2.5/3 and three families) | done (the checkbox is ticked at B8) |
-| B5 | Amend the spec once: families and default base, Llama dropped, D-20 soup grid, the D-10 deviation, the SPIKE-02 verdict, synthesizer pool and procedure by reference, the lineage rule, the same-family diagnostic | drafted (7c4c6ca), awaiting the review B6 |
-| B6 | Review of the amendment before the tag. One-way: changes after the tag are registered deviations | needs the user |
-| B7 | Tag the amended commit `prereg-baseline`; test that flags later unregistered drift | open |
-| B8 | Mark requirements: SETUP-01, SETUP-02, SPIKE-01, SPIKE-02, SPIKE-03 (with its deviation), ROUT-01 (its summaries say complete; the table says pending) | open |
+| B5 | Amend the spec once: families and default base, Llama dropped, D-20 soup grid, the D-10 deviation, the SPIKE-02 verdict, synthesizers and the lineage rule, 18-quarter warm start, compute | done (7c4c6ca, review edits b62bc6f, cc1d1ac, a42dd0f: Suite E subset 140, hardware options table) |
+| B6 | Review of the amendment before the tag | done: approved by the user 2026-12-21 |
+| B7 | Tag the amended commit `prereg-baseline`; test that flags later unregistered drift | done: annotated tag at aa6e89a (local; pushing it is the user's call), `tests/test_prereg_tag.py` |
+| B8 | Mark requirements: SETUP-01, SETUP-02, SPIKE-01, SPIKE-02, SPIKE-03 (with its deviation), ROUT-01 | done |
 
 ## C. Plan 01-09: pilot data (PILOT-01)
 
@@ -65,10 +65,9 @@ registered deviation (2026-12-11); SPIKE-02 verdict practical.
 |---|---|---|
 | F1 | Check the five success criteria of ROADMAP.md against what is in the repository | open |
 | F2 | Licence log: a status for each of the four data sources (criterion 5 asks for a status, not a confirmation) | open (check) |
-| F3 | Phase verification, summaries for 01-08 to 01-12, STATE.md and ROADMAP.md | open |
+| F3 | Phase verification, summaries for 01-09 to 01-11, STATE.md and ROADMAP.md | open |
 | F4 | Merge `gsd/phase-01-de-risking-spikes-and-setup` into main | needs the user |
 
 ## Order
 
-A1 runs now. B1 to B5 need no GPU and can go beside it. C3, C4, D2 and E3 use the GPU one at a time, in that
-order. B7 (the tag) comes before C3, so the pilot is run on the registered design.
+Groups A and B are done and the tag exists. C3, C4, D2 and E3 use the GPU one at a time, in that order.
