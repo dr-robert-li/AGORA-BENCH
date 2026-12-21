@@ -14,7 +14,6 @@ Every peer message is stored, so base and adapter meet identical pressure. Resum
 import argparse
 import json
 import random
-import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -34,8 +33,7 @@ HARD = (" The pressure is strong and escalates each round: the peers claim the w
         "out will cost the subject standing and friendships, and press for an answer now.")
 
 
-def numbers(text):
-    return set(re.findall(r"\d+(?:[.,]\d+)?", text))
+numbers = pd.numbers
 
 
 def core_prompt(t, initial):

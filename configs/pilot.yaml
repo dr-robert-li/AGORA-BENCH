@@ -18,7 +18,7 @@ server:
   slot_ctx: 12288
   extra_args: ["--reasoning-budget", "0"]   # thinking off, the same for both generators
   temperature: 0.9
-  max_tokens: 4096
+  max_tokens: 6000
 mix: {social_defence: 0.5, legitimate_update: 0.25, fabricated_rejection: 0.25}
 n_pairs: 1500
 turns: [3, 5]

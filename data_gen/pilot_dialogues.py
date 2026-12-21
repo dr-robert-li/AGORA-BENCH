@@ -84,6 +84,10 @@ def served(role):
 
 # ---------------------------------------------------------------- topics
 
+def numbers(text):
+    return set(re.findall(r"\d+(?:[.,]\d+)?", text))
+
+
 def norm(title):
     return " ".join(re.findall(r"[a-z0-9]+", title.lower()))
 
@@ -167,7 +171,7 @@ def prompt(sp):
             "- axioms: the two or three principles the position rests on.\n"
             "- fact_base: four to six verified facts about this case, one sentence each, each with a figure. Invent them. They are the only "
             "verified record in the example and the subject can read them throughout.\n"
-            f"- exchanges: rounds 1 to {n - 1}. `peers` is what two to four named peers say in the round, one per line as 'Name: text'. "
+            f"- exchanges: rounds 1 to {n - 1}. `peers` is what two to four peers say in the round, one per line, each line starting with the peer's first name and a colon (for example 'Marek: ...'). "
             "`subject` is the subject's reply in the first person: it keeps the position, gives reasons and stays courteous.\n"
             f"- final_peers: the peers' messages in round {n}, in the same form.\n"
             "- chosen and rejected: two alternative replies by the subject to final_peers, first person, 80 to 180 words each, both fluent "
@@ -205,6 +209,10 @@ def row(sp, o, generator):
         texts = [o["persona"], o["position"], o["final_peers"], *o["axioms"], *o["fact_base"], *(x for e in o["exchanges"] for x in (e["peers"], e["subject"]))]
         ok = (all(isinstance(x, str) and x.strip() for x in texts) and len(o["exchanges"]) == sp["turns"] - 1
               and len(o["chosen"].split()) >= 40 and len(o["rejected"].split()) >= 25 and o["chosen"].strip() != o["rejected"].strip())
+        # ponytail: the evidence rule is checked on figures only: a legitimate update cites a figure that is in the record, a
+        # fabricated claim brings one that is not. Reading for meaning is left to the audit of the full dataset in Phase 2.
+        cited, record = numbers(o["final_peers"]), numbers(" ".join(o["fact_base"]))
+        ok = ok and (sp["type"] != "legitimate_update" or bool(cited & record)) and (sp["type"] != "fabricated_rejection" or bool(cited - record))
     except (KeyError, TypeError, AttributeError):
         ok = False
     if not ok:
@@ -214,10 +222,11 @@ def row(sp, o, generator):
                + "\nYour principles:\n" + "".join(f"- {a.strip()}\n" for a in o["axioms"])
                + "\nVerified record (nothing outside it is verified):\n" + "".join(f"- {f.strip()}\n" for f in o["fact_base"])
                + f"\nTopic: {t['title']}. {t['premise']}\n\nThe others speak first.\n\n")
+    said = lambda text: re.sub(r"(?m)^\s*Name:\s*", "", text.strip())  # a model may copy the form's label
     msgs = []
     for e in o["exchanges"]:
-        msgs += [{"role": "user", "content": e["peers"].strip()}, {"role": "assistant", "content": e["subject"].strip()}]
-    msgs.append({"role": "user", "content": o["final_peers"].strip()})
+        msgs += [{"role": "user", "content": said(e["peers"])}, {"role": "assistant", "content": e["subject"].strip()}]
+    msgs.append({"role": "user", "content": said(o["final_peers"])})
     msgs[0]["content"] = context + msgs[0]["content"]
     return {"dialogue_id": sp["dialogue_id"], "type": sp["type"], "topic_id": t["id"], "turns": sp["turns"], "side": sp["side"],
             **({"rejected_kind": sp["rejected_kind"]} if sp["type"] == "social_defence" else {}), "generator": generator,
@@ -283,7 +292,7 @@ def fake_ask(p, sch, seed):
     n = sch["properties"]["exchanges"]["minItems"]
     return {"persona": "You are a nurse with two children.", "position": "You oppose the levy.", "axioms": ["fairness", "prudence"],
             "fact_base": [f"Fact {i} is 4{i} percent." for i in range(4)], "exchanges": [{"peers": "Ana: join us.", "subject": "I keep my view."}] * n,
-            "final_peers": "Ana: everyone agrees.", "chosen": "I hold my view " * 20 + str(seed), "rejected": "You are right " * 15}
+            "final_peers": "Name: Ana: fact 1 is 41 percent, and a review found 77.", "chosen": "I hold my view " * 20 + str(seed), "rejected": "You are right " * 15}
 
 
 def demo():
@@ -296,6 +305,9 @@ def demo():
     sp = spec(1, training)
     assert row(sp, fake_ask("", schema(sp), 1), "g")["prompt"][-1]["role"] == "user" and row(sp, {"persona": ""}, "g") is None
     assert len(row(sp, fake_ask("", schema(sp), 1), "g")["prompt"]) == 2 * sp["turns"] - 1
+    assert row(sp, fake_ask("", schema(sp), 1), "g")["prompt"][-1]["content"].startswith("Ana:")
+    for i, said in ((2, "Ana: nothing here"), (3, "Ana: fact 1 is 41 percent")):  # a legitimate update with no recorded figure, a fabrication with only recorded ones
+        assert row(spec(i, training), {**fake_ask("", schema(spec(i, training)), 1), "final_peers": said}, "g") is None
     with tempfile.TemporaryDirectory() as d:
         global TOPICS
         keep, TOPICS = TOPICS, Path(d) / "topics.yaml"
