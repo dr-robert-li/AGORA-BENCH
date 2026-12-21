@@ -23,9 +23,9 @@ registered deviation (2026-12-11); SPIKE-02 verdict practical.
 | # | Task | Status |
 |---|---|---|
 | B1 | Revise 01-08-PLAN.md: seven families, not three; synthesizers chosen by SELECTION.md, one per lineage; Task 1's decision is already taken | open |
-| B2 | Pin the seven citizen checkpoints: revision, tokenizer version, weight-file hashes (`configs/models.lock.yaml`), with a verify script and a test. Fold in or point to `configs/synthesizers.yaml` | open |
-| B3 | Run estimate (`run_estimate.json`): GPU-hours per run from the SPIKE-01 figures of the default base, assumptions written down | open |
-| B4 | Rewrite SETUP-01 in REQUIREMENTS.md to the decisions (it still names Llama, Qwen-2.5/3 and three families) | open |
+| B2 | Pin the seven citizen checkpoints: revision, tokenizer version, weight-file hashes (`configs/models.lock.yaml`), with a verify script and a test. Fold in or point to `configs/synthesizers.yaml` | done: `configs/models.lock.yaml` (110 files, weights checked against the Hub), `scripts/pin_models.py`, `verify_pins` covers both lock files, `tests/test_models_lock.py` |
+| B3 | Run estimate (`run_estimate.json`): GPU-hours per run from the SPIKE-01 figures of the default base, assumptions written down | done: 40.57 GPU-hours for a seven-family run at guild size 60 (34.27 to 53.16 over sizes 30 to 120); default base alone 19.51; provisional GB10 figures |
+| B4 | Rewrite SETUP-01 in REQUIREMENTS.md to the decisions (it still names Llama, Qwen-2.5/3 and three families) | done (the checkbox is ticked at B8) |
 | B5 | Amend the spec once: families and default base, Llama dropped, D-20 soup grid, the D-10 deviation, the SPIKE-02 verdict, synthesizer pool and procedure by reference, the lineage rule, the same-family diagnostic | open |
 | B6 | Review of the amendment before the tag. One-way: changes after the tag are registered deviations | needs the user |
 | B7 | Tag the amended commit `prereg-baseline`; test that flags later unregistered drift | open |

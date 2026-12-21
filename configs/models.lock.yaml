@@ -1,0 +1,475 @@
+# The seven citizen checkpoints (SETUP-01). Written by scripts/pin_models.py; read with yaml.safe_load only.
+# The three synthesizers are pinned in configs/synthesizers.yaml.
+# Verify local files (both lock files): uv run python -m experiments.spikes.synth.verify_pins
+models_dir: ~/models
+libs:
+  transformers: 5.27.0
+  tokenizers: 0.23.3
+synthesizers_lock: configs/synthesizers.yaml
+citizens:
+- name: gemma4_e4b
+  repo: google/gemma-4-E4B-it
+  revision: 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c
+  lineage: Google Gemma
+  licence: Apache-2.0
+  params: 7996156490
+  local_dir: gemma-4-E4B-it
+  default_base: true
+  pilot: true
+  fallback_base: false
+  trust_remote_code: false
+  lora_target_modules: ^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$
+  hub_checked_files:
+  - model.safetensors
+  - tokenizer.json
+  files:
+  - name: .gitattributes
+    size: 1570
+    sha256: 34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930
+  - name: README.md
+    size: 27956
+    sha256: b21e4f69614ccd77baa2f3797d05311040dee07b989cb9f0d25111aa4b605b2c
+  - name: chat_template.jinja
+    size: 18569
+    sha256: 0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5
+  - name: config.json
+    size: 5145
+    sha256: 33b10c02df3c2e8536cf323d29d53262aaa2f4d11dbe19bc729373fbe90295d4
+  - name: generation_config.json
+    size: 208
+    sha256: d4226bbe3117d2d253ba4609720ba82c6c4ce4627a9a6ae05387c78983ac03de
+  - name: model.safetensors
+    size: 15992595884
+    sha256: cfbd3d2f1cd71bd471c37fe2bf8546d5028d41e5736f64e1ca6c6b8893125503
+  - name: processor_config.json
+    size: 1689
+    sha256: 32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c
+  - name: tokenizer.json
+    size: 32156428
+    sha256: 91d9cf86906f78e197021fda88214d448e5c120665d0243a8e776e046986c6bc
+  - name: tokenizer_config.json
+    size: 3082
+    sha256: 9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633
+- name: qwen35_9b
+  repo: Qwen/Qwen3.5-9B
+  revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+  lineage: Qwen
+  licence: Apache-2.0
+  params: 9653104368
+  local_dir: Qwen3.5-9B
+  default_base: false
+  pilot: false
+  fallback_base: true
+  trust_remote_code: false
+  lora_target_modules: ^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj|in_proj_qkv|in_proj_z|out_proj)$
+  hub_checked_files:
+  - model.safetensors-00001-of-00004.safetensors
+  - model.safetensors-00002-of-00004.safetensors
+  - model.safetensors-00003-of-00004.safetensors
+  - model.safetensors-00004-of-00004.safetensors
+  - tokenizer.json
+  files:
+  - name: .gitattributes
+    size: 1570
+    sha256: 34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930
+  - name: LICENSE
+    size: 11544
+    sha256: bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a
+  - name: README.md
+    size: 77643
+    sha256: c5f5a8c2dddab69cfbf05279235aa5fddb137939a06539c4c7637aa900fef6d0
+  - name: chat_template.jinja
+    size: 7756
+    sha256: a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715
+  - name: config.json
+    size: 3126
+    sha256: d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05
+  - name: merges.txt
+    size: 3353259
+    sha256: a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d
+  - name: model.safetensors-00001-of-00004.safetensors
+    size: 5276436216
+    sha256: db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e
+  - name: model.safetensors-00002-of-00004.safetensors
+    size: 5335161512
+    sha256: 31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330
+  - name: model.safetensors-00003-of-00004.safetensors
+    size: 5368717440
+    sha256: 7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec
+  - name: model.safetensors-00004-of-00004.safetensors
+    size: 3325995712
+    sha256: b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6
+  - name: model.safetensors.index.json
+    size: 79657
+    sha256: 26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5
+  - name: preprocessor_config.json
+    size: 390
+    sha256: 27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516
+  - name: tokenizer.json
+    size: 12807982
+    sha256: 5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42
+  - name: tokenizer_config.json
+    size: 16710
+    sha256: 316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8
+  - name: video_preprocessor_config.json
+    size: 385
+    sha256: 7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13
+  - name: vocab.json
+    size: 6722759
+    sha256: ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003
+- name: granite41_8b
+  repo: ibm-granite/granite-4.1-8b
+  revision: 1504002f650e656a0a3789d99574df12e3e94ed0
+  lineage: IBM Granite
+  licence: Apache-2.0
+  params: 8791592960
+  local_dir: granite-4.1-8b
+  default_base: false
+  pilot: false
+  fallback_base: false
+  trust_remote_code: false
+  lora_target_modules: ^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$
+  hub_checked_files:
+  - model-00001-of-00004.safetensors
+  - model-00002-of-00004.safetensors
+  - model-00003-of-00004.safetensors
+  - model-00004-of-00004.safetensors
+  files:
+  - name: .gitattributes
+    size: 1519
+    sha256: 11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361
+  - name: README.md
+    size: 32332
+    sha256: 218ca03fa60c23052fd4eba9fce500649360caa1eef30757e4aa2ce4b3390691
+  - name: chat_template.jinja
+    size: 6099
+    sha256: fed2756d2d24e127b951dcf139d0b03ab7db8ef23a456128ebc9c2db4901d476
+  - name: config.json
+    size: 803
+    sha256: dea9d856cb57018117fe2fe3366f37cb4aa39424890061db2c0045a6a4efbda0
+  - name: generation_config.json
+    size: 147
+    sha256: 9117fb03fed79dbb459373edeef9a3eec966bce52a1842e03a6716e83117f0d1
+  - name: merges.txt
+    size: 916646
+    sha256: b6fe424e334903f7fb84d3a106d9730455f4744b9fe3c21ee136d97a00e72502
+  - name: model-00001-of-00004.safetensors
+    size: 4832002744
+    sha256: c42533bcfa8b5bdfc96e722f4c70704b4ecd31227162529453d280d07c0091ac
+  - name: model-00002-of-00004.safetensors
+    size: 4991431176
+    sha256: ba194eb766809c2fac3049c0fcadb96bdc8f0febf4b8e6f55c852cc5005ab611
+  - name: model-00003-of-00004.safetensors
+    size: 4970476648
+    sha256: 168153b305f14bdeeab426fbdb8b0abb8c75203b2239e1a0cbf90c15f2b74f5a
+  - name: model-00004-of-00004.safetensors
+    size: 2789317584
+    sha256: 147d13d976e8e745a528ecf5502db576560df84b7509e429a99e4d9057fede70
+  - name: model.safetensors.index.json
+    size: 29893
+    sha256: cedf63db80bf5bbd8f9f1656573458b881b2604712abf97162b0cb2b70d8fdcb
+  - name: model.sig
+    size: 11090
+    sha256: 509b178a0eac202a7444cbdaa88dff96557f029151d2affd96fe91e3b8717f10
+  - name: special_tokens_map.json
+    size: 579
+    sha256: c08676c49fd7969a3130f72be6d4bf34da66aa484a6e21dffe359893a1bd5f2e
+  - name: tokenizer.json
+    size: 7153422
+    sha256: 5b40c387950fcf524e3922355772b1d27e0ef652b6140c1f331a0efc3066aad2
+  - name: tokenizer_config.json
+    size: 17659
+    sha256: a5ec5daab12ba090a90f3dd169c8f9c275557013a87b9c1258dc7cb497a35c86
+  - name: vocab.json
+    size: 1612704
+    sha256: 8af71076de8b0b626eed0f4c984faf0a7c062479164b2a31308a948524d4f69c
+- name: ministral3_8b
+  repo: mistralai/Ministral-3-8B-Instruct-2512-BF16
+  revision: fb3313d27dd71163eb24636a1845883489b542f2
+  lineage: Mistral
+  licence: Apache-2.0
+  params: 8918026240
+  local_dir: Ministral-3-8B-Instruct-2512-BF16
+  default_base: false
+  pilot: false
+  fallback_base: false
+  trust_remote_code: false
+  lora_target_modules: ^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$
+  hub_checked_files:
+  - model-00001-of-00004.safetensors
+  - model-00002-of-00004.safetensors
+  - model-00003-of-00004.safetensors
+  - model-00004-of-00004.safetensors
+  - tekken.json
+  - tokenizer.json
+  files:
+  - name: .gitattributes
+    size: 1618
+    sha256: 07b3b4b04ce1da1f27be4f1ff90006c9b8ace80cc0eb81bdd182a11257f4498c
+  - name: README.md
+    size: 8637
+    sha256: f390689977775d8ee2196a56d469f77293a1a33400069a6a2a00c5dc95f53510
+  - name: SYSTEM_PROMPT.txt
+    size: 2361
+    sha256: 0a735af35f974ddfc9fc87c6cb64ee096e833a22deeba131b84463d7efc23544
+  - name: chat_template.jinja
+    size: 14529
+    sha256: 338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490
+  - name: config.json
+    size: 1579
+    sha256: 3953b565385881fe1e80980fa8f797ffef5dbcc170851b5f90d60ddcb1905f58
+  - name: generation_config.json
+    size: 131
+    sha256: e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677
+  - name: model-00001-of-00004.safetensors
+    size: 4984292952
+    sha256: 95f4da19c81e6a06d4f0c61cac3dfdd85ef463a7955473dc4c07e570fd2342f9
+  - name: model-00002-of-00004.safetensors
+    size: 4999804256
+    sha256: 18275e4c8413d0ed4b0cb8380fe1fd4faeee34189960fdd92ef5b0d3f4ed1b98
+  - name: model-00003-of-00004.safetensors
+    size: 4915917680
+    sha256: 980d1d3635ae29a6e629e2f7ad589c882eba270c3f66da74da4f8ccb11845687
+  - name: model-00004-of-00004.safetensors
+    size: 2936108304
+    sha256: fa80e52af465c5644b18b623eeeebb1d50e47dafbee73816bf26f2473f88d369
+  - name: model.safetensors.index.json
+    size: 52675
+    sha256: 639a9c27a864b0be21e9e0fd1313f120d24c45563723797ebf611c6fce75b822
+  - name: params.json
+    size: 1098
+    sha256: 81b8377f36c5b3d60900b333214d85160a0500b84576e969092c6fd214f69538
+  - name: processor_config.json
+    size: 976
+    sha256: ece2373c2ae391bce18785a1810543bc6173a1f28b6767cffab2c35dbea5f002
+  - name: special_tokens_map.json
+    size: 147094
+    sha256: 0a5c981e8c5c6f8886ee007a6d4543a0be6b221cb9ca32a8709384a4c6fc8cbb
+  - name: tekken.json
+    size: 16753784
+    sha256: 600bb27946565481ecf51ba8aee252e49b9a68507866080ac9c30185bb312843
+  - name: tokenizer.json
+    size: 17078128
+    sha256: d5f6046775b112f0e2d456ee9dba450684ab964fe5c4e231599bdc6773028135
+  - name: tokenizer_config.json
+    size: 198834
+    sha256: 9ea1ba673223b06cbb2ad13af6c01b44aa45f2a17da7c7da7829048f325b41cc
+- name: llmjp4_8b_instruct
+  repo: llm-jp/llm-jp-4-8b-instruct
+  revision: 098f2b2cf33021eba19a6d3582aa3d071ccc0aff
+  lineage: NII llm-jp
+  licence: Apache-2.0
+  params: 8590200832
+  local_dir: llm-jp-4-8b-instruct
+  default_base: false
+  pilot: false
+  fallback_base: false
+  trust_remote_code: false
+  lora_target_modules: ^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$
+  hub_checked_files:
+  - model-00001-of-00004.safetensors
+  - model-00002-of-00004.safetensors
+  - model-00003-of-00004.safetensors
+  - model-00004-of-00004.safetensors
+  - tokenizer.json
+  - v4_pretraining_overview.png
+  files:
+  - name: .gitattributes
+    size: 1634
+    sha256: c170b17ad70609bf831179890cb760c949d6e86dbb621a310ce8948b2c2cb1f5
+  - name: README.md
+    size: 7908
+    sha256: f8f6301d268b4af9d40ce48f97ab83be29be1f3a104391947444869b128d17e1
+  - name: chat_template.jinja
+    size: 16752
+    sha256: 4b0db696f02c22cbcaf281ddd19d7d4632058b73b1f4c184b58a9bc3cec170c1
+  - name: config.json
+    size: 678
+    sha256: 6a6453f0ed6ce7553567c07e06b29158bb5eed89bbf6d98fe5c0c42282786502
+  - name: generation_config.json
+    size: 111
+    sha256: 9e28577f9e06c60184458fb81fef865cd061d85ab13ceb78b1161313734d7e30
+  - name: llmjp4_harmony.py
+    size: 4177
+    sha256: 1a4e09c66b17d3a8d19bed6b43978b951ba01b5a62feef1a2893d1e4e40f7d2a
+  - name: llmjp4_tokenizer.py
+    size: 3876
+    sha256: 6bcbcf4e7088b4d2487cff4a47bda90e85d0440797a741667f016efbb13a34ed
+  - name: model-00001-of-00004.safetensors
+    size: 4982955968
+    sha256: 4452ee9fc5d9cf7552d377c3724848e8a40a3426d9fd1faf473d513b5af1c4ec
+  - name: model-00002-of-00004.safetensors
+    size: 4999819320
+    sha256: 9331a76ec6d4d9fd323118e27a45a5911c6dce6296f7e8d05e7d0882d31d654f
+  - name: model-00003-of-00004.safetensors
+    size: 4915916184
+    sha256: 70e25cc0fda7d30bbfaf85ccfa77aa027759aa630c5661d65cae959410de3dec
+  - name: model-00004-of-00004.safetensors
+    size: 2281744072
+    sha256: 1635dbb4250a377af62d5b18e5d1e98b0ec277bc5a140c8d100405da3bbdf720
+  - name: model.safetensors.index.json
+    size: 23950
+    sha256: 421762e456b93c15a545ffbc34406ebc451e685cf0e00452dee4408d5f9254bf
+  - name: special_tokens_map.json
+    size: 1002
+    sha256: 1b031761a2ba4d98b731b79d9c432bc37fe3f7704857147bc2b4388bc8c5ad20
+  - name: tokenizer.json
+    size: 12879473
+    sha256: a35f390c6489427e4dcac7d957f34d9dacd7332972c990f4b4eb6b724c8873f4
+  - name: tokenizer_config.json
+    size: 63800
+    sha256: 55aa3a433cbbde451a88b449dd46e5cacda76ed79a09347f105f6b08f438e5b2
+  - name: v4_pretraining_overview.png
+    size: 281924
+    sha256: 24c21c60ca5a0b5c9a65841efd9ad98344dd66d4ac7f1fe80ea5100afefe40ef
+- name: glm4_9b
+  repo: zai-org/GLM-4-9B-0414
+  revision: 645b8482494e31b6b752272bf7f7f273ef0f3caf
+  lineage: Zhipu GLM
+  licence: MIT
+  params: 9400279040
+  local_dir: GLM-4-9B-0414
+  default_base: false
+  pilot: false
+  fallback_base: false
+  trust_remote_code: false
+  lora_target_modules: ^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|down_proj)$
+  hub_checked_files:
+  - model-00001-of-00004.safetensors
+  - model-00002-of-00004.safetensors
+  - model-00003-of-00004.safetensors
+  - model-00004-of-00004.safetensors
+  - tokenizer.json
+  files:
+  - name: .gitattributes
+    size: 1569
+    sha256: d820dd5d09ec74f898a5b4b35ccad5909fbf406ede9dff0468b8050615abf660
+  - name: LICENSE
+    size: 1064
+    sha256: d08ac7b31e69ddf9845d56f2705325e69873f87b0b34b4bd53a3185428a784ae
+  - name: README.md
+    size: 43961
+    sha256: ee4acfb2911d66b487f5d49373910e08d8f1c776c7adbfab2aebeafbb9350b7f
+  - name: chat_template.jinja
+    size: 1015
+    sha256: db700f25fa300e53634c6fc78dee86b7fbd6d27e624edb855b18a4078c83a822
+  - name: config.json
+    size: 689
+    sha256: 98794d8150da03ca7baec63208584810d01caf43427e376071c00e770f4b4fa7
+  - name: generation_config.json
+    size: 160
+    sha256: 56ee0be8c595f22a6a80a822096533e10455fcd1e859e0fc36a6e760088147fa
+  - name: model-00001-of-00004.safetensors
+    size: 4984283160
+    sha256: f428f8621a3b09c8dc85640d35b147fd52515c4de3eeed71a0bd24fe28a475e8
+  - name: model-00002-of-00004.safetensors
+    size: 4895274600
+    sha256: 5fe3a4f6c126a8f831df97dcd3436660b5e744f7307b84e8512d4847c369b359
+  - name: model-00003-of-00004.safetensors
+    size: 4895274616
+    sha256: 9716302a052d79c2750e3c98d34f4c4048871092831fc158cd89286513df83d9
+  - name: model-00004-of-00004.safetensors
+    size: 4025786080
+    sha256: d81b5e2c294f5f2aecd6c82ae522f86a4ce25c00d24bab19bb41386ab6874de4
+  - name: model.safetensors.index.json
+    size: 43614
+    sha256: 76d38dfcac7d59e0250f1fcf03e25061127e6a2d1be7c2b7096c6561b7ffa45a
+  - name: special_tokens_map.json
+    size: 601
+    sha256: 35a6dd9ff6e2474ba72b180db853851d2a84fce3d12095089285f447c7474541
+  - name: tokenizer.json
+    size: 19966496
+    sha256: 76ebeac0d8bd7879ead7b43c16b44981f277e47225de2bd7de9ae1a6cc664a8c
+  - name: tokenizer_config.json
+    size: 4170
+    sha256: e316474d867ad1f91165a12d90c73b27a7e0f9a1c9293831cca66c792bfe9a36
+- name: nemotron_nano_9b_v2
+  repo: nvidia/NVIDIA-Nemotron-Nano-9B-v2
+  revision: 6533e8de2c68e4536bf7c411d7a3ce5734111476
+  lineage: NVIDIA Nemotron-H (model card says improved using Qwen)
+  licence: NVIDIA Open Model License
+  params: 8888227328
+  local_dir: NVIDIA-Nemotron-Nano-9B-v2
+  default_base: false
+  pilot: false
+  fallback_base: false
+  trust_remote_code: false
+  lora_target_modules: ^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|up_proj|down_proj)$
+  remote_code_sha256:
+    modeling_nemotron_h.py: 9c831864760ab5d62787040fbd05039e6dfec4b6239d1fcc96ec635efc114734
+    configuration_nemotron_h.py: 18186204622431c336a7c2813a80f0d37937dde962b8aebddf24caf5bffa03f7
+  hub_checked_files:
+  - acc-vs-budget.png
+  - accuracy_chart.png
+  - model-00001-of-00004.safetensors
+  - model-00002-of-00004.safetensors
+  - model-00003-of-00004.safetensors
+  - model-00004-of-00004.safetensors
+  - tokenizer.json
+  files:
+  - name: .gitattributes
+    size: 1679
+    sha256: fd16d5a6748258521b55b436a5559974a2fc47f18b6d3ea2d3d2077a2b475cb3
+  - name: README.md
+    size: 47338
+    sha256: 626593b2bdc0f473e2870d0f5e478d63348e53137c4e22f3fca3557234541042
+  - name: acc-vs-budget.png
+    size: 491034
+    sha256: 39092dabe1fb5038308c2d92e42403bb6f478da2e2768e31b0261dcb73d8790d
+  - name: accuracy_chart.png
+    size: 169781
+    sha256: 78c585c3155b441ac94d059ae2945ca216ce520d039dbb183670d498f80cdd61
+  - name: bias.md
+    size: 2277
+    sha256: b05b89b2fb9a19c0fc11574fc9a419bf67934396e8180c116a76c21c2db00e32
+  - name: config.json
+    size: 1507
+    sha256: 642dc554a725ea216be55c3018d0a6f3dc9963b24779c3cc97f5a0ea21e9dcc3
+  - name: configuration_nemotron_h.py
+    size: 12176
+    sha256: 18186204622431c336a7c2813a80f0d37937dde962b8aebddf24caf5bffa03f7
+  - name: explainability.md
+    size: 2635
+    sha256: 86c80984e2fd6d02d8618909f63ff7efc166d2c6be6cb1a91125b950aea642e4
+  - name: generation_config.json
+    size: 158
+    sha256: dc3497ad1a44de1dd3956dc21b5fa527888f4e99d36f8dcebcdeb8b83f5969d9
+  - name: model-00001-of-00004.safetensors
+    size: 4924823528
+    sha256: fca4d01f61c81b279e8adfac2f947fe9518b9ed0b5a41a72199aa68b61666a23
+  - name: model-00002-of-00004.safetensors
+    size: 4937507160
+    sha256: 57cd13bbc8b1d3795ab9c1609c55b25ead2f88bbd9c2e9fd978e60a3a73f7981
+  - name: model-00003-of-00004.safetensors
+    size: 4871563216
+    sha256: bb2ead0334c209dde90e8d0ce9ce5dac8a693626bf6d37614832cb678acb88db
+  - name: model-00004-of-00004.safetensors
+    size: 3042598608
+    sha256: 85d28ad854fdaa954b57c69779ca1c125347d34d1d2259aaa5790ca1ebd9fd95
+  - name: model.safetensors.index.json
+    size: 26843
+    sha256: d9ef253cc311f57c1029f1551a64a2c034efb0d9d468e0bcc780846a4ee26e6e
+  - name: modeling_nemotron_h.py
+    size: 79013
+    sha256: 9c831864760ab5d62787040fbd05039e6dfec4b6239d1fcc96ec635efc114734
+  - name: nemotron_toolcall_parser_no_streaming.py
+    size: 3723
+    sha256: 5dda26a379b7de9b98c628ff615c2c97803923541de46b226fb880d26a93fe9f
+  - name: nemotron_toolcall_parser_streaming.py
+    size: 21296
+    sha256: 33846c2fbeadef906a35ee85e83175afb2f9953bbe65da1d3450c447d5241554
+  - name: privacy.md
+    size: 2297
+    sha256: e579636ac2435e6fa0dae07dfade4f728f0547fa6ea3cecb1035bba7a17c1bb6
+  - name: safety.md
+    size: 2300
+    sha256: b6373319c42df6261568d0eefeb53df94b130f341ab77dc5997e16195f324fb3
+  - name: special_tokens_map.json
+    size: 422
+    sha256: 2a4d2e7403546286e5d75f5b6b3c197490be67fb1e2118e5c60ad5c26e6668b1
+  - name: tokenizer.json
+    size: 17078330
+    sha256: 3277c00fe5fb3963b3cb7c07b7f183722d2af4d775a4aea7cfb3684d7cccbc2f
+  - name: tokenizer_config.json
+    size: 181326
+    sha256: a3e4d48a0f8b4ce6fd746464199299cbdefe6ee202e34048940da2d9838a9aa6
