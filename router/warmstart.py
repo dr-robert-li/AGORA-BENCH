@@ -1,11 +1,11 @@
-"""Scripted 4-quarter warm start (ROUT-06): the same stream for every arm of a seed."""
+"""Scripted 18-quarter warm start (ROUT-06): the same stream for every arm of a seed."""
 from collections.abc import Callable, Sequence
 
 import numpy as np
 
 from router.graphs import DOMAINS, Bill, Graph, Prediction
 
-WARMUP_QUARTERS = 4
+WARMUP_QUARTERS = 18
 
 
 def routine_stream(seed: int, citizens: Sequence[int], bills_per_quarter: int, quarters: int = WARMUP_QUARTERS) -> list[list[Bill]]:

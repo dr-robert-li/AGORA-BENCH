@@ -5,6 +5,34 @@ There are no releases yet; the project is in Phase 1 of 6.
 
 ## [Unreleased]
 
+### Spec amendment 1 (2026-12-21)
+The one amendment of `PROJECT.md` before the pre-registration tag. Each item
+is a decision taken in Phase 1; the spec itself now states only the design.
+- **Citizen families: seven, not three** (2.1, 2.4, 6.2). Gemma 4 E4B,
+  Qwen3.5 9B, Granite 4.1 8B, Ministral 3 8B, llm-jp-4 8B, GLM-4 9B, Nemotron
+  Nano 9B v2. The plan was the top three of the serving comparison; the user
+  kept all seven that passed (2026-12-12). Llama is dropped as stale.
+- **Default base `gemma-4-E4B-it`, fallback `Qwen3.5-9B`** (2.1), on
+  throughput at 500 concurrent requests and with 500 distinct adapters.
+- **Synthesizers from outside the citizen lineages** (2.1): Qwen4-35B-A3B,
+  Muse-Glimmer-30B, Inkling-2-Mini, one per lineage. The spec had one larger
+  checkpoint from each citizen family. Lineage is defined; the same-family
+  diagnostic is reported for Qwen4.
+- **Composition by offline merge, with a registered deviation** (2.3). The
+  server takes one adapter per request. The pre-registered equivalence test
+  missed its tolerance under FP8 serving; accepted as close enough by user
+  ruling (2026-12-11), to be repeated on the pilot adapter (PILOT-04).
+- **Soup weights on a grid** (2.4): 0.25, 0.5, 0.75; 35 merged adapters per
+  family and Tier-1 setting.
+- **500 distinct adapters in one run: measured, practical** (2.4, Suite E).
+- **Warm start: 18 quarters, not 4** (4.1, 7). The toy Scenario 2 failed its
+  pre-registered test with 4 and passed with 18 (user ruling 2026-12-10).
+  `router/warmstart.py` and ROUT-06 follow.
+- **Compute** (6.2): training estimate scaled to seven families; the first
+  measured per-run figure (one GB10, provisional) is recorded beside the
+  unmeasured H100 estimate, which stands.
+- Pins: `configs/models.lock.yaml` and `configs/synthesizers.yaml`.
+
 ### Added
 - Router package: causal graphs, scoring, weights, admission, warm start.
 - Toy Scenario 2 with two pre-registered versions. Version 1 (4 warm-up

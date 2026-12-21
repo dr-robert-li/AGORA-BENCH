@@ -52,7 +52,7 @@ def test_bill_shape():
 
 def test_empty_stream_leaves_every_weight_at_w0():
     stream = routine_stream(3, CITIZENS, 0)
-    assert stream == [[], [], [], []]
+    assert stream == [[]] * WARMUP_QUARTERS
     for router in (anti_capture(), naive()):
         run_warm_start(router, stream, GRAPHS, CITIZENS, outcome)
         assert router.weights.snapshot() == {}
@@ -76,4 +76,4 @@ def test_each_arm_applies_its_own_rule_to_the_same_stream():
 
 
 def test_warmup_quarters_are_not_outcome_quarters():
-    assert [is_outcome_quarter(q) for q in range(1, 7)] == [False] * 4 + [True] * 2
+    assert [is_outcome_quarter(q) for q in range(1, WARMUP_QUARTERS + 3)] == [False] * WARMUP_QUARTERS + [True] * 2
