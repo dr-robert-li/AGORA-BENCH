@@ -304,3 +304,15 @@ User rulings of 2026-12-19.
 - On pinned local files the three now read: Qwen4-35B-A3B 78.8, Muse-Glimmer-30B 78.1, Inkling-2-Mini 64.6.
   Ripple-65B-Preview, dropped, scored 77.5 on a hosted run and has no local level 5 score. No change to the three
   without a user ruling.
+
+## Addendum 10 (2026-12-21): the local Inkling score repeats on a second sampling seed
+
+- Same 48 level 5 items, same pinned file, same settings, sampling seed 202 in place of the items' own seeds
+  (`civic_launch --sampling-seed 202`; result `results/civic_Inkling-2-Mini-s202.json`): 48/48 on 8 slots in
+  39,167 s. **Level 5 score 64.3** (Dilemmas 76.9, Foundations 43.8), against 64.6 on the first seed.
+- 13 of 48 replies reached the 64,000-token cap (15 on the first seed, 7 hosted); 10 items were cut off on both
+  seeds. Answered-only 97.2 (97.3).
+- The gap to the hosted 81.6 is therefore not chance in the sampling. It belongs to the local setup (the 4-bit
+  conversion or how the provider serves the model); which of the two is not established.
+- Per the user's ruling of 2026-12-20 (if it is not chance, keep the three as they are): the synthesizers stay
+  Qwen4-35B-A3B 78.8, Muse-Glimmer-30B 78.1, Inkling-2-Mini 64.6, all on pinned local files.
