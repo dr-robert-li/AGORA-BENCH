@@ -85,8 +85,9 @@ A model that needs a built-in llama.cpp option has it listed there as
 All 18 candidates have been run. The results, the decision on which 12 go
 forward and the later choice of three synthesizers are in
 `experiments/spikes/synth/SELECTION.md` (Addenda 3 to 10). The
-GGUF files of the six dropped candidates were deleted from the development
-machine after that decision; their manifest entries and result files are kept.
+GGUF files of every candidate except the three chosen synthesizers have been
+deleted from the development machine; their manifest entries and result files
+are kept.
 
 ### Thermal governor
 
