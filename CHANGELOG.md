@@ -25,6 +25,9 @@ is a decision taken in Phase 1; the spec itself now states only the design.
 - **Soup weights on a grid** (2.4): 0.25, 0.5, 0.75; 35 merged adapters per
   family and Tier-1 setting.
 - **500 distinct adapters in one run: measured, practical** (2.4, Suite E).
+- **Suite E subset: 140 citizens, not 60** (2.4, Suite E, 7.2). Seven
+  families x 5 baselines x 4 citizens; cost estimate scaled to 23-47
+  GPU-hours.
 - **Warm start: 18 quarters, not 4** (4.1, 7). The toy Scenario 2 failed its
   pre-registered test with 4 and passed with 18 (user ruling 2026-12-10).
   `router/warmstart.py` and ROUT-06 follow.

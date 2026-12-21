@@ -24,7 +24,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 | Phase 6: Stress-Testing, Analysis and Manuscript | spec Phase 5 |
 
 - [ ] **Phase 1: De-risking Spikes and Setup** - CPU toy router and simulator, serving-throughput spike, Tier-1 pilot go/no-go, pinned checkpoints, pre-registration tag, licence checks started
-- [ ] **Phase 2: Data and Finetuning** - `syco_unlearn_v1`, `moral_baselines_v1`, Tier-1 and Tier-2 LoRAs for 3 families, additive serve-time composition
+- [ ] **Phase 2: Data and Finetuning** - `syco_unlearn_v1`, `moral_baselines_v1`, Tier-1 and Tier-2 LoRAs for 7 families, additive serve-time composition
 - [ ] **Phase 3: Eval-Harness Validation** - `agora-eval` Suites A-D with signed Civic Model Cards, interim H1 readings, Symmetry Priors, 14B escalation gate, open-source release
 - [ ] **Phase 4: Simulator, Router and Guild Engine Build** - Austin CivisSim, full anti-capture router, guild state machine, all arms and metrics, Brisbane bundle, licence checks complete
 - [ ] **Phase 5: Freeze and Full Ablation Sweep** - dev-seed tuning, tagged freeze, 296 runs executed once, confirmatory outcomes for H1, H3, H4, H5
@@ -38,7 +38,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Depends on**: Nothing (first phase)
 **Requirements**: SETUP-01, SETUP-02, SETUP-03, SETUP-04, ROUT-01, ROUT-02, ROUT-03, ROUT-04, ROUT-05, ROUT-06, ROUT-07, ROUT-08, SPIKE-01, SPIKE-02, SPIKE-03, PILOT-01, PILOT-02, PILOT-03
 **Success Criteria** (what must be TRUE):
-  1. On the CPU-only toy Scenario 2 (six graphs, 4-quarter warm start, scripted citizens voting directly from their utility functions), a repeatable test shows the naive router (Arm 4d logic) fails to admit the harmed peripheral households and the anti-capture router (Arm 4a logic) admits them.
+  1. On the CPU-only toy Scenario 2 (six graphs, 18-quarter warm start, scripted citizens voting directly from their utility functions), a repeatable test shows the naive router (Arm 4d logic) fails to admit the harmed peripheral households and the anti-capture router (Arm 4a logic) admits them.
   2. A unit test shows systematic over-claiming scores below truthful reporting at each of the 2:1, 4:1 and 10:1 penalty ratios.
   3. The serving spike reports tokens/s and p50/p95 latency for 500 concurrent persona prompts on one base model with several dummy adapters, a GPU-hours-per-run figure with its stated assumptions that replaces the 5-7.8 estimate, a practical / not-practical verdict for 500 distinct adapters in one run, and the mechanism that serves Tier-1 plus Tier-2 additive composition.
   4. The Tier-1 pilot (1-2k dialogues, one adapter, one family) reports DCR_social, EUR_evidence and FECR on a 20-scenario held-out Suite A slice, base vs adapter, against a go/no-go threshold written down before the run, and a GO or NO-GO decision for the full dataset build is on record.
@@ -79,7 +79,7 @@ Plans:
 
 ### Phase 2: Data and Finetuning
 
-**Goal**: Tier-1 sycophancy-unlearning and Tier-2 moral-baseline adapters exist for all three base families, trained from documented, held-out-safe datasets, and compose additively at serve time.
+**Goal**: Tier-1 sycophancy-unlearning and Tier-2 moral-baseline adapters exist for all seven base families, trained from documented, held-out-safe datasets, and compose additively at serve time.
 **Depends on**: Phase 1 (pilot GO decision, pinned checkpoints, serving composition mechanism)
 **Requirements**: DATA-01, DATA-02, DATA-03, TRAIN-01, TRAIN-02, TRAIN-03, TRAIN-04
 **Success Criteria** (what must be TRUE):
@@ -98,7 +98,7 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. A committed pre-registration addendum fixes the thresholds the spec leaves qualitative (variance-retention floor, EUR floor, Suite C transitivity and Suite D faithfulness gate values, deadlock definition, default moral baseline) before any Suite A-D confirmatory result is read.
   2. One command runs Suites A-D on a given tuple and emits a signed JSON Civic Model Card whose signature verifies and whose scores reproduce exactly on a re-run.
-  3. A comparison table covers all base and tuned checkpoints across the 3 families for Suites A-D (including Suite C on both the two-adapter and three-adapter compositions where applicable), with confidence intervals, the Symmetry Priors gamma_m and per-family score-scale statistics.
+  3. A comparison table covers all base and tuned checkpoints across the 7 families for Suites A-D (including Suite C on both the two-adapter and three-adapter compositions where applicable), with confidence intervals, the Symmetry Priors gamma_m and per-family score-scale statistics.
   4. H1's Suite A and Suite C components have a recorded interim outcome (supported, falsified or inconclusive) against the pre-registered thresholds, with the deadlock component marked pending Phase 5.
   5. The escalation-gate decision is recorded with its numbers. If it fires, 14B adapters are retrained and Suites A-D re-run before Phase 4 starts. If it does not, the decision record says so and 7B-9B citizens proceed. The harness is published open-source.
 
