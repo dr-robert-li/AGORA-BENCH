@@ -83,6 +83,22 @@ is a decision taken in Phase 1; the spec itself now states only the design.
   model candidates, dilemma archetypes.
 - Documentation of Stage 0 screening, the governor and the CivicReason
   supplement in the README, architecture and usage pages.
+- CivicReason launcher (`experiments/spikes/synth/civic_launch.py`) and a
+  throughput test (`throughput_test.py`) for the synthesizer candidates.
+- Level 5 screen of the synthesizer candidates on CivicReason draft 0.3
+  (`experiments/spikes/synth/LEVEL5_SCREEN.md`, `SELECTION.md` Addenda 4 to
+  10). Three synthesizers chosen: Qwen4-35B-A3B, Muse-Glimmer-30B,
+  Inkling-2-Mini.
+- `configs/synthesizers.yaml` and `configs/models.lock.yaml`: three
+  synthesizer and seven citizen checkpoints pinned by revision and file hash;
+  `scripts/pin_models.py` writes the citizen lock and `verify_pins` checks
+  both.
+- Run estimate for a seven-family run
+  (`experiments/spikes/serving/results/run_estimate.json`, provisional).
+- Git tag `prereg-baseline` on the amended specification, with
+  `tests/test_prereg_tag.py`.
+- `docs/SAME_FAMILY_DIAGNOSTIC.md`: how the favour Qwen3.5 citizens may show
+  Qwen4 drafts is measured.
 
 ### Decided (design, not yet code)
 - The project is structured as a toolkit of independently usable packages
@@ -95,40 +111,39 @@ is a decision taken in Phase 1; the spec itself now states only the design.
   JSON Lines, JSON-LD, YAML, Excel/OpenDocument, SPSS/Stata.
 - The first version has no external toolkit dependencies or add-ons.
 - Seven citizen model families are kept (a deviation from the pre-registered
-  top-three rule, to be recorded in the specification amendment). Default
+  top-three rule, recorded in spec amendment 1). Default
   base and pilot model: Gemma 4 E4B; fallback: Qwen3.5-9B.
 - The adapter-composition equivalence result under FP8 serving is accepted as
   close enough, as a registered deviation conditional on PILOT-04.
 - Synthesizers come from outside the seven citizen lineages, 20B to 70B,
   tested at 4-bit quantisation on llama.cpp. They are picked from test
-  results; none is picked yet.
+  results.
 - Twelve synthesizer candidates go forward and six are dropped
-  (`SELECTION.md` Addendum 4). No synthesizer is picked yet.
+  (`SELECTION.md` Addendum 4).
 - Governor rule: pause 82 C, resume 70 C; 75 C / 65 C only to retry a run the
   watchdog killed for temperature.
-- Stage 0 ends with a supplement using CivicReason: generated items with
-  computed, independently checked answers; no judge model; invented polity;
-  two tiers (Foundations: eight modules; Dilemmas: 13 question types over 15
-  themes); five difficulty levels; single turn, no tools, 32,000-token output
-  cap; thinking and non-thinking models treated the same; a 0 to 100 headline
-  with intervals and a rank table; no pass or fail.
-- Unanswered items score zero; the no-answer rate and the answered-only score
-  are reported beside every score. Reasoning traces are always kept and every
-  score is traceable from headline to item.
+- Stage 0 ends with a supplement using CivicReason (generated items with
+  computed, independently checked answers; no judge model). Its design is
+  kept in its own repository.
+- The supplement closes on a level 5 screen, not the full scored run first
+  planned; CivicReason's freeze and full run stay on its own roadmap.
+- Pilot roles: Qwen4-35B-A3B writes the training dialogues and
+  Muse-Glimmer-30B the held-out slice.
 - The benchmark pin is a record that warns on a mismatch, not a lock that
   refuses to run.
-- Reference models are to be run through OpenRouter within a limit of 70 USD.
 
 ### Known issues
 - The Tier-1 plus Tier-2 adapter-composition equivalence check is negative on
   all three variants under FP8 serving. The result file stays negative; the
   ruling is recorded beside it.
-- The specification (`PROJECT.md`) does not yet reflect the decisions above;
-  the amendment is pending.
 - The synthesizer ranking tests need the executable-law schema and its
   checker, which are Phase 3 work.
 - All throughput figures are provisional single runs on one development machine.
-- CivicReason is a draft: its specification is not frozen, tier weighting is
+- CivicReason is at draft 0.3 and not frozen. The synthesizers were chosen on
+  a level 5 screen with one scenario per module, which does not order the
+  three and says nothing above level 5.
+- Inkling-2-Mini's pinned local file scores 64.6 on the screen against 81.6
+  for a hosted run; the cause is not established.
+- The sweep total in the specification is an unmeasured estimate. The one
+  measurement, on a GB10, is about five to eight times the per-run estimate.
   undecided until after the pilot, and no scored run has happened.
-- The launcher `experiments/spikes/synth/civic_launch.py` is not yet written.
-- The OpenRouter batch path has not completed a real batch.

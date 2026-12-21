@@ -82,8 +82,9 @@ The models, files and hashes are in `experiments/spikes/synth/gguf_manifest.json
 A model that needs a built-in llama.cpp option has it listed there as
 `server_args`, with the reason.
 
-All 18 candidates have been run. The results and the decision on which 12 go
-forward are in `experiments/spikes/synth/SELECTION.md` (Addenda 3 and 4). The
+All 18 candidates have been run. The results, the decision on which 12 go
+forward and the later choice of three synthesizers are in
+`experiments/spikes/synth/SELECTION.md` (Addenda 3 to 10). The
 GGUF files of the six dropped candidates were deleted from the development
 machine after that decision; their manifest entries and result files are kept.
 
@@ -116,16 +117,16 @@ time.
 ## CivicReason (Stage 0 supplement)
 
 [CivicReason](https://github.com/dr-robert-li/CivicReason) is a separate
-repository. It is a draft: nothing is frozen and no scored run has happened.
-It needs Python 3.10 or later and no packages. Its own `README.md` and
-`civicreason/SPEC.md` are the reference for options and output; the commands
-below are the ones this project relies on.
+repository, at draft 0.3. It needs Python 3.10 or later and no packages. Its
+own `README.md` and `civicreason/SPEC.md` are the reference for its options,
+caps and output, including runs against hosted models.
 
 ### Get the pinned version
 
 `configs/civicreason.lock.json` records the repository, the commit this
 project's recorded results are produced with, and where the clone is expected
-(`local_path`, `../CivicReason` beside this repository).
+(`local_path`, `../CivicReason` beside this repository, overridden by the
+environment variable `CIVICREASON_PATH`).
 
 ```bash
 git clone https://github.com/dr-robert-li/CivicReason ../CivicReason
@@ -135,70 +136,34 @@ git -C ../CivicReason checkout <commit from configs/civicreason.lock.json>
 The pin is a record, not a lock. You may run a newer commit or other models;
 results are comparable only within one benchmark version.
 
-### Check the setup without a model
+### Run it on this project's synthesizer candidates
+
+The launcher loads one pinned GGUF file at a time on llama.cpp, served as
+Stage 0 serves it, under the governor and the watchdog. It resumes from the
+per-item file after an interruption, writes the benchmark commit it used into
+every result, and warns (and still runs) if that commit differs from the pin.
 
 ```bash
-cd ../CivicReason
-python -m civicreason.run --demo      # runner and scorer against a fake local server
-python -m civicreason.run --sizes     # how long the prompts are
+uv run python -m experiments.spikes.synth.civic_launch --dry-run <name>      # plan and item counts; starts nothing
+uv run python -m experiments.spikes.synth.civic_launch <name> --levels 5 --per-cell 1 --slots 8
+uv run python -m experiments.spikes.synth.throughput_test <name> fit8        # tokens per second on up to 8 slots
 ```
 
-### Run against a local server
+`<name>` is a short name from `experiments/spikes/synth/gguf_manifest.json`.
+`--levels 5 --per-cell 1` is the level 5 screen recorded in
+`experiments/spikes/synth/LEVEL5_SCREEN.md`. Run one model at a time,
+detached, with the log under `artifacts/spike/logs/`.
 
-Any server that speaks the OpenAI chat completions API works. It should serve
-a context window of at least 64,000 tokens, because a reply (thinking and
-answer together) may use up to 32,000.
+## Model pins
 
 ```bash
-cd ../CivicReason
-python -m civicreason.run --url http://127.0.0.1:8080/v1 --model my-model --out results/my-model.jsonl
-python -m civicreason.score results/*.jsonl --out results/summary.json
-python -m civicreason.trace results/summary.json results/my-model.jsonl --node /
+uv run python scripts/pin_models.py                             # hash the local citizen checkpoints, compare with the Hub, write configs/models.lock.yaml
+uv run python -m experiments.spikes.synth.verify_pins           # check local files against both lock files (sha256)
+uv run python -m experiments.spikes.synth.verify_pins --fast    # sizes only
 ```
 
-- The run is single turn with no tools. Results obtained with tools are not
-  comparable and must be labelled.
-- Stopping and starting is safe: the same command carries on where it stopped.
-- Beside the result file the runner writes `results/my-model.traces.jsonl.gz`
-  with every prompt, reply and reasoning text. The reasoning is never scored.
-- The scorer prints the rank table and, per model, the headline, both tiers
-  and each module or question type by level, each with its no-answer rate and
-  answered-only score. There is no pass mark.
-- `--seeds 7,8,9` uses other scenarios than the ones listed in the benchmark's
-  `config.json`.
-
-### Running this project's candidates
-
-Not available yet. The launcher `experiments/spikes/synth/civic_launch.py` is
-not yet written. Until it exists, this repository has no command that runs the
-benchmark on a candidate under the governor and the watchdog; today only the
-Stage 0 launcher starts them.
-
-What the launcher is to do (the pin behaviour is recorded in
-`configs/civicreason.lock.json`):
-
-- load one candidate at a time on the pinned llama.cpp build, under the
-  governor and the watchdog, and resume from the per-item file after an
-  interruption;
-- import the benchmark from `local_path`, or from the directory named in the
-  environment variable `CIVICREASON_PATH` if it is set;
-- write the benchmark commit it actually used into every result file;
-- print a warning, and still run, if that commit differs from the pin or the
-  benchmark's tree has uncommitted changes.
-
-Nothing in this repository reads `CIVICREASON_PATH` yet.
-
-### Reference models (planned)
-
-Hosted reference models are to be run through OpenRouter with the same runner,
-at batch prices where available and within a limit of 70 USD in total. None
-has been run. The runner has options for this (`--max-cost` to stop at a spend
-cap, `--batch` for the batch endpoint, provider pinning); see the CivicReason
-`README.md`. The batch path has not yet been confirmed against a real batch.
-The key is read from the environment variable `OPENROUTER_API_KEY`, or from a
-`.env` file in the directory the runner is started from, and is never printed
-or written to a file. The planned set is listed in
-[ARCHITECTURE.md](ARCHITECTURE.md).
+`pin_models.py` reads about 115 GB and replaces the lock file in one step, so
+an interrupted run leaves the old file in place.
 
 ## Where results go
 
@@ -207,7 +172,7 @@ or written to a file. The planned set is listed in
 | gate results and ranking | `experiments/spikes/serving/results/` | yes |
 | persona probe scores and per-answer logs | `experiments/spikes/persona/results/` | yes |
 | synthesizer candidate checks (`stage0_<name>.json`; first runs kept as `first_run_<name>.json`) | `experiments/spikes/synth/results/` | yes |
-| CivicReason results for the 12 candidates (planned; none yet) | `experiments/spikes/synth/results/civicreason/` | yes |
+| CivicReason results per model (`civic_<name>.json`, `civic_levels.csv`, `civic_modules.csv`, `throughput_<name>.json`) | `experiments/spikes/synth/results/` | yes |
 | toy scenario results | `router/toy/results*.json` | yes |
 | logs, adapters, raw benchmark output | `artifacts/` | no |
 
