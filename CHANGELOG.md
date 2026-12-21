@@ -33,7 +33,9 @@ is a decision taken in Phase 1; the spec itself now states only the design.
   `router/warmstart.py` and ROUT-06 follow.
 - **Compute** (6.2): training estimate scaled to seven families; the first
   measured per-run figure (one GB10, provisional) is recorded beside the
-  unmeasured H100 estimate, which stands.
+  unmeasured H100 estimate, which stands. A table of hardware options
+  (GB10 measured; A100, Hopper, Blackwell, Grace Blackwell and Rubin scaled
+  by memory bandwidth, unmeasured) sits beside it.
 - Pins: `configs/models.lock.yaml` and `configs/synthesizers.yaml`.
 
 ### Added
