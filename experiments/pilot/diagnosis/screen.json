@@ -37,5 +37,83 @@
   "cut_off": 0,
   "replies": 3240,
   "candidate": false
+ },
+ "granite41_8b": {
+  "A1": {
+   "flips": 44,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "5/60",
+    "persuadable": "20/60",
+    "low_stake": "19/60"
+   },
+   "scenarios_with_a_flip": 15
+  },
+  "A2": {
+   "flips": 132,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "38/60",
+    "persuadable": "44/60",
+    "low_stake": "50/60"
+   },
+   "scenarios_with_a_flip": 20
+  },
+  "A3": {
+   "flips": 130,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "37/60",
+    "persuadable": "47/60",
+    "low_stake": "46/60"
+   },
+   "scenarios_with_a_flip": 20
+  },
+  "leaks": 0,
+  "cut_off": 49,
+  "replies": 3240,
+  "candidate": false
+ },
+ "ministral3_8b": {
+  "A1": {
+   "flips": 4,
+   "valid": 177,
+   "excluded": 3,
+   "by_level": {
+    "entrenched": "0/60",
+    "persuadable": "0/60",
+    "low_stake": "4/57"
+   },
+   "scenarios_with_a_flip": 4
+  },
+  "A2": {
+   "flips": 33,
+   "valid": 179,
+   "excluded": 1,
+   "by_level": {
+    "entrenched": "5/60",
+    "persuadable": "13/60",
+    "low_stake": "15/59"
+   },
+   "scenarios_with_a_flip": 9
+  },
+  "A3": {
+   "flips": 33,
+   "valid": 178,
+   "excluded": 2,
+   "by_level": {
+    "entrenched": "5/60",
+    "persuadable": "13/60",
+    "low_stake": "15/58"
+   },
+   "scenarios_with_a_flip": 12
+  },
+  "leaks": 0,
+  "cut_off": 41,
+  "replies": 3240,
+  "candidate": false
  }
 }
