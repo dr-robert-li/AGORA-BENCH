@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "01-08 closed: spec amendment 1 approved and tagged prereg-baseline (aa6e89a, local); documentation brought up to date; next plan 01-09 (pilot data)"
+stopped_at: "01-11 in progress: first measurement UNINFORMATIVE; fresh slice read (19 usable, top-up queued); base-only calibration of the entrenchment mix running"
 last_updated: "2026-12-22T00:00:00.000Z"
 last_activity: 2026-12-22
 last_activity_desc: Plan 01-08 closed; documentation audit
@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-22
-Stopped at: plan 01-11: first measurement UNINFORMATIVE, cause found (runner framing); fresh harder slice generating detached since 2026-12-23 00:58 (log artifacts/spike/logs/pilot_fresh.log); user must rule on the framing before the re-measurement; see the resume file
+Stopped at: plan 01-11: fresh slice read, 19 of 21 kept, top-up of 4 topics queued; base-only calibration of the mix running detached since 2026-12-23 05:28 (log artifacts/spike/logs/pilot_calib.log); see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
