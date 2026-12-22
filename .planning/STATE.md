@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-22
-Stopped at: plan 01-09 complete (summary written); next is the 5-step training tracer of plan 01-10 (config, script and test already committed in 5f897e7); no job running; see the resume file
+Stopped at: plan 01-10: tracer passed; full pilot training running detached since 2026-12-22 17:30 (artifacts/spike/pilot_train.sh full, log artifacts/spike/logs/pilot_train.log, about 7 hours); see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
