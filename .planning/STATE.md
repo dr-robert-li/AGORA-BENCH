@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-22
-Stopped at: plan 01-10 complete (summary written); plan 01-11 next: commit threshold.json alone, then the one-scenario tracer; no job running; see the resume file
+Stopped at: plan 01-11: threshold committed (9c25583), tracer passed, full slice run on base and adapter running detached since 2026-12-23 00:40 (log artifacts/spike/logs/pilot_eval_full.log); see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
