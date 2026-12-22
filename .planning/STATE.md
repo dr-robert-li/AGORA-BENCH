@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-22
-Stopped at: plan 01-11: first measurement UNINFORMATIVE (base DCR_social 0 of 100); diagnosing the floor on the development slice before the D-19 re-measurement; see the resume file
+Stopped at: plan 01-11: first measurement UNINFORMATIVE, cause found (runner framing); fresh harder slice generating detached since 2026-12-23 00:58 (log artifacts/spike/logs/pilot_fresh.log); user must rule on the framing before the re-measurement; see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
