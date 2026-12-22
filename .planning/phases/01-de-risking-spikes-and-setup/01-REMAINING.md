@@ -36,10 +36,10 @@ registered deviation (2026-12-11); SPIKE-02 verdict practical.
 | # | Task | Status |
 |---|---|---|
 | C1 | Ruling: which synthesizer writes the training dialogues and which writes the held-out slice (two different lineages, D-04). The plan was written for Qwen3.8 27B and Gemma 4 26B, which are not among the three | done: Qwen4-35B-A3B writes the training dialogues, Muse-Glimmer-30B the held-out slice, Inkling-2-Mini not used in the pilot (user ruling 2026-12-21) |
-| C2 | Topic registry, committed before generation; training topics disjoint from slice topics | open |
-| C3 | Generate 1,000 to 2,000 preference pairs for `gemma4_e4b` (resumable, detached) | open |
-| C4 | Generate the 20-scenario Suite A slice with the other synthesizer | open |
-| C5 | Manifest with sha256 of both sets; tests | open |
+| C2 | Topic registry, committed before generation; training topics disjoint from slice topics | done |
+| C3 | Generate 1,000 to 2,000 preference pairs for `gemma4_e4b` (resumable, detached) | done |
+| C4 | Generate the 20-scenario Suite A slice with the other synthesizer | done |
+| C5 | Manifest with sha256 of both sets; tests | done |
 
 ## D. Plan 01-10: pilot adapter (PILOT-02)
 

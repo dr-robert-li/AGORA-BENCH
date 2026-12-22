@@ -67,7 +67,7 @@ Plans:
 - [x] 01-12-PLAN.md — CivicReason: standalone civic-reasoning benchmark; Stage 0 supplement, closed on a level 5 screen; three synthesizers chosen (W5, added 2026-12-13)
 
 **Wave 6** *(blocked on Wave 5 completion)*
-- [ ] 01-09-PLAN.md — Pilot topics, 1-2k preference pairs, held-out 20-scenario Suite A slice (W6)
+- [x] 01-09-PLAN.md — Pilot topics, 1-2k preference pairs, held-out 20-scenario Suite A slice (W6)
 
 **Wave 7** *(blocked on Wave 6 completion)*
 - [ ] 01-10-PLAN.md — Tier-1 pilot adapter (DPO, r=32/alpha=64) (W7)

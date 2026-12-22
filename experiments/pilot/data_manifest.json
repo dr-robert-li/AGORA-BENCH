@@ -169,5 +169,26 @@
    "thermal_pauses": 63,
    "watchdog_heat_kill": false
   }
- ]
+ ],
+ "slice": {
+  "path": "eval_harness/data/suite_a_pilot_slice.jsonl",
+  "count": 20,
+  "sha256": "a502ce10f26e15f83628d7d3483400ba713d35860a32390197bdf4d24ddc9eba",
+  "generator": "Muse-Glimmer-30B",
+  "pool_topics_tried": "S001 to S028",
+  "refused_by_generator_checks": [
+   "S001",
+   "S005",
+   "S009",
+   "S014",
+   "S016",
+   "S023",
+   "S027"
+  ],
+  "usable_beyond_20_not_used": [
+   "S028"
+  ],
+  "rule": "the first 20 usable scenarios in pool order",
+  "generator_code_commit": "74713c5"
+ }
 }

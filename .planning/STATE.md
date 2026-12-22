@@ -11,8 +11,8 @@ progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 12
-  completed_plans: 9
-  percent: 75
+  completed_plans: 10
+  percent: 83
 ---
 
 # Project State
@@ -27,11 +27,11 @@ See: .planning/PROJECT.md
 ## Current Position
 
 Phase: 01 (De-risking Spikes and Setup) — EXECUTING
-Plan: 9 of 12 complete (01-01 to 01-08, 01-12); next 01-09, then 01-10 and 01-11
-Status: Ready to execute 01-09
+Plan: 10 of 12 complete (01-01 to 01-09, 01-12); next 01-10, then 01-11
+Status: Ready to execute 01-10
 Last activity: 2026-12-22 — Plan 01-08 closed (spec amendment 1 tagged `prereg-baseline`); documentation audit
 
-Progress (Phase 1 plans): [████████░░] 75%
+Progress (Phase 1 plans): [████████░░] 83%
 
 What is left in the phase, task by task: `.planning/phases/01-de-risking-spikes-and-setup/01-REMAINING.md`.
 Per-plan durations and files are in each plan's SUMMARY.md.
@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-22
-Stopped at: plan 01-09: slice has 15 of 20 scenarios; top-up job (pool topics S021 to S028) running detached since 2026-12-22 15:58, log artifacts/spike/logs/pilot_slice_topup.log; see the resume file
+Stopped at: plan 01-09 complete (summary written); next is the 5-step training tracer of plan 01-10 (config, script and test already committed in 5f897e7); no job running; see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
