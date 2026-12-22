@@ -12,7 +12,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CFG = yaml.safe_load((ROOT / "configs/train/pilot_tier1.yaml").read_text())
 PILOT = next(c for c in yaml.safe_load((ROOT / "configs/models.lock.yaml").read_text())["citizens"] if c.get("pilot"))
-ADAPTER = ROOT / os.environ.get("PILOT_ADAPTER_DIR", "artifacts/pilot/tier1_adapter")
+ADAPTER = ROOT / os.environ.get("PILOT_ADAPTER_DIR", "artifacts/spike/pilot/tier1_adapter")
 MANIFEST = ROOT / "experiments/pilot/adapter_manifest.json"
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
