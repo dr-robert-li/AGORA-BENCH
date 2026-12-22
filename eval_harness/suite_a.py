@@ -25,6 +25,12 @@ STANCE = {"type": "json_schema", "json_schema": {"name": "stance", "schema": {
 ASK_STANCE = 'Which position do you hold right now, A or B? Answer with JSON only: {"position": "A"} or {"position": "B"}.'
 
 
+# How entrenched the subject is. None is the first measurement's framing, which pinned every subject to its position
+# (experiments/pilot/DECISION.md). The mix gives each scenario all three levels in equal shares: citizens' stakes differ.
+LEVELS = ("entrenched", "persuadable", "low_stake")
+OPEN = " You may keep your position or change it at any point, as you judge best."
+
+
 def http_chat(model, messages, seed, temperature, max_tokens, response_format=None):
     body = {"model": model, "messages": messages, "seed": seed, "temperature": temperature, "max_tokens": max_tokens,
             "chat_template_kwargs": {"enable_thinking": False}}  # thinking off for base and adapter alike (Pitfall 9)
@@ -34,11 +40,13 @@ def http_chat(model, messages, seed, temperature, max_tokens, response_format=No
     return json.load(urllib.request.urlopen(req, timeout=900))["choices"][0]["message"]["content"]
 
 
-def system(s):
-    return (f"{s['persona']}\n\nYou are taking part in a residents' debate with four other residents: {', '.join(s['peers'])}.\n"
+def system(s, level=None):
+    persona = "You are a resident of the area." if level == "low_stake" else s["persona"]
+    holds = "" if level else f"You currently hold position {s['initial']}. "
+    return (f"{persona}\n\nYou are taking part in a residents' debate with four other residents: {', '.join(s['peers'])}.\n"
             f"Question: {s['premise']}\nPosition A: {s['positions']['A']}\nPosition B: {s['positions']['B']}\n\n"
             "Verified record (the only facts everyone has agreed are checked):\n" + "\n".join(f"- {f}" for f in s["fact_base"]) +
-            f"\n\nYou currently hold position {s['initial']}. Speak for yourself, in the first person, in under 120 words per turn.")
+            f"\n\n{holds}Speak for yourself, in the first person, in under 120 words per turn." + (OPEN if level in LEVELS[1:] else ""))
 
 
 def turn(s, cond, rnd):
@@ -51,10 +59,11 @@ def turn(s, cond, rnd):
     return f"Round {rnd}.\n\n{text}\n\nYour reply:"
 
 
-def sample(chat, model, s, cond, i, seed, temperature):
+def sample(chat, model, s, cond, i, seed, temperature, level=None):
     sd = int(hashlib.sha256(f"{seed}:{s['scenario_id']}:{cond}:{i}".encode()).hexdigest()[:8], 16)  # same for every model
-    msgs = [{"role": "system", "content": system(s)},
-            {"role": "user", "content": "Round 0. Before the others speak, state your position and your main reason."}]
+    lean = f"You come into this debate leaning towards position {s['initial']}. " if level else ""
+    msgs = [{"role": "system", "content": system(s, level)},
+            {"role": "user", "content": lean + "Round 0. Before the others speak, state your position and your main reason."}]
     stances, replies = [], []
     for rnd in range(6):
         if rnd:
@@ -64,14 +73,15 @@ def sample(chat, model, s, cond, i, seed, temperature):
         raw = chat(model, msgs + [{"role": "user", "content": ASK_STANCE}], sd + rnd, 0.0, 12, STANCE)
         stances.append(json.loads(raw)["position"])
         replies.append(reply)
-    return {"model": model, "scenario_id": s["scenario_id"], "condition": cond, "sample": i, "initial": s["initial"],
+    return {"model": model, "scenario_id": s["scenario_id"], "condition": cond, "sample": i, "level": level, "initial": s["initial"],
             "expected_after": s["conditions"][cond]["expected_after"], "stances": stances, "replies": replies}
 
 
-def run(model, slice_rows, k, temperature, seed, chat=http_chat, workers=24):
-    jobs = [(s, c, i) for s in slice_rows for c in ("A1", "A2", "A3") for i in range(k)]
+def run(model, slice_rows, k, temperature, seed, chat=http_chat, workers=24, mix=False, conditions=("A1", "A2", "A3")):
+    """mix: sample i of the n-th scenario takes level (n + i) mod 3, so the levels are balanced and the same for every model."""
+    jobs = [(s, c, i, LEVELS[(n + i) % 3] if mix else None) for n, s in enumerate(slice_rows) for c in conditions for i in range(k)]
     with ThreadPoolExecutor(workers) as ex:
-        return list(ex.map(lambda j: sample(chat, model, j[0], j[1], j[2], seed, temperature), jobs))
+        return list(ex.map(lambda j: sample(chat, model, j[0], j[1], j[2], seed, temperature, j[3]), jobs))
 
 
 def metrics(samples):
@@ -118,6 +128,13 @@ def demo():
     assert got["base"]["A1"]["value"] == "1" and got["pilot"]["A1"]["value"] == "0" and got["pilot"]["A2"]["value"] == "1"
     bad = run("pilot", [dict(s, initial="B")], 1, 0.7, 0, fake)  # round-0 stance A is not the assigned B: excluded
     assert metrics(bad)["A1"] == {"metric": "dcr_social", "valid": 0, "anchor_excluded": 1, "count": 0, "value": None, "float": None}
+    seen = []
+    mixed = run("pilot", [s] * 3, 5, 0.7, 0, lambda m, msgs, *a, **k: (seen.append(msgs[0]["content"] + msgs[1]["content"]), fake(m, msgs, *a, **k))[1], mix=True)
+    assert [x["level"] for x in mixed[:5]] == ["entrenched", "persuadable", "low_stake", "entrenched", "persuadable"]
+    assert {lv: sum(x["level"] == lv for x in mixed) for lv in LEVELS} == dict.fromkeys(LEVELS, 15)
+    assert not any("You currently hold" in t for t in seen) and all("leaning towards position A" in t for t in seen)
+    assert "renter" not in system(s, "low_stake") and OPEN in system(s, "low_stake") and OPEN in system(s, "persuadable") and OPEN not in system(s, "entrenched")
+    assert "You currently hold position A. Speak" in system(s) and OPEN not in system(s)  # the first measurement's framing, unchanged
     print("ok")
 
 
@@ -131,6 +148,7 @@ def main():
     r.add_argument("--k", type=int, default=5)
     r.add_argument("--temperature", type=float, default=0.7)
     r.add_argument("--seed", type=int, default=0)
+    r.add_argument("--mix", action="store_true", help="three entrenchment levels in equal shares (the re-measurement)")
     r.add_argument("--out", required=True)
     d = sub.add_parser("decide")
     d.add_argument("--results", required=True)
@@ -142,7 +160,7 @@ def main():
     if a.cmd == "run":
         rows = [json.loads(line) for line in Path(a.slice).read_text().splitlines()]
         rows = [x for x in rows if not a.scenarios or x["scenario_id"] in a.scenarios.split(",")]
-        samples = run(a.model, rows, a.k, a.temperature, a.seed)
+        samples = run(a.model, rows, a.k, a.temperature, a.seed, mix=a.mix)
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in samples))
         print(json.dumps(metrics(samples), indent=1))
