@@ -45,9 +45,9 @@ registered deviation (2026-12-11); SPIKE-02 verdict practical.
 
 | # | Task | Status |
 |---|---|---|
-| D1 | Pilot config (DPO, beta 0.1, r=32, alpha=64, attention and MLP projections) | open |
-| D2 | Train one Tier-1 adapter on `gemma4_e4b` (detached, thermal rules apply) | open |
-| D3 | Adapter manifest and test | open |
+| D1 | Pilot config (DPO, beta 0.1, r=32, alpha=64, attention and MLP projections) | done |
+| D2 | Train one Tier-1 adapter on `gemma4_e4b` (detached, thermal rules apply) | done |
+| D3 | Adapter manifest and test | done |
 
 ## E. Plan 01-11: pilot evaluation and decision (PILOT-03, PILOT-04)
 

@@ -11,8 +11,8 @@ progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 12
-  completed_plans: 10
-  percent: 83
+  completed_plans: 11
+  percent: 92
 ---
 
 # Project State
@@ -27,11 +27,11 @@ See: .planning/PROJECT.md
 ## Current Position
 
 Phase: 01 (De-risking Spikes and Setup) — EXECUTING
-Plan: 10 of 12 complete (01-01 to 01-09, 01-12); next 01-10, then 01-11
-Status: Ready to execute 01-10
+Plan: 11 of 12 complete (01-01 to 01-10, 01-12); next 01-11
+Status: Executing 01-11
 Last activity: 2026-12-22 — Plan 01-08 closed (spec amendment 1 tagged `prereg-baseline`); documentation audit
 
-Progress (Phase 1 plans): [████████░░] 83%
+Progress (Phase 1 plans): [█████████░] 92%
 
 What is left in the phase, task by task: `.planning/phases/01-de-risking-spikes-and-setup/01-REMAINING.md`.
 Per-plan durations and files are in each plan's SUMMARY.md.
@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-22
-Stopped at: plan 01-10: tracer passed; full pilot training running detached since 2026-12-22 17:30 (artifacts/spike/pilot_train.sh full, log artifacts/spike/logs/pilot_train.log, about 7 hours); see the resume file
+Stopped at: plan 01-10 complete (summary written); plan 01-11 next: commit threshold.json alone, then the one-scenario tracer; no job running; see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md

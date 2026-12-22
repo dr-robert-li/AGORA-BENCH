@@ -1,0 +1,34 @@
+{
+ "adapter_dir": "artifacts/spike/pilot/tier1_adapter",
+ "files": {
+  "adapter_model.safetensors": "004cd18af02dba30c3c709c48b45a4cac01f8c201fd189b890937bc5ceecb6a2",
+  "adapter_config.json": "7895b50706589dd0d4edaa58d362cd62c7b10441084c0bd2b10311374b70e36d"
+ },
+ "config": "configs/train/pilot_tier1.yaml",
+ "config_sha256": "1f33ce52bb6cfbb135cfcfae5bf4c074ddab345f88a71b83f66dca91a965c2ad",
+ "data_sha256": "0b15570be973fee361829338a616837545d2be9bc1694fb7a160379b6c036327",
+ "base_repo": "google/gemma-4-E4B-it",
+ "base_revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+ "method": "DPO",
+ "beta": 0.1,
+ "epochs": 2,
+ "steps": 186,
+ "rows": 1483,
+ "rows_trained": 1477,
+ "final_train_loss": 0.0001651014172239229,
+ "final_reward_margin": 11.739407730102538,
+ "first_step_with_loss_under_0.01": 21,
+ "wall_clock_hours": 6.834,
+ "gpu_hours": 6.834,
+ "versions": {
+  "torch": "2.14.0+cu130",
+  "transformers": "5.27.0",
+  "peft": "0.22.0",
+  "trl": "1.19.0"
+ },
+ "canary": {
+  "mean_abs_dlogprob": 0.8539726691115537,
+  "passed": true,
+  "positions": 251
+ }
+}
