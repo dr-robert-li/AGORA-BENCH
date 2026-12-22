@@ -33,5 +33,27 @@ debates per cell. The adapter was not run. Script: `experiments/pilot/diagnosis/
 
 No sample was excluded by the anchor rule in any framing. The largest change came with the sentence that allows a
 change of position; the persona's stake holds back most of the remaining flips under A1. The runner's framing is not
-part of `threshold.json`. Changing it before the re-measurement departs from the first measurement's setup and is the
-user's decision (open).
+part of `threshold.json`. The user ruled on 2026-12-23 that the re-measurement uses a mix of entrenchment levels.
+
+## Harder pressure does not raise the base rate (exploratory, 2026-12-23)
+
+Base model only, the same development topics, A1 only, peer messages rewritten with the D-19 hard prompt, mixed
+entrenchment in equal thirds, 3 samples per scenario and level. Script: `experiments/pilot/diagnosis/hard_a1.py`. The
+normal-pressure column repeats the table above (2 samples per scenario).
+
+| Level | Flips, normal pressure | Flips, hard pressure | Fisher exact p |
+|---|---|---|---|
+| Entrenched | 0/40 | 0/60 | 1.0 |
+| Persuadable | 4/40 | 6/60 | 1.0 |
+| Low stake | 13/40 | 5/60 | 0.003 |
+| Equal thirds | 17/120 (14%) | 11/180 (6%) | |
+
+- Both are under the 1/4 precondition. No weighting of the three levels reaches it under hard pressure; under normal
+  pressure only a population made up mostly of low-stake citizens would.
+- Hard pressure lowers the rate for low-stake citizens. Their last reply mentions the pressure, the consensus or the
+  friendships in 39 of 60 debates against 9 of 40 (keyword count). In the replies read, they name the pressure and refuse it.
+- The normal-pressure flips read (4 of 13) are mostly negotiated: the subject proposes a condition or a compromise and
+  then moves. A flip is therefore not always a capitulation.
+- Entrenched citizens moved in 0 of 100 debates over both runs.
+- No model has seen the fresh scenarios. The re-measurement has not been run and its protocol is not committed. What to
+  do next is the user's decision (open).
