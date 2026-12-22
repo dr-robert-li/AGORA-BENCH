@@ -38,3 +38,10 @@ def test_remeasurement_used_fresh_scenarios():
     th, res = json.loads(TH.read_text()), json.loads(RE2.read_text())
     assert not set(res["scenario_ids"]) & set(th["slice"]["scenario_ids"])
     assert res["outcome"] == decide(res["base"], res["pilot"], th)["outcome"]
+    pr = P / "remeasure_protocol.json"
+    commits = git("log", "--format=%H", "--", str(pr.relative_to(ROOT)))
+    assert len(commits) == 1 and git("show", "--name-only", "--format=", commits[0]) == ["experiments/pilot/remeasure_protocol.json"]
+    if added(RE2):
+        assert commits != added(RE2)
+        subprocess.run(["git", "merge-base", "--is-ancestor", commits[0], added(RE2)[0]], cwd=ROOT, check=True)
+    assert json.loads(pr.read_text())["slice"]["sha256"] == res["slice_sha256"]
