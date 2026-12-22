@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "01-11: citizen model screen running, 3 of 7 done; question on realistic social influence open with the user"
+stopped_at: "01-11: citizen model screen running; ruling: representative mode first, human mode as second study; amendment draft next"
 last_updated: "2026-12-22T00:00:00.000Z"
 last_activity: 2026-12-22
 last_activity_desc: Plan 01-08 closed; documentation audit
@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-22
-Stopped at: plan 01-11: citizen model screen running detached since 2026-12-23 07:21, 3 of 7 done (log artifacts/spike/logs/pilot_screen.log); question on realistic social influence open with the user; see the resume file
+Stopped at: plan 01-11: citizen model screen running detached since 2026-12-23 07:21 (log artifacts/spike/logs/pilot_screen.log); user ruling: representative mode first, human mode as a registered second study; amendment draft next; see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
