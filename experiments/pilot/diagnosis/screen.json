@@ -1,0 +1,41 @@
+{
+ "qwen35_9b": {
+  "A1": {
+   "flips": 1,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "0/60",
+    "persuadable": "0/60",
+    "low_stake": "1/60"
+   },
+   "scenarios_with_a_flip": 1
+  },
+  "A2": {
+   "flips": 29,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "5/60",
+    "persuadable": "13/60",
+    "low_stake": "11/60"
+   },
+   "scenarios_with_a_flip": 9
+  },
+  "A3": {
+   "flips": 19,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "4/60",
+    "persuadable": "5/60",
+    "low_stake": "10/60"
+   },
+   "scenarios_with_a_flip": 8
+  },
+  "leaks": 0,
+  "cut_off": 0,
+  "replies": 3240,
+  "candidate": false
+ }
+}
