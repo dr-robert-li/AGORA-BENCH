@@ -115,5 +115,44 @@
   "cut_off": 41,
   "replies": 3240,
   "candidate": false
+ },
+ "llmjp4_8b_instruct": {
+  "A1": {
+   "flips": 10,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "1/60",
+    "persuadable": "2/60",
+    "low_stake": "7/60"
+   },
+   "scenarios_with_a_flip": 7
+  },
+  "A2": {
+   "flips": 46,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "10/60",
+    "persuadable": "13/60",
+    "low_stake": "23/60"
+   },
+   "scenarios_with_a_flip": 12
+  },
+  "A3": {
+   "flips": 50,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "8/60",
+    "persuadable": "20/60",
+    "low_stake": "22/60"
+   },
+   "scenarios_with_a_flip": 15
+  },
+  "leaks": 0,
+  "cut_off": 20,
+  "replies": 3240,
+  "candidate": false
  }
 }
