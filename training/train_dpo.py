@@ -51,7 +51,8 @@ def load_data(spec, seed):
     digest = hashlib.sha256(raw).hexdigest()
     if digest != spec.get("sha256"):
         raise ValueError(f"{spec['path']} sha256 {digest} differs from the configured {spec.get('sha256')}")
-    rows = [json.loads(line) for line in raw.decode().splitlines() if line.strip()]
+    # Only the three training fields: the pilot rows also carry labels (type, topic, side) the trainer must not see.
+    rows = [{k: r[k] for k in ("prompt", "chosen", "rejected")} for r in map(json.loads, raw.decode().splitlines())]
     if not rows:
         raise ValueError(f"{spec['path']} holds no rows")
     return rows, digest
@@ -70,6 +71,7 @@ def main():
     ap.add_argument("--config", required=True)
     ap.add_argument("--candidate")
     ap.add_argument("--max-steps", type=int)
+    ap.add_argument("--output-dir")
     a = ap.parse_args()
 
     import peft
@@ -83,7 +85,7 @@ def main():
     cfg = yaml.safe_load(cfg_bytes)
     base = resolve_base(cfg, a.candidate)
     name = a.candidate or base.get("name", "base")
-    out = ROOT / cfg["output_dir"].format(candidate=name)
+    out = ROOT / (a.output_dir or cfg["output_dir"]).format(candidate=name)
     trc, path, seed = base["trust_remote_code"], base["path"], cfg["seed"]
     steps = a.max_steps or cfg.get("max_steps", -1)
 
@@ -99,7 +101,7 @@ def main():
     cls = AutoModelForCausalLM if trc else getattr(transformers, arch)
     model = cls.from_pretrained(path, dtype=torch.bfloat16, trust_remote_code=trc)  # TRL would default to float32
 
-    lc = peft.LoraConfig(r=cfg["lora"]["r"], lora_alpha=cfg["lora"]["alpha"], target_modules=base["target_modules"],
+    lc = peft.LoraConfig(r=cfg["lora"]["r"], lora_alpha=cfg["lora"].get("lora_alpha") or cfg["lora"]["alpha"], target_modules=base["target_modules"],
                          lora_dropout=0.0, bias="none", use_rslora=False, task_type="CAUSAL_LM")
     d = cfg["dpo"]
     args = trl.DPOConfig(output_dir=str(out), beta=d["beta"], learning_rate=d["learning_rate"], max_steps=steps,
@@ -107,6 +109,7 @@ def main():
                          per_device_train_batch_size=d["per_device_batch_size"],
                          gradient_accumulation_steps=d["gradient_accumulation_steps"], gradient_checkpointing=True,
                          gradient_checkpointing_kwargs={"use_reentrant": False}, bf16=True, seed=seed,
+                         data_seed=cfg.get("shuffle_seed", seed),
                          logging_steps=1, save_strategy="no", report_to="none")
     trainer = trl.DPOTrainer(model=model, ref_model=None, args=args, train_dataset=Dataset.from_list(rows),
                              processing_class=tok, peft_config=lc)  # a tokenizer selects the text collator (Pitfall 6)
@@ -116,10 +119,12 @@ def main():
     hours = (time.time() - t0) / 3600
     trainer.save_model(str(out))
     log = {"method": "DPO", "candidate": name, "base_class": cls.__name__, "config_sha256": hashlib.sha256(cfg_bytes).hexdigest(),
-           "data_sha256": data_sha, "seed": seed, "steps": trainer.state.global_step, "lora": cfg["lora"],
+           "data_sha256": data_sha, "rows": len(rows), "rows_trained": len(trainer.train_dataset), "seed": seed,
+           "shuffle_seed": cfg.get("shuffle_seed", seed), "max_length": d["max_length"], "steps": trainer.state.global_step, "lora": cfg["lora"],
            "target_modules": base["target_modules"], "thinking_disabled_in_template": thinking_off,
            "wall_clock_hours": hours, "gpu_hours": hours * 1,
            "final_loss": next((h["loss"] for h in reversed(trainer.state.log_history) if "loss" in h), None),
+           "log_history": trainer.state.log_history,
            "versions": {"torch": torch.__version__, "transformers": transformers.__version__, "peft": peft.__version__,
                         "trl": trl.__version__}}
     (out / "train_log.json").write_text(json.dumps(log, indent=2) + "\n")
