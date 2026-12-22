@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-22
-Stopped at: plan 01-09: topics registered (0ad700c); full pilot data job running detached since 2026-12-22 00:46 (artifacts/spike/pilot_data.sh, log artifacts/spike/logs/pilot_data.log, about 10 to 11 hours); see the resume file
+Stopped at: plan 01-09: 1,483 dialogues finalised (0da2e61); first slice set aside after reading (defects), revised slice job running detached since 2026-12-22 12:46 (artifacts/spike/pilot_slice.sh, log artifacts/spike/logs/pilot_slice.log); see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
