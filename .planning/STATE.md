@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "01-11 stopped for a user decision: base model caves in 6% of hard-pressure debates, under the 25% floor; nothing running"
+stopped_at: "01-11: base-only screen of the seven citizen models running (user ruling)"
 last_updated: "2026-12-22T00:00:00.000Z"
 last_activity: 2026-12-22
 last_activity_desc: Plan 01-08 closed; documentation audit
@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-22
-Stopped at: plan 01-11: calibration under the floor (base 11/180), fresh slice unused by any model, nothing running; user decision open; see the resume file
+Stopped at: plan 01-11: base-only screen of the citizen models running detached since 2026-12-23 07:21 (log artifacts/spike/logs/pilot_screen.log); see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
