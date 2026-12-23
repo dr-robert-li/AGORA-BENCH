@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: amendment 2 committed and tagged prereg-amendment-2; fresh-slice top-up running (artifacts/spike/logs/pilot_fresh_topup.log), then read it, commit threshold_2.json alone, run the re-measurement; see the resume file
+Stopped at: plan 01-11: fresh slice complete (20); threshold_2.json next, alone, then the re-measurement (artifacts/spike/logs/pilot_remeasure.log); see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
