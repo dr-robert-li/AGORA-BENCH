@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: revised adapter failed the held-back check narrowly; cause test queued behind the CivicReason GPU queue, adjustment code ready; see the resume file
+Stopped at: plan 01-11: cause test waits for the CivicReason GPU queue (user ruling 2026-12-24: CivicReason first) and starts by itself; adjustment code ready; see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
