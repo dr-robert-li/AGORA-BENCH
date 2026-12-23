@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: screen and claim-acceptance check done and committed (no model reaches the A1 floor; six of seven accept at least 1/4 of false claims); next is the draft of spec amendment 2 for user approval; see the resume file
+Stopped at: plan 01-11: draft of spec amendment 2 (experiments/pilot/AMENDMENT_2_DRAFT.md) waits for the user's approval; nothing running; see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
