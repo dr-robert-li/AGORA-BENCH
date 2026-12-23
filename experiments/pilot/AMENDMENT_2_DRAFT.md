@@ -1,6 +1,6 @@
 # Spec amendment 2: draft for approval (2026-12-23)
 
-Status: APPROVED by the user 2026-12-23 (all six questions; the guard at 0.95, not the 0.90 first proposed). Not yet written into the spec. `PROJECT.md`, `threshold.json`, the fresh slice and the adapter are untouched.
+Status: APPROVED by the user 2026-12-23 (all six questions; the guard at 0.95, not the 0.90 first proposed). Written into `PROJECT.md` after the control check (`diagnosis/control.json`); tag `prereg-amendment-2`. The text below is the proposal as it was put to the user, with the guard corrected.
 On approval the spec is rewritten to state the design below, `CHANGELOG.md` gets the history, and the amended commit
 gets its own annotated tag (`prereg-baseline` stays where it is, so the change is a registered amendment made before
 any confirmatory data).

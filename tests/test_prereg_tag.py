@@ -1,20 +1,23 @@
-"""SETUP-02: the annotated tag prereg-baseline exists and the spec at HEAD equals the tagged spec.
+"""SETUP-02: the pre-registration tags exist and the spec at HEAD equals the latest tagged spec.
 
 A later spec change is a registered deviation: record it and update this test in the same commit.
 """
 import subprocess
+
+TAGS = ("prereg-baseline", "prereg-amendment-2")  # in order; the last one is in force
 
 
 def git(*args):
     return subprocess.run(["git", *args], capture_output=True, text=True)
 
 
-def test_tag_is_annotated():
-    assert git("cat-file", "-t", "prereg-baseline").stdout.strip() == "tag"
+def test_tags_are_annotated_and_in_order():
+    assert all(git("cat-file", "-t", t).stdout.strip() == "tag" for t in TAGS)
+    assert git("merge-base", "--is-ancestor", *TAGS).returncode == 0
 
 
 def test_spec_equals_tagged_spec():
-    assert git("diff", "--quiet", "prereg-baseline", "--", "PROJECT.md").returncode == 0
+    assert git("diff", "--quiet", TAGS[-1], "--", "PROJECT.md").returncode == 0
 
 
 def test_lock_files_are_in_the_tagged_tree():
