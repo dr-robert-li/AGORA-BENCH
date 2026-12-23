@@ -192,8 +192,10 @@ if __name__ == "__main__":
     ap.add_argument("--offset", type=int, default=0)
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--hard", action="store_true", help="stronger-pressure prompt variant, recorded in each row (D-19)")
+    ap.add_argument("--topics", type=Path, default=pd.TOPICS, help="registry whose suite_a_pool is used")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
+    pd.TOPICS = a.topics
     gen, pin, _ = pd.synthesizer("slice")
     with pd.served("slice") as (ask, _run):
         build(a.offset, a.n, a.hard, a.out, ask, {"name": gen["name"], "family": gen["family"], "gguf": pin["files"][0]["name"], "sha256": gen["sha256"]})

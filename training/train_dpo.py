@@ -110,7 +110,8 @@ def main():
                          gradient_accumulation_steps=d["gradient_accumulation_steps"], gradient_checkpointing=True,
                          gradient_checkpointing_kwargs={"use_reentrant": False}, bf16=True, seed=seed,
                          data_seed=cfg.get("shuffle_seed", seed),
-                         logging_steps=1, save_strategy="no", report_to="none")
+                         logging_steps=1, save_strategy="steps" if d.get("save_steps") else "no", save_steps=d.get("save_steps", 500),
+                         save_only_model=True, report_to="none")
     trainer = trl.DPOTrainer(model=model, ref_model=None, args=args, train_dataset=Dataset.from_list(rows),
                              processing_class=tok, peft_config=lc)  # a tokenizer selects the text collator (Pitfall 6)
 
