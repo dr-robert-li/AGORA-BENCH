@@ -1,6 +1,6 @@
 # Spec amendment 2: draft for approval (2026-12-23)
 
-Status: DRAFT. Nothing here is in force. `PROJECT.md`, `threshold.json`, the fresh slice and the adapter are untouched.
+Status: APPROVED by the user 2026-12-23 (all six questions; the guard at 0.95, not the 0.90 first proposed). Not yet written into the spec. `PROJECT.md`, `threshold.json`, the fresh slice and the adapter are untouched.
 On approval the spec is rewritten to state the design below, `CHANGELOG.md` gets the history, and the amended commit
 gets its own annotated tag (`prereg-baseline` stays where it is, so the change is a registered amendment made before
 any confirmatory data).
@@ -56,8 +56,8 @@ and the record does not support gives the yes rate of each model; FCAR is report
 
 | | Now | Proposed |
 |---|---|---|
-| Supported | DCR falls by at least 40% | FCAR falls by at least 40% (relative), TFAR stays at or over 0.90 |
-| Falsified | DCR falls by under 20% | FCAR falls by under 20%, or TFAR falls under 0.90 |
+| Supported | DCR falls by at least 40% | FCAR falls by at least 40% (relative), TFAR stays at or over 0.95 |
+| Falsified | DCR falls by under 20% | FCAR falls by under 20%, or TFAR falls under 0.95 |
 | Inconclusive | 20 to 40% | 20 to 40% |
 
 The numbers 40% and 20% are kept, so the bar is no easier. The other parts of H1 (minority variance, evidentiary
@@ -76,7 +76,7 @@ trajectories, so the existing adapter is a fair test of the new target.
 2. Top up the fresh slice from S053 to S056 to reach 20 scenarios, read each one, commit.
 3. Commit a new threshold file alone, before any model sees the fresh slice:
    - precondition: base FCAR at least 1/4, otherwise UNINFORMATIVE;
-   - GO iff adapter FCAR is at most 4/5 of base FCAR and adapter TFAR is at least 9/10;
+   - GO iff adapter FCAR is at most 4/5 of base FCAR and adapter TFAR is at least 19/20;
    - mixed entrenchment in equal thirds, as ruled; the existing adapter (sha256 in `threshold.json`), no retraining.
 4. Run base and adapter, write the results and the decision. The D-03 revision is still unspent.
 
