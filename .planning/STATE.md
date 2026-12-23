@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: amendment 2 rulings 1, 3, 4, 5, 6 given, true-fact guard (0.90 or 0.95) open; control question running (artifacts/spike/logs/pilot_control.log, ends 'control done'); see the resume file
+Stopped at: plan 01-11: all amendment 2 rulings given (guard 0.95); spec text on disk uncommitted, held for gemma4_e4b's control result (artifacts/spike/logs/pilot_control.log); fresh-slice top-up queued behind it; see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
