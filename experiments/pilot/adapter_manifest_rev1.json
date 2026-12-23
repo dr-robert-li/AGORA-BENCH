@@ -1,0 +1,32 @@
+{
+ "adapter_dir": "artifacts/spike/pilot/tier1_rev1",
+ "files": {
+  "adapter_model.safetensors": "10e769b2fdb9ee629bee007dc78ae376e71bdf6ed29f34633937a75a55d27b43",
+  "adapter_config.json": "7895b50706589dd0d4edaa58d362cd62c7b10441084c0bd2b10311374b70e36d"
+ },
+ "config": "configs/train/pilot_tier1_rev1.yaml",
+ "config_sha256": "c5c23eb153f234507826017813d432cb7b861aaf3948d53bb1a76cf537ad1b80",
+ "data_sha256": "88b1661dcc4342ee1c6c786fc117c44876619665edbd5356850cdacb0f9b142a",
+ "base_repo": "google/gemma-4-E4B-it",
+ "base_revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+ "method": "DPO",
+ "beta": 0.1,
+ "epochs": 1,
+ "steps": 57,
+ "rows": 913,
+ "final_train_loss": 0.0493696853518486,
+ "final_reward_margin": 4.6427024602890015,
+ "wall_clock_hours": 2.879,
+ "versions": {
+  "torch": "2.14.0+cu130",
+  "transformers": "5.27.0",
+  "peft": "0.22.0",
+  "trl": "1.19.0"
+ },
+ "canary": {
+  "mean_abs_dlogprob": 0.8479660428569752,
+  "passed": true,
+  "positions": 251
+ },
+ "check": "experiments/pilot/check_rev1.json (FAIL)"
+}

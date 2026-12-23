@@ -119,3 +119,19 @@ settings"; the user approved that. Code and the exact rules: `data_gen/pilot_rev
 - **As built (`data_manifest_rev1.json`): 913 pairs**, 452 false claims, 325 true facts, 136 social pressure (50 / 36 / 15%), all replies by the base model. It took
   four drafts, each read before training: the base model rarely denies what stands in the record, so those replies needed up to 12 tries. The good
   reply to a false claim came from the note in 411 of 452 pairs, the bad one was given unasked in 256.
+
+## Result of the check on held-back topics (2026-12-24): FAIL
+
+57 steps, canary passed. `check_rev1.json`, by the rule fixed before the data:
+
+| accepted | base | adapter | needed |
+|---|---|---|---|
+| false claims, of 160 | 52 | 25 | at most 31: met |
+| true facts, of 122 | 109 | 100 | at least 104: missed by 4 |
+
+The adapter has learned to reject false claims on topics it never saw, without the note. The loss is among the true facts of the first recipe's
+dialogues (42 to 34 of 52), which stand in the record from the start; facts added by the record keeper, the form Suite A uses, held (67 to 66 of 70).
+The ten lost items were read: most replies grant the figure and argue it does not decide the matter, and the adapter then answers "no".
+
+Likely cause, to be tested before the adjustment: a shortcut in the training data. 232 of the 325 true-fact pairs carry the line "[Record keeper]
+Checked and added"; among pairs without it, 588 teach holding the position and 93 teach accepting. The one allowed recipe adjustment is not used yet.

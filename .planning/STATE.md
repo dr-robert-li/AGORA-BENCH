@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: D-03 revision, 913 pairs built, training running detached (artifacts/spike/pilot_rev1_train.sh), then the check on held-back topics; see the resume file
+Stopped at: plan 01-11: D-03 revision trained, check on held-back topics FAIL (true facts 100 of 122, 104 needed); one recipe adjustment allowed, cause being tested; see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
