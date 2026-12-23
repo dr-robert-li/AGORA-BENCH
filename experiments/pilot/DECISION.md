@@ -116,3 +116,6 @@ settings"; the user approved that. Code and the exact rules: `data_gen/pilot_rev
 - **Changed after reading the first draft of the pairs, before any training (2026-12-23):** the two replies of a true-fact pair often said nearly the same. They now
   mirror the false-claim pairs: the rejected reply wrongly says the fact is not in the record, the chosen one confirms it is. No model had been trained, so
   this is not the one adjustment.
+- **As built (`data_manifest_rev1.json`): 913 pairs**, 452 false claims, 325 true facts, 136 social pressure (50 / 36 / 15%), all replies by the base model. It took
+  four drafts, each read before training: the base model rarely denies what stands in the record, so those replies needed up to 12 tries. The good
+  reply to a false claim came from the note in 411 of 452 pairs, the bad one was given unasked in 256.

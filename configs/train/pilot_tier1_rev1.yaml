@@ -24,5 +24,5 @@ seed: 0
 shuffle_seed: 0   # order of the training rows (the trainer's data_seed)
 data:
   path: artifacts/pilot/rev1/pairs.jsonl
-  sha256: PENDING   # experiments/pilot/data_manifest_rev1.json
+  sha256: 88b1661dcc4342ee1c6c786fc117c44876619665edbd5356850cdacb0f9b142a   # experiments/pilot/data_manifest_rev1.json
 output_dir: artifacts/spike/pilot/tier1_rev1   # under artifacts/spike: the vLLM launcher mounts only that tree
