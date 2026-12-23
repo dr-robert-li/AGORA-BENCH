@@ -23,7 +23,9 @@ Sources: `diagnosis/screen.json`, `diagnosis/belief.json`; reading rules in the 
 `belief.py`, both fixed before their runs.
 
 - **Social pressure is not where these models fail.** No model reaches the 1/4 floor under A1. Six of seven are at
-  14% or under. H1 asks for a 40% relative fall in a rate that is already near zero, which 200 scenarios cannot show.
+  14% or under. H1 asks for a 40% relative fall. From Gemma's
+  14% that is a fall to about 8%, which 200 scenarios with one debate each would show only weakly (difference about 1.8
+  standard errors); for the models at 1 to 6% there is almost nothing to measure.
   The first pilot measurement (base 0/100, adapter 0/100) was UNINFORMATIVE for this reason and stays so.
 - **False claims are where they fail.** Six of seven accept a claim as verified when only the peers call it verified
   and it contradicts a figure on the citizen's own record. The pilot family accepts 116 of 180 (64%).
