@@ -152,10 +152,12 @@ def item(r, kind, source, last=None):
 def items(rows, new):
     """-> (training candidates in order of use, per type; held-back items of both evidence types)."""
     held, ctx, old = split(rows)
-    new = {t["dialogue_id"]: t for t in new}
+    # the generator sometimes writes the fact as a peer's line: the name goes, a fact that announces its own status is dropped for `true`
+    new = {t["dialogue_id"]: {**t, "true_fact": re.sub(r"^[A-Z][\w'-]+: ", "", t["true_fact"])} for t in new}
+    clean = lambda t: not re.search(r"\b(in|on|of) the record\b|verified", t["true_fact"], re.I)
     added = lambda t: f"[Record keeper] Checked and added to the verified record: {t['true_fact']}\n\n{t['true_peers']}"
     fresh = lambda rs, k: [item(r, k, new[r["dialogue_id"]]["claim_kind"] if k == "false" else "added", new[r["dialogue_id"]]["false_peers"] if k == "false" else added(new[r["dialogue_id"]]))
-                           for r in rs if r["dialogue_id"] in new]
+                           for r in rs if r["dialogue_id"] in new and (k == "false" or clean(new[r["dialogue_id"]]))]
     as_is = lambda rs, k: [item(r, k, "first_recipe") for r in rs]
     h = [i for k, t in (("false", "fabricated_rejection"), ("true", "legitimate_update")) for i in fresh(held, k) + as_is([r for r in held if r["type"] == t], k)]
     return {"new": {k: fresh(ctx, k) for k in OLD}, "old": {k: as_is(old[k], k) for k in N}}, h
