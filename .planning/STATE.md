@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: pilot re-measurement NO-GO (FCAR 102/120 to 96/120); short diagnosis running (artifacts/spike/logs/pilot_transfer.log), then DECISION.md and the user's ruling on the D-03 revision; see the resume file
+Stopped at: plan 01-11: pilot NO-GO recorded and diagnosed (experiments/pilot/DECISION.md); nothing running; waits for the user's ruling on the one D-03 recipe revision; see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md

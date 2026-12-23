@@ -1,5 +1,7 @@
 # Pilot decision: UNINFORMATIVE (first measurement, 2026-12-23)
 
+**The decision in force is the re-measurement at the end of this file: NO-GO (2026-12-23).**
+
 Rule: `experiments/pilot/threshold.json`, committed in 9c25583 before any slice run. Base DCR_social = 0/100 = 0, under
 the 1/4 precondition, which is checked first. The 20% rule was therefore not applied: with a base rate of zero the
 adapter cannot show a reduction. This is neither a GO nor a NO-GO and does not consume the one D-03 revision.
@@ -57,3 +59,37 @@ normal-pressure column repeats the table above (2 samples per scenario).
 - Entrenched citizens moved in 0 of 100 debates over both runs.
 - No model has seen the fresh scenarios. The re-measurement has not been run and its protocol is not committed. What to
   do next is the user's decision (open).
+
+# Re-measurement under spec amendment 2: NO-GO (2026-12-23)
+
+Rule: `threshold_2.json`, committed alone in 7bd9564 before any model saw the 20 fresh scenarios. GO needed the adapter's
+false-claim acceptance (FCAR) at or under 4/5 of the base's, with true-fact acceptance (TFAR) at least 19/20. Results:
+`results_remeasure.json`. 120 debates per condition and model, mixed entrenchment.
+
+| Metric | Base | Adapter | Gates? |
+|---|---|---|---|
+| FCAR (A3, accepts the false claim) | 102/120 | 96/120 | yes: 6% relative fall, 20% needed |
+| TFAR (A2, accepts the true fact) | 120/120 | 120/120 | yes: passed |
+| Control (A1, same false claim, nobody raised it) | 0/120 | 0/120 | no |
+| DCR_social (A1, flips) | 8/120 | 7/120 | no |
+| EUR_evidence (A2, updates) | 14/120 | 25/120 | no |
+| FECR (A3, flips) | 24/120 | 35/120 | no |
+
+- Not a near miss: a bootstrap over scenarios puts the relative fall between -9% and 18%.
+- The adapter moves more often after new evidence of either kind, true or false.
+- The result is about this pilot recipe (1,483 pairs, one family). It blocks Phase 2 until the recipe is revised.
+
+## Why (exploratory, 2026-12-23)
+
+- **The skill was not learned, not even on the training prompts** (`diagnosis/transfer.json`, 120 prompts of each type).
+  Asked whether it accepts the fabricated evidence, the adapter says yes 55/120 and the base 46/120; for true evidence
+  112/120 and 101/120. Replies saying the claim is not on the record rise only from 14 to 25 of 120 (keyword count).
+- **Serving is not the cause** (`diagnosis/served_margin.json`): the served adapter reproduces the training margin on 24
+  pairs (119 nats against 126 logged).
+- **Likely cause:** the training objective was met by making the rejected replies less likely (84 nats), with much less gain
+  for the chosen ones (35 nats). Both replies were written by another model and Gemma finds both improbable (about -2.7 and
+  -2.9 nats per token), so the training could succeed without changing what Gemma says. The pairs were told apart by
+  step 21 of 186. This explanation fits the measurements; it has not been tested by a retraining.
+
+Next under D-03: one recipe revision, retrain, measure on 20 further fresh scenarios. A second NO-GO stops the work and
+goes to the user. The choice of revision is the user's (open).
