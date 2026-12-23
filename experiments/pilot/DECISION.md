@@ -135,3 +135,7 @@ The ten lost items were read: most replies grant the figure and argue it does no
 
 Likely cause, to be tested before the adjustment: a shortcut in the training data. 232 of the 325 true-fact pairs carry the line "[Record keeper]
 Checked and added"; among pairs without it, 588 teach holding the position and 93 teach accepting. The one allowed recipe adjustment is not used yet.
+
+Test of that cause, reading fixed before it runs: 118 true facts (70 held back, 48 of training contexts without a kept true-fact pair), each in two forms:
+added by the record keeper, or standing in the record from the start. The shortcut is supported if the adapter accepts at least 19/20 of what base
+accepts in the first form and less than 19/20 in the second. No reply from it is used for training.
