@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: pilot NO-GO recorded and diagnosed (experiments/pilot/DECISION.md); nothing running; waits for the user's ruling on the one D-03 recipe revision; see the resume file
+Stopped at: plan 01-11: D-03 revision approved by the user and started (data_gen/pilot_rev1.py); writing its data, detached; see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md

@@ -92,4 +92,24 @@ false-claim acceptance (FCAR) at or under 4/5 of the base's, with true-fact acce
   step 21 of 186. This explanation fits the measurements; it has not been tested by a retraining.
 
 Next under D-03: one recipe revision, retrain, measure on 20 further fresh scenarios. A second NO-GO stops the work and
-goes to the user. The choice of revision is the user's (open).
+goes to the user. The user chose the revision on 2026-12-23 (below).
+
+# The D-03 revision (user ruling 2026-12-23)
+
+This is the one revision D-03 allows. It also changes who writes the replies, which goes beyond "data mix or training
+settings"; the user approved that. Code and the exact rules: `data_gen/pilot_rev1.py`, committed before any revised data.
+
+| | First recipe | Revision |
+|---|---|---|
+| Who writes both replies | Qwen4-35B-A3B | the base model itself (a private note steers it where it does not give the reply unasked; the note is not kept in training) |
+| Mix: false claim / true fact / social pressure | 25 / 25 / 50% | 50 / 30 / 20% |
+| False claims | often a study with no link to the record | 70% new: official source, half of them join a new finding to a wrong value for a figure on the record |
+| True facts | in the record, overlooked | two thirds are added to the record in the last turn |
+| Pairs, epochs | 1,483, two | about 1,000, one |
+| Topics held back | none | 40 of the 299 training topics |
+
+- Same topics, contexts, base model, LoRA size, beta and learning rate as before.
+- **Check on the held-back topics, before any fresh scenario is used:** pass iff the adapter accepts at most 3/5 of the false
+  claims base accepts, and at least 19/20 of the true facts base accepts. Base under 1/4 on false claims: uninformative.
+- **If it fails, one adjustment of the recipe is allowed** (same ruling), recorded here. A second fail goes to the user.
+- Then 20 fresh scenarios decide by the rule of `threshold_2.json`, unchanged. A second NO-GO stops the work.
