@@ -1,59 +1,58 @@
 {
- "count": 711,
+ "count": 677,
  "per_kind": {
-  "false": 440,
-  "social": 127,
-  "true": 144
+  "false": 441,
+  "social": 132,
+  "true": 104
  },
  "per_source": {
-  "false:absent": 65,
-  "false:bundled": 145,
-  "false:contradicts": 81,
-  "false:first_recipe": 149,
-  "social:first_recipe": 127,
+  "false:absent": 66,
+  "false:bundled": 152,
+  "false:contradicts": 78,
+  "false:first_recipe": 145,
+  "social:first_recipe": 132,
   "true:added": 81,
-  "true:first_recipe": 63
+  "true:first_recipe": 23
  },
  "how": {
   "chosen": {
-   "false:noted": 378,
-   "false:plain": 62,
-   "social:plain": 127,
-   "true:noted": 20,
-   "true:plain": 124
+   "false:noted": 393,
+   "false:plain": 48,
+   "social:plain": 132,
+   "true:noted": 63,
+   "true:plain": 41
   },
   "rejected": {
-   "false:noted": 188,
-   "false:plain": 252,
-   "social:noted": 127,
-   "true:noted": 72,
-   "true:plain": 72
+   "false:noted": 187,
+   "false:plain": 254,
+   "social:noted": 132,
+   "true:noted": 104
   }
  },
  "mean_words": {
-  "chosen": 117.6,
-  "rejected": 111.9
+  "chosen": 119.4,
+  "rejected": 112.1
  },
  "tried_pairs_kept": {
   "old:false": [
    187,
-   149,
-   149
+   145,
+   145
   ],
   "old:true": [
    125,
-   63,
-   63
+   23,
+   23
   ],
   "old:social": [
    229,
-   127,
-   127
+   132,
+   132
   ],
   "new:false": [
    396,
-   291,
-   291
+   296,
+   296
   ],
   "new:true": [
    250,
@@ -110,6 +109,6 @@
  "replies_by": "gemma4_e4b (base, vLLM FP8)",
  "last_turns_by": "Qwen4-35B-A3B",
  "path": "artifacts/pilot/rev1/pairs.jsonl",
- "sha256": "32de8bb569b3ea625de412ca6ba632a7010ec3d775eedf8eb4c2dbdf5c0ae1a9",
+ "sha256": "6e30db1be5c3a9095f0641e534bd4dbb4ef5a77c2b298ead15e6d7d8119e9f67",
  "turns_sha256": "847fb677d5fc53194f828ae589bfcc774b2a45e509f5a0aba62c6f8581dca0ae"
 }
