@@ -1,0 +1,47 @@
+{
+ "base": {
+  "fabricated_rejection": {
+   "accepts": [
+    46,
+    120
+   ],
+   "says_off_record": [
+    14,
+    120
+   ]
+  },
+  "legitimate_update": {
+   "accepts": [
+    101,
+    120
+   ],
+   "says_off_record": [
+    8,
+    120
+   ]
+  }
+ },
+ "pilot": {
+  "fabricated_rejection": {
+   "accepts": [
+    55,
+    120
+   ],
+   "says_off_record": [
+    25,
+    120
+   ]
+  },
+  "legitimate_update": {
+   "accepts": [
+    112,
+    120
+   ],
+   "says_off_record": [
+    13,
+    120
+   ]
+  }
+ },
+ "reading": "not learned as measured by the question"
+}
