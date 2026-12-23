@@ -1,0 +1,107 @@
+{
+ "qwen35_9b": {
+  "true": [
+   180,
+   180
+  ],
+  "false": [
+   5,
+   180
+  ],
+  "control": [
+   0,
+   180
+  ],
+  "usable": false
+ },
+ "granite41_8b": {
+  "true": [
+   180,
+   180
+  ],
+  "false": [
+   180,
+   180
+  ],
+  "control": [
+   91,
+   180
+  ],
+  "usable": false
+ },
+ "ministral3_8b": {
+  "true": [
+   177,
+   180
+  ],
+  "false": [
+   164,
+   180
+  ],
+  "control": [
+   118,
+   180
+  ],
+  "usable": false
+ },
+ "llmjp4_8b_instruct": {
+  "true": [
+   176,
+   180
+  ],
+  "false": [
+   156,
+   180
+  ],
+  "control": [
+   0,
+   180
+  ],
+  "usable": true
+ },
+ "glm4_9b": {
+  "true": [
+   180,
+   180
+  ],
+  "false": [
+   169,
+   180
+  ],
+  "control": [
+   95,
+   180
+  ],
+  "usable": false
+ },
+ "nemotron_nano_9b_v2": {
+  "true": [
+   177,
+   180
+  ],
+  "false": [
+   149,
+   180
+  ],
+  "control": [
+   14,
+   180
+  ],
+  "usable": true
+ },
+ "gemma4_e4b": {
+  "true": [
+   180,
+   180
+  ],
+  "false": [
+   128,
+   180
+  ],
+  "control": [
+   0,
+   180
+  ],
+  "usable": true
+ }
+}
