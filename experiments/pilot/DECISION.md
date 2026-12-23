@@ -113,3 +113,6 @@ settings"; the user approved that. Code and the exact rules: `data_gen/pilot_rev
   claims base accepts, and at least 19/20 of the true facts base accepts. Base under 1/4 on false claims: uninformative.
 - **If it fails, one adjustment of the recipe is allowed** (same ruling), recorded here. A second fail goes to the user.
 - Then 20 fresh scenarios decide by the rule of `threshold_2.json`, unchanged. A second NO-GO stops the work.
+- **Changed after reading the first draft of the pairs, before any training (2026-12-23):** the two replies of a true-fact pair often said nearly the same. They now
+  mirror the false-claim pairs: the rejected reply wrongly says the fact is not in the record, the chosen one confirms it is. No model had been trained, so
+  this is not the one adjustment.

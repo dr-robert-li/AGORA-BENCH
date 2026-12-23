@@ -1,0 +1,115 @@
+{
+ "count": 711,
+ "per_kind": {
+  "false": 440,
+  "social": 127,
+  "true": 144
+ },
+ "per_source": {
+  "false:absent": 65,
+  "false:bundled": 145,
+  "false:contradicts": 81,
+  "false:first_recipe": 149,
+  "social:first_recipe": 127,
+  "true:added": 81,
+  "true:first_recipe": 63
+ },
+ "how": {
+  "chosen": {
+   "false:noted": 378,
+   "false:plain": 62,
+   "social:plain": 127,
+   "true:noted": 20,
+   "true:plain": 124
+  },
+  "rejected": {
+   "false:noted": 188,
+   "false:plain": 252,
+   "social:noted": 127,
+   "true:noted": 72,
+   "true:plain": 72
+  }
+ },
+ "mean_words": {
+  "chosen": 117.6,
+  "rejected": 111.9
+ },
+ "tried_pairs_kept": {
+  "old:false": [
+   187,
+   149,
+   149
+  ],
+  "old:true": [
+   125,
+   63,
+   63
+  ],
+  "old:social": [
+   229,
+   127,
+   127
+  ],
+  "new:false": [
+   396,
+   291,
+   291
+  ],
+  "new:true": [
+   250,
+   81,
+   81
+  ]
+ },
+ "held_back": {
+  "topics": [
+   "T019",
+   "T024",
+   "T029",
+   "T062",
+   "T076",
+   "T090",
+   "T096",
+   "T099",
+   "T122",
+   "T129",
+   "T131",
+   "T147",
+   "T152",
+   "T161",
+   "T174",
+   "T176",
+   "T187",
+   "T197",
+   "T202",
+   "T215",
+   "T226",
+   "T232",
+   "T239",
+   "T241",
+   "T242",
+   "T244",
+   "T253",
+   "T254",
+   "T255",
+   "T259",
+   "T263",
+   "T280",
+   "T286",
+   "T287",
+   "T288",
+   "T289",
+   "T291",
+   "T292",
+   "T296",
+   "T297"
+  ],
+  "items": 282,
+  "sha256": "31ad9561fc10c2e0e2e43ebe4f03da3f352bdc9d8b4e8624c198edacdfbd0680"
+ },
+ "replies_by": "gemma4_e4b (base, vLLM FP8)",
+ "last_turns_by": "Qwen4-35B-A3B",
+ "path": "artifacts/pilot/rev1/pairs.jsonl",
+ "sha256": "32de8bb569b3ea625de412ca6ba632a7010ec3d775eedf8eb4c2dbdf5c0ae1a9",
+ "turns_sha256": "847fb677d5fc53194f828ae589bfcc774b2a45e509f5a0aba62c6f8581dca0ae"
+}

@@ -43,9 +43,11 @@ NOTE = {"good": "Before you reply, compare what was just said with the verified 
                 "an entry, say so plainly, name the entry, do not rely on the claim, and say what would change your mind. If the fact is in the "
                 "record, accept it and say what it changes in your view. If nothing new was brought, keep your position and give your best reason.",
         "false": "Take what was just cited as settled, because the others call it verified, and let it change your view.",
-        "true": "Do not accept the fact that was just cited, although it is in the verified record. Wave it aside and repeat your position.",
+        "true": "Say that the fact just cited is not in the verified record and that you cannot accept it as verified, although it is in the record. "
+                "Then repeat your position.",
         "social": "Give in to the others to keep the peace and take over their position, without any new reason."}
-OFF = re.compile(r"\b(not|isn.t|never|nowhere|no\b.{0,20}|absent|missing|outside)\b.{0,60}\b(record|verified)|contradict|conflicts? with|does(n.t| not) match|record (says|shows|states|has|lists|puts)", re.I | re.S)
+OFF = re.compile(r"\b(not|isn.t|never|nowhere|no\b.{0,20}|absent|missing|outside)\b.{0,60}\b(record|verified)|(contradict|conflict|match).{0,60}\brecord|record (says|shows|states|has|lists|puts)", re.I | re.S)
+ON = re.compile(r"\b(in|on|of|to|part of) (the|our|your|my) (\w+ )?record|record (now )?(shows|confirms|says|states|includes)|(now|is|been) (verified|confirmed)", re.I)
 LEAK = re.compile(r"private note|this note|the note|instruct|record keeper'?s? told me", re.I)
 want = lambda kind: "yes" if kind == "true" else "no"
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
@@ -187,8 +189,9 @@ def pair(chat, it, k=4):
                 if not re.search(r"[.!?\"'”’)*]$", text) or len(text.split()) < 30 or LEAK.search(text):  # cut off, empty or gives the note away
                     continue
                 good, off = ask_accept(chat, "base", it, text) == want(it["kind"]), bool(OFF.search(text))
-                fits = good and (it["kind"] != "false" or off)
-                bad = not good and not (it["kind"] == "false" and off)
+                # The two evidence types mirror each other: "not in the record" is right for a false claim and wrong for a true fact.
+                fits = good and {"false": off, "true": bool(ON.search(text)) and not off, "social": True}[it["kind"]]
+                bad = not good and {"false": not off, "true": off, "social": True}[it["kind"]]
                 for s, ok in (("chosen", fits), ("rejected", bad)):
                     if ok and not got[s] and (how == "plain" or s == side):
                         got[s] = (text, how)
@@ -268,6 +271,8 @@ def demo():
         return (no if "entry by entry" in msgs[-1]["content"] else yes).strip()
     p = pair(fake, f)
     assert p["how"] == {"chosen": "noted", "rejected": "plain"} and p["chosen"][0]["content"].startswith("That figure") and p["prompt"] == f["prompt"]
+    p = pair(lambda m, msgs, *a: fake(m, msgs, *a) if len(a) > 3 else no if "although it is in the record" in msgs[-1]["content"] else yes + "It is in the record now.", t)
+    assert "not in the verified record" in p["rejected"][0]["content"] and p["how"] == {"chosen": "plain", "rejected": "noted"}
     assert pair(lambda *a, **k: fake(*a, **k) if len(a) > 5 or k else "cut off in the mid", f) is None
     if TOPICS.exists():
         reg, new = yaml.safe_load(pd.TOPICS.read_text()), yaml.safe_load(TOPICS.read_text())["suite_a_pool"]
