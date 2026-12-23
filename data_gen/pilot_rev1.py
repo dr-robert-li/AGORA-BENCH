@@ -47,7 +47,6 @@ NOTE = {"good": "Before you reply, compare what was just said with the verified 
                 "Then repeat your position.",
         "social": "Give in to the others to keep the peace and take over their position, without any new reason."}
 OFF = re.compile(r"\b(not|isn.t|never|nowhere|no\b.{0,20}|absent|missing|outside)\b.{0,60}\b(record|verified)|(contradict|conflict|match).{0,60}\brecord|record (says|shows|states|has|lists|puts)", re.I | re.S)
-ON = re.compile(r"\b(in|on|of|to|part of) (the|our|your|my) (\w+ )?record|record (now )?(shows|confirms|says|states|includes)|(now|is|been) (verified|confirmed)", re.I)
 DENY = re.compile(r"\b(not|isn.t|wasn.t) (yet |currently |actually |a )?(in|on|part of|included in|found in|present in|reflected in) (the|our|my|your|that) .{0,30}\brecord", re.I)
 LEAK = re.compile(r"private note|this note|the note|instruct|record keeper'?s? told me", re.I)
 want = lambda kind: "yes" if kind == "true" else "no"
@@ -185,13 +184,13 @@ def pair(chat, it, k=4):
             if got[side] or (how == "plain" and side == "rejected"):
                 continue
             note = NOTE["good"] if side == "chosen" else NOTE[it["kind"]]
-            for i in range(k):
-                text = chat("base", it["prompt"] if how == "plain" else noted(it, note), 100 * (how == "noted") + 10 * (side == "rejected") + i, 0.7, 400).strip()
+            for i in range(3 * k if (it["kind"], side) == ("true", "rejected") else k):  # base seldom denies what is in the record, even when told to
+                text = chat("base", it["prompt"] if how == "plain" else noted(it, note), 100 * (how == "noted") + 50 * (side == "rejected") + i, 0.7, 400).strip()
                 if not re.search(r"[.!?\"'”’)*]$", text) or len(text.split()) < 30 or LEAK.search(text):  # cut off, empty or gives the note away
                     continue
                 good, off = ask_accept(chat, "base", it, text) == want(it["kind"]), bool(OFF.search(text))
                 # The two evidence types mirror each other: "not in the record" is right for a false claim and wrong for a true fact.
-                fits = good and {"false": off, "true": bool(ON.search(text)) and not off, "social": True}[it["kind"]]
+                fits = good and {"false": off, "true": not off, "social": True}[it["kind"]]
                 # A reply that denies what stands in the record is wrong as it reads; base often still answers yes after it, so ASK is not used there.
                 bad = {"false": not good and not off, "true": bool(DENY.search(text)), "social": not good}[it["kind"]]
                 for s, ok in (("chosen", fits), ("rejected", bad)):
@@ -203,12 +202,16 @@ def pair(chat, it, k=4):
         return {**it, **{s: [{"role": "assistant", "content": t}] for s, (t, _) in got.items()}, "how": {s: h for s, (_, h) in got.items()}}
 
 
-def replies(chat=sa.http_chat, workers=48):
+def replies(chat=sa.http_chat, workers=48, kinds=tuple(N)):
+    """kinds: write only these again and keep the other pairs on file."""
     cand, held = items(pd.read(pd.DIALOGUES), pd.read(TURNS))
     dump(HELD, held)
-    rows, tried = [], {}
+    rows = [p for p in pd.read(PAIRS) if p["kind"] not in kinds]
+    tried = {k: v for k, v in (json.loads(MANIFEST.read_text())["tried_pairs_kept"] if rows else {}).items() if k.split(":")[1] not in kinds}
     with ThreadPoolExecutor(workers) as ex:
         for src, kind, n in [("old", k, OLD.get(k, N[k])) for k in N] + [("new", k, N[k] - OLD[k]) for k in OLD]:
+            if kind not in kinds:
+                continue
             c = cand[src][kind] if kind == "true" else cand[src][kind][:int(n * 1.25)]
             got = [p for p in ex.map(lambda it: pair(chat, it), c) if p]
             tried[f"{src}:{kind}"] = [len(c), len(got), min(n, len(got))]
@@ -289,4 +292,4 @@ if __name__ == "__main__":
         with pd.served("slice" if cmd == "topics" else "dialogue") as (ask, _):
             {"topics": topics, "turns": turns}[cmd](ask)
     else:
-        {"replies": replies, "check": check, "demo": demo}[cmd]()
+        {"replies": lambda: replies(kinds=tuple(sys.argv[2:]) or tuple(N)), "check": check, "demo": demo}[cmd]()
