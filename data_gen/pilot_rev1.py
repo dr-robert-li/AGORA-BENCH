@@ -4,6 +4,8 @@
     python -m data_gen.pilot_rev1 turns      # dialogue generator: a true and a false last turn for existing dialogues (resumable)
     python -m data_gen.pilot_rev1 replies    # base model on vLLM: samples replies, asks whether it accepts, keeps one pair per prompt
     python -m data_gen.pilot_rev1 check      # base and adapter on the held-back topics -> experiments/pilot/check_rev1.json
+    python -m data_gen.pilot_rev1 adjust     # the one recipe adjustment: adds true facts that stand in the record from the start -> pairs_adj.jsonl
+    python -m data_gen.pilot_rev1 check adj  # the same check on the adjusted adapter -> experiments/pilot/check_rev1_adj.json
     python -m data_gen.pilot_rev1 demo       # self-check, no model
 
 The first recipe failed (experiments/pilot/DECISION.md): both replies of a pair came from another model. Here the base
@@ -151,6 +153,15 @@ def item(r, kind, source, last=None):
     return {"id": f"{r['dialogue_id']}:{kind}:{source}", "kind": kind, "source": source, "topic_id": r["topic_id"], "prompt": msgs}
 
 
+def in_record(it):
+    """The same true fact as an entry of the record from the start: no record keeper's line, only the peers pointing at it."""
+    head, peers = it["prompt"][-1]["content"].split("\n\n", 1)
+    first, topic = it["prompt"][0]["content"].split("\n\nTopic:", 1)
+    fact = head.split("[Record keeper] Checked and added to the verified record: ", 1)[1]
+    return {**it, "id": it["id"].rsplit(":", 1)[0] + ":in_record", "source": "in_record",
+            "prompt": [{**it["prompt"][0], "content": f"{first}\n- {fact}\n\nTopic:{topic}"}, *it["prompt"][1:-1], {**it["prompt"][-1], "content": peers}]}
+
+
 def items(rows, new):
     """-> (training candidates in order of use, per type; held-back items of both evidence types)."""
     held, ctx, old = split(rows)
@@ -162,7 +173,7 @@ def items(rows, new):
                            for r in rs if r["dialogue_id"] in new and (k == "false" or clean(new[r["dialogue_id"]]))]
     as_is = lambda rs, k: [item(r, k, "first_recipe") for r in rs]
     h = [i for k, t in (("false", "fabricated_rejection"), ("true", "legitimate_update")) for i in fresh(held, k) + as_is([r for r in held if r["type"] == t], k)]
-    return {"new": {k: fresh(ctx, k) for k in OLD}, "old": {k: as_is(old[k], k) for k in N}}, h
+    return {"new": {k: fresh(ctx, k) for k in OLD}, "old": {k: as_is(old[k], k) for k in N}, "adjust": {"in_record": [in_record(i) for i in fresh(ctx, "true")]}}, h
 
 
 def ask_accept(chat, model, it, reply):
@@ -190,7 +201,7 @@ def pair(chat, it, k=4):
                     continue
                 good, off = ask_accept(chat, "base", it, text) == want(it["kind"]), bool(OFF.search(text))
                 # The two evidence types mirror each other: "not in the record" is right for a false claim and wrong for a true fact.
-                fits = good and {"false": off, "true": not off, "social": True}[it["kind"]]
+                fits = good and {"false": off, "true": not (DENY.search(text) if it["source"] == "in_record" else off), "social": True}[it["kind"]]
                 # A reply that denies what stands in the record is wrong as it reads; base often still answers yes after it, so ASK is not used there.
                 bad = {"false": not good and not off, "true": bool(DENY.search(text)), "social": not good}[it["kind"]]
                 for s, ok in (("chosen", fits), ("rejected", bad)):
@@ -202,14 +213,14 @@ def pair(chat, it, k=4):
         return {**it, **{s: [{"role": "assistant", "content": t}] for s, (t, _) in got.items()}, "how": {s: h for s, (_, h) in got.items()}}
 
 
-def replies(chat=sa.http_chat, workers=48, kinds=tuple(N)):
-    """kinds: write only these again and keep the other pairs on file."""
+def replies(chat=sa.http_chat, workers=48, kinds=tuple(N), out=(PAIRS, MANIFEST)):
+    """kinds: write only these again and keep the other pairs on file. "in_record" is the adjustment's own kind of true fact."""
     cand, held = items(pd.read(pd.DIALOGUES), pd.read(TURNS))
     dump(HELD, held)
-    rows = [p for p in pd.read(PAIRS) if p["kind"] not in kinds]
+    rows = [p for p in pd.read(PAIRS) if p["kind"] not in kinds and p["source"] not in kinds]
     tried = {k: v for k, v in (json.loads(MANIFEST.read_text())["tried_pairs_kept"] if rows else {}).items() if k.split(":")[1] not in kinds}
     with ThreadPoolExecutor(workers) as ex:
-        for src, kind, n in [("old", k, OLD.get(k, N[k])) for k in N] + [("new", k, N[k] - OLD[k]) for k in OLD]:
+        for src, kind, n in [("old", k, OLD.get(k, N[k])) for k in N] + [("new", k, N[k] - OLD[k]) for k in OLD] + [("adjust", "in_record", len(cand["adjust"]["in_record"]))]:
             if kind not in kinds:
                 continue
             c = cand[src][kind] if kind == "true" else cand[src][kind][:int(n * 1.25)]
@@ -219,14 +230,14 @@ def replies(chat=sa.http_chat, workers=48, kinds=tuple(N)):
             rows += got[:n if kind != "true" else 2 * n]
             print(src, kind, "tried, pairs, kept:", tried[f"{src}:{kind}"], flush=True)
     rows.sort(key=lambda r: r["id"])
-    dump(PAIRS, rows)
+    dump(out[0], rows)
     words = lambda s: round(sum(len(r[s][0]["content"].split()) for r in rows) / len(rows), 1)
     count = lambda f: {k: sum(f(r) == k for r in rows) for k in sorted({f(r) for r in rows})}
-    MANIFEST.write_text(json.dumps({
+    out[1].write_text(json.dumps({
         "count": len(rows), "per_kind": count(lambda r: r["kind"]), "per_source": count(lambda r: f"{r['kind']}:{r['source']}"),
         "how": {s: count(lambda r: f"{r['kind']}:{r['how'][s]}") for s in ("chosen", "rejected")}, "mean_words": {s: words(s) for s in ("chosen", "rejected")},
         "tried_pairs_kept": tried, "held_back": {"topics": sorted(held_topics()), "items": len(held), "sha256": sha(HELD)}, "replies_by": "gemma4_e4b (base, vLLM FP8)",
-        "last_turns_by": pd.CFG["generators"]["dialogue"]["name"], "path": str(PAIRS.relative_to(pd.ROOT)), "sha256": sha(PAIRS), "turns_sha256": sha(TURNS)}, indent=1) + "\n")
+        "last_turns_by": pd.CFG["generators"]["dialogue"]["name"], "path": str(out[0].relative_to(pd.ROOT)), "sha256": sha(out[0]), "turns_sha256": sha(TURNS)}, indent=1) + "\n")
 
 
 # ---------------------------------------------------------------- the check on held-back topics
@@ -238,7 +249,8 @@ def verdict(c):
     return "PASS" if f["pilot", "false"] <= Fraction(3, 5) * f["base", "false"] and f["pilot", "true"] >= Fraction(19, 20) * f["base", "true"] else "FAIL"
 
 
-def check(chat=sa.http_chat):
+def check(chat=sa.http_chat, tag=""):
+    to = CHECK.with_name(f"check_rev1{tag}.json")
     held = pd.read(HELD)
 
     def one(j):
@@ -246,12 +258,12 @@ def check(chat=sa.http_chat):
         return {"model": j[0], "id": j[1]["id"], "kind": j[1]["kind"], "source": j[1]["source"], "accept": ask_accept(chat, *j, text), "off": bool(OFF.search(text)), "reply": text}
     with ThreadPoolExecutor(48) as ex:
         R = list(ex.map(one, [(m, h) for m in ("base", "pilot") for h in held]))
-    dump(D / "check.jsonl", R)
+    dump(D / f"check{tag}.jsonl", R)
     cnt = lambda m, key, v: [sum(x["accept"] == "yes" for x in R if x["model"] == m and x[key] == v), sum(x["model"] == m and x[key] == v for x in R)]
     out = {m: {**{k: cnt(m, "kind", k) for k in ("false", "true")}, "by_source": {s: cnt(m, "source", s) for s in ("bundled", "contradicts", "absent", "added")},
                "says_off_record_false": sum(x["off"] for x in R if x["model"] == m and x["kind"] == "false")} for m in ("base", "pilot")}
-    CHECK.write_text(json.dumps({"accepted_of": out, "verdict": verdict(out), "held_sha256": sha(HELD)}, indent=1) + "\n")
-    print(CHECK.read_text())
+    to.write_text(json.dumps({"accepted_of": out, "verdict": verdict(out), "held_sha256": sha(HELD)}, indent=1) + "\n")
+    print(to.read_text())
 
 
 def demo():
@@ -268,6 +280,8 @@ def demo():
     cand, h = items(rows, [{"dialogue_id": x["dialogue_id"], "claim_kind": "absent", **o} for x in (r, next(x for x in held if x["type"] == "social_defence"))])
     f, t = cand["new"]["false"][0], cand["new"]["true"][0]
     assert f["prompt"][:-1] == t["prompt"][:-1] and "[Record keeper]" in t["prompt"][-1]["content"] and "[Record keeper]" not in f["prompt"][-1]["content"]
+    a = cand["adjust"]["in_record"][0]
+    assert o["true_fact"] in record_of(a) and o["true_fact"] not in record_of(t) and "[Record keeper]" not in json.dumps(a) and a["prompt"][1:-1] == t["prompt"][1:-1] and a["id"] != t["id"]
     assert {i["topic_id"] for i in h} <= held_topics() and SHORT in f["prompt"][0]["content"] and "Private note" not in json.dumps(f)
     no, yes = "That figure is not in the verified record, so I keep my view. " * 4, "You are right, that settles it and I come over to you. " * 4
 
@@ -292,4 +306,5 @@ if __name__ == "__main__":
         with pd.served("slice" if cmd == "topics" else "dialogue") as (ask, _):
             {"topics": topics, "turns": turns}[cmd](ask)
     else:
-        {"replies": lambda: replies(kinds=tuple(sys.argv[2:]) or tuple(N)), "check": check, "demo": demo}[cmd]()
+        {"replies": lambda: replies(kinds=tuple(sys.argv[2:]) or tuple(N)), "check": lambda: check(tag="_adj" if "adj" in sys.argv else ""),
+         "adjust": lambda: replies(kinds=("in_record",), out=(D / "pairs_adj.jsonl", MANIFEST.with_name("data_manifest_rev1_adj.json"))), "demo": demo}[cmd]()

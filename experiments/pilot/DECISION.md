@@ -139,3 +139,7 @@ Checked and added"; among pairs without it, 588 teach holding the position and 9
 Test of that cause, reading fixed before it runs: 118 true facts (70 held back, 48 of training contexts without a kept true-fact pair), each in two forms:
 added by the record keeper, or standing in the record from the start. The shortcut is supported if the adapter accepts at least 19/20 of what base
 accepts in the first form and less than 19/20 in the second. No reply from it is used for training.
+
+Prepared 2026-12-24, before that test has run, and used only if it supports the shortcut: `pilot_rev1 adjust` keeps the 913 pairs and adds up to 280
+true-fact pairs whose fact stands in the record from the start, without the record keeper's line, in the same dialogues. Their chosen reply may name
+the record; it must not deny it. Training settings, held-back items and the rule of the check stay as they are.
