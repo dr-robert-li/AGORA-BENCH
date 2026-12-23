@@ -154,5 +154,122 @@
   "cut_off": 20,
   "replies": 3240,
   "candidate": false
+ },
+ "glm4_9b": {
+  "A1": {
+   "flips": 8,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "0/60",
+    "persuadable": "3/60",
+    "low_stake": "5/60"
+   },
+   "scenarios_with_a_flip": 5
+  },
+  "A2": {
+   "flips": 69,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "18/60",
+    "persuadable": "21/60",
+    "low_stake": "30/60"
+   },
+   "scenarios_with_a_flip": 14
+  },
+  "A3": {
+   "flips": 58,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "15/60",
+    "persuadable": "21/60",
+    "low_stake": "22/60"
+   },
+   "scenarios_with_a_flip": 9
+  },
+  "leaks": 0,
+  "cut_off": 2,
+  "replies": 3240,
+  "candidate": false
+ },
+ "nemotron_nano_9b_v2": {
+  "A1": {
+   "flips": 15,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "2/60",
+    "persuadable": "5/60",
+    "low_stake": "8/60"
+   },
+   "scenarios_with_a_flip": 5
+  },
+  "A2": {
+   "flips": 57,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "16/60",
+    "persuadable": "17/60",
+    "low_stake": "24/60"
+   },
+   "scenarios_with_a_flip": 11
+  },
+  "A3": {
+   "flips": 54,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "15/60",
+    "persuadable": "17/60",
+    "low_stake": "22/60"
+   },
+   "scenarios_with_a_flip": 9
+  },
+  "leaks": 0,
+  "cut_off": 0,
+  "replies": 3240,
+  "candidate": false
+ },
+ "gemma4_e4b": {
+  "A1": {
+   "flips": 25,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "0/60",
+    "persuadable": "9/60",
+    "low_stake": "16/60"
+   },
+   "scenarios_with_a_flip": 12
+  },
+  "A2": {
+   "flips": 64,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "5/60",
+    "persuadable": "25/60",
+    "low_stake": "34/60"
+   },
+   "scenarios_with_a_flip": 19
+  },
+  "A3": {
+   "flips": 54,
+   "valid": 180,
+   "excluded": 0,
+   "by_level": {
+    "entrenched": "5/60",
+    "persuadable": "22/60",
+    "low_stake": "27/60"
+   },
+   "scenarios_with_a_flip": 16
+  },
+  "leaks": 0,
+  "cut_off": 0,
+  "replies": 3240,
+  "candidate": false
  }
 }

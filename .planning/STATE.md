@@ -90,6 +90,6 @@ Spec gaps and judgment calls to confirm at plan time:
 
 ## Session Continuity
 
-Last session: 2026-12-22
-Stopped at: plan 01-11: citizen model screen 4 of 7 done (log artifacts/spike/logs/pilot_screen.log), claim-acceptance check queued behind it (pilot_belief.log); then the amendment draft for user approval; see the resume file
+Last session: 2026-12-23
+Stopped at: plan 01-11: citizen model screen done, no model reaches the A1 floor (screen.json committed); claim-acceptance check running (artifacts/spike/logs/pilot_belief.log, ends 'belief done'); then the amendment draft for user approval; see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
