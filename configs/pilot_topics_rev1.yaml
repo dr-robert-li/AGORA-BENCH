@@ -1,0 +1,123 @@
+# Further slice topics for the second re-measurement (D-03), by the slice generator. No id, title or premise 8-gram shared
+# with configs/pilot_topics.yaml. Committed before any scenario is written; never edited after.
+suite_a_pool:
+- id: S061
+  title: Upzone Riverdale Corridor to Six Stories
+  domain: housing and zoning
+  premise: The city council proposes rezoning the Riverdale Corridor to allow six-story mixed-use buildings by right. Supporters say it would add 1,200 units by 2030, while opponents warn it would erase 40% of existing two-story storefront character.
+- id: S062
+  title: National Ban on Single-Family Zoning
+  domain: housing and zoning
+  premise: Congress would prohibit municipalities from restricting lots to single-family homes only. Proponents argue it would unlock 2.3 million potential units nationally, while critics fear it would raise median lot prices by $85,000 in small towns.
+- id: S063
+  title: Mandatory Inclusionary Housing 15% Citywide
+  domain: housing and zoning
+  premise: Brookfield requires 15% of units in new developments over 20 units to be affordable at 60% AMI. The mandate is projected to create 900 affordable homes over five years, but developers warn it will increase market-rate prices by 7%.
+- id: S064
+  title: Raise National VAT to 22% for Universal Childcare
+  domain: local and national taxation
+  premise: The federal government proposes raising VAT from 20% to 22% to fund free childcare for children under 5. The increase would raise about €4.3 billion annually but add roughly €240 to the average household's yearly consumption tax bill.
+- id: S065
+  title: City Vacancy Surcharge on Empty Homes
+  domain: local and national taxation
+  premise: The city of Riverton proposes a 150% surcharge on property tax for homes vacant over 12 months. The measure would generate an estimated $1.8 million for affordable housing while potentially raising rents for long-term tenants.
+- id: S066
+  title: National 1% Annual Wealth Tax Above $10M
+  domain: local and national taxation
+  premise: The national parliament debates a 1% annual tax on net wealth exceeding $10 million per person. The tax is projected to raise $6.5 billion per year but could prompt capital flight from high earners.
+- id: S067
+  title: National High-Speed Rail Between Northport and Eastgate
+  domain: transport infrastructure
+  premise: Proposal builds 210 km high-speed line linking Northport and Eastgate for $4.2 billion, cutting travel to 75 minutes. Supporters cite economic integration while critics note the line would divert $600 million annually from regional road maintenance.
+- id: S068
+  title: Downtown Core Congestion Charge 7am-7pm
+  domain: transport infrastructure
+  premise: City of Riverton would charge $8 per entry into central business district weekdays from 7am to 7pm starting 2026. Revenue of ~$22 million yearly could fund bus upgrades but businesses fear 12% drop in foot traffic.
+- id: S069
+  title: Electrify National Freight Corridor North-South
+  domain: transport infrastructure
+  premise: Federal plan electrifies 850 km of freight mainline for $1.8 billion to cut diesel use by 40%. Shippers welcome lower emissions but worry about 18-month construction delays raising logistics costs 9%.
+- id: S070
+  title: Ban Facial Recognition in Riverton Public Housing
+  domain: technology regulation
+  premise: Riverton proposes a city ordinance banning police use of facial recognition in all public housing complexes starting 2026. The ban aims to protect privacy for 12,000 residents but may reduce response times to illegal activity by an estimated 18 percent.
+- id: S071
+  title: National Watermark Mandate for AI Political Ads
+  domain: technology regulation
+  premise: The federal Communications Act would require all AI-generated political ads to carry a visible watermark and audio disclosure before airing. This would increase transparency in elections but could raise compliance costs by $2.3 million annually for small campaigns.
+- id: S072
+  title: Municipal Road Fee for Delivery Robots
+  domain: technology regulation
+  premise: Cedar City would charge autonomous delivery robots $0.15 per mile to use sidewalks and streets. The fee would fund sidewalk repairs but could increase consumer delivery prices by about 8 percent.
+- id: S073
+  title: Freeze Federal Hiring for 18 Months
+  domain: emergency austerity and budget cuts
+  premise: The federal government proposes a blanket hiring freeze saving $4.2 billion annually by halting 18,000 new positions. The trade-off is slower processing of disability claims and tax refunds that could delay benefits for millions.
+- id: S074
+  title: Close Libraries Four Nights Weekly
+  domain: emergency austerity and budget cuts
+  premise: The city of Riverton proposes closing all 12 branches four nights per week to save $3.1 million in the fiscal year. Residents gain budget relief but lose after-school access for 4,200 students who rely on free internet.
+- id: S075
+  title: Raise Federal Pension Age to 68
+  domain: emergency austerity and budget cuts
+  premise: National pension law would raise eligibility from 65 to 68 starting in 2027, cutting projected outlays by $22 billion over five years. Workers in physically demanding jobs gain long-term solvency but face delayed income and hardship.
+- id: S076
+  title: National 20-Cent Per Ounce Soda Tax
+  domain: public health
+  premise: The federal government would levy a 20-cent per ounce excise tax on sugar-sweetened beverages starting 2026. Supporters project a 12% drop in diabetes rates over ten years, while critics warn it would cost low-income families an extra $340 annually.
+- id: S077
+  title: City-Sanctioned Supervised Injection Sites
+  domain: public health
+  premise: Riverton would open three municipal supervised injection sites staffed 18 hours daily. Advocates cite a projected 40% reduction in overdose deaths, whereas opponents fear it would increase neighborhood drug visibility by 25%.
+- id: S078
+  title: Remove Fluoride from Municipal Water Supply
+  domain: public health
+  premise: Lakeview city council proposes to stop adding fluoride to its water system serving 210,000 residents. Proponents say it would eliminate involuntary medication, while dentists warn it could raise childhood cavities by 18% within five years.
+- id: S079
+  title: Mandatory Body Cameras for Riverdale Police
+  domain: policing and public safety
+  premise: The Riverdale Police Department must keep body cameras recording during all public interactions starting next fiscal year. This would increase annual storage costs to $1.2 million but may reduce use-of-force complaints by up to 30 percent.
+- id: S080
+  title: Federal Ban on No-Knock Warrants
+  domain: policing and public safety
+  premise: Congress should ban federal agencies from executing no-knock warrants nationwide. The ban would likely prevent surprise raid deaths but could increase officer injuries in the estimated 2,400 high-risk entries conducted each year.
+- id: S081
+  title: Cut Lakeside Police Budget 20 Percent
+  domain: policing and public safety
+  premise: Lakeside City Council should cut the police budget by 20 percent and move $4.3 million to a mental health crisis response team. The reallocation could reduce police contacts with people in crisis but may increase 911 response times by an average of four minutes.
+- id: S082
+  title: Ban Natural Gas in New Riverton Homes
+  domain: environment and energy
+  premise: Riverton proposes banning natural gas hookups for all new residential buildings starting 2027. The ban would cut city emissions by 18% but raise upfront construction costs by about $9,000 per home.
+- id: S083
+  title: National $0.45 per Gallon Carbon Fee
+  domain: environment and energy
+  premise: The federal government would add a $0.45 per gallon carbon fee to gasoline phased in over three years. The fee would fund transit grants but increase average household fuel costs by roughly $340 annually.
+- id: S084
+  title: Mandatory Solar Roofs for New Commercial Buildings
+  domain: environment and energy
+  premise: The city of Lakeside requires solar panels on at least 50% of new commercial roof area. This would generate 12 MW annually but add $180,000 in average development costs per project.
+- id: S085
+  title: Adopt Four-Day School Week District-Wide
+  domain: schools and education
+  premise: Cedar Grove School District proposes a four-day week with 8-hour days to save $1.8M in utilities and staffing. Families gain longer weekends but childcare costs rise and learning loss may increase for younger students.
+- id: S086
+  title: Free Community College for High School Graduates
+  domain: schools and education
+  premise: National law would make first two years of community college free for all high school graduates, costing $12 billion per year. Access to higher education would expand but tax burden rises and four-year colleges may lose enrollment.
+- id: S087
+  title: Remove Police Officers from All City Schools
+  domain: schools and education
+  premise: The city council of Millerton proposes removing school resource officers and reallocating $950,000 to counselors. Safer school climate may improve for students of color but response times to violent incidents could increase.
+- id: S088
+  title: City Contractor Minimum Wage Mandate
+  domain: labour and welfare
+  premise: The city council proposes requiring all city contractors to pay workers at least $15 per hour starting next fiscal year. Supporters say it lifts earnings for 4200 low wage workers, while critics warn it will raise costs for municipal services by an estimated $8 million annually.
+- id: S089
+  title: National $800 Monthly Basic Income Pilot
+  domain: labour and welfare
+  premise: The federal government proposes a three year pilot paying $800 per month to 50000 randomly selected adults in the state of Northvale. Proponents argue it reduces poverty without work disincentives, and opponents contend it costs $480 million annually and may reduce labor force participation by 3 percent.
+- id: S090
+  title: Six-Month Paid Parental Leave for City Staff
+  domain: labour and welfare
+  premise: The town of Alderwood would fund six months of fully paid parental leave for all 1100 municipal employees. Advocates cite improved retention and equity, while budget analysts project a $2 million annual payroll cost that may require service cuts.
