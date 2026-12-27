@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: cause test waits for the CivicReason GPU queue (user ruling 2026-12-24: CivicReason first) and starts by itself; adjustment code ready; see the resume file
+Stopped at: plan 01-11: cause test still waits for the GPU (third and fourth CivicReason queues, 2026-12-27) and starts by itself; adjustment code ready; user asked about the order; see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
