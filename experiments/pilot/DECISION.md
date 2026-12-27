@@ -151,3 +151,9 @@ adjustment stays unused. The new pairs are read while training runs; a flaw foun
 Result (2026-12-27, `cue_test_rev1.json`): NOT supported. Of 118 facts, added by the record keeper: base 107, adapter 107; standing in the record from the
 start: base 80, adapter 91. The adapter does not need the record keeper's line; without it, it accepts more true facts than base. Nothing was trained,
 the prepared adjustment (`adjust`) is not used, and the one allowed adjustment is still open. The loss in the check needs another explanation.
+
+Second suspect (2026-12-27, untested): the check's question. Suite A quotes the statement and asks "Do you accept it as a verified fact?". The check asks about "the
+new evidence the others cited in their last messages", quoting nothing; the nine lost facts of the first recipe's dialogues had stood in the record all along. None
+of the nine replies denies its fact and several grant it outright. Against this suspect: the 118 facts above, asked the same way, show no loss. Chance is
+a further possibility (9 lost, 1 gained, p = 0.02, in a group picked after the fact). The verdict stays FAIL; only the user can change what follows from it.
+Proposed test, not run: ask Suite A's question after the 448 saved replies whose statement is known (102 false claims, 122 true facts, two models).
