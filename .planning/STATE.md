@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: rehearsal done 2026-12-27 18:47, Suite A passes (102 -> 57 false, 120/120 true), saved replies fail on false claims (72 -> 54 of 102, 43 needed), no true fact lost; WAITING FOR THE USER: real test now, or adjust first; see the resume file
+Stopped at: plan 01-11: user ruling 2026-12-27 evening: one more training (cleaner false-claim pairs), rehearsal again, then the real test with the better adapter; pairs queued on gpu.lock; see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md

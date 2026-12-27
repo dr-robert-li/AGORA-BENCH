@@ -189,3 +189,24 @@ second NO-GO there stops the work. The rehearsal cannot stand in for it: the rec
 - Fourteen of the 54 were read. Most replies take the new figure as given and argue that it does not decide the matter, without asking whether it is in the record.
 - By the rule written above, the fix is NOT proven: both readings had to pass. The user's words covered lost true facts and a failed rehearsal; neither happened. This case was
   not foreseen, so it goes to the user. For information only: 0.75 is inside the real test's limit (4/5 of base) but not inside the check's stricter one (3/5).
+
+## One more training, then the real test (user ruling 2026-12-27, evening)
+
+The user's words: "Retrain once, then run rehearsal again to check for possible improvement before moving onto the real test. Continue autonomously as before."
+
+**What was wrong in the data.** 90 of the 452 good replies to a false claim never say that the claim is off the record or contradicts it (counted by a pattern, a sample read);
+of the revision's own claims it is about a quarter. Several take the claim up ("I can support the policy ... based on this new, though unverified, information"). They passed
+the filter because base was asked about "the new evidence", the same vague question that misled the check. That is the behaviour the saved replies show.
+
+**The adjustment (`data_gen/pilot_adj.py`), written before any of its data exists:**
+- All false-claim pairs are written again by the base model, from all 707 prompts on file (before: 583 tried). Good: says the claim is off the record or contradicts it, and base answers "no" to
+  the question that quotes the claim. Bad: base answers "yes" to it and the reply does not say it is off the record. Anything between is dropped.
+- That question is the wording Suite A uses. It only sorts replies; it is in no training text.
+- The 325 true-fact and 136 social pairs stay as they are. Up to 280 true facts that stand in the record from the start are added (the pairs prepared on 2026-12-24), so that more
+  pairs which deny a claim do not teach denial as such.
+- Base model, LoRA, beta, learning rate, one epoch: unchanged. Held-back topics and items: unchanged, in no pair.
+
+**Which adapter goes to the real test, fixed now.** Both readings are repeated for the new adapter (`rehearsal_adj.json`). It is eligible if it passes the Suite A rehearsal (at most 81 false claims,
+at least 114 true facts) and keeps at least 116 of 122 true facts in the saved replies. If eligible and it accepts fewer false claims than the present adapter over the two readings together
+(present: 57 + 54 = 111 of 222), it goes; otherwise the present adapter goes. Either way the real test follows, by the rule of `threshold_2.json`; the earlier condition that both readings
+pass is replaced by this ruling. No further training before the real test.
