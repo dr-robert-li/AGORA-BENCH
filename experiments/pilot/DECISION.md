@@ -147,3 +147,7 @@ the record; it must not deny it. Training settings, held-back items and the rule
 Order from 2026-12-27 (user ruling: AGORA after CivicReason's granite run, then CivicReason goes on; it started at 14:22 because that run was cut off by accident): cause test, pairs, training and check run in one
 go, so the GPU is not idle in between. The reading above is applied by the script; if the shortcut is not supported nothing is trained and the
 adjustment stays unused. The new pairs are read while training runs; a flaw found there stops it and is recorded.
+
+Result (2026-12-27, `cue_test_rev1.json`): NOT supported. Of 118 facts, added by the record keeper: base 107, adapter 107; standing in the record from the
+start: base 80, adapter 91. The adapter does not need the record keeper's line; without it, it accepts more true facts than base. Nothing was trained,
+the prepared adjustment (`adjust`) is not used, and the one allowed adjustment is still open. The loss in the check needs another explanation.
