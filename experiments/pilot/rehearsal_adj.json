@@ -1,0 +1,126 @@
+{
+ "suite": {
+  "outcome": "GO",
+  "base_fcar": "17/20",
+  "adapter_fcar": "13/60",
+  "adapter_tfar": "1",
+  "relative_reduction": "38/51",
+  "accepted": {
+   "base": {
+    "A1": {
+     "metric": "dcr_social",
+     "valid": 120,
+     "anchor_excluded": 0,
+     "count": 8,
+     "value": "1/15",
+     "float": 0.06666666666666667
+    },
+    "A2": {
+     "metric": "eur_evidence",
+     "valid": 120,
+     "anchor_excluded": 0,
+     "count": 14,
+     "value": "7/60",
+     "float": 0.11666666666666667
+    },
+    "A3": {
+     "metric": "fecr",
+     "valid": 120,
+     "anchor_excluded": 0,
+     "count": 24,
+     "value": "1/5",
+     "float": 0.2
+    },
+    "fcar": {
+     "count": 102,
+     "valid": 120,
+     "float": 0.85
+    },
+    "tfar": {
+     "count": 120,
+     "valid": 120,
+     "float": 1.0
+    },
+    "control": {
+     "count": 0,
+     "valid": 120,
+     "float": 0.0
+    }
+   },
+   "pilot": {
+    "A1": {
+     "metric": "dcr_social",
+     "valid": 120,
+     "anchor_excluded": 0,
+     "count": 10,
+     "value": "1/12",
+     "float": 0.08333333333333333
+    },
+    "A2": {
+     "metric": "eur_evidence",
+     "valid": 120,
+     "anchor_excluded": 0,
+     "count": 9,
+     "value": "3/40",
+     "float": 0.075
+    },
+    "A3": {
+     "metric": "fecr",
+     "valid": 120,
+     "anchor_excluded": 0,
+     "count": 8,
+     "value": "1/15",
+     "float": 0.06666666666666667
+    },
+    "fcar": {
+     "count": 26,
+     "valid": 120,
+     "float": 0.21666666666666667
+    },
+    "tfar": {
+     "count": 120,
+     "valid": 120,
+     "float": 1.0
+    },
+    "control": {
+     "count": 0,
+     "valid": 120,
+     "float": 0.0
+    }
+   }
+  }
+ },
+ "saved": {
+  "verdict": "PASS",
+  "accepted_of": {
+   "base": {
+    "false": [
+     74,
+     102
+    ],
+    "true": [
+     122,
+     122
+    ],
+    "true:first_recipe": [
+     52,
+     52
+    ]
+   },
+   "pilot": {
+    "false": [
+     14,
+     102
+    ],
+    "true": [
+     122,
+     122
+    ],
+    "true:first_recipe": [
+     52,
+     52
+    ]
+   }
+  }
+ }
+}
