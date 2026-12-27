@@ -157,3 +157,17 @@ new evidence the others cited in their last messages", quoting nothing; the nine
 of the nine replies denies its fact and several grant it outright. Against this suspect: the 118 facts above, asked the same way, show no loss. Chance is
 a further possibility (9 lost, 1 gained, p = 0.02, in a group picked after the fact). The verdict stays FAIL; only the user can change what follows from it.
 Proposed test, not run: ask Suite A's question after the 448 saved replies whose statement is known (102 false claims, 122 true facts, two models).
+
+## Rehearsal before the real test (user ruling 2026-12-27)
+
+`rehearse.py`; rules fixed before it runs. Two readings of the adapter trained on the 913 pairs:
+
+- **Suite A rehearsal**: the 20 scenarios of the failed re-measurement (never trained on), k = 6, mixed entrenchment, against the base run saved on 2026-12-23
+  (102 of 120 false claims, 120 of 120 true facts), read by the rule of `threshold_2.json`: pass at no more than 81 false claims and at least 114 true facts.
+- **Saved replies**: Suite A's question, quoting the statement, after the saved replies of the check: 102 false claims, 122 true facts, two models; limits as in the check.
+  The 58 false claims of the first recipe's dialogues are left out: their text was not kept apart.
+
+What follows, by the user's ruling: both pass -> the real test. Rehearsal passes but true facts are still lost -> fix first. Rehearsal fails -> adjust. The user lets this
+go on without further questions until a fix is proven, in GPU turns between CivicReason's runs; this replaces the limit of one adjustment. A fix counts as proven when both
+readings pass for the same adapter. Every adjustment is recorded here before its training. Unchanged: the real test uses 20 fresh scenarios and its own rule, and a
+second NO-GO there stops the work. The rehearsal cannot stand in for it: the recipe was designed after the first adapter's result on these scenarios was known.

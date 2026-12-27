@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: first suspected cause refuted, second suspect (wording of the check question) needs a 5-minute GPU test; waiting for the user; CivicReason has the GPU; see the resume file
+Stopped at: plan 01-11: rehearsal of the revised adapter (Suite A on development scenarios) queued behind CivicReason granite (user ruling 2026-12-27, autonomous until a fix is proven); see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
