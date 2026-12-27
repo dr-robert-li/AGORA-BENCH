@@ -1,0 +1,28 @@
+# Tier-1 pilot adapter, the one D-03 revision (plan 01-11; experiments/pilot/DECISION.md): new data, one epoch. Rest as pilot_tier1.yaml. With the recipe adjustment of 2026-12-27.
+# method is the pilot's choice and is recorded for TRAIN-01; p-NPO is a Phase 2 question.
+method: DPO
+base:   # copied from the configs/models.lock.yaml entry with pilot: true; tests/test_pilot_adapter.py checks the copy
+  name: gemma4_e4b
+  repo: google/gemma-4-E4B-it
+  revision: 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c
+  local_dir: gemma-4-E4B-it
+  trust_remote_code: false
+  target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+lora:
+  r: 32
+  lora_alpha: 64
+  dropout: 0.0
+dpo:
+  beta: 0.1
+  learning_rate: 1.0e-5
+  num_train_epochs: 1
+  save_steps: 20   # kept for the diagnosis if the check fails; the last step is the adapter
+  max_length: 3072
+  per_device_batch_size: 1
+  gradient_accumulation_steps: 16
+seed: 0
+shuffle_seed: 0   # order of the training rows (the trainer's data_seed)
+data:
+  path: artifacts/pilot/rev1/pairs_adj.jsonl
+  sha256: 8bbf8d74b92d43a8f6105dd5425682ae84e9cba50d94372a585b25e1accad454   # experiments/pilot/data_manifest_rev1_adj.json
+output_dir: artifacts/spike/pilot/tier1_rev1_adj   # under artifacts/spike: the vLLM launcher mounts only that tree

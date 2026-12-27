@@ -210,3 +210,7 @@ the filter because base was asked about "the new evidence", the same vague quest
 at least 114 true facts) and keeps at least 116 of 122 true facts in the saved replies. If eligible and it accepts fewer false claims than the present adapter over the two readings together
 (present: 57 + 54 = 111 of 222), it goes; otherwise the present adapter goes. Either way the real test follows, by the rule of `threshold_2.json`; the earlier condition that both readings
 pass is replaced by this ruling. No further training before the real test.
+
+**As built (`data_manifest_rev1_adj.json`): 1,249 pairs**, 570 false claims, 543 true facts, 136 social pressure (46 / 43 / 11%). Read before training: 22 pairs in full, all 96 unprompted good
+replies to false claims at the passage that matched, the 508 prompted ones by a second, tighter pattern. 34 unprompted ones matched by accident without saying that the claim is off the record and were dropped
+(listed by id in `pilot_adj.py`). The bad reply was given unprompted in most false-claim pairs, so it is what the base model says by itself. About 78 steps (before: 57).

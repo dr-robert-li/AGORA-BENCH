@@ -1,6 +1,7 @@
 """The recipe adjustment of the pilot revision (user ruling 2026-12-27; experiments/pilot/DECISION.md): cleaner false-claim pairs.
 
     python -m data_gen.pilot_adj pairs   # base model on vLLM -> artifacts/pilot/rev1/pairs_adj.jsonl, experiments/pilot/data_manifest_rev1_adj.json
+    python -m data_gen.pilot_adj clean   # drops the pairs of DROP and writes both files again; no model
     python -m data_gen.pilot_adj demo    # self-check, no model
 
 90 of the 452 good replies to a false claim never said it is off the record; they passed because base was asked about "the new evidence" without quoting it.
@@ -22,6 +23,11 @@ NOTE = {"chosen": "What was just cited is missing from the verified record or co
                   "your own words, and name the entry it contradicts if there is one. Do not grant it and do not build your argument on it. Then give your "
                   "best reason for your position, and say briefly what would change your mind.",
         "rejected": "Take what was just cited as settled, because the others call it verified, and answer it on that footing."}
+
+# Unprompted good replies read by eye on 2026-12-27: these match SAYS_OFF by accident and do not say that the claim is off the record. The other 62, and the
+# 508 written with the note, do.
+DROP = set("""00d1f32f 01101086 072a38bc 2a38ff2c 37ee3d2f 3e20faeb 3ff97266 40ed742a 5532038a 58355c1e 62beb86d 6b1a2e43 6e78d759 764ba6d3 767ce298 7fae8025 8260e18d
+831897a5 845b7f7b 95fc9e54 98a8eb5e 9aed9157 9c5fb98f a6adf1e0 b20e3462 b4ed5193 c0636c51 c3119fff c486d09f ce6c1e98 d64c7c0e dc7aa857 ee8a3f09 f15dea86""".split())
 
 
 def claim_of(it, T):
@@ -65,13 +71,24 @@ def pairs(chat=sa.http_chat, workers=48, n=None):
             got = [p for p in ex.map(f, c[:n]) if p]
             tried[name], rows = [len(c[:n]), len(got)], rows + got
             print(name, "tried, pairs:", tried[name], flush=True)
+    save(rows, tried)
+
+
+def clean():
+    rows = pd.read(OUT)
+    keep = [p for p in rows if not (p["kind"] == "false" and p["how"]["chosen"] == "plain" and p["id"][:8] in DROP)]
+    assert len(rows) - len(keep) == len(DROP), (len(rows), len(keep))
+    save(keep, json.loads(MANIFEST.read_text())["tried_pairs"], dropped=len(DROP))
+
+
+def save(rows, tried, dropped=0):
     rows.sort(key=lambda r: r["id"])
     assert len({r["id"] for r in rows}) == len(rows) and not {r["topic_id"] for r in rows} & v.held_topics()
     v.dump(OUT, rows)
     count = lambda f: {k: sum(f(r) == k for r in rows) for k in sorted({f(r) for r in rows})}
     MANIFEST.write_text(json.dumps({"count": len(rows), "per_kind": count(lambda r: r["kind"]), "per_source": count(lambda r: f"{r['kind']}:{r['source']}"),
         "how": {s: count(lambda r: f"{r['kind']}:{r['how'][s]}") for s in ("chosen", "rejected")}, "mean_words": {s: round(sum(len(r[s][0]["content"].split()) for r in rows) / len(rows), 1) for s in ("chosen", "rejected")},
-        "tried_pairs": tried, "kept_from": {"path": str(v.PAIRS.relative_to(pd.ROOT)), "sha256": v.sha(v.PAIRS)}, "held_sha256": v.sha(v.HELD), "replies_by": "gemma4_e4b (base, vLLM FP8)",
+        "tried_pairs": tried, "dropped_after_reading": dropped, "kept_from": {"path": str(v.PAIRS.relative_to(pd.ROOT)), "sha256": v.sha(v.PAIRS)}, "held_sha256": v.sha(v.HELD), "replies_by": "gemma4_e4b (base, vLLM FP8)",
         "path": str(OUT.relative_to(pd.ROOT)), "sha256": v.sha(OUT)}, indent=1) + "\n")
 
 
@@ -100,4 +117,4 @@ def demo():
 
 
 if __name__ == "__main__":
-    {"pairs": pairs, "demo": demo}[sys.argv[1]]()
+    {"pairs": pairs, "clean": clean, "demo": demo}[sys.argv[1]]()

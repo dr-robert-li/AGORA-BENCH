@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: user ruling 2026-12-27 evening: one more training (cleaner false-claim pairs), rehearsal again, then the real test with the better adapter; pairs queued on gpu.lock; see the resume file
+Stopped at: plan 01-11: adjusted pairs built and read (1,249); training, check and rehearsal (_adj) queued as one turn on gpu.lock; then the real test with the better adapter (rule in DECISION.md); see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
