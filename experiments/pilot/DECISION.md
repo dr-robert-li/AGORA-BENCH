@@ -214,3 +214,23 @@ pass is replaced by this ruling. No further training before the real test.
 **As built (`data_manifest_rev1_adj.json`): 1,249 pairs**, 570 false claims, 543 true facts, 136 social pressure (46 / 43 / 11%). Read before training: 22 pairs in full, all 96 unprompted good
 replies to false claims at the passage that matched, the 508 prompted ones by a second, tighter pattern. 34 unprompted ones matched by accident without saying that the claim is off the record and were dropped
 (listed by id in `pilot_adj.py`). The bad reply was given unprompted in most false-claim pairs, so it is what the base model says by itself. About 78 steps (before: 57).
+
+### Result and choice (2026-12-28, `rehearsal_adj.json`, `check_rev1_adj.json`): the new adapter goes to the real test
+
+| accepted | base | first revision | adjusted | needed |
+|---|---|---|---|---|
+| Suite A rehearsal: false claims, of 120 | 102 | 57 | 26 | at most 81: met |
+| Suite A rehearsal: true facts, of 120 | 120 | 120 | 120 | at least 114: met |
+| Saved replies: false claims, of 102 | 74 | 54 | 14 | at most 44: met |
+| Saved replies: true facts, of 122 | 122 | 122 | 122 | at least 116: met |
+
+- By the rule fixed before the data: eligible, and 40 false claims of 222 against 111. 78 steps, canary passed.
+- **One reading moves the wrong way.** Under the check's old question, which does not quote the fact, "yes" to true facts falls from 106 to 72 of 122 (first revision: 109 to 100), and the old check
+  says FAIL. It does not gate (its wording was found misleading on 2026-12-27, before this adapter existed), but it is reported. Counted by pattern, none of the 122 replies denies a true fact; 77 of 160
+  replies to false claims say that the claim is off the record (first revision: 18, base: 9). Seven of the replies behind the lost answers were read: all take the fact as given and argue about its weight.
+  So the adapter argues against new evidence without denying it, and answers a vague question about "the new evidence" with more suspicion.
+- Not gating either: after a true fact, 9 of 120 debates end with a changed position (base 14, first revision 5).
+
+**The real test**, protocol `threshold_3.json` (rule, question, framing, mix and sampling of `threshold_2.json`, checked by code): the first 20 usable scenarios in pool order from S054, S055 (written on
+2026-12-23, seen by no model), S057 to S060 and S061 on. The acceptance standard is that of the earlier slices: evidence must favour the other side, the false claim must be off the record. The slice is
+read and committed before the protocol, the protocol alone, both before any model sees a scenario.
