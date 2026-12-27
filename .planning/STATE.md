@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: pilot_rev1_chain.sh waits for CivicReason granite to end, then cause test, adjustment, training and check in one go (user ruling 2026-12-27); then CivicReason goes on; see the resume file
+Stopped at: plan 01-11: pilot_rev1_chain.sh RUNNING since 2026-12-27 14:22 (cause test, then adjustment, training, check), CivicReason backlog waits on its lock; see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md

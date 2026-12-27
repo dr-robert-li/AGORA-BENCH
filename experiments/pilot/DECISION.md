@@ -144,6 +144,6 @@ Prepared 2026-12-24, before that test has run, and used only if it supports the 
 true-fact pairs whose fact stands in the record from the start, without the record keeper's line, in the same dialogues. Their chosen reply may name
 the record; it must not deny it. Training settings, held-back items and the rule of the check stay as they are.
 
-Order from 2026-12-27 (user ruling: AGORA after CivicReason's granite run, then CivicReason goes on): cause test, pairs, training and check run in one
+Order from 2026-12-27 (user ruling: AGORA after CivicReason's granite run, then CivicReason goes on; it started at 14:22 because that run was cut off by accident): cause test, pairs, training and check run in one
 go, so the GPU is not idle in between. The reading above is applied by the script; if the shortcut is not supported nothing is trained and the
 adjustment stays unused. The new pairs are read while training runs; a flaw found there stops it and is recorded.
