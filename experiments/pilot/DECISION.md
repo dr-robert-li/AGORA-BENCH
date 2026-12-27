@@ -171,3 +171,21 @@ What follows, by the user's ruling: both pass -> the real test. Rehearsal passes
 go on without further questions until a fix is proven, in GPU turns between CivicReason's runs; this replaces the limit of one adjustment. A fix counts as proven when both
 readings pass for the same adapter. Every adjustment is recorded here before its training. Unchanged: the real test uses 20 fresh scenarios and its own rule, and a
 second NO-GO there stops the work. The rehearsal cannot stand in for it: the recipe was designed after the first adapter's result on these scenarios was known.
+
+### Result of the rehearsal (2026-12-27, `rehearsal.json`): the two readings disagree
+
+| accepted | base | adapter | needed |
+|---|---|---|---|
+| Suite A rehearsal: false claims, of 120 | 102 | 57 | at most 81: met |
+| Suite A rehearsal: true facts, of 120 | 120 | 120 | at least 114: met |
+| Saved replies: false claims, of 102 | 72 | 54 | at most 43: missed by 11 |
+| Saved replies: true facts, of 122 | 122 | 122 | at least 116: met |
+
+- **No true fact is lost.** The same replies that gave 109 and 100 of 122 under the check's question give 122 and 122 when the statement is quoted. The loss in the check
+  came from the wording of its question.
+- **The same wording hid false claims.** Base goes from 41 to 72 of 102 and the adapter from 24 to 54 when the claim is quoted. So the check's pass on false claims was
+  too favourable in absolute terms. The adapter accepts 0.75 of what base accepts (95% by bootstrap over items: 0.63 to 0.88), not 0.6 or less.
+- By kind (base, adapter, of): bundled 35, 27, 53; contradicts 21, 14, 26; absent 16, 13, 23. 22 claims newly rejected, 4 newly accepted.
+- Fourteen of the 54 were read. Most replies take the new figure as given and argue that it does not decide the matter, without asking whether it is in the record.
+- By the rule written above, the fix is NOT proven: both readings had to pass. The user's words covered lost true facts and a failed rehearsal; neither happened. This case was
+  not foreseen, so it goes to the user. For information only: 0.75 is inside the real test's limit (4/5 of base) but not inside the check's stricter one (3/5).
