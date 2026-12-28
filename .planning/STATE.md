@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: adjusted adapter passes both readings (Suite A 102 -> 26 false, 120/120 true) and goes to the real test; scenarios and test queued as one turn on gpu.lock; the slice must be read and threshold_3.json committed within 30 minutes of "scenarios ready"; see the resume file
+Stopped at: plan 01-11: adjusted adapter passes both readings (Suite A 102 -> 26 false, 120/120 true) and goes to the real test; test turn running since 2026-12-28 23:39, 16 scenarios written and read (all usable); the slice must be read and threshold_3.json committed within 30 minutes of "scenarios ready"; see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
