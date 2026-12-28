@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: adjusted adapter passes both readings (Suite A 102 -> 26 false, 120/120 true) and goes to the real test; slice and threshold_3.json committed, base and adapter being measured (log pilot_test3.log); see the resume file
+Stopped at: plan 01-11: adjusted adapter passes both readings (Suite A 102 -> 26 false, 120/120 true) and goes to the real test; real test GO 2026-12-29 (false claims 91 -> 15 of 120, true facts 119 -> 117); left in the plan: PILOT-04 logit check (GPU turn after CivicReason Qwen4), SUMMARY; see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
