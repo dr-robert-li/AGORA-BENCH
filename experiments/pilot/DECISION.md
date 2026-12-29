@@ -274,3 +274,20 @@ Read by the registered judge, 960 debates. One family on 2 x 20 scenarios: a gui
   a plain word search). The training may have taught "offer a condition" together with "do not accept the claim".
 - **For the Phase 2 recipe (accepted by the user 2026-12-29):** balance such wording between chosen and rejected answers, and read the A1 updating rate on the first adapter before the other families are trained.
   No H1 limit is added for it: how much of it is harmful is not known, and a limit set now would be shaped by this result. The rate is published by family.
+
+## PILOT-04, served FP8 against fp32 on the pilot adapter (2026-12-29): first run FAILS its rule, and its input was wrong
+
+`logit_check_no_bos.json`. Recorded, gates nothing.
+
+| | Neutral prompts (D-10's) | Debate replies | D-10 on Qwen3.5-9B |
+|---|---|---|---|
+| Base, served against reference: mean gap per token (nats), top-1 agreement | 0.776, 85.5% | 0.792, 82.6% | 0.116, 97.1% |
+| Adapter, served against reference | 0.758, 86.6% | 0.773, 82.3% | (random stand-ins) |
+| What the adapter changes in the reference; needed for power | 0.127; 7.76 | 0.141; 7.92 | 1.2; 1.16 |
+| D-10 rule | **fail** (top-1 under 99%) | **fail** | fail |
+
+- **It says nothing about the adapter.** The base without any adapter misses by as much, the adapter's effect is a sixth of the gap, and the negative control cannot be told from the adapter.
+- **The input was wrong.** The check sends raw text, and Gemma's tokenizer adds no beginning-of-text token by itself (only the chat template does). Without it the served base gives its own debate replies -8.5 nats per token.
+  That this explains the large gap is likely, not yet shown. D-10 ran on Qwen, which has no such token.
+- **Not affected:** Suite A, the training and the served margin all go through the chat template, which adds it.
+- **Repeat queued:** same prompts, positions and rule, with the token in front. Both records stay.
