@@ -1,0 +1,41 @@
+{
+ "replies": 16,
+ "reference_without": {
+  "nothing": {
+   "slope": 0.8433,
+   "token_gap": 0.0816,
+   "base_gap": 0.0244,
+   "left_out": false
+  },
+  "q_proj of layers 24-41": {
+   "slope": 0.8649,
+   "token_gap": 0.0781,
+   "base_gap": 0.0244,
+   "left_out": false
+  },
+  "attention of layers 24-41": {
+   "slope": 0.897,
+   "token_gap": 0.0717,
+   "base_gap": 0.0244,
+   "left_out": false
+  },
+  "mlp of layers 24-41": {
+   "slope": 0.9788,
+   "token_gap": 0.0909,
+   "base_gap": 0.0244,
+   "left_out": false
+  },
+  "all of layers 24-41": {
+   "slope": 1.0406,
+   "token_gap": 0.1102,
+   "base_gap": 0.0244,
+   "left_out": false
+  },
+  "all of layers 0-23": {
+   "slope": 3.0474,
+   "token_gap": 0.3041,
+   "base_gap": 0.0244,
+   "left_out": false
+  }
+ }
+}
