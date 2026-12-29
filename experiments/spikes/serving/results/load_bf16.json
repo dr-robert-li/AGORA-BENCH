@@ -13,7 +13,9 @@
     "max_temp_c": 94.1,
     "max_gpu_mhz": 2190.0,
     "watchdog_kill": "2026-12-30T00:18:38+10:00 killed agora-vllm: temperature 95000 mC at or above 95000"
-   }
+   },
+   "valid": false,
+   "disturbed": "Another project's CPU job started at 00:08:51 during this run; processor 77 percent busy on average from 00:10 to 00:20 (sar), 23 percent idle. Same GPU power as the FP8 run (44 W) but about 9 C hotter; stopped by the watchdog at 95 C. To be repeated under the same limits."
   },
   {
    "candidate": "qwen35_9b",
@@ -27,7 +29,8 @@
     "max_temp_c": 90.1,
     "max_gpu_mhz": 2190.0,
     "watchdog_kill": "2026-12-30T00:32:59+10:00 killed agora-vllm: MemAvailable 16652068 kB below 16777216"
-   }
+   },
+   "note": "Stopped by the watchdog at the 16 GiB floor; steady at 17 GB available before that. About 3 GB of that was used by another project's 20 client processes, so 20 slots are marginal, not impossible, on a quiet host."
   }
  ]
 }
