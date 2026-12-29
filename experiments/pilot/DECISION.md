@@ -272,4 +272,5 @@ Read by the registered judge, 960 debates. One family on 2 x 20 scenarios: a gui
   In the six read it keeps its side and adds a compromise or a condition ("raise the age, but phased from 66"). DCR_social does not see this, and the difference A2 minus A1 does not show it either; the A1 rate does.
 - **Possible cause, not tested:** in the training pairs on false claims, words for conditions and alternatives appear in 58% of the chosen answers and 24% of the rejected ones (social 22% and 12%, true 33% and 36%;
   a plain word search). The training may have taught "offer a condition" together with "do not accept the claim".
-- **For the Phase 2 recipe:** balance such wording between chosen and rejected answers, and report the A1 updating rate beside EUR_evidence for every adapter.
+- **For the Phase 2 recipe (accepted by the user 2026-12-29):** balance such wording between chosen and rejected answers, and read the A1 updating rate on the first adapter before the other families are trained.
+  No H1 limit is added for it: how much of it is harmful is not known, and a limit set now would be shaped by this result. The rate is published by family.

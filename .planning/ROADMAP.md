@@ -89,6 +89,7 @@ Plans:
   4. In the multi-LoRA server, every family serves Tier-1 plus any Tier-2 adapter composed additively, and Tier-1 switches off cleanly without retraining.
 
 **Plans**: TBD
+**From the pilot (user ruling 2026-12-29)**: the pilot adapter amended its demand under social pressure alone in 44% of debates against 7% for its base (`experiments/pilot/DECISION.md`, last section). Balance conditional wording in the training pairs (DATA-01) and read this rate on the first adapter before training the other families (TRAIN-01). No H1 limit is added for it; the rate is published by family.
 
 ### Phase 3: Eval-Harness Validation
 
