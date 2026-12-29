@@ -1,0 +1,137 @@
+{
+ "served": "bf16",
+ "d10_prompts": {
+  "delta": {
+   "correlation": 0.8279048395770631,
+   "slope": 0.6997894734795866,
+   "served_mean_abs": 0.10030528469597652
+  },
+  "floor": {
+   "mean_abs": 0.04738169833670263,
+   "p99_abs": 0.24428389549255355,
+   "max_abs": 1.097001552581787,
+   "top1_agreement": 0.9962734515548702,
+   "top1_positions": 7782,
+   "positions": 8128
+  },
+  "tolerance": {
+   "mean_abs": 0.09476339667340526,
+   "p99_abs": 0.4885677909851071,
+   "top1_agreement": 0.99,
+   "top1_margin": 0.1
+  },
+  "metrics": {
+   "mean_abs": 0.06093270105192909,
+   "p99_abs": 0.3179198932647705,
+   "max_abs": 1.530716896057129,
+   "top1_agreement": 0.9951213249454359,
+   "top1_positions": 7789,
+   "positions": 8128
+  },
+  "pass": true,
+  "power": {
+   "effect_mean_abs": 0.11780358817184387,
+   "required": 0.4738169833670263,
+   "ok": false
+  },
+  "negative_control": {
+   "expected": false,
+   "passed": false,
+   "metrics": {
+    "mean_abs": 0.12953075796963728,
+    "p99_abs": 0.7503227615356434,
+    "max_abs": 2.3139162063598633,
+    "top1_agreement": 0.9827962511233791,
+    "top1_positions": 7789,
+    "positions": 8128
+   }
+  },
+  "top1_wide_margin": {
+   "margin": 0.4885677909851071,
+   "floor": 1.0,
+   "adapter": 0.9998455836936381
+  }
+ },
+ "debate_replies": {
+  "delta": {
+   "correlation": 0.8818130993490265,
+   "slope": 0.8660216908570064,
+   "served_mean_abs": 0.13435065495927542
+  },
+  "floor": {
+   "mean_abs": 0.0400322995201391,
+   "p99_abs": 0.2020404386520384,
+   "max_abs": 0.996168851852417,
+   "top1_agreement": 0.9957347809228383,
+   "top1_positions": 7737,
+   "positions": 8128
+  },
+  "tolerance": {
+   "mean_abs": 0.0800645990402782,
+   "p99_abs": 0.4040808773040768,
+   "top1_agreement": 0.99,
+   "top1_margin": 0.1
+  },
+  "metrics": {
+   "mean_abs": 0.05482027474345574,
+   "p99_abs": 0.2897251605987543,
+   "max_abs": 3.115664482116699,
+   "top1_agreement": 0.9935383820108555,
+   "top1_positions": 7738,
+   "positions": 8128
+  },
+  "pass": true,
+  "power": {
+   "effect_mean_abs": 0.1564077921488895,
+   "required": 0.400322995201391,
+   "ok": false
+  },
+  "negative_control": {
+   "expected": false,
+   "passed": false,
+   "metrics": {
+    "mean_abs": 0.16179045715120477,
+    "p99_abs": 1.0150200223922687,
+    "max_abs": 3.286383628845215,
+    "top1_agreement": 0.9594210390281727,
+    "top1_positions": 7738,
+    "positions": 8128
+   }
+  },
+  "top1_wide_margin": {
+   "margin": 0.4040808773040768,
+   "floor": 0.9998507685420086,
+   "adapter": 0.9991096601869713
+  }
+ },
+ "gain": {
+  "replies": 48,
+  "tokens": 7448,
+  "slope": 0.8377131672480266,
+  "slope_95_over_pairs": [
+   0.824953962396906,
+   0.84949268458533
+  ],
+  "correlation": 0.9983252290344508,
+  "carried": true,
+  "mean_gain": {
+   "chosen": {
+    "served": 7.373559253214143,
+    "reference": 6.293470422935321
+   },
+   "rejected": {
+    "served": -40.71510504414078,
+    "reference": -49.894984922463244
+   }
+  },
+  "per_token": {
+   "slope": 0.8540027100279458,
+   "correlation": 0.9920137049267529,
+   "gap_base": 0.024025817137336262,
+   "gap_adapter": 0.07263357883757542,
+   "adapter_effect_in_reference": 0.39630478234013655
+  }
+ },
+ "verdict": "FP8 is not the cause",
+ "point_1_resolved": true
+}
