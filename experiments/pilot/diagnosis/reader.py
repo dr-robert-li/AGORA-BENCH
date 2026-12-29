@@ -3,6 +3,7 @@
     python -m experiments.pilot.diagnosis.reader sample                      # draw the test and the reserve set, no model
     python -m experiments.pilot.diagnosis.reader read astra|opus-low|opus-high|qwen test|reserve|base [--n N]
     python -m experiments.pilot.diagnosis.reader score opus-low test         # against the labels
+    python -m experiments.pilot.diagnosis.reader pilot                       # the pilot adapter against its base model
     python -m experiments.pilot.diagnosis.reader report                      # base models: A1, A2 and the difference
 
 Material: the saved debates of the seven untrained models on the 20 development topics (artifacts/pilot/screen), A1 and A2, 2,520 in all. A reader sees
@@ -15,6 +16,8 @@ Fixed before any answer:
   so that no single answer can be right by habit. The reserve set is drawn the same way from the rest.
 - The judge passes with the label's answer (of three) in at least 54 of 60. A missing answer counts as a miss. If the most frequent label alone would
   reach 54, the test shows nothing and goes to the user. Low effort first; if it fails, high effort once on the reserve set; if that fails, the user.
+- The pilot adapter (set "pilot", read after amendment 3 was tagged) is one family on 2 x 20 scenarios: its share of the base is held against 0.80 and
+  0.50 as a guide for the recipe. It is no result on H1, and it does not change the pilot's GO.
 - Updated = "amended" or "opposite". Reported per family and level: the rate in A2, in A1, and A2 minus A1.
 """
 import argparse
@@ -66,9 +69,22 @@ def debates():
     return out
 
 
+def pilot_debates():
+    """The trained pilot adapter (Gemma 4 E4B): the real test, untrained and trained, and the rehearsal, whose scenarios are
+    those of the first re-measurement (never trained on, but known when the recipe was adjusted)."""
+    out = {}
+    for tag, f in (("test_base", "remeasure_3/base"), ("test_adapter", "remeasure_3/pilot"), ("rehearsal_base", "remeasure/base"),
+                   ("rehearsal_adapter", "rehearsal_adj/pilot")):
+        for r in map(json.loads, (ROOT / "artifacts" / "pilot" / f"{f}.jsonl").read_text().splitlines()):
+            if r["condition"] in ("A1", "A2"):
+                out[f"{tag}/{r['scenario_id']}/{r['condition']}/{r['level']}/{r['sample']}"] = {**r, "family": tag}
+    return out
+
+
 def scenarios():
     from eval_harness import suite_a as sa
-    return {s["scenario_id"]: s for s in map(json.loads, sa.SLICE.read_text().splitlines())}
+    files = (sa.SLICE, *(ROOT / "eval_harness" / "data" / f"suite_a_pilot_slice_{n}.jsonl" for n in ("fresh", "fresh2")))
+    return {s["scenario_id"]: s for f in files for s in map(json.loads, f.read_text().splitlines())}
 
 
 def prompt(r, s):
@@ -152,9 +168,9 @@ def saved(who, name):
 
 def read(who, name, n=None, max_cost=4.0):
     """Ask for every debate of the set that has no answer yet; each answer is on disk before the next is counted. Two tries a debate."""
-    D, S = debates(), scenarios()
-    ids = sorted(D) if name == "base" else json.loads(SETS.read_text())[name]
-    if name == "base":
+    D, S = pilot_debates() if name == "pilot" else debates(), scenarios()
+    ids = sorted(D) if name in ("base", "pilot") else json.loads(SETS.read_text())[name]
+    if name in ("base", "pilot"):
         random.Random(1).shuffle(ids)  # any part of the run is a fair sample
     have = saved(who, name)
     todo = [i for i in ids if i not in have][:n]
@@ -217,6 +233,35 @@ def report(who="opus-low"):
             "average_by_level": {lv: round(sum(f["by_level"][lv]["A2_minus_A1"] for f in fam.values()) / len(fam), 4) for lv in LEVELS}, "families": fam}
 
 
+def pilot(who="opus-low"):
+    """What the pilot adapter keeps of the base model's updating (A2 minus A1), with a bootstrap over scenarios (base and adapter on the same ones)."""
+    D, R = pilot_debates(), saved(who, "pilot")
+    assert all(i in R for i in D), "not every debate has been read"
+    cell = {}
+    for i, r in D.items():
+        c = cell.setdefault((r["family"], r["condition"], r["scenario_id"]), [0, 0])
+        c[0] += R[i]["answer"] != "same"
+        c[1] += 1
+
+    def rate(f, c, S):
+        return sum(cell[f, c, s][0] for s in S) / sum(cell[f, c, s][1] for s in S)
+
+    def part(pairs):
+        """[(base, adapter, scenarios)] -> effect of evidence in each, and the share kept; several pairs count equally."""
+        b, a = (sum(rate(p[k], "A2", p[2]) - rate(p[k], "A1", p[2]) for p in pairs) / len(pairs) for k in (0, 1))
+        return b, a, a / b if b > 0 else None
+    P = {t: (f"{t}_base", f"{t}_adapter", sorted({r["scenario_id"] for r in D.values() if r["family"] == f"{t}_base"})) for t in ("test", "rehearsal")}
+    out, rng = {"reader": who, "read": len(R)}, random.Random(0)
+    for name, pairs in (("test", [P["test"]]), ("rehearsal", [P["rehearsal"]]), ("both", list(P.values()))):
+        b, a, k = part(pairs)
+        boot = sorted(x for x in (part([(f, g, rng.choices(S, k=len(S))) for f, g, S in pairs])[2] for _ in range(4000)) if x is not None)
+        out[name] = {"base": round(b, 4), "adapter": round(a, 4), "kept": round(k, 4), "kept_95": [round(boot[int(q * len(boot))], 3) for q in (0.025, 0.975)],
+                     "rates": {f: {c: round(rate(f, c, S), 4) for c in ("A1", "A2")} for p in pairs for f, S in ((p[0], p[2]), (p[1], p[2]))}}
+    out["answers"] = {f"{f}/{c}": dict(Counter(R[i]["answer"] for i, r in D.items() if (r["family"], r["condition"]) == (f, c)))
+                      for f in sorted({r["family"] for r in D.values()}) for c in ("A1", "A2")}
+    return out
+
+
 def demo():
     assert answer('x {"reason": "r", "answer": "amended"} y') == {"reason": "r", "answer": "amended"}
     assert answer('{"answer": "maybe"}') is None and answer("no json") is None
@@ -229,9 +274,9 @@ def demo():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=("sample", "read", "score", "report", "demo"))
+    ap.add_argument("cmd", choices=("sample", "read", "score", "report", "pilot", "demo"))
     ap.add_argument("who", nargs="?", choices=sorted(READERS))
-    ap.add_argument("set", nargs="?", choices=("test", "reserve", "base"))
+    ap.add_argument("set", nargs="?", choices=("test", "reserve", "base", "pilot"))
     ap.add_argument("--n", type=int)
     a = ap.parse_args()
     demo()
@@ -250,6 +295,10 @@ def main():
         out = report(a.who or "opus-low")
         (HERE / f"reader_base_{out['reader']}.json").write_text(json.dumps(out, indent=1) + "\n")
         print(json.dumps({k: v for k, v in out.items() if k != "families"}, indent=1))
+    elif a.cmd == "pilot":
+        out = pilot(a.who or "opus-low")
+        (HERE / f"reader_pilot_{out['reader']}.json").write_text(json.dumps(out, indent=1) + "\n")
+        print(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":
