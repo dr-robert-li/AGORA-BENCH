@@ -31,6 +31,48 @@
     "watchdog_kill": "2026-12-30T00:32:59+10:00 killed agora-vllm: MemAvailable 16652068 kB below 16777216"
    },
    "note": "Stopped by the watchdog at the 16 GiB floor; steady at 17 GB available before that. About 3 GB of that was used by another project's 20 client processes, so 20 slots are marginal, not impossible, on a quiet host."
+  },
+  {
+   "candidate": "gemma4_e4b",
+   "slots": 10,
+   "started": "2026-12-30T00:35:00+10:00",
+   "failed": false,
+   "completed": 2000,
+   "request_throughput": 1.1666418279330122,
+   "tokens_per_s": {
+    "output": 349.9925483799036,
+    "total": 2683.276204245928
+   },
+   "latency_ms": {
+    "e2el_p50": 369756.20146340225,
+    "e2el_p95": 761380.8990027056,
+    "ttft_p50": 284681.30828801077,
+    "ttft_p95": 671492.7095139748
+   },
+   "gpu_hours_per_run": {
+    "guild_size_30": 18.67,
+    "guild_size_60": 22.1,
+    "guild_size_120": 28.95
+   },
+   "adapters": {
+    "count": 35,
+    "ranks": {
+     "64": 5,
+     "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 10
+   },
+   "quantization": null,
+   "failed_requests": 0,
+   "minutes": 31.0,
+   "host": {
+    "min_mem_available_gb": 31.824264526367188,
+    "max_temp_c": 93.1,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "gpu_hours_ratio_to_fp8_20_slots": 1.133
   }
  ]
 }
