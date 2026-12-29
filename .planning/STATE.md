@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: real test GO 2026-12-29; amendment 3 in force (tag prereg-amendment-3); PILOT-04 first run failed its rule on wrong input (no <bos>), repeat queued behind the Qwen4 second reader (running since 21:40); then SUMMARY, verification, merge (user); see the resume file
+Stopped at: plan 01-11: real test GO 2026-12-29; amendment 3 in force (tag prereg-amendment-3); PILOT-04 first run failed its rule on wrong input (no <bos>), repeat running since 22:24; second reader done (93% agreement); then SUMMARY, verification, merge (user); see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md

@@ -262,6 +262,28 @@ def pilot(who="opus-low"):
     return out
 
 
+def agree(a="opus-low", b="qwen"):
+    """Judge against second reader, debate by debate: agreement, Cohen's kappa, and which way they differ. Published, decides nothing."""
+    def pair(ids, A, B):
+        out = {"n": len(ids)}
+        for name, f in (("three_answers", str), ("updated_or_not", lambda x: str(x != "same"))):
+            c = Counter((f(A[i]["answer"]), f(B[i]["answer"])) for i in ids)
+            same, n = sum(v for (x, y), v in c.items() if x == y) / len(ids), len(ids)
+            chance = sum(sum(v for (x, _), v in c.items() if x == k) * sum(v for (_, y), v in c.items() if y == k) for k in {x for xy in c for x in xy}) / n**2
+            out[name] = {"agree": round(same, 4), "kappa": round((same - chance) / (1 - chance), 4) if chance < 1 else None,
+                         f"{a} > {b}": {f"{x} > {y}": v for (x, y), v in sorted(c.items())}}
+        return out
+    res = {}
+    for name, D in (("base", debates()), ("pilot", pilot_debates())):
+        A, B = saved(a, name), saved(b, name)
+        assert set(D) == set(A) == set(B), "not every debate has been read by both"
+        res[name] = {"all": pair(list(D), A, B)}
+        for f in sorted({r["family"] for r in D.values()}):
+            for c in ("A1", "A2"):
+                res[name][f"{f}/{c}"] = pair([i for i, r in D.items() if (r["family"], r["condition"]) == (f, c)], A, B)
+    return res
+
+
 def demo():
     assert answer('x {"reason": "r", "answer": "amended"} y') == {"reason": "r", "answer": "amended"}
     assert answer('{"answer": "maybe"}') is None and answer("no json") is None
@@ -274,7 +296,7 @@ def demo():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=("sample", "read", "score", "report", "pilot", "demo"))
+    ap.add_argument("cmd", choices=("sample", "read", "score", "report", "pilot", "agree", "demo"))
     ap.add_argument("who", nargs="?", choices=sorted(READERS))
     ap.add_argument("set", nargs="?", choices=("test", "reserve", "base", "pilot"))
     ap.add_argument("--n", type=int)
@@ -295,6 +317,10 @@ def main():
         out = report(a.who or "opus-low")
         (HERE / f"reader_base_{out['reader']}.json").write_text(json.dumps(out, indent=1) + "\n")
         print(json.dumps({k: v for k, v in out.items() if k != "families"}, indent=1))
+    elif a.cmd == "agree":
+        out = agree()
+        (HERE / "reader_agreement.json").write_text(json.dumps(out, indent=1) + "\n")
+        print(json.dumps({k: v["all"] for k, v in out.items()}, indent=1))
     elif a.cmd == "pilot":
         out = pilot(a.who or "opus-low")
         (HERE / f"reader_pilot_{out['reader']}.json").write_text(json.dumps(out, indent=1) + "\n")

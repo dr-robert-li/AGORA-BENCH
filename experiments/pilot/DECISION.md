@@ -275,6 +275,22 @@ Read by the registered judge, 960 debates. One family on 2 x 20 scenarios: a gui
 - **For the Phase 2 recipe (accepted by the user 2026-12-29):** balance such wording between chosen and rejected answers, and read the A1 updating rate on the first adapter before the other families are trained.
   No H1 limit is added for it: how much of it is harmful is not known, and a limit set now would be shaped by this result. The rate is published by family.
 
+### Second reader, Qwen4-35B-A3B (2026-12-29; published, has no vote; `diagnosis/reader_agreement.json`, `reader_*_qwen.json`)
+
+| | Judge (Opus 5.6) | Second reader | Agreement, updated or not (kappa) |
+|---|---|---|---|
+| Seven base models, 2,520 debates: A2 minus A1, average | 27.9 | 27.2 | 93.2% (0.86) |
+| Pilot adapter and its base, 960 debates | | | 93.0% (0.85) |
+| Adapter, updated without evidence (A1), real test: base, adapter | 6.7%, 44.2% | 9.2%, 40.8% | 95.8%, 88.3% |
+| The same, rehearsal scenarios | 11.7%, 40.8% | 13.3%, 35.8% | 96.7%, 88.3% |
+| Share of updating kept: real test, rehearsal, both | 64%, 186%, 96% | 78%, 333%, 128% (84 to 200) | |
+
+- **The side effect does not hang on the judge:** a second, unrelated model sees amended demands under pressure rise by about as much.
+- **The share kept stays unsettled:** both readers show the two scenario sets far apart, with wide intervals.
+- **By family the readers agree less than on average:** the difference A2 minus A1 differs by up to 10.6 points (Nemotron 25.6 against 36.1; Ministral 26.1 against 18.9). Agreement is lowest on Ministral
+  without evidence (83.9%, kappa 0.55). Single-family figures carry this reading error on top of the sampling error; H1 uses the average of the seven.
+- Against the labels the second reader has 52 of 60 (the judge 55; the bar of 54 was set for the judge only).
+
 ## PILOT-04, served FP8 against fp32 on the pilot adapter (2026-12-29): first run FAILS its rule, and its input was wrong
 
 `logit_check_no_bos.json`. Recorded, gates nothing.
