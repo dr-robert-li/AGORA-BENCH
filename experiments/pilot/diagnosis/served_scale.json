@@ -1,0 +1,33 @@
+{
+ "served BF16 on reference at 1.0": {
+  "slope": 0.8433,
+  "token_gap": 0.0816,
+  "token_correlation": 0.9903
+ },
+ "served BF16 on reference at 0.9": {
+  "slope": 0.9663,
+  "token_gap": 0.0396,
+  "token_correlation": 0.9957
+ },
+ "served BF16 on reference at 0.8": {
+  "slope": 1.1137,
+  "token_gap": 0.0503,
+  "token_correlation": 0.9949
+ },
+ "served BF16 on reference at 0.7": {
+  "slope": 1.2943,
+  "token_gap": 0.0923,
+  "token_correlation": 0.9875
+ },
+ "PEFT on the hand-made reference": {
+  "slope": 1.0,
+  "token_gap": 0.0,
+  "token_correlation": 1.0
+ },
+ "served BF16 on PEFT": {
+  "slope": 0.8433,
+  "token_gap": 0.0816,
+  "token_correlation": 0.9903
+ },
+ "peft_lora_modules": 258
+}
