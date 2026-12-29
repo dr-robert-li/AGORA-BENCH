@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: all measurements done; WAITS FOR THE USER: ruling on PILOT-04 (D-10 rule failed again under FP8, served adapter 82% as strong as trained) and on one BF16 run; then SUMMARY, verification, merge (user); see the resume file
+Stopped at: plan 01-11: user ruling 2026-12-29: one BF16 run of the pilot adapter first (running), then diagnosis or combined adapters as needed, then the ruling on PILOT-04; then SUMMARY, verification, merge (user); see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
