@@ -4,7 +4,9 @@ The SPIKE-01 workload unchanged (2000 prompts, 2000 tokens in, 300 out, concurre
 place of FP8 in this process only: KV cache, memory limit, watchdog and clock cap stay as in configs/serving.yaml. The FP8 runs with 20 slots
 (spike01_<candidate>.json) are the baseline. A run that the watchdog stops is recorded as failed, never retried with a looser limit.
 
-    under gpu.lock: uv run python -m experiments.spikes.serving.load_bf16 <candidate> <slots>"""
+A third argument `fp8` runs the same load with configs/serving.yaml as it is: the control that separates the precision from the number of slots.
+
+    under gpu.lock: uv run python -m experiments.spikes.serving.load_bf16 <candidate> <slots> [fp8]"""
 import datetime
 import json
 import sys
@@ -15,17 +17,19 @@ from experiments.spikes.serving import bench, server
 OUT = server.RESULTS / "load_bf16.json"
 
 
-def main(cand, slots):
+def main(cand, slots, prec="bf16"):
+    assert prec in ("bf16", "fp8")
     cfg = server.load_config()
-    cfg["server"]["quantization"] = None
+    if prec == "bf16":
+        cfg["server"]["quantization"] = None
     server.load_config = lambda: cfg  # this process only
     d, t0 = bench.ART / "adapters" / cand / "variants", time.time()
-    rec = {"candidate": cand, "slots": slots, "started": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "failed": False}
+    rec = {"candidate": cand, "precision": prec, "slots": slots, "started": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "failed": False}
     try:
-        raw = bench.run(cand, d, 500, 2000, f"bf16_c500_{cand}_{slots}", 128, max_loras=slots)
+        raw = bench.run(cand, d, 500, 2000, f"{prec}_c500_{cand}_{slots}", 128, max_loras=slots)
         r = bench.record(cand, raw, d, 128, slots, 500, 2000)
         rec.update({k: r[k] for k in ("completed", "request_throughput", "tokens_per_s", "latency_ms", "gpu_hours_per_run", "adapters", "quantization")}, failed_requests=r["failed"])
-        assert rec["quantization"] is None
+        assert (rec["quantization"] is None) == (prec == "bf16")
     except Exception as e:  # noqa: BLE001 - the failure text is the record
         rec.update(failed=True, error=str(e)[-1500:])
     rec["minutes"], rec["host"] = round((time.time() - t0) / 60, 1), bench._host_low_point(t0)
@@ -40,4 +44,4 @@ def main(cand, slots):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]))
+    main(sys.argv[1], int(sys.argv[2]), *sys.argv[3:])
