@@ -1,0 +1,44 @@
+{
+ "reference_without": {
+  "nothing": {
+   "slope": 0.8244123560633632,
+   "token_gap": 0.14330780247294111,
+   "token_correlation": 0.9569444677678896
+  },
+  "down_proj": {
+   "slope": 1.1139375333687114,
+   "token_gap": 0.12085350125274394,
+   "token_correlation": 0.9618367874554732
+  },
+  "gate_proj": {
+   "slope": 1.0205507509953569,
+   "token_gap": 0.11486712132365116,
+   "token_correlation": 0.9648732150330355
+  },
+  "k_proj": {
+   "slope": 0.8421373906341759,
+   "token_gap": 0.13855574130503612,
+   "token_correlation": 0.9584501572191432
+  },
+  "o_proj": {
+   "slope": 1.1625234881012003,
+   "token_gap": 0.12442789515370385,
+   "token_correlation": 0.9605146244450803
+  },
+  "q_proj": {
+   "slope": 0.8927659614174158,
+   "token_gap": 0.13146456945351137,
+   "token_correlation": 0.9573449255437678
+  },
+  "up_proj": {
+   "slope": 1.1240572554999804,
+   "token_gap": 0.11835230986738911,
+   "token_correlation": 0.9636803454507099
+  },
+  "v_proj": {
+   "slope": 0.9579659501294523,
+   "token_gap": 0.12348223165942547,
+   "token_correlation": 0.9604445136420126
+  }
+ }
+}

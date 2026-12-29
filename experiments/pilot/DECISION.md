@@ -307,3 +307,27 @@ Read by the registered judge, 960 debates. One family on 2 x 20 scenarios: a gui
   That this explains the large gap is likely, not yet shown. D-10 ran on Qwen, which has no such token.
 - **Not affected:** Suite A, the training and the served margin all go through the chat template, which adds it.
 - **Repeat queued:** same prompts, positions and rule, with the token in front. Both records stay.
+
+### The repeat with the start token (2026-12-29, `logit_check.json`): still FAILS the D-10 rule; waits for the user's ruling
+
+| | Neutral prompts | Debate replies |
+|---|---|---|
+| Base, served against reference: mean gap (nats), top-1 | 0.281, 92.8% | 0.219, 93.0% |
+| Adapter, served against reference | 0.278, 93.9% | 0.224, 92.1% |
+| Top-1 where the reference is sure (margin over 3.2 and 2.5): base, adapter | 99.95%, 100% | 100%, 100% |
+| Adapter's effect in the reference; needed for power | 0.118; 2.81 | 0.156; 2.19 |
+
+- **The missing token explained most of the first gap** (0.79 to 0.22 on debate replies). The mean and p99 parts of the rule are met, top-1 (99%) is not. The base misses it alike, so the rule cannot be met by any adapter here.
+- **The check has no power on this adapter:** its effect is smaller than the serving error. The negative control is a little further from the reference than the adapter is (0.270 against 0.224 on debate replies).
+- **Weaker effect in serving:** on these raw texts the served adapter moves tokens about 0.65 to 0.68 as far as the reference (`delta`, reported without a rule).
+
+**On training conversations** (`diagnosis/served_gain.json`, rule of 0.75 to 1.25 fixed before the run): 48 replies, slope **0.82** (95% over pairs 0.79 to 0.86), correlation 0.99: carried. Chosen replies gain 6.7 nats served and 6.3 in the
+reference, rejected ones lose 39.7 and 49.9. So the served adapter is consistently somewhat weaker than the trained one.
+
+**Was a part of the adapter skipped?** (`diagnosis/served_gain_groups.json`) Leaving any one of the seven module kinds out of the reference brings it closer to the served adapter (token gap 0.143 with everything, 0.115 to 0.139 without
+one), and none reaches the base's own 0.102. The reading rule expected one kind to stand out; none does. That fits an adapter that arrives weaker as a whole, not one with a missing kind. It does not rule out missing layers.
+
+- **Cause not known.** FP8 is the obvious suspect, but on Ministral the size of the adapter effect was about the same under FP8 and BF16 (`fp8_vs_bf16_ministral3_8b.json`; random stand-ins). A BF16 run of the pilot adapter would settle it
+  and needs an exception to the FP8-only rule.
+- **What stands:** Suite A measured the adapter as served, so the GO already contains the weaker effect.
+- **Not covered:** PILOT-04 has one adapter. Merging two trained adapters has still not been tested; that is possible with the first trained Tier-2 adapter.

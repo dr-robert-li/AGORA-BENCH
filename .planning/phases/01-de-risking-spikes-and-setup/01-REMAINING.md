@@ -56,7 +56,7 @@ registered deviation (2026-12-11); SPIKE-02 verdict practical.
 | E1 | Commit the threshold file before any run: GO at a 20% relative fall in DCR_social; uninformative if base DCR_social is under 0.25 (D-19); one revision allowed (D-03) | done: `threshold.json` (first measurement, DCR), then `threshold_2.json` (amendment 2, FCAR), each committed alone |
 | E2 | Minimal Suite A runner: DCR_social, EUR_evidence, FECR, base against adapter | done: `eval_harness/suite_a.py`, with the acceptance question of amendment 2 |
 | E3 | Run on the 20-scenario slice | done: UNINFORMATIVE on DCR, then NO-GO on FCAR on 20 fresh scenarios (2026-12-23), then GO with the revised adapter on 20 more (2026-12-29) |
-| E4 | PILOT-04: the FP8 against fp32 logit comparison repeated on the trained adapter | first run 2026-12-29 failed its rule, input lacked `<bos>` (`logit_check_no_bos.json`); repeat queued behind the second reader |
+| E4 | PILOT-04: the FP8 against fp32 logit comparison repeated on the trained adapter | first run 2026-12-29 failed its rule, input lacked `<bos>` (`logit_check_no_bos.json`); repeat fails too, base alike (`logit_check.json`); waits for the user's ruling |
 | E5 | GO or NO-GO on record. NO-GO blocks Phase 2 until the recipe is revised | done: NO-GO, one D-03 revision, GO 2026-12-29 (`experiments/pilot/DECISION.md`) |
 
 ## F. Close the phase
