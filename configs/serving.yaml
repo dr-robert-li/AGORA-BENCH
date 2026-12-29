@@ -30,7 +30,9 @@ server:
   min_available_gb: 16                 # watchdog kills the container when MemAvailable falls below this
   max_temp_c: 95                       # or when any thermal zone reaches this; the critical trip is 104.8 C
   drop_caches: true                    # NVIDIA's documented workaround: free page cache before the server allocates
-  quantization: fp8_per_tensor         # vLLM load-time FP8 of the BF16 checkpoint (1 byte per parameter); null = BF16
+  quantization: null                   # BF16, user ruling 2026-12-30 for all seven families (PILOT-04 passes in BF16, fails in FP8).
+                                       # Every record made before that date was served with fp8_per_tensor. If memory is short,
+                                       # lower the GPU adapter slots; no return to FP8 without the user.
   max_model_len: 8192
 
 # Appended to every vLLM launch. The BF16 Ministral download excludes consolidated.safetensors (a duplicate),

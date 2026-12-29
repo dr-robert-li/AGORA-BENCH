@@ -52,7 +52,7 @@ Decisions are logged in PROJECT.md Key Decisions (D1-D9). Recent:
 - [Phase 01]: vLLM v0.35.0-aarch64 (digest-pinned) serves LoRA on the GB10; host port 18000 because 8000-8002 are used by other services; cat composition exact against PEFT
 - [Phase 01]: Router is one class; naive() is exactly r=1, scoped=False, fixed_horizon=1 with no Arm 4d branch; BaseRate observes each distinct (bill, citizen, domain) outcome once after all groups are scored; warm-start stream is SeedSequence([seed, 0]) and takes no router
 - [Phase 01]: Plan 01-05 proposes qwen35_9b as default base and pilot family; families qwen35_9b, ministral3_8b, nemotron_nano_9b_v2; Nemotron's smoke completed on launch 3 and the user ruled (2026-12-10) the two failed launches were programming errors, so it passes with the deviation on record
-- [Phase 01]: GB10 serving always runs FP8 with the 24 GiB KV cache, watchdog and 2200 MHz clock cap; GPU adapter slots are lowered (never the safety settings) when memory is short
+- [Phase 01]: GB10 serving runs BF16 for all seven families (user ruling 2026-12-30, replaces FP8), with the 24 GiB KV cache, watchdog and 2200 MHz clock cap unchanged; GPU adapter slots are lowered (never the safety settings) when memory is short; no return to FP8 without the user; results made in FP8 are re-run in BF16 before they are compared with BF16 results
 - [Phase 01]: Main-design warm start becomes 18 scripted quarters (user ruling 2026-12-10, toy v2 e74ea2e); D5 values unchanged; written into the 01-08 spec amendment, code and ROUT-06 change there. Caveat: naive margin is bounded (weight floor about 0.106)
 - [Phase 01]: D-07 comparison extended by ten candidates (Granite 4.1/4.2, Olmo 3 Instruct/Think, llm-jp-4 instruct / 4.1 thinking, Rnj-1.5, LFM2.5-8B-A1B, GLM-4 / GLM-Z1 9B) on the user's instruction; same rubric
 - [Phase 1] Toolkit architecture agreed 2026-12-11: independently installable packages (population, personas, agents, training, fidelity benchmark, society simulation, governance, study) with one-way dependencies; shared persona, stimulus and response records; a generic runner for any number of parallel conditions; population from any attribute schema, city as one bundle type; world model optional. Recorded in docs/ARCHITECTURE.md; it is not in spec amendment 1.
@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: user approved BF16 load tests 2026-12-30 (running, six runs, results/load_bf16.json); then the user rules on BF16 as the standard for all families; then SUMMARY, verification, merge (user); see the resume file
+Stopped at: plan 01-11: BF16 approved for all seven families 2026-12-30; load tests of all families at 10, 20 and 5 slots running (results/load_bf16.json); then slot table and run estimate, spec wording (registered change, user), SUMMARY, verification, merge (user); see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md

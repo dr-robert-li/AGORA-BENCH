@@ -355,3 +355,8 @@ The negative control fails, as it must (98.3% and 95.9%). The formal power condi
 
 **Ruling pending on the precision (2026-12-30).** The user questioned keeping FP8 when BF16 passes the rule; the recommendation changed to BF16 for all seven families. The user approved load tests in BF16 first
 (`experiments/spikes/serving/load_bf16.py`: Gemma 4 E4B and Qwen3.5-9B, 20, 10 and 5 adapters on the GPU, SPIKE-01 workload). `configs/serving.yaml` stays FP8 until the user has seen the cost.
+
+**Ruling (user, 2026-12-30): BF16 for all seven families.** `configs/serving.yaml` now says so. The same message approves load tests of all families, to learn how many adapters each can hold on the GPU.
+- The pilot's Suite A results and the no-adapter baselines were served in FP8. Baselines that Phase 2 results are compared with are re-run in BF16 first.
+- Scripts in `diagnosis/` that read the precision from `configs/serving.yaml` gave their FP8 results before this change (commit 7db943d and earlier).
+- PILOT-04 is closed on this ruling. Its power check stays formally unmet (0.118 against 0.474) and is recorded as such.
