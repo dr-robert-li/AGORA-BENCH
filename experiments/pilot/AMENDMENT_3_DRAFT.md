@@ -1,7 +1,7 @@
 # Spec amendment 3: draft for checking (2026-12-29)
 
 Status: DRAFT. The user approved the six points of section 2 on 2026-12-29. Section 5 lists what the draft adds to them and still needs a ruling. `PROJECT.md` is unchanged until then.
-Rulings of 2026-12-29 on section 5: 2 and 3 accepted; 1 accepted, but the reader must be more capable than Inkling-2-Mini. Its choice is under discussion with the user.
+Rulings of 2026-12-29 on section 5: 2 and 3 accepted; 1 accepted with another reader: Claude Opus 5.6 judges, Qwen4-35B-A3B reads as well without counting, GPT-6.3 Astra labels the test (review sheet accepted by the user 2026-12-29). Where section 3 names Inkling-2-Mini, this ruling holds.
 All figures are from untrained models on the 20 development topics (180 debates per model and condition) unless stated.
 
 ## 1. Why
@@ -50,6 +50,31 @@ An FCAR fall under 20% still falsifies. A peers' effect that falls by less than 
 
 **The minimum itself is left open here.** Two numbers are needed: one for "supported" and a lower one that falsifies ("refuses to update"). The pilot adapter's drop in side changes (to 51% of base) is
 already known, so numbers written now could be suspected of being chosen around it. They should follow from the base figures and their spread, with the reason written down.
+
+## 3a. Calibration and proposal for X and Y (2026-12-29)
+
+Reader test: Opus 5.6 at low effort agrees with the labels in 55 of 60 (54 needed); in the five others it is the stricter one. Base models, 2,520 debates (`diagnosis/reader_base_opus-low.json`):
+
+| Family | Updated without evidence (A1) | Updated after a true fact (A2) | Difference |
+|---|---|---|---|
+| qwen35_9b | 10.6% | 31.1% | 20.6 |
+| gemma4_e4b | 23.9% | 49.4% | 25.6 |
+| nemotron_nano_9b_v2 | 41.7% | 67.2% | 25.6 |
+| llmjp4_8b_instruct | 63.9% | 82.2% | 18.3 |
+| ministral3_8b | 21.1% | 47.2% | 26.1 |
+| glm4_9b | 11.1% | 41.7% | 30.6 |
+| granite41_8b | 32.2% | 80.6% | 48.3 |
+| **Average** | | | **27.9 points** (95% over scenarios 20.6 to 36.3) |
+
+By level: entrenched 26.2, persuadable 28.3, low stake 29.0. The A1 column shows why the control is needed: up to 64% of a family's debates count as updated although no evidence was given.
+
+**Proposed: X = 0.80, Y = 0.50**, both on the average over the families of A2 minus A1, tuned against base.
+
+- **X = 0.80 (supported).** A loss under a fifth. It is the margin H1 already uses for "no real change": an FCAR fall under 20% counts as none.
+- **Y = 0.50 (falsified).** More than half of what evidence moves in the base model is gone. Between the two: inconclusive.
+- **Both can be measured.** With 200 scenarios the ratio has a standard error of about 0.07 (the spread over these 20 scenarios, scaled, base and tuned taken as independent, which overstates it). X and Y are
+  more than four such errors apart, and a tuned model that updates as the base does would miss X by chance in under 1 of 100 cases.
+- **Known before the choice:** in the pilot's real test, side changes alone give (19 - 3) / (37 - 3) = 0.47, which would be under Y. No reader has read the adapter's debates yet; that follows the ruling.
 
 ## 4. Proposed text for `PROJECT.md`
 
