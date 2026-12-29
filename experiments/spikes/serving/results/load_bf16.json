@@ -73,6 +73,48 @@
     "watchdog_kill": null
    },
    "gpu_hours_ratio_to_fp8_20_slots": 1.133
+  },
+  {
+   "candidate": "qwen35_9b",
+   "slots": 10,
+   "started": "2026-12-30T01:41:06+10:00",
+   "failed": false,
+   "completed": 2000,
+   "request_throughput": 0.7127813138560348,
+   "tokens_per_s": {
+    "output": 213.83439415681045,
+    "total": 1639.39702186888
+   },
+   "latency_ms": {
+    "e2el_p50": 592489.3487915397,
+    "e2el_p95": 1363696.4846559914,
+    "ttft_p50": 451978.1169105554,
+    "ttft_p95": 1219189.2069527411
+   },
+   "gpu_hours_per_run": {
+    "guild_size_30": 30.55,
+    "guild_size_60": 36.17,
+    "guild_size_120": 47.39
+   },
+   "adapters": {
+    "count": 35,
+    "ranks": {
+     "64": 5,
+     "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 10
+   },
+   "quantization": null,
+   "failed_requests": 0,
+   "minutes": 49.8,
+   "host": {
+    "min_mem_available_gb": 22.916671752929688,
+    "max_temp_c": 80.7,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "gpu_hours_ratio_to_fp8_20_slots": 0.813
   }
  ]
 }
