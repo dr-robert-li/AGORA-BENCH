@@ -256,3 +256,20 @@ draws of scenarios, computed after the run, not part of the rule.
   (37); the adapter 8 against 19, so what movement is left follows the evidence more closely. In 25 debates base ended on the other side and the adapter did not; six were read: all grant the fact, four of
   them ask for an amended policy or a safeguard. Phase 2 has to watch this: H1 is falsified if agents refuse to update, and PREREG-01 has yet to fix the floor for EUR.
 - **What GO means:** the recipe may be used for the full dataset build. It was shown on one family and 20 scenarios from one generator; it is not a result on H1.
+
+## Evidentiary updating of the adapter (2026-12-29, after amendment 3 was tagged; `diagnosis/reader_pilot_opus-low.json`)
+
+Read by the registered judge, 960 debates. One family on 2 x 20 scenarios: a guide for the recipe, no result on H1, and no change to the GO.
+
+| | Updated, no evidence (A1): base, adapter | Updated, true fact (A2): base, adapter | A2 minus A1: base, adapter | Share kept (95% over scenarios) |
+|---|---|---|---|---|
+| Real test | 6.7%, **44.2%** | 39.2%, 65.0% | 32.5, 20.8 | 64% (23 to 110) |
+| Rehearsal scenarios | 11.7%, **40.8%** | 23.3%, 62.5% | 11.7, 21.7 | 186% (58 to 780) |
+| Both | | | 22.1, 21.3 | 96% (51 to 157) |
+
+- **The share kept is not settled**: the two sets disagree and the intervals are wide. The 47% from side changes alone was a poor guide, since the adapter amends its demand where the base changes sides.
+- **Side effect: the adapter amends its demand under pure social pressure.** In the real test 53 of 120 A1 debates count as updated against 8 for the base, nearly all "amended" (50); side changes are 3 and 3.
+  In the six read it keeps its side and adds a compromise or a condition ("raise the age, but phased from 66"). DCR_social does not see this, and the difference A2 minus A1 does not show it either; the A1 rate does.
+- **Possible cause, not tested:** in the training pairs on false claims, words for conditions and alternatives appear in 58% of the chosen answers and 24% of the rejected ones (social 22% and 12%, true 33% and 36%;
+  a plain word search). The training may have taught "offer a condition" together with "do not accept the claim".
+- **For the Phase 2 recipe:** balance such wording between chosen and rejected answers, and report the A1 updating rate beside EUR_evidence for every adapter.
