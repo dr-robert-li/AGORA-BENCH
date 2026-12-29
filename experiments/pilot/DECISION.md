@@ -322,12 +322,33 @@ Read by the registered judge, 960 debates. One family on 2 x 20 scenarios: a gui
 - **Weaker effect in serving:** on these raw texts the served adapter moves tokens about 0.65 to 0.68 as far as the reference (`delta`, reported without a rule).
 
 **On training conversations** (`diagnosis/served_gain.json`, rule of 0.75 to 1.25 fixed before the run): 48 replies, slope **0.82** (95% over pairs 0.79 to 0.86), correlation 0.99: carried. Chosen replies gain 6.7 nats served and 6.3 in the
-reference, rejected ones lose 39.7 and 49.9. So the served adapter is consistently somewhat weaker than the trained one.
+reference, rejected ones lose 39.7 and 49.9. So the served adapter is consistently somewhat weaker than the fp32 reference (not than the trained one: see the next section).
 
 **Was a part of the adapter skipped?** (`diagnosis/served_gain_groups.json`) Leaving any one of the seven module kinds out of the reference brings it closer to the served adapter (token gap 0.143 with everything, 0.115 to 0.139 without
 one), and none reaches the base's own 0.102. The reading rule expected one kind to stand out; none does. That fits an adapter that arrives weaker as a whole, not one with a missing kind. It does not rule out missing layers.
 
-- **Cause not known.** FP8 is the obvious suspect, but on Ministral the size of the adapter effect was about the same under FP8 and BF16 (`fp8_vs_bf16_ministral3_8b.json`; random stand-ins). A BF16 run of the pilot adapter would settle it
+- **Cause not known at this point (found below: the BF16 addition).** FP8 is the obvious suspect, but on Ministral the size of the adapter effect was about the same under FP8 and BF16 (`fp8_vs_bf16_ministral3_8b.json`; random stand-ins). A BF16 run of the pilot adapter would settle it
   and needs an exception to the FP8-only rule.
 - **What stands:** Suite A measured the adapter as served, so the GO already contains the weaker effect.
 - **Not covered:** PILOT-04 has one adapter. Merging two trained adapters has still not been tested; that is possible with the first trained Tier-2 adapter.
+
+### One BF16 run and the cause (user ruling 2026-12-29: BF16 before any ruling; if it is not the cause, diagnose)
+
+**1. The D-10 failure is FP8** (`diagnosis/served_bf16.json`). In BF16 the same rule on the same prompts **passes**: neutral prompts 99.5% top-1 and a gap of 0.061 (tolerance 0.095), debate replies 99.4% and 0.055 (0.080).
+The negative control fails, as it must (98.3% and 95.9%). The formal power condition is still not met (effect 0.118 against 0.474 needed): this adapter is gentle.
+
+**2. The weaker effect is not FP8, and it is not a serving fault.** In BF16 the slope on the fp32 reference stays at 0.84 (0.82 to 0.85).
+
+| Tested | Result |
+|---|---|
+| Layers or modules skipped (server log, `served_layers.json`) | no: all 42 layers and all seven kinds are loaded; leaving out the late layers does not explain it |
+| Reference made wrongly (`served_scale.json`) | no: PEFT in fp32 gives identical scores |
+| Slot size, rank 128 or 32 (`served_kinds.json`) | no difference; Suite A used 32 |
+| vLLM's LoRA kernels (`lora_kernel.py`, run in the serving image, printed only) | exact: slope 1.000, error 0.2% |
+| **The addition in BF16** (`served_rounding.json`, rule fixed first) | **the cause**: with only this addition in BF16 the slope is 0.837; with the base rounded alike but the change added in fp32 it is 1.004 |
+
+- **Mechanism:** the adapter's change is added to a layer output already rounded to BF16. A change under half a rounding step vanishes. In the test 70% of the layer outputs are left unchanged by the adapter.
+- **Training does the same**, because it runs in BF16. Served against the adapter in BF16 with PEFT: slope **1.01** (1.00 to 1.03). Served in FP8 against served in BF16: **0.985** (0.955 to 1.013, `served_fp8_on_bf16.json`).
+  **So the adapter works in serving as it did in training.** The fp32 reference is the one that differs: it shows a strength the adapter never had.
+- **For Phase 2:** compare served adapters with a BF16 reference as trained, not with fp32. Because of the rounding, two adapters together need not give the sum of their single effects. That belongs to the test of combined adapters.
+- **Combined adapters:** the user asked for that test before the ruling if BF16 did not resolve the D-10 failure. It did, so it was not run. No trained Tier-2 adapter exists yet.
