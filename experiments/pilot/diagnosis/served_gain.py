@@ -6,8 +6,12 @@ its log-probability under the adapter minus under the base, summed over the repl
 Reading rule, fixed before the run (served_margin.py's 25%): the adapter is carried in serving iff the slope of served on reference gain, through the
 origin over the 48 replies, lies in 0.75 to 1.25. Token-level figures are reported beside it, without a rule.
 
-    under gpu.lock: uv run --group train python -m experiments.pilot.diagnosis.served_gain"""
+`groups` (added after that result: slope 0.82): did the server skip a part of the adapter? As d10.diagnose: the reference is scored again with one kind of module
+left out. A skipped part shows as a smaller token gap to the served adapter without it than with everything.
+
+    under gpu.lock: uv run --group train python -m experiments.pilot.diagnosis.served_gain [groups]"""
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -67,6 +71,27 @@ def main():
     print(json.dumps(out, indent=1))
 
 
+def groups():
+    from safetensors import safe_open
+    rows = json.loads(CACHE.read_text())
+    with safe_open(ADAPTER / "adapter_model.safetensors", "np") as f:
+        kinds = sorted({k.split(".lora_")[0].rsplit(".", 1)[1] for k in f.keys()})
+    model, score = d10.load(CAND)
+    d10.add_deltas(model, [(ADAPTER, 1.0)])
+    out = {}
+    for g in ("nothing", *kinds):
+        if g != "nothing":
+            d10.add_deltas(model, [(ADAPTER, 1.0)], -1.0, rf"\.{g}$")
+        for r, p in zip(rows, score([r["ids"] for r in rows])):
+            r["ref"]["pilot"] = p["gold"][r["n"] - 1:]
+        if g != "nothing":
+            d10.add_deltas(model, [(ADAPTER, 1.0)], 1.0, rf"\.{g}$")
+        c = compare(rows)
+        out[g] = {"slope": c["slope"], "token_gap": c["per_token"]["gap_adapter"], "token_correlation": c["per_token"]["correlation"]}
+        print(g, out[g], flush=True)
+    Path(__file__).with_name("served_gain_groups.json").write_text(json.dumps({"reference_without": out}, indent=1) + "\n")
+
+
 def demo():
     rng = np.random.default_rng(1)
     rows = [{"side": s, "ref": {"base": [0.0] * 9, "pilot": g}, "served": {"base": [0.0] * 9, "pilot": [x / 2 for x in g]}}
@@ -77,4 +102,4 @@ def demo():
 
 if __name__ == "__main__":
     demo()
-    main()
+    groups() if sys.argv[1:] == ["groups"] else main()
