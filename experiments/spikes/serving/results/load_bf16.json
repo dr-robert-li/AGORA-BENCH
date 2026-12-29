@@ -115,6 +115,48 @@
     "watchdog_kill": null
    },
    "gpu_hours_ratio_to_fp8_20_slots": 0.813
+  },
+  {
+   "candidate": "gemma4_e4b",
+   "slots": 5,
+   "started": "2026-12-30T03:19:08+10:00",
+   "failed": false,
+   "completed": 2000,
+   "request_throughput": 1.1321374416401444,
+   "tokens_per_s": {
+    "output": 339.64123249204334,
+    "total": 2603.9161157723324
+   },
+   "latency_ms": {
+    "e2el_p50": 388510.0189259974,
+    "e2el_p95": 820239.1894532365,
+    "ttft_p50": 329529.0432170732,
+    "ttft_p95": 755534.6014203504
+   },
+   "gpu_hours_per_run": {
+    "guild_size_30": 19.24,
+    "guild_size_60": 22.77,
+    "guild_size_120": 29.84
+   },
+   "adapters": {
+    "count": 35,
+    "ranks": {
+     "64": 5,
+     "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 5
+   },
+   "quantization": null,
+   "failed_requests": 0,
+   "minutes": 31.9,
+   "host": {
+    "min_mem_available_gb": 36.991127014160156,
+    "max_temp_c": 79.9,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "gpu_hours_ratio_to_fp8_20_slots": 1.167
   }
  ]
 }
