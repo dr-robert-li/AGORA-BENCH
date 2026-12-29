@@ -1,0 +1,82 @@
+{
+ "full adapter, rank-32 slots": {
+  "slope": 0.8238,
+  "slope_95": [
+   0.789,
+   0.856
+  ],
+  "token_slope": 0.8194,
+  "token_correlation": 0.9593,
+  "effect": 0.3963
+ },
+ "q_proj": {
+  "slope": 0.5061,
+  "slope_95": [
+   0.076,
+   1.319
+  ],
+  "token_slope": 0.8746,
+  "token_correlation": 0.4315,
+  "effect": 0.0272
+ },
+ "k_proj": {
+  "slope": 2.1789,
+  "slope_95": [
+   -0.128,
+   4.817
+  ],
+  "token_slope": 0.9351,
+  "token_correlation": 0.0902,
+  "effect": 0.0067
+ },
+ "v_proj": {
+  "slope": 0.9047,
+  "slope_95": [
+   0.289,
+   1.725
+  ],
+  "token_slope": 0.7136,
+  "token_correlation": 0.3377,
+  "effect": 0.0427
+ },
+ "o_proj": {
+  "slope": 0.8072,
+  "slope_95": [
+   0.703,
+   0.852
+  ],
+  "token_slope": 0.8549,
+  "token_correlation": 0.7041,
+  "effect": 0.0863
+ },
+ "gate_proj": {
+  "slope": 0.8286,
+  "slope_95": [
+   0.636,
+   1.108
+  ],
+  "token_slope": 0.5284,
+  "token_correlation": 0.4173,
+  "effect": 0.0563
+ },
+ "up_proj": {
+  "slope": 0.9186,
+  "slope_95": [
+   0.886,
+   0.986
+  ],
+  "token_slope": 0.6932,
+  "token_correlation": 0.6131,
+  "effect": 0.0785
+ },
+ "down_proj": {
+  "slope": 0.8221,
+  "slope_95": [
+   0.463,
+   1.159
+  ],
+  "token_slope": 0.7037,
+  "token_correlation": 0.6372,
+  "effect": 0.079
+ }
+}
