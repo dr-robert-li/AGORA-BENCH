@@ -96,7 +96,7 @@ Plans:
 **Depends on**: Phase 2
 **Requirements**: PREREG-01, EVAL-01, EVAL-02, EVAL-03, EVAL-04, EVAL-05, EVAL-06, EVAL-07, EVAL-08, EVAL-09, EVAL-10
 **Success Criteria** (what must be TRUE):
-  1. A committed pre-registration addendum fixes the thresholds the spec leaves qualitative (variance-retention floor, EUR floor, Suite C transitivity and Suite D faithfulness gate values, deadlock definition, default moral baseline) before any Suite A-D confirmatory result is read.
+  1. A committed pre-registration addendum fixes the thresholds the spec leaves qualitative (variance-retention floor, Suite C transitivity and Suite D faithfulness gate values, deadlock definition, default moral baseline) before any Suite A-D confirmatory result is read.
   2. One command runs Suites A-D on a given tuple and emits a signed JSON Civic Model Card whose signature verifies and whose scores reproduce exactly on a re-run.
   3. A comparison table covers all base and tuned checkpoints across the 7 families for Suites A-D (including Suite C on both the two-adapter and three-adapter compositions where applicable), with confidence intervals, the Symmetry Priors gamma_m and per-family score-scale statistics.
   4. H1's Suite A and Suite C components have a recorded interim outcome (supported, falsified or inconclusive) against the pre-registered thresholds, with the deadlock component marked pending Phase 5.

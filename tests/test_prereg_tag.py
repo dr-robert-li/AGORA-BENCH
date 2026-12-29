@@ -4,7 +4,7 @@ A later spec change is a registered deviation: record it and update this test in
 """
 import subprocess
 
-TAGS = ("prereg-baseline", "prereg-amendment-2")  # in order; the last one is in force
+TAGS = ("prereg-baseline", "prereg-amendment-2", "prereg-amendment-3")  # in order; the last one is in force
 
 
 def git(*args):
@@ -13,7 +13,7 @@ def git(*args):
 
 def test_tags_are_annotated_and_in_order():
     assert all(git("cat-file", "-t", t).stdout.strip() == "tag" for t in TAGS)
-    assert git("merge-base", "--is-ancestor", *TAGS).returncode == 0
+    assert all(git("merge-base", "--is-ancestor", *p).returncode == 0 for p in zip(TAGS, TAGS[1:]))
 
 
 def test_spec_equals_tagged_spec():

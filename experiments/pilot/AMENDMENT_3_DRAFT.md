@@ -1,6 +1,6 @@
 # Spec amendment 3: draft for checking (2026-12-29)
 
-Status: DRAFT. The user approved the six points of section 2 on 2026-12-29. Section 5 lists what the draft adds to them and still needs a ruling. `PROJECT.md` is unchanged until then.
+Status: APPROVED by the user 2026-12-29 (six points, reader, X = 0.80 and Y = 0.50 as chosen limits). Written into `PROJECT.md`, tag `prereg-amendment-3`; the spec is what counts, this file is the record.
 Rulings of 2026-12-29 on section 5: 2 and 3 accepted; 1 accepted with another reader: Claude Opus 5.6 judges, Qwen4-35B-A3B reads as well without counting, GPT-6.3 Astra labels the test (review sheet accepted by the user 2026-12-29). Where section 3 names Inkling-2-Mini, this ruling holds.
 All figures are from untrained models on the 20 development topics (180 debates per model and condition) unless stated.
 

@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: adjusted adapter passes both readings (Suite A 102 -> 26 false, 120/120 true) and goes to the real test; real test GO 2026-12-29 (false claims 91 -> 15 of 120, true facts 119 -> 117); amendment 3 drafted, X and Y wait for the user; left in the plan: PILOT-04 logit check and second reader (queued on gpu.lock behind CivicReason Qwen4), SUMMARY; see the resume file
+Stopped at: plan 01-11: adjusted adapter passes both readings (Suite A 102 -> 26 false, 120/120 true) and goes to the real test; real test GO 2026-12-29 (false claims 91 -> 15 of 120, true facts 119 -> 117); amendment 3 in force (tag prereg-amendment-3); left in the plan: PILOT-04 logit check and second reader (queued on gpu.lock behind CivicReason Qwen4), SUMMARY; see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md

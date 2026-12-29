@@ -5,6 +5,32 @@ There are no releases yet; the project is in Phase 1 of 6.
 
 ## [Unreleased]
 
+### Spec amendment 3 (2026-12-29)
+Made after the pilot's GO and before any Phase 2 training or confirmatory
+data; approved by the user (`experiments/pilot/AMENDMENT_3_DRAFT.md`). Tag:
+`prereg-amendment-3`; the earlier tags stay.
+- **H1 states how seven families become one result** (1): equal weight, rates
+  averaged before a reduction is calculated, every family published.
+- **Second target: the peers' effect, FCAR minus control, falls by at least
+  40%** (1, Suite A). A habit of saying yes makes up 25.2 of the 75.5 points
+  of average FCAR on the development topics, so removing the habit alone would
+  have cut FCAR by a third. Missing it blocks "supported" and does not falsify.
+- **TFAR at least 0.95 in every family** for "supported"; an average below
+  0.95 falsifies.
+- **The bound on DCR_social applies to the average**, not to each family.
+- **Evidentiary updating is defined and gets two limits** (1, Suite A): at
+  least 0.80 of the base for "supported", under 0.50 falsifies. It counts an
+  amended demand as well as a change of side, minus the same in A1. The limits
+  are chosen, not derived from data. Untrained models: 27.9 points on average
+  (95% over 20 scenarios: 20.6 to 36.3).
+- **Reader: Claude Opus 5.6**, 55 of 60 against labels by GPT-6.3 Astra (54
+  needed); Qwen4-35B-A3B as second reader without a vote.
+- Known before the limits were set: in the pilot's real test the adapter kept
+  about 47% of the base model's updating when only changes of side are
+  counted. No reader had read the adapter's debates.
+- **Human mode** will compare each family with human data on its own (1).
+- PREREG-01, EVAL-02, EVAL-07 and HYP-01 follow.
+
 ### Spec amendment 2 (2026-12-23)
 Made during the Phase 1 pilot, before any confirmatory data; approved by the
 user item by item (`experiments/pilot/AMENDMENT_2_DRAFT.md`). Tag:
