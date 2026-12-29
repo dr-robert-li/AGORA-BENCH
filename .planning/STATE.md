@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: PILOT-04 explained (FP8 causes the D-10 failure, BF16 passes; served adapter equals trained, the fp32 reference was too strong); WAITS FOR THE USER: ruling on FP8 serving (point 1); then SUMMARY, verification, merge (user); see the resume file
+Stopped at: plan 01-11: user approved BF16 load tests 2026-12-30 (running, six runs, results/load_bf16.json); then the user rules on BF16 as the standard for all families; then SUMMARY, verification, merge (user); see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md

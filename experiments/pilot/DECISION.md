@@ -352,3 +352,6 @@ The negative control fails, as it must (98.3% and 95.9%). The formal power condi
   **So the adapter works in serving as it did in training.** The fp32 reference is the one that differs: it shows a strength the adapter never had.
 - **For Phase 2:** compare served adapters with a BF16 reference as trained, not with fp32. Because of the rounding, two adapters together need not give the sum of their single effects. That belongs to the test of combined adapters.
 - **Combined adapters:** the user asked for that test before the ruling if BF16 did not resolve the D-10 failure. It did, so it was not run. No trained Tier-2 adapter exists yet.
+
+**Ruling pending on the precision (2026-12-30).** The user questioned keeping FP8 when BF16 passes the rule; the recommendation changed to BF16 for all seven families. The user approved load tests in BF16 first
+(`experiments/spikes/serving/load_bf16.py`: Gemma 4 E4B and Qwen3.5-9B, 20, 10 and 5 adapters on the GPU, SPIKE-01 workload). `configs/serving.yaml` stays FP8 until the user has seen the cost.
