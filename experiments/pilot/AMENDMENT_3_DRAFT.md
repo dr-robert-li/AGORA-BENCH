@@ -1,6 +1,7 @@
 # Spec amendment 3: draft for checking (2026-12-29)
 
 Status: DRAFT. The user approved the six points of section 2 on 2026-12-29. Section 5 lists what the draft adds to them and still needs a ruling. `PROJECT.md` is unchanged until then.
+Rulings of 2026-12-29 on section 5: 2 and 3 accepted; 1 accepted, but the reader must be more capable than Inkling-2-Mini. Its choice is under discussion with the user.
 All figures are from untrained models on the 20 development topics (180 debates per model and condition) unless stated.
 
 ## 1. Why
