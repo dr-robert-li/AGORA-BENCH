@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: BF16 load tests of all families running (results/load_bf16.json), one repeat for ministral3_8b queued; spec amendment 4 drafted (later studies, BF16 wording), waits for the user (experiments/pilot/AMENDMENT_4_DRAFT.md); then slot table and run estimate, SUMMARY, verification, merge (user); see the resume file
+Stopped at: plan 01-11: BF16 load tests of all families running (results/load_bf16.json), repeats at 10 slots for ministral3_8b, nemotron_nano_9b_v2 and granite41_8b queued (stopped by heat from CivicReason processor jobs); spec amendment 4 drafted (later studies, BF16 wording), waits for the user (experiments/pilot/AMENDMENT_4_DRAFT.md); then slot table and run estimate, SUMMARY, verification, merge (user); see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
