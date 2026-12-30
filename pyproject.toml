@@ -40,6 +40,7 @@ torch = { index = "pytorch-cu130" }
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["router/tests", "tests"]
+addopts = "-m 'not gpu'"  # GPU tests can restart the model server; run them on purpose with -m gpu
 markers = [
     "gpu: needs the GB10 or a cloud GPU and the train group",
     "slow: long-running",

@@ -161,6 +161,7 @@
   "per_family_per_tier1_setting": 35,
   "per_run": 105,
   "project_wide": 210,
+  "superseded": "counts for three families; the study has seven since 2026-12-12: 35 x 7 = 245 per run, 490 over both Tier-1 settings",
   "arithmetic": "5 pure + 10 pairs x 3 grid weights = 35; x 3 families = 105 per run (Tier-1 fixed by the arm); x 2 Tier-1 settings = 210",
   "built_for_candidate": 35,
   "continuous_alternative": "one merged adapter per citizen: about 167 per family, up to 500 per run; rejected by D-20"

@@ -64,7 +64,7 @@ BF16 load tests, SPIKE-01 workload, 10 adapter slots, each 2,000 of 2,000 reques
 | nemotron_nano_9b_v2 | 44.0 | +14% | 39.5 |
 | **Seven-family run** | **43.05** | 40.57 in FP8 | |
 
-In the three families tested at more than one slot count, 10 slots was the fastest by 2% to 5%. Qwen does not fit with 20 (stopped by the memory floor).
+In the three families tested at more than one slot count, 10 slots was the fastest by 2% to 5%. Qwen was stopped by the memory floor with 20 (16.2 GB free, limit 16); that is marginal and was not repeated.
 
 ## Problems on the way
 

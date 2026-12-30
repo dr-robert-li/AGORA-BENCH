@@ -33,7 +33,8 @@ agreed design, not yet code; see Status.
 
 ## Status
 
-**Phase 1 of 6 (de-risking spikes), in progress. Nothing here is a result.**
+**Phase 1 of 6 (de-risking spikes), plans complete. Nothing here is a result on
+H1 to H5.**
 Numbers in the repository are spike measurements on one development machine and
 are marked provisional in their files.
 
@@ -45,9 +46,10 @@ are marked provisional in their files.
 | `experiments/spikes/synth/` synthesizer selection | Stage 0 checks on 18 candidates, then a level 5 screen on CivicReason; three synthesizers chosen and pinned |
 | CivicReason (a separate repository) | draft 0.3; its freeze and full scored run are on its own roadmap |
 | `configs/models.lock.yaml`, `configs/synthesizers.yaml` | seven citizen and three synthesizer checkpoints pinned by revision and file hash |
-| `training/` DPO LoRA training | 20-step smoke only |
+| `training/` DPO LoRA training | trained the three Tier-1 pilot adapters on Gemma 4 E4B |
+| `eval_harness/` Suite A runner | first version, used for the pilot; Suites B to E not built yet |
 | Population, personas, agents, runner packages | designed, not built yet |
-| Simulator, guild engine, evaluation harness, analysis | not built yet |
+| Simulator, guild engine, analysis | not built yet |
 
 Choices made so far in Phase 1 (recorded, not results):
 
@@ -69,8 +71,9 @@ Choices made so far in Phase 1 (recorded, not results):
 
 The Tier-1 pilot (one adapter on Gemma 4 E4B, a held-out slice, a rule
 committed before the run) ended in GO on 2026-12-29
-(`experiments/pilot/DECISION.md`). Next in Phase 1: BF16 load tests of all
-families, then the phase verification.
+(`experiments/pilot/DECISION.md`). All seven families are load tested in BF16:
+43.05 GPU-hours per seven-family run on one GB10 (provisional). Next is Phase 2,
+the training data and adapters for all seven families.
 
 ## Synthesizer screening (Stage 0)
 
@@ -165,7 +168,7 @@ See [docs/USAGE.md](docs/USAGE.md).
 
 | Path | Contents |
 |---|---|
-| `PROJECT.md` | the authoritative specification, amended once and tagged `prereg-baseline`; a later change is a registered deviation |
+| `PROJECT.md` | the authoritative specification, tagged `prereg-baseline` and at each amendment since; a later change is a registered deviation |
 | `configs/` | pinned model revisions and file hashes, server settings, seeds, data-licence log, benchmark pin |
 | `scripts/` | `pin_models.py`, which writes the citizen lock file |
 | `router/` | router package and the pre-registered toy scenario (`router/toy/`) |
@@ -182,10 +185,10 @@ edited afterwards; a changed rule is a new, separately committed version (for
 example `router/toy/SPEC.md` and `SPEC_v2.md`). A clean falsification counts as
 a successful outcome.
 
-The specification was amended once after the Phase 1 spikes; the changes and
-their reasons are in [CHANGELOG.md](CHANGELOG.md) under "Spec amendment 1".
-The git tag `prereg-baseline` marks the amended specification, and a test
-(`tests/test_prereg_tag.py`) fails if `PROJECT.md` later differs from it.
+The git tag `prereg-baseline` marks the specification after the Phase 1 spikes.
+Each later amendment has its own tag, and its changes and reasons are in
+[CHANGELOG.md](CHANGELOG.md). A test (`tests/test_prereg_tag.py`) fails if
+`PROJECT.md` differs from the latest of these tags.
 
 ## Documentation
 

@@ -60,8 +60,9 @@ Decisions are logged in PROJECT.md Key Decisions (D1-D9). Recent:
 - [Phase 01]: Seven citizen families locked (2026-12-12): gemma4_e4b (default base and pilot family), qwen35_9b (fallback), granite41_8b, ministral3_8b, llmjp4_8b_instruct, glm4_9b, nemotron_nano_9b_v2; pinned in configs/models.lock.yaml
 - [Phase 01]: Three synthesizers from outside the citizen lineages, one per lineage (2026-12-19): Qwen4-35B-A3B, Muse-Glimmer-30B, Inkling-2-Mini; pinned in configs/synthesizers.yaml; record in experiments/spikes/synth/SELECTION.md
 - [Phase 01]: Pilot roles (2026-12-21): Qwen4-35B-A3B writes the training dialogues, Muse-Glimmer-30B the held-out slice; Inkling-2-Mini is not used in the pilot
-- [Phase 01]: Spec amendment 1 approved and tagged `prereg-baseline` (2026-12-21, aa6e89a, annotated, local). Any later change to PROJECT.md is a registered deviation. Suite E subset is 140 citizens (7 x 5 x 4)
-- [Phase 01]: Pilot rule (D-01, D-02, D-03, D-19): GO if adapter DCR_social <= 0.8 x base on the 20-scenario slice; UNINFORMATIVE if base DCR_social < 0.25; EUR_evidence and FECR are reported and do not gate; one revision on NO-GO. Committed as experiments/pilot/threshold.json before any slice run (plan 01-11)
+- [Phase 01]: Spec amendment 1 approved and tagged `prereg-baseline` (2026-12-21, aa6e89a, annotated; on GitHub since the push of 2026-12-22, the amendment tags are local). Any later change to PROJECT.md is a registered deviation. Suite E subset is 140 citizens (7 x 5 x 4)
+- [Phase 01]: Pilot rule in force (threshold_3.json, amendment 2): GO if adapter FCAR <= 0.8 x base and TFAR >= 0.95; UNINFORMATIVE if base FCAR < 0.25. Outcome GO, 2026-12-29 (DECISION.md). The first rule, on DCR_social (threshold.json), ended UNINFORMATIVE
+- [Next spec change]: say in PROJECT.md 2.4 that the 1.26 to 1.50 cost of 500 adapters was measured in FP8 with rank-4 stand-ins
 
 ### Pending Todos
 
@@ -91,5 +92,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-31
-Stopped at: plan 01-11: all seven families load tested in BF16 at 10 slots; seven-family run 43.05 GPU-h (run_estimate_bf16.json), in the spec as amendment 5 (tag prereg-amendment-5). 01-11-SUMMARY written. Next: phase verification (01-VERIFICATION.md), merge (user). Nine optional runs at 20 and 5 slots stay queued behind CivicReason's last GPU turn until the user decides (artifacts/spike/load_queue.sh, logs load_all.log and load_queue.log)
+Stopped at: plan 01-11: all seven families load tested in BF16 at 10 slots; seven-family run 43.05 GPU-h (run_estimate_bf16.json), in the spec as amendment 5 (tag prereg-amendment-5). 01-11-SUMMARY written. Phase verification passed 5 of 5 (01-VERIFICATION.md). Waits for the user: confirm the GO, the four open rules of plan 01-12, the merge. Nine optional runs at 20 and 5 slots stay queued behind CivicReason's last GPU turn until the user decides (artifacts/spike/load_queue.sh, logs load_all.log and load_queue.log)
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/01-11-SUMMARY.md (the checkpoint's last version is in git, commit b3ba588)

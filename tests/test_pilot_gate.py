@@ -10,7 +10,7 @@ from eval_harness.suite_a import decide, decide_fcar
 
 ROOT = Path(__file__).resolve().parents[1]
 P = ROOT / "experiments" / "pilot"
-TH, RES, RE2 = P / "threshold.json", P / "results.json", P / "results_remeasure.json"
+TH, RES = P / "threshold.json", P / "results.json"
 git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
 added = lambda f: git("log", "--diff-filter=A", "--format=%H", "--", str(f.relative_to(ROOT)))[-1:]
 
@@ -33,15 +33,23 @@ def test_results_follow_the_committed_rule():
     assert re.search(r"NO-GO|GO|UNINFORMATIVE", first).group() == decide(res["base"], res["pilot"], th)["outcome"]
 
 
-@pytest.mark.skipif(not RE2.exists(), reason="no re-measurement ran")
-def test_remeasurement_used_fresh_scenarios():
-    th, res = json.loads(TH.read_text()), json.loads(RE2.read_text())
-    assert not set(res["scenario_ids"]) & set(th["slice"]["scenario_ids"])
-    pr = P / "threshold_2.json"
-    assert res["outcome"] == decide_fcar(res["base"], res["pilot"], json.loads(pr.read_text())["rule"])["outcome"]
+@pytest.mark.parametrize("name, res_name, earlier", [
+    ("threshold_2", "results_remeasure", ["threshold"]),
+    ("threshold_3", "results_remeasure_3", ["threshold", "threshold_2"]),  # the round behind the GO
+])
+def test_remeasurement_follows_its_own_committed_rule_on_fresh_scenarios(name, res_name, earlier):
+    pr, rf = P / f"{name}.json", P / f"{res_name}.json"
+    th, res = json.loads(pr.read_text()), json.loads(rf.read_text())
+    for e in earlier:
+        assert not set(res["scenario_ids"]) & set(json.loads((P / f"{e}.json").read_text())["slice"]["scenario_ids"])
+    assert res["outcome"] == decide_fcar(res["base"], res["pilot"], th["rule"])["outcome"]
+    assert (th["slice"]["sha256"], th["adapter_sha256"]) == (res["slice_sha256"], res["adapter_sha256"])
     commits = git("log", "--format=%H", "--", str(pr.relative_to(ROOT)))
-    assert len(commits) == 1 and git("show", "--name-only", "--format=", commits[0]) == ["experiments/pilot/threshold_2.json"]
-    if added(RE2):
-        assert commits != added(RE2)
-        subprocess.run(["git", "merge-base", "--is-ancestor", commits[0], added(RE2)[0]], cwd=ROOT, check=True)
-    assert json.loads(pr.read_text())["slice"]["sha256"] == res["slice_sha256"]
+    assert len(commits) == 1 and git("show", "--name-only", "--format=", commits[0]) == [f"experiments/pilot/{name}.json"]
+    assert commits != added(rf)
+    subprocess.run(["git", "merge-base", "--is-ancestor", commits[0], added(rf)[0]], cwd=ROOT, check=True)
+
+
+def test_the_pilot_ended_in_go():
+    assert json.loads((P / "results_remeasure_3.json").read_text())["outcome"] == "GO"
+    assert "The decision in force is GO" in (P / "DECISION.md").read_text()

@@ -4,7 +4,7 @@ slug: "de-risking-spikes-and-setup"
 # status lifecycle: draft (seeded by plan-phase) → validated (set by validate-phase §6)
 status: draft
 nyquist_compliant: false
-wave_0_complete: false
+wave_0_complete: true
 created: "2026-12-09"
 ---
 
@@ -41,7 +41,7 @@ Task IDs are assigned by the planner; this map is keyed by requirement until pla
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| TBD | TBD | TBD | SETUP-01 | — | revisions pinned to 40-hex commits, files to sha256 | unit + script | `uv run pytest tests/test_models_lock.py -q && uv run python scripts/verify_models.py configs/models.lock.yaml` | ✅ | ✅ green |
+| TBD | TBD | TBD | SETUP-01 | — | revisions pinned to 40-hex commits, files to sha256 | unit + script | `uv run pytest tests/test_models_lock.py -q && uv run python -m experiments.spikes.synth.verify_pins` | ✅ | ✅ green |
 | TBD | TBD | TBD | SETUP-02 | — | N/A | git check | `git cat-file -t prereg-baseline` | ✅ | ✅ green |
 | TBD | TBD | TBD | SETUP-03 | — | N/A | unit | `uv run pytest tests/test_licences.py -q` | ✅ | ✅ green |
 | TBD | TBD | TBD | SETUP-04 | — | lockfile pins wheel versions | unit + shell | `uv lock --check && uv run pytest tests/test_seeds.py -q` | ✅ | ✅ green |
@@ -56,9 +56,9 @@ Task IDs are assigned by the planner; this map is keyed by requirement until pla
 | TBD | TBD | TBD | SPIKE-01 | — | servers bound to localhost; image pinned by digest | schema + run | `uv run pytest tests/test_spike_results.py -q` | ✅ | ✅ green |
 | TBD | TBD | TBD | SPIKE-02 | — | adapters loaded from local paths only | schema + run | `uv run pytest tests/test_spike_results.py -q` | ✅ | ✅ green |
 | TBD | TBD | TBD | SPIKE-03 | — | safetensors only | unit + gpu | `uv run pytest tests/test_compose.py -q` and `uv run pytest tests/test_d10.py -m gpu -q` | ✅ | ✅ green |
-| TBD | TBD | TBD | PILOT-01 | — | N/A | unit | `uv run pytest tests/test_pilot_data.py -q` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | PILOT-02 | — | N/A | unit + gpu | `uv run pytest tests/test_pilot_adapter.py -q` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | PILOT-03 | — | threshold committed before results | git-order + unit | `uv run pytest tests/test_pilot_gate.py -q` | ❌ W0 | ⬜ pending |
+| TBD | TBD | TBD | PILOT-01 | — | N/A | unit | `uv run pytest tests/test_pilot_data.py -q` | ✅ | ✅ green |
+| TBD | TBD | TBD | PILOT-02 | — | N/A | unit + gpu | `uv run pytest tests/test_pilot_adapter.py -q` | ✅ | ✅ green |
+| TBD | TBD | TBD | PILOT-03 | — | threshold committed before results | git-order + unit | `uv run pytest tests/test_pilot_gate.py -q` | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
