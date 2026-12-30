@@ -44,7 +44,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. The Tier-1 pilot (1-2k dialogues, one adapter, one family) reports FCAR, TFAR, DCR_social, EUR_evidence and FECR on a 20-scenario held-out Suite A slice, base vs adapter, against a go/no-go threshold written down before the run, and a GO or NO-GO decision for the full dataset build is on record.
   5. `configs/` pins exact hashes and tokenizer versions for 7 citizen families and 3 synthesizers (verified by a script), the spec commit is tagged as the pre-registration baseline, and the licence log shows a status for each of the four data sources.
 
-**Plans:** 11/12 plans executed in 8 waves (router track W2-W4 runs alongside the GPU track; GPU jobs are sequential)
+**Plans:** 12/12 plans executed in 8 waves (router track W2-W4 runs alongside the GPU track; GPU jobs are sequential)
 
 Plans:
 **Wave 1**
@@ -73,7 +73,7 @@ Plans:
 - [x] 01-10-PLAN.md — Tier-1 pilot adapter (DPO, r=32/alpha=64) (W7)
 
 **Wave 8** *(blocked on Wave 7 completion)*
-- [ ] 01-11-PLAN.md — Threshold committed first; Suite A pilot run; GO/NO-GO with D-19/D-03 branches (W8)
+- [x] 01-11-PLAN.md — Threshold committed first; Suite A pilot run; GO/NO-GO with D-19/D-03 branches (W8)
 
 **Notes**: The `router/` code written here is the first version of the real package, not throwaway; Phase 4 extends it. A NO-GO from the pilot blocks Phase 2 until the Tier-1 recipe is revised. The pilot slice becomes a development set once the recipe is tuned on it, so the Phase 3 Suite A either excludes those 20 scenarios or adds 20 fresh ones. Novelty lane, petition override and instrumentation are Phase 4 (ROUT-09 to ROUT-11); if the graph channel alone cannot admit the harmed households in the toy, pull the minimal petition or instrumentation channel into this phase rather than weakening criterion 1.
 
@@ -165,7 +165,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 (decimal insert
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. De-risking Spikes and Setup | 11/12 | In Progress | - |
+| 1. De-risking Spikes and Setup | 12/12 | Verification, then merge | - |
 | 2. Data and Finetuning | 0/TBD | Not started | - |
 | 3. Eval-Harness Validation | 0/TBD | Not started | - |
 | 4. Simulator, Router and Guild Engine Build | 0/TBD | Not started | - |

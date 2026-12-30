@@ -56,7 +56,7 @@ registered deviation (2026-12-11); SPIKE-02 verdict practical.
 | E1 | Commit the threshold file before any run: GO at a 20% relative fall in DCR_social; uninformative if base DCR_social is under 0.25 (D-19); one revision allowed (D-03) | done: `threshold.json` (first measurement, DCR), then `threshold_2.json` (amendment 2, FCAR), each committed alone |
 | E2 | Minimal Suite A runner: DCR_social, EUR_evidence, FECR, base against adapter | done: `eval_harness/suite_a.py`, with the acceptance question of amendment 2 |
 | E3 | Run on the 20-scenario slice | done: UNINFORMATIVE on DCR, then NO-GO on FCAR on 20 fresh scenarios (2026-12-23), then GO with the revised adapter on 20 more (2026-12-29) |
-| E4 | PILOT-04: the FP8 against fp32 logit comparison repeated on the trained adapter | first run 2026-12-29 failed its rule, input lacked `<bos>` (`logit_check_no_bos.json`); repeat fails too, base alike (`logit_check.json`); BF16 passes, served equals trained; ruled 2026-12-30: BF16 for all seven families; load tests running |
+| E4 | PILOT-04: the FP8 against fp32 logit comparison repeated on the trained adapter | first run 2026-12-29 failed its rule, input lacked `<bos>` (`logit_check_no_bos.json`); repeat fails too, base alike (`logit_check.json`); BF16 passes, served equals trained; ruled 2026-12-30: BF16 for all seven families; all seven load tested at 10 slots, 43.05 GPU-hours per run (2026-12-31) |
 | E5 | GO or NO-GO on record. NO-GO blocks Phase 2 until the recipe is revised | done: NO-GO, one D-03 revision, GO 2026-12-29 (`experiments/pilot/DECISION.md`) |
 
 ## F. Close the phase
@@ -65,7 +65,7 @@ registered deviation (2026-12-11); SPIKE-02 verdict practical.
 |---|---|---|
 | F1 | Check the five success criteria of ROADMAP.md against what is in the repository | first pass 2026-12-29: evidence found for all five, 239 router tests and 64 others pass, 1 skipped (needs a running server); the formal check is F3 |
 | F2 | Licence log: a status for each of the four data sources (criterion 5 asks for a status, not a confirmation) | done 2026-12-29: all four sources have a status, all `open` (no terms read by a named person yet) |
-| F3 | Phase verification, summaries for 01-09 to 01-11, STATE.md and ROADMAP.md | open |
+| F3 | Phase verification, summaries for 01-09 to 01-11, STATE.md and ROADMAP.md | summaries done 2026-12-31; formal verification running |
 | F4 | Merge `gsd/phase-01-de-risking-spikes-and-setup` into main | needs the user |
 
 ## Order

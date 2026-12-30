@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "01-11: screen 4 of 7 done, claim-acceptance check queued behind it; then the amendment draft for approval"
-last_updated: "2026-12-22T00:00:00.000Z"
-last_activity: 2026-12-22
-last_activity_desc: Plan 01-08 closed; documentation audit
+stopped_at: "01-11 complete; phase verification, then merge (user)"
+last_updated: "2026-12-31T06:00:00.000Z"
+last_activity: 2026-12-31
+last_activity_desc: Plan 01-11 closed (pilot GO, BF16 serving)
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 12
-  completed_plans: 11
-  percent: 92
+  completed_plans: 12
+  percent: 100
 ---
 
 # Project State
@@ -27,11 +27,11 @@ See: .planning/PROJECT.md
 ## Current Position
 
 Phase: 01 (De-risking Spikes and Setup) — EXECUTING
-Plan: 11 of 12 complete (01-01 to 01-10, 01-12); next 01-11
-Status: Executing 01-11
-Last activity: 2026-12-22 — Plan 01-08 closed (spec amendment 1 tagged `prereg-baseline`); documentation audit
+Plan: 12 of 12 complete
+Status: Phase verification, then merge into main (user)
+Last activity: 2026-12-31 — Plan 01-11 closed (pilot GO, BF16 serving, spec amendment 5)
 
-Progress (Phase 1 plans): [█████████░] 92%
+Progress (Phase 1 plans): [██████████] 100%
 
 What is left in the phase, task by task: `.planning/phases/01-de-risking-spikes-and-setup/01-REMAINING.md`.
 Per-plan durations and files are in each plan's SUMMARY.md.
@@ -90,6 +90,6 @@ Spec gaps and judgment calls to confirm at plan time:
 
 ## Session Continuity
 
-Last session: 2026-12-23
-Stopped at: plan 01-11: all seven families load tested in BF16 at 10 slots; seven-family run 43.05 GPU-h (run_estimate_bf16.json), in the spec as amendment 5 (tag prereg-amendment-5). Next: 01-11-SUMMARY, phase verification, merge (user). Nine optional runs at 20 and 5 slots stay queued behind CivicReason's last GPU turn until the user decides (artifacts/spike/load_queue.sh, logs load_all.log and load_queue.log); see the resume file
-Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
+Last session: 2026-12-31
+Stopped at: plan 01-11: all seven families load tested in BF16 at 10 slots; seven-family run 43.05 GPU-h (run_estimate_bf16.json), in the spec as amendment 5 (tag prereg-amendment-5). 01-11-SUMMARY written. Next: phase verification (01-VERIFICATION.md), merge (user). Nine optional runs at 20 and 5 slots stay queued behind CivicReason's last GPU turn until the user decides (artifacts/spike/load_queue.sh, logs load_all.log and load_queue.log)
+Resume file: .planning/phases/01-de-risking-spikes-and-setup/01-11-SUMMARY.md (the checkpoint's last version is in git, commit b3ba588)
