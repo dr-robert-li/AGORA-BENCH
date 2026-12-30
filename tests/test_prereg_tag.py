@@ -4,7 +4,7 @@ A later spec change is a registered deviation: record it and update this test in
 """
 import subprocess
 
-TAGS = ("prereg-baseline", "prereg-amendment-2", "prereg-amendment-3", "prereg-amendment-4")  # in order; the last one is in force
+TAGS = ("prereg-baseline", "prereg-amendment-2", "prereg-amendment-3", "prereg-amendment-4", "prereg-amendment-5")  # in order; the last one is in force
 
 
 def git(*args):

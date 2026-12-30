@@ -5,6 +5,16 @@ There are no releases yet; the project is in Phase 1 of 6.
 
 ## [Unreleased]
 
+### Spec amendment 5 (2026-12-31)
+A measured figure replaced, approved by the user in advance; nothing else
+changes. Tag: `prereg-amendment-5`; the earlier tags stay.
+- **43.1 GPU-hours per seven-family run on one GB10, in BF16 with 10 adapter
+  slots** (6.2; 36.4 to 56.4 for guild sizes 30 to 120), in place of 40.6 in
+  FP8. The full sweep on that machine goes from about 12,250 to about 13,000
+  GPU-hours, and the scaled rows of the hardware table follow.
+- Six families cost 6% to 14% more in BF16 than in FP8. For Qwen3.5-9B there is
+  no fair comparison: its FP8 run was made under other conditions.
+
 ### Spec amendment 4 (2026-12-30)
 Made before any Phase 2 training or confirmatory data; approved by the user
 (`experiments/pilot/AMENDMENT_4_DRAFT.md`). H1 to H5, their limits and the 296

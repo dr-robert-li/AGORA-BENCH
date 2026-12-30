@@ -248,12 +248,18 @@ def run(candidate, adapters_dir, concurrency, num_prompts, out_name, max_lora_ra
     return raw
 
 
-def estimate(families, out):
+def estimate(families, out, bf16_slots=None):
     """Run-level GPU-hours for a stratified run: each family serves an equal share of the calls, at its own throughput.
-    single_family_gpu_hours_per_run is a run served by that family alone (Arms 2, 3, 3b and 4b use the default base)."""
+    single_family_gpu_hours_per_run is a run served by that family alone (Arms 2, 3, 3b and 4b use the default base).
+    With bf16_slots the throughputs are the completed BF16 runs at that many adapter slots (load_bf16.json), not the FP8 spike01 records."""
     a = yaml.safe_load(CONFIG.read_text())["assumptions"]
-    recs = {f: json.loads((RESULTS / f"spike01_{f}.json").read_text()) for f in families}
-    res = {"provisional": True, "families": list(families), "excludes": a["excludes"], "gpu_hours_per_run": {}}
+    if bf16_slots:
+        runs = json.loads((RESULTS / "load_bf16.json").read_text())["runs"]
+        done = {r["candidate"]: dict(r, n_gpus=1) for r in runs if not r["failed"] and r["quantization"] is None and r["slots"] == bf16_slots}
+        recs = {f: done[f] for f in families}  # KeyError if a family has no completed run
+    else:
+        recs = {f: json.loads((RESULTS / f"spike01_{f}.json").read_text()) for f in families}
+    res = {"provisional": True, "precision": "bf16" if bf16_slots else "fp8", "adapter_slots": bf16_slots or 20, "families": list(families), "excludes": a["excludes"], "gpu_hours_per_run": {}}
     for g in a["guild_size_sensitivity"]:
         hours = sum(r["n_gpus"] * calls_per_run(a, g) / len(recs) / r["request_throughput"] / 3600 for r in recs.values())
         res["gpu_hours_per_run"][f"guild_size_{g}"] = round(hours, 2)
@@ -319,6 +325,7 @@ def main():
     e = sub.add_parser("estimate")
     e.add_argument("--families", nargs="+", required=True)
     e.add_argument("--out", required=True)
+    e.add_argument("--bf16-slots", type=int)
     g = sub.add_parser("gate")
     g.add_argument("--candidate", required=True)
     g.add_argument("--field", required=True)
@@ -338,7 +345,7 @@ def main():
         out = run(a.candidate, a.adapters_dir, a.concurrency, a.num_prompts, a.out_name, a.max_lora_rank, a.spike01, a.max_loras)
         print(json.dumps(out, indent=2))
     elif a.cmd == "estimate":
-        print(json.dumps(estimate(a.families, a.out), indent=2))
+        print(json.dumps(estimate(a.families, a.out, a.bf16_slots), indent=2))
     elif a.cmd == "spike02":
         out = spike02_verdict(a.adapters_dir, a.candidate) if a.verdict else spike02(a.candidate, a.adapters_dir, a.mode, a.max_loras)
         print(json.dumps(out, indent=2))

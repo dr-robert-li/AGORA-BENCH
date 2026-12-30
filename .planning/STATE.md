@@ -72,7 +72,7 @@ Decisions are logged in PROJECT.md Key Decisions (D1-D9). Recent:
 Spec gaps and judgment calls to confirm at plan time:
 
 - [Roadmap] Numbering is offset: roadmap Phase N+1 = spec Phase N. Intel text saying "Phase 3 licence checks" means roadmap Phase 4.
-- [Phase 1] The sweep total in the spec (1,500-2,350 GPU-hours) is an unmeasured estimate. The one measurement (GB10, provisional) gives about 12,250 GPU-hours for the same sweep on that hardware; see the hardware options table in spec 6.2.
+- [Phase 1] The sweep total in the spec (1,500-2,350 GPU-hours) is an unmeasured estimate. The one measurement (GB10, BF16, provisional) gives about 13,000 GPU-hours for the same sweep on that hardware; see the hardware options table in spec 6.2.
 - [Phase 1] Why Inkling-2-Mini's pinned local file scores below its hosted run on the level 5 screen is not established.
 - [Phase 1] Licence texts of Qwen4-35B-A3B and Apertus v1.5 were not read in full (SELECTION.md Addenda 5 and 6).
 - [Phase 3] Qualitative thresholds in H1 and the gate (variance collapse, "refuse to update", transitivity and faithfulness gate values, deadlock definition) need numbers before any read (PREREG-01). Primary endpoints for H2, H4 and H5 and the "indistinguishable" / "matches" margins are also unspecified (PREREG-02).
@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: BF16 load tests of all families running (results/load_bf16.json), repeats at 10 slots done for ministral3_8b (0.523 req/s, 49.3 GPU-h) and nemotron_nano_9b_v2 (0.586 req/s, 44.0 GPU-h), granite41_8b repeat invalid (stopped by our own test suite, fixed), next in the queue; ministral3_8b at 20 slots done (51.9 GPU-h, slower than 10 slots); nine more runs at 20 and 5 slots after it; queue waits for CivicReason's GPU turn; spec amendment 4 (later studies, BF16 serving) approved by the user, in PROJECT.md, tag prereg-amendment-4; then slot table and run estimate, SUMMARY, verification, merge (user); see the resume file
+Stopped at: plan 01-11: all seven families load tested in BF16 at 10 slots; seven-family run 43.05 GPU-h (run_estimate_bf16.json), in the spec as amendment 5 (tag prereg-amendment-5). Next: 01-11-SUMMARY, phase verification, merge (user). Nine optional runs at 20 and 5 slots stay queued behind CivicReason's last GPU turn until the user decides (artifacts/spike/load_queue.sh, logs load_all.log and load_queue.log); see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md

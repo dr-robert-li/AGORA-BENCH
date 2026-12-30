@@ -1,6 +1,6 @@
 # Pilot decision: UNINFORMATIVE (first measurement, 2026-12-23)
 
-**The decision in force is the re-measurement at the end of this file: NO-GO (2026-12-23).**
+**The decision in force is GO (2026-12-29), under "Result of the real test" below.** The sections before it are the record of how it was reached.
 
 Rule: `experiments/pilot/threshold.json`, committed in 9c25583 before any slice run. Base DCR_social = 0/100 = 0, under
 the 1/4 precondition, which is checked first. The 20% rule was therefore not applied: with a base rate of zero the

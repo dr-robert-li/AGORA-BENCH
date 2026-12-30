@@ -62,8 +62,8 @@ Choices made so far in Phase 1 (recorded, not results):
   The pool, the procedure and the results are in
   `experiments/spikes/synth/SELECTION.md`.
 - The specification (`PROJECT.md`) is tagged `prereg-baseline` (2026-12-21) and
-  has been amended three times since; the version in force is
-  `prereg-amendment-4` (2026-12-30). Later changes are registered deviations.
+  has been amended four times since; the version in force is
+  `prereg-amendment-5` (2026-12-31). Later changes are registered deviations.
 - The warm start of the router is 18 scripted quarters, not 4: the toy
   Scenario 2 failed its pre-registered test with 4 and passed with 18.
 

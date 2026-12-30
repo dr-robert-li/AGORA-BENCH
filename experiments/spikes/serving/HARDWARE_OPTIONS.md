@@ -2,8 +2,8 @@
 
 Pages read 2026-12-21. Status: C = read on an NVIDIA page; S = secondary (AWS page);
 D = derived here from a confirmed system total, not a published per-GPU figure.
-Only the GB10 row of the spec table is a measurement (`results/run_estimate.json`).
-The other rows divide 40.57 GPU-hours by the bandwidth ratio; totals multiply by 302.
+Only the GB10 row of the spec table is a measurement (`results/run_estimate_bf16.json`; `run_estimate.json` is the earlier FP8 figure, 40.57).
+The other rows divide 43.05 GPU-hours by the bandwidth ratio; totals multiply by 302.
 
 | GPU | Memory | Bandwidth | Status | Source |
 |---|---|---|---|---|
