@@ -481,7 +481,8 @@
     "max_gpu_mhz": 2190.0,
     "watchdog_kill": null
    },
-   "cpu_idle_pct": 86.2
+   "cpu_idle_pct": 86.2,
+   "invalid": "stopped at 854 of 2000 by our own test suite: tests/test_d10.py::test_d10_rerun restarted the server (2026-12-30 17:35); not a result about the model"
   }
  ]
 }

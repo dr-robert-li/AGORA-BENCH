@@ -1,4 +1,5 @@
 """D-10: the recorded equivalence results, the tolerance boundary, and an optional GPU re-run."""
+import fcntl
 import json
 import urllib.request
 from pathlib import Path
@@ -50,4 +51,9 @@ def test_d10_rerun():
         urllib.request.urlopen(server.URL + "/health", timeout=2)
     except OSError:
         pytest.skip(f"nothing serving on {server.URL}")
+    lock = open(server.ART / "gpu.lock", "a")  # d10.run restarts the server, which would end a job that is using it
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        pytest.skip("another GPU job holds gpu.lock")
     assert d10.run("qwen35_9b", "t1t2", n_prompts=8, write=False)["pass"]
