@@ -258,6 +258,50 @@
     "watchdog_kill": "2026-12-30T11:03:07+10:00 killed agora-vllm: temperature 95400 mC at or above 95000"
    },
    "cpu_idle_pct": 76.8
+  },
+  {
+   "candidate": "llmjp4_8b_instruct",
+   "precision": "bf16",
+   "slots": 10,
+   "started": "2026-12-30T11:11:37+10:00",
+   "failed": false,
+   "completed": 2000,
+   "request_throughput": 0.5483237376327488,
+   "tokens_per_s": {
+    "output": 164.49712128982463,
+    "total": 1261.1445965553223
+   },
+   "latency_ms": {
+    "e2el_p50": 808739.2975224648,
+    "e2el_p95": 1681439.9146892247,
+    "ttft_p50": 672989.2812210601,
+    "ttft_p95": 1535878.4154768335
+   },
+   "gpu_hours_per_run": {
+    "guild_size_30": 39.72,
+    "guild_size_60": 47.01,
+    "guild_size_120": 61.6
+   },
+   "adapters": {
+    "count": 35,
+    "ranks": {
+     "64": 5,
+     "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 10
+   },
+   "quantization": null,
+   "failed_requests": 0,
+   "minutes": 63.4,
+   "host": {
+    "min_mem_available_gb": 27.554481506347656,
+    "max_temp_c": 82.1,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "cpu_idle_pct": 86.2,
+   "gpu_hours_ratio_to_fp8_20_slots": 1.142
   }
  ]
 }
