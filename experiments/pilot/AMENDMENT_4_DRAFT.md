@@ -45,7 +45,8 @@ Two changes: the later studies with real people (sections 1 to 3) and 16-bit ser
 | Depth by action; classifier as an orienting device | user, 2026-12-30 |
 | Curve as a hypothesis, one bar, one log, adapter only if better, comparison group | recommended in the belief change report, accepted by the user 2026-12-30 |
 | Legal and ethics review | arranged by the user outside this project; not listed as a task |
-| **Proposed here, not yet decided** | the public log of queries; the minimum of 10 and the "nearly all" rule (chosen, not derived from data); depth measured before the evidence; an accepted guess does not count; the simulation test first |
+| Depth measured before the evidence; the public log of queries; the simulation test first | proposed here, accepted by the user 2026-12-30 |
+| **Not yet decided** | the minimum of 10 and the "nearly all" rule (the user asked why it is needed at all); whether an accepted guess counts, together with the user's question whether the classifier can retrieve from memory and improve over time |
 
 Why depth is measured before the evidence: if depth is read from steady answers and change from unsteady ones over the same period, "deeper beliefs change more slowly" is true by definition and cannot be tested.
 
