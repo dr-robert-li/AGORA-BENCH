@@ -19,3 +19,5 @@ Question from the user: Phase 4 observers should see dynamically aggregated coho
 2. Changing membership still leaks by subtraction: compare a cohort's figures before and after one person moves. Hence noise with a privacy budget over the whole series, minimum size, and no free-form slicing by observers.
 3. Cohorts defined by belief are sensitive by construction, unlike browsing interests. Group harm (targeting a cohort) stays possible with perfect individual privacy.
 4. Measurement: if cohorts re-form at each wave, a trend mixes people moving between cohorts with people changing their minds; grouping on the belief being tracked also adds regression to the mean. Fix membership at the start of each window and follow the same people; report movement between cohorts separately.
+
+**User decision after this note (2026-12-30):** the bar is that nobody can be identified immediately and directly; observers slice freely and no class of observer is barred. This replaces the noise budget and "no free-form slicing" in point 2 above. Wording: `experiments/pilot/AMENDMENT_4_DRAFT.md`.
