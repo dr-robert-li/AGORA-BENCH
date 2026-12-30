@@ -68,7 +68,7 @@ In the three families tested at more than one slot count, 10 slots was the faste
 
 ## Problems on the way
 
-- Three load tests were stopped at the 95 C limit while another project's processor jobs heated the chip. Each was repeated once with the same limits and passed.
+- Four load tests (Gemma at 20 slots; Ministral, Nemotron and Granite at 10) were stopped at the 95 C limit while another project's processor jobs heated the chip. All four completed when repeated with the same limits.
 - One Granite run was ended by our own test suite: `test_d10_rerun` restarted the server. The record is marked `invalid`; the test now respects `gpu.lock`.
 - The first PILOT-04 run lacked the beginning-of-text token. Both records are kept.
 
