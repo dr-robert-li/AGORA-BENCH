@@ -362,6 +362,22 @@
     "watchdog_kill": "2026-12-30T14:21:09+10:00 killed agora-vllm: temperature 95200 mC at or above 95000"
    },
    "cpu_idle_pct": 80.5
+  },
+  {
+   "candidate": "granite41_8b",
+   "precision": "bf16",
+   "slots": 10,
+   "started": "2026-12-30T14:29:40+10:00",
+   "failed": true,
+   "error": "', 'v_soup_0_4_50', 'v_soup_0_4_75', 'v_soup_1_2_25', 'v_soup_1_2_50', 'v_soup_1_2_75', 'v_soup_1_3_25', 'v_soup_1_3_50', 'v_soup_1_3_75', 'v_soup_1_4_25', 'v_soup_1_4_50', 'v_soup_1_4_75', 'v_soup_2_3_25', 'v_soup_2_3_50', 'v_soup_2_3_75', 'v_soup_2_4_25', 'v_soup_2_4_50', 'v_soup_2_4_75', 'v_soup_3_4_25', 'v_soup_3_4_50', 'v_soup_3_4_75'], lora_assignment='round-robin', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))\n(MainProcess pid=376) INFO 12-30 04:32:38 [utils.py:88] Sampling input_len from [2000, 2000] and output_len from [300, 300]\nWARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.\nStarting initial single prompt test run...\nSkipping endpoint ready check.\nStarting main benchmark run...\nTraffic request rate: inf\nBurstiness factor: 1.0 (Poisson process)\nMaximum request concurrency: 500\n\n  0%|          | 0/2000 [00:00<?, ?it/s]\n  0%|          | 1/2000 [02:03<68:34:32, 123.50s/it]\n  8%|\u258a         | 170/2000 [02:03<15:33,  1.96it/s]  \n 17%|\u2588\u258b        | 339/2000 [02:03<05:50,  4.74it/s]",
+   "minutes": 5.4,
+   "host": {
+    "min_mem_available_gb": 16.341331481933594,
+    "max_temp_c": 94.0,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": "2026-12-30T14:35:06+10:00 killed agora-vllm: temperature 95100 mC at or above 95000"
+   },
+   "cpu_idle_pct": 7.3
   }
  ]
 }
