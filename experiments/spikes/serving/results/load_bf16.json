@@ -422,6 +422,50 @@
    },
    "cpu_idle_pct": 86.3,
    "gpu_hours_ratio_to_fp8_20_slots": 1.098
+  },
+  {
+   "candidate": "nemotron_nano_9b_v2",
+   "precision": "bf16",
+   "slots": 10,
+   "started": "2026-12-30T15:54:24+10:00",
+   "failed": false,
+   "completed": 2000,
+   "request_throughput": 0.5861212582297842,
+   "tokens_per_s": {
+    "output": 175.83637746893527,
+    "total": 1348.0791869891327
+   },
+   "latency_ms": {
+    "e2el_p50": 738888.4434109787,
+    "e2el_p95": 1638776.2344801682,
+    "ttft_p50": 564198.9399249433,
+    "ttft_p95": 1467268.4281435213
+   },
+   "gpu_hours_per_run": {
+    "guild_size_30": 37.16,
+    "guild_size_60": 43.98,
+    "guild_size_120": 57.63
+   },
+   "adapters": {
+    "count": 35,
+    "ranks": {
+     "64": 5,
+     "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 10
+   },
+   "quantization": null,
+   "failed_requests": 0,
+   "minutes": 60.5,
+   "host": {
+    "min_mem_available_gb": 39.54948043823242,
+    "max_temp_c": 84.4,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "cpu_idle_pct": 86.3,
+   "gpu_hours_ratio_to_fp8_20_slots": 1.143
   }
  ]
 }
