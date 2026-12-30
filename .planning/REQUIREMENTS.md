@@ -161,7 +161,7 @@
 
 ## v2 Requirements
 
-None committed. Conditional work is tracked in v1 and stays unscheduled until its trigger fires. Items the spec rules out are under Out of Scope.
+None committed. Studies 2 to 4 (human mode, represented person, cohort trends) are in the spec, section 1, and under "Later studies" in `ROADMAP.md`; each gets its requirements when it is scheduled. Conditional work is tracked in v1 and stays unscheduled until its trigger fires. Items the spec rules out are under Out of Scope.
 
 ## Out of Scope
 

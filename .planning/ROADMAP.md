@@ -151,6 +151,13 @@ Plans:
 **Plans**: TBD
 **Notes**: PERS-02 and QV-02 are conditional. Adaptive adversaries are built only after the router is frozen in Phase 5.
 
+### Later studies (not scheduled; none starts before Phase 6 is complete)
+| Study | Question | Needs first |
+|---|---|---|
+| 2. Human mode | Do agents behave as people do, including social proof? | Its own hypothesis and human benchmark |
+| 3. Represented person | Does the agent stay faithful as its person meets evidence over months? | Study 2; planted-change simulation passed; adapter against log compared |
+| 4. Cohort trends | Can belief shifts in groups be followed over time? | Study 3 with its comparison group running |
+
 ## Progress
 
 **Execution Order:**

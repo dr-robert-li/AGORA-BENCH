@@ -55,21 +55,22 @@ Choices made so far in Phase 1 (recorded, not results):
   persona-fidelity floor and are kept as citizen models. The default base and
   pilot model is Gemma 4 E4B, with Qwen3.5-9B as the fallback.
 - The adapter-composition equivalence check came out negative under FP8
-  serving. It was accepted as close enough as a registered deviation, on
-  condition that the check is repeated on the trained pilot adapter.
+  serving. Repeated on the trained pilot adapter it failed again under FP8 and
+  passed under BF16, so all seven families are served in BF16.
 - Three synthesizers are chosen, one per lineage and none sharing a lineage
   with a citizen model: Qwen4-35B-A3B, Muse-Glimmer-30B and Inkling-2-Mini.
   The pool, the procedure and the results are in
   `experiments/spikes/synth/SELECTION.md`.
-- The specification (`PROJECT.md`) was amended once to record these choices
-  and tagged `prereg-baseline` on 2026-12-21. Later changes to it are
-  registered deviations.
+- The specification (`PROJECT.md`) is tagged `prereg-baseline` (2026-12-21) and
+  has been amended three times since; the version in force is
+  `prereg-amendment-4` (2026-12-30). Later changes are registered deviations.
 - The warm start of the router is 18 scripted quarters, not 4: the toy
   Scenario 2 failed its pre-registered test with 4 and passed with 18.
 
-Next in Phase 1: the Tier-1 pilot (1,000 to 2,000 dialogues, one adapter on
-Gemma 4 E4B, a 20-scenario held-out slice) and its GO or NO-GO decision
-against a rule committed before the run.
+The Tier-1 pilot (one adapter on Gemma 4 E4B, a held-out slice, a rule
+committed before the run) ended in GO on 2026-12-29
+(`experiments/pilot/DECISION.md`). Next in Phase 1: BF16 load tests of all
+families, then the phase verification.
 
 ## Synthesizer screening (Stage 0)
 

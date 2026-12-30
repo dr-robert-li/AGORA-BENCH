@@ -5,6 +5,25 @@ There are no releases yet; the project is in Phase 1 of 6.
 
 ## [Unreleased]
 
+### Spec amendment 4 (2026-12-30)
+Made before any Phase 2 training or confirmatory data; approved by the user
+(`experiments/pilot/AMENDMENT_4_DRAFT.md`). H1 to H5, their limits and the 296
+runs do not change. Tag: `prereg-amendment-4`; the earlier tags stay.
+- **Study 3, the represented person** (1): the agent offers evidence and stays
+  faithful to its person whichever way they go; never scored on belief change.
+  A classifier with memory of the person's own log gives a first guess to
+  correct; how firmly a belief is held is read from action.
+- **Study 4, belief trends in cohorts** (1): observers slice freely, no class of
+  observer is excluded, results for fewer than 3 people are withheld, every
+  query is public.
+- Neither is scheduled. None starts before Phase 6 is complete, and the method
+  must first recover planted belief changes in simulated citizens.
+- **BF16 serving for all seven families** (2.3): the adapter check failed again
+  under FP8 on the trained pilot adapter and passed under BF16. The test's power
+  check was not met.
+- **The 40.6 GPU-hours per run is marked as an FP8 figure** (6.2); BF16 cost 10%
+  to 14% more in the five families compared so far.
+
 ### Spec amendment 3 (2026-12-29)
 Made after the pilot's GO and before any Phase 2 training or confirmatory
 data; approved by the user (`experiments/pilot/AMENDMENT_3_DRAFT.md`). Tag:

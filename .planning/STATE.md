@@ -91,5 +91,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-23
-Stopped at: plan 01-11: BF16 load tests of all families running (results/load_bf16.json), repeats at 10 slots done for ministral3_8b (0.523 req/s, 49.3 GPU-h) and nemotron_nano_9b_v2 (0.586 req/s, 44.0 GPU-h), granite41_8b repeat running since 17:01, then 20 and 5 slots; spec amendment 4 drafted (later studies, BF16 wording), points 1, 3 and 5 accepted, the minimum group size and the accepted-guess rule still open with the user (experiments/pilot/AMENDMENT_4_DRAFT.md); then slot table and run estimate, SUMMARY, verification, merge (user); see the resume file
+Stopped at: plan 01-11: BF16 load tests of all families running (results/load_bf16.json), repeats at 10 slots done for ministral3_8b (0.523 req/s, 49.3 GPU-h) and nemotron_nano_9b_v2 (0.586 req/s, 44.0 GPU-h), granite41_8b repeat running since 17:01, then 20 and 5 slots; spec amendment 4 (later studies, BF16 serving) approved by the user, in PROJECT.md, tag prereg-amendment-4; then slot table and run estimate, SUMMARY, verification, merge (user); see the resume file
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/.continue-here.md
