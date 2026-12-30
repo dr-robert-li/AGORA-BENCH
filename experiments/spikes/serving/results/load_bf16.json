@@ -483,6 +483,50 @@
    },
    "cpu_idle_pct": 86.2,
    "invalid": "stopped at 854 of 2000 by our own test suite: tests/test_d10.py::test_d10_rerun restarted the server (2026-12-30 17:35); not a result about the model"
+  },
+  {
+   "candidate": "ministral3_8b",
+   "precision": "bf16",
+   "slots": 20,
+   "started": "2026-12-30T22:26:05+10:00",
+   "failed": false,
+   "completed": 2000,
+   "request_throughput": 0.4966594892121301,
+   "tokens_per_s": {
+    "output": 148.99784676363902,
+    "total": 1142.3183151663668
+   },
+   "latency_ms": {
+    "e2el_p50": 786522.5696285488,
+    "e2el_p95": 1792185.1914329454,
+    "ttft_p50": 624447.9841704015,
+    "ttft_p95": 1635384.5361271757
+   },
+   "gpu_hours_per_run": {
+    "guild_size_30": 43.85,
+    "guild_size_60": 51.9,
+    "guild_size_120": 68.01
+   },
+   "adapters": {
+    "count": 35,
+    "ranks": {
+     "64": 5,
+     "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 20
+   },
+   "quantization": null,
+   "failed_requests": 0,
+   "minutes": 70.0,
+   "host": {
+    "min_mem_available_gb": 18.58159637451172,
+    "max_temp_c": 81.0,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "cpu_idle_pct": 86.4,
+   "gpu_hours_ratio_to_fp8_20_slots": 1.156
   }
  ]
 }
