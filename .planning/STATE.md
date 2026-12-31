@@ -60,7 +60,7 @@ Decisions are logged in PROJECT.md Key Decisions (D1-D9). Recent:
 - [Phase 01]: Seven citizen families locked (2026-12-12): gemma4_e4b (default base and pilot family), qwen35_9b (fallback), granite41_8b, ministral3_8b, llmjp4_8b_instruct, glm4_9b, nemotron_nano_9b_v2; pinned in configs/models.lock.yaml
 - [Phase 01]: Three synthesizers from outside the citizen lineages, one per lineage (2026-12-19): Qwen4-35B-A3B, Muse-Glimmer-30B, Inkling-2-Mini; pinned in configs/synthesizers.yaml; record in experiments/spikes/synth/SELECTION.md
 - [Phase 01]: Pilot roles (2026-12-21): Qwen4-35B-A3B writes the training dialogues, Muse-Glimmer-30B the held-out slice; Inkling-2-Mini is not used in the pilot
-- [Phase 01]: Spec amendment 1 approved and tagged `prereg-baseline` (2026-12-21, aa6e89a, annotated; on GitHub since the push of 2026-12-22, the amendment tags are local). Any later change to PROJECT.md is a registered deviation. Suite E subset is 140 citizens (7 x 5 x 4)
+- [Phase 01]: Spec amendment 1 approved and tagged `prereg-baseline` (2026-12-21, aa6e89a, annotated; on GitHub since 2026-12-22, the amendment tags since 2026-12-31). Any later change to PROJECT.md is a registered deviation. Suite E subset is 140 citizens (7 x 5 x 4)
 - [Phase 01]: Pilot rule in force (threshold_3.json, amendment 2): GO if adapter FCAR <= 0.8 x base and TFAR >= 0.95; UNINFORMATIVE if base FCAR < 0.25. Outcome GO, 2026-12-29 (DECISION.md). The first rule, on DCR_social (threshold.json), ended UNINFORMATIVE
 - [Next spec change]: say in PROJECT.md 2.4 that the 1.26 to 1.50 cost of 500 adapters was measured in FP8 with rank-4 stand-ins
 
@@ -92,5 +92,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-31
-Stopped at: Phase 1 complete and merged into main (user approval 2026-12-31). No job of ours is running; the nine optional load tests at 20 and 5 slots were dropped by the user, 10 slots is the setting for all families. Next: Phase 2 on its own branch, starting with its discussion and plan. Open with the user: push to GitHub (branch, main, tags)
+Stopped at: Phase 1 complete and merged into main (user approval 2026-12-31). No job of ours is running; the nine optional load tests at 20 and 5 slots were dropped by the user, 10 slots is the setting for all families. Next: Phase 2 on its own branch, starting with its discussion and plan. main, the phase branch and all five prereg tags are on GitHub (pushed 2026-12-31 on the user's word)
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/01-11-SUMMARY.md (the checkpoint's last version is in git, commit b3ba588)

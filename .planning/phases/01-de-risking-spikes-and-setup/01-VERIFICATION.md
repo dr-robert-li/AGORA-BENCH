@@ -124,7 +124,7 @@ W4 is a wording point in the spec and waits for its next change (noted in `STATE
 2. **Close the four `open` prohibitions in plan 01-12**: no judge model in the score, nothing private sent to outside APIs, no scoring changes without an amendment, watchdog and other services untouched. Unverified here; human review recommended.
 3. **Decide on the `prereg-baseline` tag on GitHub**, since the documents call it local.
 
-**User, 2026-12-31:** GO confirmed; the four rules closed as proposed (three resolved, the scoring rule handed to CivicReason); merge into main approved. The push to GitHub is not decided.
+**User, 2026-12-31:** GO confirmed; the four rules closed as proposed (three resolved, the scoring rule handed to CivicReason); merge into main approved. Pushed to GitHub with the tags on the user's word.
 
 ---
 _Verified: 2026-12-30T19:42:21Z (2026-12-31 05:42 local)_
