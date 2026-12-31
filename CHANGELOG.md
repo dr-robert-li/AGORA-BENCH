@@ -236,4 +236,3 @@ is a decision taken in Phase 1; the spec itself now states only the design.
   for a hosted run; the cause is not established.
 - The sweep total in the specification is an unmeasured estimate. The one
   measurement, on a GB10, is about five to nine times the per-run estimate.
-  undecided until after the pilot, and no scored run has happened.
