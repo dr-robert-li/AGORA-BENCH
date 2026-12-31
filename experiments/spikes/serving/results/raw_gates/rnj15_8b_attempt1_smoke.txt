@@ -1,0 +1,40 @@
+           ^^^^^^^^^^^^^^^^
+  File "/home/rli/Desktop/projects/AGORA-BENCH/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rli/Desktop/projects/AGORA-BENCH/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rli/Desktop/projects/AGORA-BENCH/.venv/lib/python3.12/site-packages/peft/tuners/tuners_utils.py", line 370, in forward
+    return self.model(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rli/Desktop/projects/AGORA-BENCH/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rli/Desktop/projects/AGORA-BENCH/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rli/Desktop/projects/AGORA-BENCH/.venv/lib/python3.12/site-packages/trl/trainer/utils.py", line 1675, in _fused_forward
+    backbone_outputs = getattr(self, backbone_attr)(*args, **kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rli/Desktop/projects/AGORA-BENCH/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rli/Desktop/projects/AGORA-BENCH/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rli/Desktop/projects/AGORA-BENCH/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rli/Desktop/projects/AGORA-BENCH/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rli/Desktop/projects/AGORA-BENCH/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rli/Desktop/projects/AGORA-BENCH/.venv/lib/python3.12/site-packages/transformers/models/gemma3/modeling_gemma3.py", line 534, in forward
+    attention_mask=causal_mask_mapping[self.config.layer_types[i]],
+                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'chunked_attention'
+  0%|          | 0/20 [00:00<?, ?it/s]
+done rc=1

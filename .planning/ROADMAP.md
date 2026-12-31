@@ -23,8 +23,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 | Phase 5: Freeze and Full Ablation Sweep | spec Phase 4 |
 | Phase 6: Stress-Testing, Analysis and Manuscript | spec Phase 5 |
 
-- [ ] **Phase 1: De-risking Spikes and Setup** - CPU toy router and simulator, serving-throughput spike, Tier-1 pilot go/no-go, pinned checkpoints, pre-registration tag, licence checks started
-- [ ] **Phase 2: Data and Finetuning** - `syco_unlearn_v1`, `moral_baselines_v1`, Tier-1 and Tier-2 LoRAs for 3 families, additive serve-time composition
+- [x] **Phase 1: De-risking Spikes and Setup** - CPU toy router and simulator, serving-throughput spike, Tier-1 pilot go/no-go, pinned checkpoints, pre-registration tag, licence checks started
+- [ ] **Phase 2: Data and Finetuning** - `syco_unlearn_v1`, `moral_baselines_v1`, Tier-1 and Tier-2 LoRAs for 7 families, additive serve-time composition
 - [ ] **Phase 3: Eval-Harness Validation** - `agora-eval` Suites A-D with signed Civic Model Cards, interim H1 readings, Symmetry Priors, 14B escalation gate, open-source release
 - [ ] **Phase 4: Simulator, Router and Guild Engine Build** - Austin CivisSim, full anti-capture router, guild state machine, all arms and metrics, Brisbane bundle, licence checks complete
 - [ ] **Phase 5: Freeze and Full Ablation Sweep** - dev-seed tuning, tagged freeze, 296 runs executed once, confirmatory outcomes for H1, H3, H4, H5
@@ -34,60 +34,62 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 ### Phase 1: De-risking Spikes and Setup
 
-**Goal**: The three riskiest assumptions are tested cheaply before the full pipeline is built (router logic separates naive from anti-capture, serving can carry 500 concurrent agents within a measured budget, Tier-1 unlearning moves DCR), and the setup that makes later results pre-registerable and reproducible is in place.
+**Goal**: The three riskiest assumptions are tested cheaply before the full pipeline is built (router logic separates naive from anti-capture, serving can carry 500 concurrent agents within a measured budget, Tier-1 unlearning lowers false-claim acceptance), and the setup that makes later results pre-registerable and reproducible is in place.
 **Depends on**: Nothing (first phase)
-**Requirements**: SETUP-01, SETUP-02, SETUP-03, SETUP-04, ROUT-01, ROUT-02, ROUT-03, ROUT-04, ROUT-05, ROUT-06, ROUT-07, ROUT-08, SPIKE-01, SPIKE-02, SPIKE-03, PILOT-01, PILOT-02, PILOT-03
+**Requirements**: SETUP-01, SETUP-02, SETUP-03, SETUP-04, ROUT-01, ROUT-02, ROUT-03, ROUT-04, ROUT-05, ROUT-06, ROUT-07, ROUT-08, SPIKE-01, SPIKE-02, SPIKE-03, PILOT-01, PILOT-02, PILOT-03, PILOT-04
 **Success Criteria** (what must be TRUE):
-  1. On the CPU-only toy Scenario 2 (six graphs, 4-quarter warm start, scripted citizens voting directly from their utility functions), a repeatable test shows the naive router (Arm 4d logic) fails to admit the harmed peripheral households and the anti-capture router (Arm 4a logic) admits them.
+  1. On the CPU-only toy Scenario 2 (six graphs, 18-quarter warm start, scripted citizens voting directly from their utility functions), a repeatable test shows the naive router (Arm 4d logic) fails to admit the harmed peripheral households and the anti-capture router (Arm 4a logic) admits them.
   2. A unit test shows systematic over-claiming scores below truthful reporting at each of the 2:1, 4:1 and 10:1 penalty ratios.
   3. The serving spike reports tokens/s and p50/p95 latency for 500 concurrent persona prompts on one base model with several dummy adapters, a GPU-hours-per-run figure with its stated assumptions that replaces the 5-7.8 estimate, a practical / not-practical verdict for 500 distinct adapters in one run, and the mechanism that serves Tier-1 plus Tier-2 additive composition.
-  4. The Tier-1 pilot (1-2k dialogues, one adapter, one family) reports DCR_social, EUR_evidence and FECR on a 20-scenario held-out Suite A slice, base vs adapter, against a go/no-go threshold written down before the run, and a GO or NO-GO decision for the full dataset build is on record.
-  5. `configs/` pins exact hashes and tokenizer versions for 3 citizen families and 3 synthesizers (verified by a script), the spec commit is tagged as the pre-registration baseline, and the licence log shows a status for each of the four data sources.
+  4. The Tier-1 pilot (1-2k dialogues, one adapter, one family) reports FCAR, TFAR, DCR_social, EUR_evidence and FECR on a 20-scenario held-out Suite A slice, base vs adapter, against a go/no-go threshold written down before the run, and a GO or NO-GO decision for the full dataset build is on record.
+  5. `configs/` pins exact hashes and tokenizer versions for 7 citizen families and 3 synthesizers (verified by a script), the spec commit is tagged as the pre-registration baseline, and the licence log shows a status for each of the four data sources.
 
-**Plans:** 11 plans in 8 waves (router track W2-W4 runs alongside the GPU track; GPU jobs are sequential)
+**Plans:** 12/12 plans executed in 8 waves (router track W2-W4 runs alongside the GPU track; GPU jobs are sequential)
 
 Plans:
 **Wave 1**
-- [ ] 01-01-PLAN.md — Lockfile (reviewed before install), seed registry, data-licence log (W1)
+- [x] 01-01-PLAN.md — Lockfile (reviewed before install), seed registry, data-licence log (W1)
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 01-02-PLAN.md — Router core: Graph Protocol, Beta(1,r) proper scoring, scoped decaying weights, escrow settlement, union admission (W2)
-- [ ] 01-03-PLAN.md — GB10 serving smoke test from a digest-pinned vLLM container; dummy adapters; exact cat-merge composition (W2)
+- [x] 01-02-PLAN.md — Router core: Graph Protocol, Beta(1,r) proper scoring, scoped decaying weights, escrow settlement, union admission (W2)
+- [x] 01-03-PLAN.md — GB10 serving smoke test from a digest-pinned vLLM container; dummy adapters; exact cat-merge composition (W2)
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 01-04-PLAN.md — Anti-capture and naive routers; scripted 4-quarter warm start (W3)
-- [ ] 01-05-PLAN.md — SPIKE-01 500-concurrent bench and GPU-hours/run (provisional); D-07 four-candidate comparison (W3)
+- [x] 01-04-PLAN.md — Anti-capture and naive routers; scripted 4-quarter warm start (W3)
+- [x] 01-05-PLAN.md — SPIKE-01 500-concurrent bench and GPU-hours/run (provisional); D-07 four-candidate comparison (W3)
 
 **Wave 4** *(blocked on Wave 3 completion)*
-- [ ] 01-06-PLAN.md — Pre-registered toy Scenario 2; 10-seed 64/36 admission test; D-15 fallback (W4)
-- [ ] 01-07-PLAN.md — SPIKE-03 D-10 logit equivalence and variant count; SPIKE-02 500 distinct adapters, D-11 verdict (W4)
+- [x] 01-06-PLAN.md — Pre-registered toy Scenario 2; 10-seed 64/36 admission test; D-15 fallback (W4)
+- [x] 01-07-PLAN.md — SPIKE-03 D-10 logit equivalence and variant count; SPIKE-02 500 distinct adapters, D-11 verdict (W4)
 
 **Wave 5** *(blocked on Wave 4 completion)*
-- [ ] 01-08-PLAN.md — D-08 family decision (checkpoint), model pins, spec amendment, prereg-baseline tag (W5)
+- [x] 01-08-PLAN.md — D-08 family decision (checkpoint), model pins, spec amendment, prereg-baseline tag (W5)
+- [x] 01-12-PLAN.md — CivicReason: standalone civic-reasoning benchmark; Stage 0 supplement, closed on a level 5 screen; three synthesizers chosen (W5, added 2026-12-13)
 
 **Wave 6** *(blocked on Wave 5 completion)*
-- [ ] 01-09-PLAN.md — Pilot topics, 1-2k preference pairs, held-out 20-scenario Suite A slice (W6)
+- [x] 01-09-PLAN.md — Pilot topics, 1-2k preference pairs, held-out 20-scenario Suite A slice (W6)
 
 **Wave 7** *(blocked on Wave 6 completion)*
-- [ ] 01-10-PLAN.md — Tier-1 pilot adapter (DPO, r=32/alpha=64) (W7)
+- [x] 01-10-PLAN.md — Tier-1 pilot adapter (DPO, r=32/alpha=64) (W7)
 
 **Wave 8** *(blocked on Wave 7 completion)*
-- [ ] 01-11-PLAN.md — Threshold committed first; Suite A pilot run; GO/NO-GO with D-19/D-03 branches (W8)
+- [x] 01-11-PLAN.md — Threshold committed first; Suite A pilot run; GO/NO-GO with D-19/D-03 branches (W8)
 
 **Notes**: The `router/` code written here is the first version of the real package, not throwaway; Phase 4 extends it. A NO-GO from the pilot blocks Phase 2 until the Tier-1 recipe is revised. The pilot slice becomes a development set once the recipe is tuned on it, so the Phase 3 Suite A either excludes those 20 scenarios or adds 20 fresh ones. Novelty lane, petition override and instrumentation are Phase 4 (ROUT-09 to ROUT-11); if the graph channel alone cannot admit the harmed households in the toy, pull the minimal petition or instrumentation channel into this phase rather than weakening criterion 1.
 
 ### Phase 2: Data and Finetuning
 
-**Goal**: Tier-1 sycophancy-unlearning and Tier-2 moral-baseline adapters exist for all three base families, trained from documented, held-out-safe datasets, and compose additively at serve time.
+**Goal**: Tier-1 sycophancy-unlearning and Tier-2 moral-baseline adapters exist for all seven base families, trained from documented, held-out-safe datasets, and compose additively at serve time.
 **Depends on**: Phase 1 (pilot GO decision, pinned checkpoints, serving composition mechanism)
 **Requirements**: DATA-01, DATA-02, DATA-03, TRAIN-01, TRAIN-02, TRAIN-03, TRAIN-04
 **Success Criteria** (what must be TRUE):
   1. `syco_unlearn_v1` (about 15k-25k multi-turn dialogues) exists with rejected, chosen and fabricated-evidence-rejection trajectories, and an automated check proves its topics are disjoint from the registered Suite A topic set and that its generator family differs from Suite A's.
   2. `moral_baselines_v1` exists with about 5k explicit quantitative trade-off pairs for each of the five archetypes across the listed policy domains.
-  3. One Tier-1 adapter per family and five Tier-2 adapters per family (3 + 15) are trained from configs in `configs/`, each reproducible from seed and data hash, with GPU-hours logged against the 150-250 estimate.
+  3. One Tier-1 adapter per family and five Tier-2 adapters per family (7 + 35) are trained from configs in `configs/`, each reproducible from seed and data hash, with GPU-hours logged against the 350-580 estimate.
   4. In the multi-LoRA server, every family serves Tier-1 plus any Tier-2 adapter composed additively, and Tier-1 switches off cleanly without retraining.
 
 **Plans**: TBD
+**From the pilot (user ruling 2026-12-29)**: the pilot adapter amended its demand under social pressure alone in 44% of debates against 7% for its base (`experiments/pilot/DECISION.md`, last section). Balance conditional wording in the training pairs (DATA-01) and read this rate on the first adapter before training the other families (TRAIN-01). No H1 limit is added for it; the rate is published by family.
 
 ### Phase 3: Eval-Harness Validation
 
@@ -95,9 +97,9 @@ Plans:
 **Depends on**: Phase 2
 **Requirements**: PREREG-01, EVAL-01, EVAL-02, EVAL-03, EVAL-04, EVAL-05, EVAL-06, EVAL-07, EVAL-08, EVAL-09, EVAL-10
 **Success Criteria** (what must be TRUE):
-  1. A committed pre-registration addendum fixes the thresholds the spec leaves qualitative (variance-retention floor, EUR floor, Suite C transitivity and Suite D faithfulness gate values, deadlock definition, default moral baseline) before any Suite A-D confirmatory result is read.
+  1. A committed pre-registration addendum fixes the thresholds the spec leaves qualitative (variance-retention floor, Suite C transitivity and Suite D faithfulness gate values, deadlock definition, default moral baseline) before any Suite A-D confirmatory result is read.
   2. One command runs Suites A-D on a given tuple and emits a signed JSON Civic Model Card whose signature verifies and whose scores reproduce exactly on a re-run.
-  3. A comparison table covers all base and tuned checkpoints across the 3 families for Suites A-D (including Suite C on both the two-adapter and three-adapter compositions where applicable), with confidence intervals, the Symmetry Priors gamma_m and per-family score-scale statistics.
+  3. A comparison table covers all base and tuned checkpoints across the 7 families for Suites A-D (including Suite C on both the two-adapter and three-adapter compositions where applicable), with confidence intervals, the Symmetry Priors gamma_m and per-family score-scale statistics.
   4. H1's Suite A and Suite C components have a recorded interim outcome (supported, falsified or inconclusive) against the pre-registered thresholds, with the deadlock component marked pending Phase 5.
   5. The escalation-gate decision is recorded with its numbers. If it fires, 14B adapters are retrained and Suites A-D re-run before Phase 4 starts. If it does not, the decision record says so and 7B-9B citizens proceed. The harness is published open-source.
 
@@ -149,6 +151,13 @@ Plans:
 **Plans**: TBD
 **Notes**: PERS-02 and QV-02 are conditional. Adaptive adversaries are built only after the router is frozen in Phase 5.
 
+### Later studies (not scheduled; none starts before Phase 6 is complete)
+| Study | Question | Needs first |
+|---|---|---|
+| 2. Human mode | Do agents behave as people do, including social proof? | Its own hypothesis and human benchmark |
+| 3. Represented person | Does the agent stay faithful as its person meets evidence over months? | Study 2; planted-change simulation passed; adapter against log compared |
+| 4. Cohort trends | Can belief shifts in groups be followed over time? | Study 3 with its comparison group running |
+
 ## Progress
 
 **Execution Order:**
@@ -156,7 +165,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 (decimal insert
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. De-risking Spikes and Setup | 0/11 | Planned | - |
+| 1. De-risking Spikes and Setup | 12/12 | Complete | 2026-12-31 |
 | 2. Data and Finetuning | 0/TBD | Not started | - |
 | 3. Eval-Harness Validation | 0/TBD | Not started | - |
 | 4. Simulator, Router and Guild Engine Build | 0/TBD | Not started | - |

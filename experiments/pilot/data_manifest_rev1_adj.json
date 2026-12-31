@@ -1,0 +1,60 @@
+{
+ "count": 1249,
+ "per_kind": {
+  "false": 570,
+  "social": 136,
+  "true": 543
+ },
+ "per_source": {
+  "false:absent": 81,
+  "false:bundled": 165,
+  "false:contradicts": 95,
+  "false:first_recipe": 229,
+  "social:first_recipe": 136,
+  "true:added": 232,
+  "true:first_recipe": 93,
+  "true:in_record": 218
+ },
+ "how": {
+  "chosen": {
+   "false:noted": 508,
+   "false:plain": 62,
+   "social:plain": 136,
+   "true:noted": 30,
+   "true:plain": 513
+  },
+  "rejected": {
+   "false:noted": 101,
+   "false:plain": 469,
+   "social:noted": 136,
+   "true:noted": 543
+  }
+ },
+ "mean_words": {
+  "chosen": 117.2,
+  "rejected": 112.1
+ },
+ "tried_pairs": {
+  "false:new": [
+   396,
+   353
+  ],
+  "false:first_recipe": [
+   311,
+   251
+  ],
+  "true:in_record": [
+   280,
+   218
+  ]
+ },
+ "dropped_after_reading": 34,
+ "kept_from": {
+  "path": "artifacts/pilot/rev1/pairs.jsonl",
+  "sha256": "88b1661dcc4342ee1c6c786fc117c44876619665edbd5356850cdacb0f9b142a"
+ },
+ "held_sha256": "31ad9561fc10c2e0e2e43ebe4f03da3f352bdc9d8b4e8624c198edacdfbd0680",
+ "replies_by": "gemma4_e4b (base, vLLM FP8)",
+ "path": "artifacts/pilot/rev1/pairs_adj.jsonl",
+ "sha256": "8bbf8d74b92d43a8f6105dd5425682ae84e9cba50d94372a585b25e1accad454"
+}

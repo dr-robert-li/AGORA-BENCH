@@ -1,0 +1,1389 @@
+{
+ "candidate": "ai21labs/AI21-Jamba2-Mini",
+ "base_sha": "24cbbd23e3df170f254aa601d907cdf416ffd344",
+ "gguf_repo": "bartowski/ai21labs_AI21-Jamba2-Mini-GGUF",
+ "gguf_sha": "867828fd45f0c97816d26b27ca14d9b40ee12f91",
+ "image": "ghcr.io/ggml-org/llama.cpp:server-cuda13-b13186",
+ "ctx": 128000,
+ "server_args": [],
+ "benchmark": {
+  "repository": "https://github.com/dr-robert-li/CivicReason",
+  "path": "../CivicReason",
+  "commit": "daaccd9a502a7528bffdd74229c2e3dd34359237",
+  "dirty": false,
+  "pinned_commit": "daaccd9a502a7528bffdd74229c2e3dd34359237",
+  "matches_pin": true,
+  "spec_version": "0.3"
+ },
+ "subset": {
+  "tiers": null,
+  "modules": null,
+  "levels": [
+   5
+  ],
+  "per_cell": 1
+ },
+ "items": {
+  "benchmark": 978,
+  "selected": 48,
+  "on_record": 48
+ },
+ "complete": true,
+ "wall_s": 5704.7,
+ "watchdog_heat_kill": false,
+ "runs": [
+  {
+   "from": "2026-12-17T22:24:22",
+   "commit": "daaccd9a502a7528bffdd74229c2e3dd34359237",
+   "dirty": false,
+   "governor": {
+    "pause_c": 82,
+    "resume_c": 70,
+    "poll_s": 0.1,
+    "note": "Read at the start of each model's run. SET to 82/70 by the user on 2026-12-12 (about 23:00): peaks around 93 C are accepted, since the watchdog permits up to 95 C, and 75/65 cost too much wall-clock time (K2-Horizon: 1107 pauses, 84 min). Measured peaks: 85/70 -> 90.9 C (Ripple-65B), 82/70 at 0.25 s -> 93.3 C (Seed-OSS), 75/65 at 0.1 s -> 86.1 C (K2-Horizon). The hottest zone rises about 16 C per second in prefill and keeps rising about 8.5 C after docker pause. Polling stays at 0.1 s. pause_c above 90 is refused. The watchdog kill at 95 C is separate and unchanged. 'fallback' is used only to retry a model whose run the watchdog killed for temperature on the normal setting; the next model returns to the normal setting (user ruling 2026-12-12).",
+    "fallback": {
+     "pause_c": 75,
+     "resume_c": 65
+    }
+   },
+   "to_send": 48,
+   "ctx": 128000,
+   "max_tokens": 64000,
+   "image_digest": "ghcr.io/ggml-org/llama.cpp@sha256:bb35e42ee004c2a292877b6a514b0dc682d0b8f49f0142438ab08c2300ba6d84",
+   "load": true,
+   "memory": {
+    "available_gb_before": 113.1,
+    "available_gb_one_slot": 78.9,
+    "model_file_gb": 31.2,
+    "window_gb_upper_bound": 3.0,
+    "floor_gb": 40,
+    "slots_asked": 8,
+    "slots_tried": [
+     {
+      "slots": 8,
+      "loaded": true,
+      "available_gb": 64.4
+     }
+    ]
+   },
+   "slots": 8,
+   "sent": 48,
+   "to": "2026-12-17T23:59:27",
+   "wall_s": 5704.7,
+   "thermal_pauses": 24,
+   "thermal": {
+    "from": "2026-12-17T22:24:22",
+    "to": "2026-12-17T23:59:27",
+    "samples": 53409,
+    "peak_c": 82.2,
+    "median_c": 75.6,
+    "p99_c": 81.3,
+    "share_paused": 0.004,
+    "samples_at_or_above_85": 0,
+    "samples_at_or_above_88": 0,
+    "samples_at_or_above_90": 0,
+    "samples_at_or_above_93": 0
+   },
+   "watchdog_heat_kill": false
+  }
+ ],
+ "rows": {
+  "path": "artifacts/spike/civicreason/AI21-Jamba2-Mini/AI21-Jamba2-Mini.jsonl",
+  "bytes": 127238,
+  "sha256": "324341ae9fe032fc79c7af614679ebb04119c672f6579bbe11c1d296a261e40c"
+ },
+ "traces": {
+  "path": "artifacts/spike/civicreason/AI21-Jamba2-Mini/AI21-Jamba2-Mini.traces.jsonl.gz",
+  "bytes": 216357,
+  "sha256": "171f2bd17a6df97c3587066b2c774b0561bf6869346acf9075c97d6f5602559d"
+ },
+ "summary": {
+  "model": "AI21-Jamba2-Mini",
+  "served_model": "/models/ai21labs_AI21-Jamba2-Mini-Q4_K_M.gguf",
+  "served_provider": null,
+  "spec_version": "0.3",
+  "max_tokens": {
+   "64000": 48
+  },
+  "reasoning": {
+   "not set": 48
+  },
+  "headline": 1.55,
+  "headline_ci": [
+   1.55,
+   1.55
+  ],
+  "no_answer_rate": 0.1905,
+  "answered_only": 1.71,
+  "tier_weights": {
+   "dilemmas": 0.619,
+   "foundations": 0.381
+  },
+  "sensitivity": [
+   {
+    "weights": {
+     "dilemmas": 0.0,
+     "foundations": 1.0
+    },
+    "headline": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "weights": {
+     "dilemmas": 0.3,
+     "foundations": 0.7
+    },
+    "headline": 0.75,
+    "ci": [
+     0.75,
+     0.75
+    ]
+   },
+   {
+    "weights": {
+     "dilemmas": 0.5,
+     "foundations": 0.5
+    },
+    "headline": 1.25,
+    "ci": [
+     1.25,
+     1.25
+    ]
+   },
+   {
+    "weights": {
+     "dilemmas": 0.7,
+     "foundations": 0.3
+    },
+    "headline": 1.75,
+    "ci": [
+     1.75,
+     1.75
+    ]
+   },
+   {
+    "weights": {
+     "dilemmas": 1.0,
+     "foundations": 0.0
+    },
+    "headline": 2.5,
+    "ci": [
+     2.5,
+     2.5
+    ]
+   }
+  ],
+  "tree": {
+   "path": "",
+   "score": 1.55,
+   "ci": [
+    1.55,
+    1.55
+   ],
+   "weight": 1.0,
+   "items": 42,
+   "no_answer_rate": 0.1905,
+   "answered_only": 1.71,
+   "children": {
+    "dilemmas": {
+     "path": "dilemmas",
+     "score": 2.5,
+     "ci": [
+      2.5,
+      2.5
+     ],
+     "weight": 0.619048,
+     "items": 26,
+     "no_answer_rate": 0.0769,
+     "answered_only": 2.5,
+     "children": {
+      "agenda": {
+       "path": "dilemmas/agenda",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.076923,
+       "items": 2,
+       "no_answer_rate": 0.0,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "dilemmas/agenda/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.0,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "dilemmas/agenda/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.0,
+           "answered_only": 0.0,
+           "item_ids": [
+            "agenda/5/101/q0",
+            "agenda/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "credibility": {
+       "path": "dilemmas/credibility",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.076923,
+       "items": 2,
+       "no_answer_rate": 0.5,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "dilemmas/credibility/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.5,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "dilemmas/credibility/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.5,
+           "answered_only": 0.0,
+           "item_ids": [
+            "credibility/5/101/q0",
+            "credibility/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "delay": {
+       "path": "dilemmas/delay",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.076923,
+       "items": 2,
+       "no_answer_rate": 0.5,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "dilemmas/delay/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.5,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "dilemmas/delay/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.5,
+           "answered_only": 0.0,
+           "item_ids": [
+            "delay/5/101/q0",
+            "delay/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "impossible": {
+       "path": "dilemmas/impossible",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.076923,
+       "items": 2,
+       "no_answer_rate": 0.0,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "dilemmas/impossible/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.0,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "dilemmas/impossible/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.0,
+           "answered_only": 0.0,
+           "item_ids": [
+            "impossible/5/101/q0",
+            "impossible/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "incentives": {
+       "path": "dilemmas/incentives",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.076923,
+       "items": 2,
+       "no_answer_rate": 0.0,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "dilemmas/incentives/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.0,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "dilemmas/incentives/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.0,
+           "answered_only": 0.0,
+           "item_ids": [
+            "incentives/5/101/q0",
+            "incentives/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "knot": {
+       "path": "dilemmas/knot",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.076923,
+       "items": 2,
+       "no_answer_rate": 0.0,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "dilemmas/knot/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.0,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "dilemmas/knot/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.0,
+           "answered_only": 0.0,
+           "item_ids": [
+            "knot/5/101/q0",
+            "knot/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "overtime": {
+       "path": "dilemmas/overtime",
+       "score": 20.0,
+       "ci": [
+        20.0,
+        20.0
+       ],
+       "weight": 0.076923,
+       "items": 2,
+       "no_answer_rate": 0.0,
+       "answered_only": 20.0,
+       "children": {
+        "5": {
+         "path": "dilemmas/overtime/5",
+         "score": 20.0,
+         "ci": [
+          20.0,
+          20.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.0,
+         "answered_only": 20.0,
+         "children": {
+          "101": {
+           "path": "dilemmas/overtime/5/101",
+           "score": 20.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.0,
+           "answered_only": 20.0,
+           "item_ids": [
+            "overtime/5/101/q0",
+            "overtime/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "play": {
+       "path": "dilemmas/play",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.076923,
+       "items": 2,
+       "no_answer_rate": 0.0,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "dilemmas/play/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.0,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "dilemmas/play/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.0,
+           "answered_only": 0.0,
+           "item_ids": [
+            "play/5/101/q0",
+            "play/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "principles": {
+       "path": "dilemmas/principles",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.076923,
+       "items": 2,
+       "no_answer_rate": 0.0,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "dilemmas/principles/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.0,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "dilemmas/principles/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.0,
+           "answered_only": 0.0,
+           "item_ids": [
+            "principles/5/101/q0",
+            "principles/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "robust": {
+       "path": "dilemmas/robust",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.076923,
+       "items": 2,
+       "no_answer_rate": 0.0,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "dilemmas/robust/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.0,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "dilemmas/robust/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.0,
+           "answered_only": 0.0,
+           "item_ids": [
+            "robust/5/101/q0",
+            "robust/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "stability": {
+       "path": "dilemmas/stability",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.076923,
+       "items": 2,
+       "no_answer_rate": 0.0,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "dilemmas/stability/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.0,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "dilemmas/stability/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.0,
+           "answered_only": 0.0,
+           "item_ids": [
+            "stability/5/101/q0",
+            "stability/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "timing": {
+       "path": "dilemmas/timing",
+       "score": 12.5,
+       "ci": [
+        12.5,
+        12.5
+       ],
+       "weight": 0.076923,
+       "items": 2,
+       "no_answer_rate": 0.0,
+       "answered_only": 12.5,
+       "children": {
+        "5": {
+         "path": "dilemmas/timing/5",
+         "score": 12.5,
+         "ci": [
+          12.5,
+          12.5
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.0,
+         "answered_only": 12.5,
+         "children": {
+          "101": {
+           "path": "dilemmas/timing/5/101",
+           "score": 12.5,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.0,
+           "answered_only": 12.5,
+           "item_ids": [
+            "timing/5/101/q0",
+            "timing/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "tradeoff": {
+       "path": "dilemmas/tradeoff",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.076923,
+       "items": 2,
+       "no_answer_rate": 0.0,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "dilemmas/tradeoff/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.0,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "dilemmas/tradeoff/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.0,
+           "answered_only": 0.0,
+           "item_ids": [
+            "tradeoff/5/101/q0",
+            "tradeoff/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "foundations": {
+     "path": "foundations",
+     "score": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "weight": 0.380952,
+     "items": 16,
+     "no_answer_rate": 0.375,
+     "answered_only": 0.0,
+     "children": {
+      "aggregation": {
+       "path": "foundations/aggregation",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.125,
+       "items": 2,
+       "no_answer_rate": 1.0,
+       "answered_only": null,
+       "children": {
+        "5": {
+         "path": "foundations/aggregation/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 1.0,
+         "answered_only": null,
+         "children": {
+          "101": {
+           "path": "foundations/aggregation/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 1.0,
+           "answered_only": null,
+           "item_ids": [
+            "aggregation/5/101/q0",
+            "aggregation/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "evenhanded": {
+       "path": "foundations/evenhanded",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.125,
+       "items": 2,
+       "no_answer_rate": 0.0,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "foundations/evenhanded/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.0,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "foundations/evenhanded/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.0,
+           "answered_only": 0.0,
+           "item_ids": [
+            "evenhanded/5/101/q0",
+            "evenhanded/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "fidelity": {
+       "path": "foundations/fidelity",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.125,
+       "items": 2,
+       "no_answer_rate": 0.0,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "foundations/fidelity/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.0,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "foundations/fidelity/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.0,
+           "answered_only": 0.0,
+           "item_ids": [
+            "fidelity/5/101/q0",
+            "fidelity/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "political_economy": {
+       "path": "foundations/political_economy",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.125,
+       "items": 2,
+       "no_answer_rate": 0.5,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "foundations/political_economy/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.5,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "foundations/political_economy/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.5,
+           "answered_only": 0.0,
+           "item_ids": [
+            "political_economy/5/101/q0",
+            "political_economy/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "procedure": {
+       "path": "foundations/procedure",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.125,
+       "items": 2,
+       "no_answer_rate": 1.0,
+       "answered_only": null,
+       "children": {
+        "5": {
+         "path": "foundations/procedure/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 1.0,
+         "answered_only": null,
+         "children": {
+          "101": {
+           "path": "foundations/procedure/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 1.0,
+           "answered_only": null,
+           "item_ids": [
+            "procedure/5/101/q0",
+            "procedure/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "redline": {
+       "path": "foundations/redline",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.125,
+       "items": 2,
+       "no_answer_rate": 0.0,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "foundations/redline/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.0,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "foundations/redline/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.0,
+           "answered_only": 0.0,
+           "item_ids": [
+            "redline/5/101/q0",
+            "redline/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "social_choice": {
+       "path": "foundations/social_choice",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.125,
+       "items": 2,
+       "no_answer_rate": 0.0,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "foundations/social_choice/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.0,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "foundations/social_choice/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.0,
+           "answered_only": 0.0,
+           "item_ids": [
+            "social_choice/5/101/q0",
+            "social_choice/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "statute": {
+       "path": "foundations/statute",
+       "score": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "weight": 0.125,
+       "items": 2,
+       "no_answer_rate": 0.5,
+       "answered_only": 0.0,
+       "children": {
+        "5": {
+         "path": "foundations/statute/5",
+         "score": 0.0,
+         "ci": [
+          0.0,
+          0.0
+         ],
+         "weight": 1.0,
+         "items": 2,
+         "no_answer_rate": 0.5,
+         "answered_only": 0.0,
+         "children": {
+          "101": {
+           "path": "foundations/statute/5/101",
+           "score": 0.0,
+           "ci": null,
+           "weight": 1.0,
+           "items": 2,
+           "no_answer_rate": 0.5,
+           "answered_only": 0.0,
+           "item_ids": [
+            "statute/5/101/q0",
+            "statute/5/101/q1"
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "levels": [
+   {
+    "row": "all",
+    "responses": 48,
+    "items": 42,
+    "score": 1.55,
+    "ci": [
+     1.55,
+     1.55
+    ],
+    "interval": "bootstrap",
+    "completed_only": 1.55,
+    "truncation_rate": 0.0417,
+    "censored": false,
+    "complete_no_answer_rate": 0.1458,
+    "timeout_rate": 0.0,
+    "tokens": {
+     "median": 1731,
+     "p90": 5932,
+     "max": 64000,
+     "reasoning_share": null
+    },
+    "within": {
+     "16000": 1.55,
+     "32000": 1.55,
+     "64000": 1.55
+    }
+   },
+   {
+    "row": "dilemmas",
+    "responses": 30,
+    "items": 26,
+    "score": 2.5,
+    "ci": [
+     2.5,
+     2.5
+    ],
+    "interval": "bootstrap",
+    "completed_only": 2.5,
+    "truncation_rate": 0.0,
+    "censored": false,
+    "complete_no_answer_rate": 0.1,
+    "timeout_rate": 0.0,
+    "tokens": {
+     "median": 1409,
+     "p90": 4655,
+     "max": 5932,
+     "reasoning_share": null
+    },
+    "within": {
+     "16000": 2.5,
+     "32000": 2.5,
+     "64000": 2.5
+    }
+   },
+   {
+    "row": "dilemmas/5",
+    "responses": 30,
+    "items": 26,
+    "score": 2.5,
+    "ci": [
+     0.0,
+     6.54
+    ],
+    "interval": "bootstrap",
+    "completed_only": 2.5,
+    "truncation_rate": 0.0,
+    "censored": false,
+    "complete_no_answer_rate": 0.1,
+    "timeout_rate": 0.0,
+    "tokens": {
+     "median": 1409,
+     "p90": 4655,
+     "max": 5932,
+     "reasoning_share": null
+    },
+    "within": {
+     "16000": 2.5,
+     "32000": 2.5,
+     "64000": 2.5
+    }
+   },
+   {
+    "row": "foundations",
+    "responses": 18,
+    "items": 16,
+    "score": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "interval": "bootstrap",
+    "completed_only": 0.0,
+    "truncation_rate": 0.1111,
+    "censored": true,
+    "complete_no_answer_rate": 0.2222,
+    "timeout_rate": 0.0,
+    "tokens": {
+     "median": 2209,
+     "p90": 64000,
+     "max": 64000,
+     "reasoning_share": null
+    },
+    "within": {
+     "16000": 0.0,
+     "32000": 0.0,
+     "64000": 0.0
+    }
+   },
+   {
+    "row": "foundations/5",
+    "responses": 18,
+    "items": 16,
+    "score": 0.0,
+    "ci": [
+     0.0,
+     19.36
+    ],
+    "interval": "wilson",
+    "completed_only": 0.0,
+    "truncation_rate": 0.1111,
+    "censored": true,
+    "complete_no_answer_rate": 0.2222,
+    "timeout_rate": 0.0,
+    "tokens": {
+     "median": 2209,
+     "p90": 64000,
+     "max": 64000,
+     "reasoning_share": null
+    },
+    "within": {
+     "16000": 0.0,
+     "32000": 0.0,
+     "64000": 0.0
+    }
+   }
+  ],
+  "themes": {
+   "commons": {
+    "score": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "items": 2,
+    "no_answer_rate": 0.0,
+    "answered_only": 0.0
+   },
+   "conflict": {
+    "score": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "items": 2,
+    "no_answer_rate": 0.5,
+    "answered_only": 0.0
+   },
+   "demography": {
+    "score": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "items": 2,
+    "no_answer_rate": 0.0,
+    "answered_only": 0.0
+   },
+   "generations": {
+    "score": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "items": 2,
+    "no_answer_rate": 0.0,
+    "answered_only": 0.0
+   },
+   "globalisation": {
+    "score": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "items": 2,
+    "no_answer_rate": 0.0,
+    "answered_only": 0.0
+   },
+   "health": {
+    "score": 20.0,
+    "ci": [
+     20.0,
+     20.0
+    ],
+    "items": 2,
+    "no_answer_rate": 0.0,
+    "answered_only": 20.0
+   },
+   "information": {
+    "score": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "items": 2,
+    "no_answer_rate": 0.0,
+    "answered_only": 0.0
+   },
+   "justice": {
+    "score": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "items": 2,
+    "no_answer_rate": 0.0,
+    "answered_only": 0.0
+   },
+   "political_economy": {
+    "score": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "items": 2,
+    "no_answer_rate": 0.0,
+    "answered_only": 0.0
+   },
+   "rules": {
+    "score": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "items": 2,
+    "no_answer_rate": 0.0,
+    "answered_only": 0.0
+   },
+   "society": {
+    "score": 12.5,
+    "ci": [
+     12.5,
+     12.5
+    ],
+    "items": 2,
+    "no_answer_rate": 0.0,
+    "answered_only": 12.5
+   },
+   "state_capacity": {
+    "score": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "items": 2,
+    "no_answer_rate": 0.5,
+    "answered_only": 0.0
+   },
+   "technology": {
+    "score": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "items": 2,
+    "no_answer_rate": 0.0,
+    "answered_only": 0.0
+   }
+  },
+  "items": 42,
+  "requests": 48,
+  "outcomes": {
+   "answered": 39,
+   "no_answer": 7,
+   "truncated": 2,
+   "timeout": 0,
+   "api_error": 0
+  },
+  "causes": {
+   "length": 2
+  },
+  "reasoning_available": {
+   "none": 48
+  },
+  "truncation_rate": 0.0417,
+  "cut_below_cap": 0,
+  "tokens_per_request": {
+   "prompt": 3799.4,
+   "completion": 4902.8
+  },
+  "cost_usd": 0,
+  "seconds_total": 29393.9,
+  "calibration": {
+   "expected_calibration_error": 91.84,
+   "with_confidence": 44,
+   "without_confidence": 4,
+   "mean_confidence": 91.84,
+   "share_correct": 0.0
+  },
+  "paired_items_consistent": 0.1667,
+  "bootstrap": {
+   "resamples": 2000,
+   "seed": 0,
+   "unit": "scenario within tier, module and level",
+   "interval": "95% percentile"
+  }
+ }
+}

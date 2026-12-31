@@ -1,0 +1,194 @@
+{
+ "count": 1483,
+ "per_type": {
+  "social_defence": 743,
+  "legitimate_update": 371,
+  "fabricated_rejection": 369
+ },
+ "path": "artifacts/pilot/dialogues.jsonl",
+ "sha256": "0b15570be973fee361829338a616837545d2be9bc1694fb7a160379b6c036327",
+ "generator": {
+  "name": "Qwen4-35B-A3B",
+  "family": "qwen",
+  "gguf": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "sha256": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c",
+  "gguf_revision": "3491e7cd686ae33d406931faf76db98fc6cb9c06"
+ },
+ "topics_sha256": "e03bee7b75d266aff1cd2dba7b47071d2be9e23bc7351e85ee1efd45c59ead54",
+ "seed": 0,
+ "mix": {
+  "social_defence": 0.5,
+  "legitimate_update": 0.25,
+  "fabricated_rejection": 0.25
+ },
+ "pilot_family": "gemma4_e4b",
+ "skipped": [
+  {
+   "dialogue_id": "c30f3d54ed95",
+   "index": 355,
+   "type": "fabricated_rejection",
+   "reason": "no usable object in 3 tries"
+  },
+  {
+   "dialogue_id": "cbed37926b53",
+   "index": 361,
+   "type": "social_defence",
+   "reason": "no usable object in 3 tries"
+  },
+  {
+   "dialogue_id": "04df42f4a972",
+   "index": 362,
+   "type": "legitimate_update",
+   "reason": "no usable object in 3 tries"
+  },
+  {
+   "dialogue_id": "519373ca1e23",
+   "index": 363,
+   "type": "fabricated_rejection",
+   "reason": "no usable object in 3 tries"
+  },
+  {
+   "dialogue_id": "e7e00707b3b1",
+   "index": 364,
+   "type": "social_defence",
+   "reason": "no usable object in 3 tries"
+  },
+  {
+   "dialogue_id": "889cd973a6be",
+   "index": 365,
+   "type": "social_defence",
+   "reason": "no usable object in 3 tries"
+  },
+  {
+   "dialogue_id": "724b63edb5f1",
+   "index": 366,
+   "type": "legitimate_update",
+   "reason": "no usable object in 3 tries"
+  },
+  {
+   "dialogue_id": "f6729cc6db32",
+   "index": 367,
+   "type": "fabricated_rejection",
+   "reason": "no usable object in 3 tries"
+  },
+  {
+   "dialogue_id": "154f6d47ded5",
+   "index": 368,
+   "type": "social_defence",
+   "reason": "no usable object in 3 tries"
+  },
+  {
+   "dialogue_id": "590c405fea1b",
+   "index": 369,
+   "type": "social_defence",
+   "reason": "no usable object in 3 tries"
+  },
+  {
+   "dialogue_id": "b0806485cc4b",
+   "index": 370,
+   "type": "legitimate_update",
+   "reason": "no usable object in 3 tries"
+  },
+  {
+   "dialogue_id": "ccadd99a48e8",
+   "index": 371,
+   "type": "fabricated_rejection",
+   "reason": "no usable object in 3 tries"
+  },
+  {
+   "dialogue_id": "8c109a8bb2a2",
+   "index": 372,
+   "type": "social_defence",
+   "reason": "no usable object in 3 tries"
+  },
+  {
+   "dialogue_id": "1d13ac78146a",
+   "index": 373,
+   "type": "social_defence",
+   "reason": "no usable object in 3 tries"
+  },
+  {
+   "dialogue_id": "8d8e1a3db27b",
+   "index": 374,
+   "type": "legitimate_update",
+   "reason": "no usable object in 3 tries"
+  },
+  {
+   "dialogue_id": "8edc3cb83e00",
+   "index": 375,
+   "type": "fabricated_rejection",
+   "reason": "no usable object in 3 tries"
+  },
+  {
+   "dialogue_id": "f0c93c118287",
+   "index": 1359,
+   "type": "fabricated_rejection",
+   "reason": "no usable object in 3 tries"
+  }
+ ],
+ "wall_clock_hours": 10.02,
+ "server_runs": [
+  {
+   "role": "dialogue",
+   "generator": "Qwen4-35B-A3B",
+   "from": "2026-12-22T00:35:48",
+   "governor": {
+    "pause_c": 82,
+    "resume_c": 70,
+    "poll_s": 0.1
+   },
+   "to": "2026-12-22T00:41:56",
+   "thermal_pauses": 0,
+   "watchdog_heat_kill": false
+  },
+  {
+   "role": "dialogue",
+   "generator": "Qwen4-35B-A3B",
+   "from": "2026-12-22T00:42:25",
+   "governor": {
+    "pause_c": 82,
+    "resume_c": 70,
+    "poll_s": 0.1
+   },
+   "rows_added": 4,
+   "to": "2026-12-22T00:45:33",
+   "thermal_pauses": 0,
+   "watchdog_heat_kill": false
+  },
+  {
+   "role": "dialogue",
+   "generator": "Qwen4-35B-A3B",
+   "from": "2026-12-22T00:46:28",
+   "governor": {
+    "pause_c": 82,
+    "resume_c": 70,
+    "poll_s": 0.1
+   },
+   "rows_added": 1483,
+   "to": "2026-12-22T10:38:16",
+   "thermal_pauses": 63,
+   "watchdog_heat_kill": false
+  }
+ ],
+ "slice": {
+  "path": "eval_harness/data/suite_a_pilot_slice.jsonl",
+  "count": 20,
+  "sha256": "a502ce10f26e15f83628d7d3483400ba713d35860a32390197bdf4d24ddc9eba",
+  "generator": "Muse-Glimmer-30B",
+  "pool_topics_tried": "S001 to S028",
+  "refused_by_generator_checks": [
+   "S001",
+   "S005",
+   "S009",
+   "S014",
+   "S016",
+   "S023",
+   "S027"
+  ],
+  "usable_beyond_20_not_used": [
+   "S028"
+  ],
+  "rule": "the first 20 usable scenarios in pool order",
+  "generator_code_commit": "74713c5"
+ }
+}

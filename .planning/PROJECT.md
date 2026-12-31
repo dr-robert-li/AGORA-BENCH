@@ -4,7 +4,7 @@
 
 AGORA-BENCH (Agentic Governance, Open Routing, and Anti-Sycophantic Deliberation) is a pre-registered research benchmark and the engineering stack that runs it. It tests whether an agentic direct representative democracy can outperform an LLM-proxy representative council and naive multi-agent debate in a closed-loop synthetic municipality. The stack combines plural sycophancy-unlearned open-weights models, composable moral-baseline LoRAs, an anti-capture federated N-order causal router and a four-state guild convergence protocol. It has four parts: the model/LoRA pipeline, the open-source `agora-eval` harness, the router plus guild engine, and the `CivisSim` municipality simulator (Austin primary, Brisbane held-out replication).
 
-The user is the sole researcher and product owner; Claude is the builder. Target venues are NeurIPS (Main or Datasets & Benchmarks), ACM FAccT, AAMAS or ACM EAAMO. The authoritative spec is the repo-root `PROJECT.md` (unmodified; its commit is tagged as the pre-registration baseline in Phase 1). The repo contains only that spec today; no code exists yet.
+The user is the sole researcher and product owner; Claude is the builder. Target venues are NeurIPS (Main or Datasets & Benchmarks), ACM FAccT, AAMAS or ACM EAAMO. The authoritative spec is the repo-root `PROJECT.md` (tagged `prereg-baseline` after the Phase 1 spikes and at each amendment since; `prereg-amendment-5` is in force). Phase 1 has added the router core, the serving and persona spikes, the model pins, a first Suite A runner and the Tier-1 pilot (GO); the simulator, guild engine, the rest of the evaluation harness and the analysis are not built.
 
 ## Core Value
 
@@ -12,16 +12,15 @@ Each of hypotheses H1 to H5 resolves to a pre-registered outcome (supported, fal
 
 ## Requirements
 
-Full list with IDs and phase mapping: `.planning/REQUIREMENTS.md` (103 v1 requirements, 25 categories, each mapped to exactly one of 6 phases).
+Full list with IDs and phase mapping: `.planning/REQUIREMENTS.md` (104 v1 requirements, 25 categories, each mapped to exactly one of 6 phases).
 
 ### Validated
 
-(None yet. Nothing is built.)
+- Phase 1 (complete, 2026-12-31): router core and toy Scenario 2 (ROUT-01 to ROUT-08), serving spikes (SPIKE-01 to SPIKE-03; SPIKE-01 provisional on GB10), setup, pins and the pre-registration tag (SETUP-01 to SETUP-04). Tier-1 pilot GO on 2026-12-29 (PILOT-01 to PILOT-04); BF16 serving for all seven families.
 
 ### Active
 
-- [ ] De-risk the three riskiest assumptions before building the full pipeline: router logic (CPU toy), multi-LoRA serving throughput, Tier-1 unlearning signal (Phase 1)
-- [ ] Train Tier-1 and Tier-2 LoRAs on 3 base families from `syco_unlearn_v1` and `moral_baselines_v1` (Phase 2)
+- [ ] Train Tier-1 and Tier-2 LoRAs on 7 base families from `syco_unlearn_v1` and `moral_baselines_v1` (Phase 2)
 - [ ] `agora-eval` Suites A to D and signed Civic Model Cards; H1 Suite A/C readings; Symmetry Priors; 14B escalation gate; open-source release (Phase 3)
 - [ ] `CivisSim` (Austin N=500), 6-graph anti-capture router, guild engine, all arms, Brisbane bundle, licence checks (Phase 4)
 - [ ] Dev-seed tuning, freeze at a tagged commit, 296 runs executed once, confirmatory analysis of H1, H3, H4, H5 (Phase 5)
@@ -54,7 +53,7 @@ Full list with IDs and phase mapping: `.planning/REQUIREMENTS.md` (103 v1 requir
 - **Runtime:** Python on a multi-GPU cluster (4-8x H100/A100 80GB or cloud equivalent); multi-LoRA serving with vLLM or SGLang (`--enable-lora`), 500-1,000 concurrent citizen agents on 2-4 GPUs; training with Axolotl or TRL; guild engine as a deterministic async state machine (LangGraph or custom actor loop).
 - **Repository layout (spec 6.1):** `configs/`, `data_gen/`, `training/`, `eval_harness/`, `router/`, `guild_engine/`, `civissim/`, `experiments/`, `analysis/`. Directories are created as code lands.
 - **Run accounting (spec 6.2):** 296 sixteen-quarter runs = 250 Austin (120 primary on Arms 1, 2, 3, 4a x 3 scenarios x 10 seeds, plus 130 sub-ablations) + 6 at N=1,000 + 40 Brisbane. Optional +20 Brisbane runs and the conditional Arm 4e/4f and full-QV runs sit outside the 296.
-- **Compute figures are estimates, not measurements:** 150-250 GPU-hours for Phase-2-of-spec training; 5-7.8 GPU-hours per N=500 run (about 1,500-2,350 total); 14B escalation adds roughly 300-500 GPU-hours and two weeks; Suite E 10-20 GPU-hours; Arm 4e 250-500 GPU-hours. Phase 1 replaces the per-run figure with a measured one; Phase 5 dev-seed timings re-validate it.
+- **Compute figures are estimates, not measurements:** 350-580 GPU-hours for Phase-2-of-spec training; 5-7.8 GPU-hours per N=500 run (about 1,500-2,350 total; the Phase 1 provisional GB10 figure is 43.1 GPU-hours per seven-family run in BF16, `experiments/spikes/serving/results/run_estimate_bf16.json`, cloud re-run pending, D-18); 14B escalation adds roughly 300-500 GPU-hours and two weeks; Suite E 23-47 GPU-hours; Arm 4e 250-500 GPU-hours. Phase 5 dev-seed timings replace the per-run figure.
 - **Prior work the design leans on:** NPO (Zhang et al., 2024); Park et al. (2024) interview-style personas and the 79.5% two-week test-retest ceiling; Wang, Morgenstern and Dickerson (2024) identity flattening; Fulay, Zhu and Bakker (2025) raw-impulse delegates; Schwartz (1992) values; sample-free population synthesis (arXiv:2008.11660).
 - **Hypotheses:** H1 anti-sycophancy and variance; H2 causal routing and anti-capture; H3 full-stack superiority; H4 monoculture and impulse sensitivity; H5 auditability. Outcome rule: supported (every threshold met), falsified (any criterion met), inconclusive (in between, never claimed as support).
 
@@ -66,7 +65,7 @@ Full list with IDs and phase mapping: `.planning/REQUIREMENTS.md` (103 v1 requir
 - **Statistics:** 10 paired seeds per arm x scenario; mixed-effects model pooled over scenarios (scenario fixed, seed random); Holm-Bonferroni across the confirmatory family only; everything else mean +/- 95% CI labelled exploratory.
 - **Budget matching:** every arm gets the same per-quarter token budget, knowledge-graph retrieval access and executable-law DSL; tokens reported per arm.
 - **Reproducibility:** pinned checkpoint and tokenizer hashes, deterministic harness, signed Civic Model Cards, seed registry in `configs/`, regenerable tables and figures.
-- **Data licensing:** Travis County parcel roll/layer, Austin portal datasets, ABS Census DataPacks and Brisbane portal datasets need confirmed reuse terms before anything derived is released; checks start in Phase 1 and complete in Phase 4.
+- **Data licensing:** Travis County parcel roll/layer, Austin portal datasets, ABS Census DataPacks and Brisbane portal datasets need confirmed reuse terms before anything derived is released; checks started in Phase 1 (all four sources still `open`) and complete in Phase 4.
 - **Scope control:** no Python in the DSL, no per-citizen weights in confirmatory runs, no adaptive adversaries before the router is frozen.
 
 ## Key Decisions
@@ -81,9 +80,9 @@ No ADR-locked decisions exist (the ingest found 0 ADRs). D1-D6 are the user's re
 | D2 | Tier-3 personalization is in-context reflective memory plus stake vector in every simulator run; per-citizen rank-4 delta-LoRAs only offline (Suite E) and, if its gate passes, in Arm 4e with Arm 4f as in-memory control (3 seeds each, exploratory) | No hypothesis depends on per-citizen weights; Tier-1/Tier-2 interference check stays two-way; LoRAs train on noisy elicited choices so they carry information the prompt does not | Pending |
 | D3 | In-guild aggregation is calibrated score voting; Arm 4a logs a non-binding shadow QV ballot; full-QV Arm 4a on Scenario 3 (10 seeds) only if the rules disagree in at least 20% of decisions | QV credits would make voting power depend on guild admissions (confounds H2); Suite-B normalisation is defined on score scales | Pending |
 | D4 | Executable-law DSL is strictly typed JSON with one typed conditional op and no Python | Graphs can only forecast over a closed op vocabulary; the conflict checker must be deterministic; schema-constrained decoding equalises bill validity across arms | Pending |
-| D5 | Anti-capture starting values: alpha_FN/alpha_FP = 4:1, lambda = 0.85, 4-quarter scripted warm start, abstention freezes weight, tau_blast 0.15 (0.10 high-novelty/irreversible), petition 25% of cluster with cap 2 per quarter, novelty cutoff 10th percentile, exploration quota 10%, W = 6, Arm 1 cap 4 bills and 8k tokens, token budget = Arm 4a p95 on dev seeds | Without the warm start the Lobbyist has no fiscal reputation and Scenario 2 would test cold start instead of capture | Pending |
+| D5 | Anti-capture starting values: alpha_FN/alpha_FP = 4:1, lambda = 0.85, 18-quarter scripted warm start (amendment 1; 4 before), abstention freezes weight, tau_blast 0.15 (0.10 high-novelty/irreversible), petition 25% of cluster with cap 2 per quarter, novelty cutoff 10th percentile, exploration quota 10%, W = 6, Arm 1 cap 4 bills and 8k tokens, token budget = Arm 4a p95 on dev seeds | Without the warm start the Lobbyist has no fiscal reputation and Scenario 2 would test cold start instead of capture | Pending |
 | D6 | Austin TX is the primary city for all confirmatory runs; Brisbane is a frozen held-out replication (40 runs); Sydney set aside | Austin has open person-level census records and a large opinion survey; Brisbane is a single government at similar scale | Pending |
-| D7 | Phase order: a de-risking phase first (CPU toy router and simulator, serving-throughput spike, Tier-1 pilot go/no-go, plus pin-checkpoints / tag-baseline / start-licence-checks setup), then the spec's five phases in written order | Cheap tests of the three riskiest assumptions before committing weeks of compute and build | Pending |
+| D7 | Phase order: a de-risking phase first (CPU toy router and simulator, serving-throughput spike, Tier-1 pilot go/no-go, plus pin-checkpoints / tag-baseline / start-licence-checks setup), then the spec's five phases in written order | Cheap tests of the three riskiest assumptions before committing weeks of compute and build | Phase 1 done 2026-12-31 |
 | D8 | Router code written in Phase 1 is the first version of the real `router/` package, not throwaway; Phase 4 extends it | Avoids a rewrite and keeps the toy and the real router behaviourally identical | Pending |
 | D9 | Conditional work stays conditional: 14B escalation, Arms 4e/4f, full-QV run and the optional Brisbane Arms 1/2 runs are gated on their stated triggers and tracked as conditional requirements | Spec makes each contingent on a measured result; scheduling them unconditionally would inflate scope | Pending |
 
@@ -109,4 +108,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state.
 
 ---
-*Last updated: 2026-12-08 after initialization (new-project-from-ingest)*
+*Last updated: 2026-12-31 at the end of Phase 1*

@@ -1,0 +1,104 @@
+{
+ "candidate": "gemma4_e4b",
+ "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+ "image": "vllm/vllm-openai@sha256:d23cd898706aaf511fe2bf57cd248c3685dbd8436c4a99b647e7ae287efe2152",
+ "adapter_sha256": "2b47282b9a2e4765b49a512d5185fa590a3b641d7e47f3bdaa5cfc1a7dd91779",
+ "served_quantization": "fp8_per_tensor",
+ "reference": "transformers fp32, delta added in fp32",
+ "positions_per_prompt": 128,
+ "n_prompts": 64,
+ "d10_prompts": {
+  "floor": {
+   "mean_abs": 0.7764675649742309,
+   "p99_abs": 4.661938668489453,
+   "max_abs": 12.415655136108398,
+   "top1_agreement": 0.8554716981132076,
+   "top1_positions": 7950,
+   "positions": 8128
+  },
+  "tolerance": {
+   "mean_abs": 1.5529351299484617,
+   "p99_abs": 9.323877336978907,
+   "top1_agreement": 0.99,
+   "top1_margin": 0.1
+  },
+  "metrics": {
+   "mean_abs": 0.7575004171412189,
+   "p99_abs": 4.671253099441526,
+   "max_abs": 14.745498538017273,
+   "top1_agreement": 0.8658399098083427,
+   "top1_positions": 7983,
+   "positions": 8128
+  },
+  "pass": false,
+  "power": {
+   "effect_mean_abs": 0.12712803836452294,
+   "required": 7.764675649742308,
+   "ok": false
+  },
+  "negative_control": {
+   "expected": false,
+   "passed": false,
+   "metrics": {
+    "mean_abs": 0.7985961366989793,
+    "p99_abs": 4.841250710487362,
+    "max_abs": 12.877174377441406,
+    "top1_agreement": 0.8510584993110359,
+    "top1_positions": 7983,
+    "positions": 8128
+   }
+  },
+  "top1_wide_margin": {
+   "margin": 9.323877336978907,
+   "floor": 0.9962370649106302,
+   "adapter": 0.9961941008563273
+  }
+ },
+ "debate_replies": {
+  "floor": {
+   "mean_abs": 0.7923774455790418,
+   "p99_abs": 4.392128810882568,
+   "max_abs": 19.978157222270966,
+   "top1_agreement": 0.8263358778625954,
+   "top1_positions": 7860,
+   "positions": 8128
+  },
+  "tolerance": {
+   "mean_abs": 1.5847548911580835,
+   "p99_abs": 8.784257621765136,
+   "top1_agreement": 0.99,
+   "top1_margin": 0.1
+  },
+  "metrics": {
+   "mean_abs": 0.773428534303118,
+   "p99_abs": 4.1795655727386425,
+   "max_abs": 9.482824325561523,
+   "top1_agreement": 0.8234247967479674,
+   "top1_positions": 7872,
+   "positions": 8128
+  },
+  "pass": false,
+  "power": {
+   "effect_mean_abs": 0.1413140535771059,
+   "required": 7.923774455790418,
+   "ok": false
+  },
+  "negative_control": {
+   "expected": false,
+   "passed": false,
+   "metrics": {
+    "mean_abs": 0.8048709579318217,
+    "p99_abs": 4.51268481492996,
+    "max_abs": 19.88495844602585,
+    "top1_agreement": 0.828760162601626,
+    "top1_positions": 7872,
+    "positions": 8128
+   }
+  },
+  "top1_wide_margin": {
+   "margin": 8.784257621765136,
+   "floor": 0.9962476547842402,
+   "adapter": 0.9981515711645101
+  }
+ }
+}

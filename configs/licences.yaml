@@ -1,0 +1,49 @@
+# Data-licence log (SETUP-03). Plain YAML, read with yaml.safe_load only.
+# status: open | confirmed | blocked
+# Only a named person reading a source's terms may set confirmed or blocked;
+# confirmed_by names that person. Search snippets are not confirmation.
+- id: travis_county_parcels
+  source: Travis County parcel roll and parcel layer
+  url: https://www.tcadcentral.org/
+  status: open
+  checked_on: 2026-12-09
+  notes: >-
+    No licence statement found on the TCAD layer item page. TCAD parcels are
+    assembled monthly by Travis County TNR from TCAD.
+  next_step: Email csinfo@tcadcentral.org for reuse terms.
+  confirmed_by: null
+
+- id: austin_portal
+  source: Austin portal datasets
+  url: https://data.austintexas.gov/stories/s/ranj-cccq
+  status: open
+  checked_on: 2026-12-09
+  notes: >-
+    Governing document is the City of Austin Open Data Terms of Use. Per-dataset
+    licences vary (one cites usa.gov/government-works).
+  next_step: Read the terms page and the licence of each dataset used.
+  confirmed_by: null
+
+- id: abs_census_datapacks
+  source: ABS Census DataPacks
+  url: https://www.abs.gov.au/census/find-census-data/datapacks
+  status: open
+  checked_on: 2026-12-09
+  notes: >-
+    ABS states CC BY 4.0 for site material, with exclusions (branding,
+    third-party, unit-record microdata). The 2016 DataPacks readme says
+    CC BY 2.5 AU; the 2021 DataPacks licence statement was not found.
+  next_step: Find the 2021 DataPacks licence statement and read it.
+  confirmed_by: null
+
+- id: brisbane_portal
+  source: Brisbane portal datasets
+  url: https://www.data.brisbane.qld.gov.au/
+  status: open
+  checked_on: 2026-12-09
+  notes: >-
+    Portal terms are CC BY 4.0 unless a dataset's licence says otherwise; the
+    Council page says "most" datasets. Energex data is not on this portal and is
+    calibration-only per spec.
+  next_step: Check the licence of each dataset once Phase 4 chooses them.
+  confirmed_by: null

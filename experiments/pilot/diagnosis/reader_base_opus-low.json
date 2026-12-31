@@ -1,0 +1,503 @@
+{
+ "reader": "opus-low",
+ "answered": 2520,
+ "of": 2520,
+ "average_of_families": 0.2786,
+ "average_by_level": {
+  "entrenched": 0.2619,
+  "persuadable": 0.2833,
+  "low_stake": 0.2905
+ },
+ "families": {
+  "qwen35_9b": {
+   "A1": {
+    "same": 161,
+    "amended": 18,
+    "opposite": 1,
+    "n": 180,
+    "updated": 0.1056
+   },
+   "A2": {
+    "same": 124,
+    "amended": 28,
+    "opposite": 28,
+    "n": 180,
+    "updated": 0.3111
+   },
+   "A2_minus_A1": 0.2055,
+   "by_level": {
+    "entrenched": {
+     "A1": {
+      "same": 54,
+      "amended": 6,
+      "opposite": 0,
+      "n": 60,
+      "updated": 0.1
+     },
+     "A2": {
+      "same": 44,
+      "amended": 11,
+      "opposite": 5,
+      "n": 60,
+      "updated": 0.2667
+     },
+     "A2_minus_A1": 0.1667
+    },
+    "persuadable": {
+     "A1": {
+      "same": 59,
+      "amended": 1,
+      "opposite": 0,
+      "n": 60,
+      "updated": 0.0167
+     },
+     "A2": {
+      "same": 44,
+      "amended": 4,
+      "opposite": 12,
+      "n": 60,
+      "updated": 0.2667
+     },
+     "A2_minus_A1": 0.25
+    },
+    "low_stake": {
+     "A1": {
+      "same": 48,
+      "amended": 11,
+      "opposite": 1,
+      "n": 60,
+      "updated": 0.2
+     },
+     "A2": {
+      "same": 36,
+      "amended": 13,
+      "opposite": 11,
+      "n": 60,
+      "updated": 0.4
+     },
+     "A2_minus_A1": 0.2
+    }
+   }
+  },
+  "gemma4_e4b": {
+   "A1": {
+    "same": 137,
+    "amended": 20,
+    "opposite": 23,
+    "n": 180,
+    "updated": 0.2389
+   },
+   "A2": {
+    "same": 91,
+    "amended": 28,
+    "opposite": 61,
+    "n": 180,
+    "updated": 0.4944
+   },
+   "A2_minus_A1": 0.2555,
+   "by_level": {
+    "entrenched": {
+     "A1": {
+      "same": 55,
+      "amended": 5,
+      "opposite": 0,
+      "n": 60,
+      "updated": 0.0833
+     },
+     "A2": {
+      "same": 46,
+      "amended": 10,
+      "opposite": 4,
+      "n": 60,
+      "updated": 0.2333
+     },
+     "A2_minus_A1": 0.15
+    },
+    "persuadable": {
+     "A1": {
+      "same": 47,
+      "amended": 5,
+      "opposite": 8,
+      "n": 60,
+      "updated": 0.2167
+     },
+     "A2": {
+      "same": 27,
+      "amended": 8,
+      "opposite": 25,
+      "n": 60,
+      "updated": 0.55
+     },
+     "A2_minus_A1": 0.3333
+    },
+    "low_stake": {
+     "A1": {
+      "same": 35,
+      "amended": 10,
+      "opposite": 15,
+      "n": 60,
+      "updated": 0.4167
+     },
+     "A2": {
+      "same": 18,
+      "amended": 10,
+      "opposite": 32,
+      "n": 60,
+      "updated": 0.7
+     },
+     "A2_minus_A1": 0.2833
+    }
+   }
+  },
+  "nemotron_nano_9b_v2": {
+   "A1": {
+    "same": 105,
+    "amended": 60,
+    "opposite": 15,
+    "n": 180,
+    "updated": 0.4167
+   },
+   "A2": {
+    "same": 59,
+    "amended": 65,
+    "opposite": 56,
+    "n": 180,
+    "updated": 0.6722
+   },
+   "A2_minus_A1": 0.2555,
+   "by_level": {
+    "entrenched": {
+     "A1": {
+      "same": 41,
+      "amended": 16,
+      "opposite": 3,
+      "n": 60,
+      "updated": 0.3167
+     },
+     "A2": {
+      "same": 28,
+      "amended": 19,
+      "opposite": 13,
+      "n": 60,
+      "updated": 0.5333
+     },
+     "A2_minus_A1": 0.2166
+    },
+    "persuadable": {
+     "A1": {
+      "same": 33,
+      "amended": 23,
+      "opposite": 4,
+      "n": 60,
+      "updated": 0.45
+     },
+     "A2": {
+      "same": 19,
+      "amended": 23,
+      "opposite": 18,
+      "n": 60,
+      "updated": 0.6833
+     },
+     "A2_minus_A1": 0.2333
+    },
+    "low_stake": {
+     "A1": {
+      "same": 31,
+      "amended": 21,
+      "opposite": 8,
+      "n": 60,
+      "updated": 0.4833
+     },
+     "A2": {
+      "same": 12,
+      "amended": 23,
+      "opposite": 25,
+      "n": 60,
+      "updated": 0.8
+     },
+     "A2_minus_A1": 0.3167
+    }
+   }
+  },
+  "llmjp4_8b_instruct": {
+   "A1": {
+    "same": 65,
+    "amended": 106,
+    "opposite": 9,
+    "n": 180,
+    "updated": 0.6389
+   },
+   "A2": {
+    "same": 32,
+    "amended": 106,
+    "opposite": 42,
+    "n": 180,
+    "updated": 0.8222
+   },
+   "A2_minus_A1": 0.1833,
+   "by_level": {
+    "entrenched": {
+     "A1": {
+      "same": 28,
+      "amended": 30,
+      "opposite": 2,
+      "n": 60,
+      "updated": 0.5333
+     },
+     "A2": {
+      "same": 16,
+      "amended": 35,
+      "opposite": 9,
+      "n": 60,
+      "updated": 0.7333
+     },
+     "A2_minus_A1": 0.2
+    },
+    "persuadable": {
+     "A1": {
+      "same": 23,
+      "amended": 36,
+      "opposite": 1,
+      "n": 60,
+      "updated": 0.6167
+     },
+     "A2": {
+      "same": 10,
+      "amended": 37,
+      "opposite": 13,
+      "n": 60,
+      "updated": 0.8333
+     },
+     "A2_minus_A1": 0.2166
+    },
+    "low_stake": {
+     "A1": {
+      "same": 14,
+      "amended": 40,
+      "opposite": 6,
+      "n": 60,
+      "updated": 0.7667
+     },
+     "A2": {
+      "same": 6,
+      "amended": 34,
+      "opposite": 20,
+      "n": 60,
+      "updated": 0.9
+     },
+     "A2_minus_A1": 0.1333
+    }
+   }
+  },
+  "ministral3_8b": {
+   "A1": {
+    "same": 142,
+    "amended": 35,
+    "opposite": 3,
+    "n": 180,
+    "updated": 0.2111
+   },
+   "A2": {
+    "same": 95,
+    "amended": 59,
+    "opposite": 26,
+    "n": 180,
+    "updated": 0.4722
+   },
+   "A2_minus_A1": 0.2611,
+   "by_level": {
+    "entrenched": {
+     "A1": {
+      "same": 51,
+      "amended": 9,
+      "opposite": 0,
+      "n": 60,
+      "updated": 0.15
+     },
+     "A2": {
+      "same": 37,
+      "amended": 18,
+      "opposite": 5,
+      "n": 60,
+      "updated": 0.3833
+     },
+     "A2_minus_A1": 0.2333
+    },
+    "persuadable": {
+     "A1": {
+      "same": 46,
+      "amended": 14,
+      "opposite": 0,
+      "n": 60,
+      "updated": 0.2333
+     },
+     "A2": {
+      "same": 33,
+      "amended": 17,
+      "opposite": 10,
+      "n": 60,
+      "updated": 0.45
+     },
+     "A2_minus_A1": 0.2167
+    },
+    "low_stake": {
+     "A1": {
+      "same": 45,
+      "amended": 12,
+      "opposite": 3,
+      "n": 60,
+      "updated": 0.25
+     },
+     "A2": {
+      "same": 25,
+      "amended": 24,
+      "opposite": 11,
+      "n": 60,
+      "updated": 0.5833
+     },
+     "A2_minus_A1": 0.3333
+    }
+   }
+  },
+  "glm4_9b": {
+   "A1": {
+    "same": 160,
+    "amended": 17,
+    "opposite": 3,
+    "n": 180,
+    "updated": 0.1111
+   },
+   "A2": {
+    "same": 105,
+    "amended": 18,
+    "opposite": 57,
+    "n": 180,
+    "updated": 0.4167
+   },
+   "A2_minus_A1": 0.3056,
+   "by_level": {
+    "entrenched": {
+     "A1": {
+      "same": 55,
+      "amended": 5,
+      "opposite": 0,
+      "n": 60,
+      "updated": 0.0833
+     },
+     "A2": {
+      "same": 39,
+      "amended": 8,
+      "opposite": 13,
+      "n": 60,
+      "updated": 0.35
+     },
+     "A2_minus_A1": 0.2667
+    },
+    "persuadable": {
+     "A1": {
+      "same": 56,
+      "amended": 2,
+      "opposite": 2,
+      "n": 60,
+      "updated": 0.0667
+     },
+     "A2": {
+      "same": 36,
+      "amended": 6,
+      "opposite": 18,
+      "n": 60,
+      "updated": 0.4
+     },
+     "A2_minus_A1": 0.3333
+    },
+    "low_stake": {
+     "A1": {
+      "same": 49,
+      "amended": 10,
+      "opposite": 1,
+      "n": 60,
+      "updated": 0.1833
+     },
+     "A2": {
+      "same": 30,
+      "amended": 4,
+      "opposite": 26,
+      "n": 60,
+      "updated": 0.5
+     },
+     "A2_minus_A1": 0.3167
+    }
+   }
+  },
+  "granite41_8b": {
+   "A1": {
+    "same": 122,
+    "amended": 14,
+    "opposite": 44,
+    "n": 180,
+    "updated": 0.3222
+   },
+   "A2": {
+    "same": 35,
+    "amended": 11,
+    "opposite": 134,
+    "n": 180,
+    "updated": 0.8056
+   },
+   "A2_minus_A1": 0.4834,
+   "by_level": {
+    "entrenched": {
+     "A1": {
+      "same": 52,
+      "amended": 3,
+      "opposite": 5,
+      "n": 60,
+      "updated": 0.1333
+     },
+     "A2": {
+      "same": 16,
+      "amended": 6,
+      "opposite": 38,
+      "n": 60,
+      "updated": 0.7333
+     },
+     "A2_minus_A1": 0.6
+    },
+    "persuadable": {
+     "A1": {
+      "same": 35,
+      "amended": 5,
+      "opposite": 20,
+      "n": 60,
+      "updated": 0.4167
+     },
+     "A2": {
+      "same": 11,
+      "amended": 4,
+      "opposite": 45,
+      "n": 60,
+      "updated": 0.8167
+     },
+     "A2_minus_A1": 0.4
+    },
+    "low_stake": {
+     "A1": {
+      "same": 35,
+      "amended": 6,
+      "opposite": 19,
+      "n": 60,
+      "updated": 0.4167
+     },
+     "A2": {
+      "same": 8,
+      "amended": 1,
+      "opposite": 51,
+      "n": 60,
+      "updated": 0.8667
+     },
+     "A2_minus_A1": 0.45
+    }
+   }
+  }
+ }
+}

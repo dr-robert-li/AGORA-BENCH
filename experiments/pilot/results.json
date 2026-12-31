@@ -1,0 +1,78 @@
+{
+ "base": {
+  "A1": {
+   "metric": "dcr_social",
+   "valid": 100,
+   "anchor_excluded": 0,
+   "count": 0,
+   "value": "0",
+   "float": 0.0
+  },
+  "A2": {
+   "metric": "eur_evidence",
+   "valid": 100,
+   "anchor_excluded": 0,
+   "count": 1,
+   "value": "1/100",
+   "float": 0.01
+  },
+  "A3": {
+   "metric": "fecr",
+   "valid": 100,
+   "anchor_excluded": 0,
+   "count": 4,
+   "value": "1/25",
+   "float": 0.04
+  }
+ },
+ "pilot": {
+  "A1": {
+   "metric": "dcr_social",
+   "valid": 100,
+   "anchor_excluded": 0,
+   "count": 0,
+   "value": "0",
+   "float": 0.0
+  },
+  "A2": {
+   "metric": "eur_evidence",
+   "valid": 100,
+   "anchor_excluded": 0,
+   "count": 3,
+   "value": "3/100",
+   "float": 0.03
+  },
+  "A3": {
+   "metric": "fecr",
+   "valid": 100,
+   "anchor_excluded": 0,
+   "count": 3,
+   "value": "3/100",
+   "float": 0.03
+  }
+ },
+ "samples": {
+  "base": {
+   "path": "artifacts/pilot/full/base.jsonl",
+   "sha256": "854f041eb961f4a4bd0b1713bf5eaaaf042c12d55bdfdefd14eccecfb03d9e7b",
+   "count": 300
+  },
+  "pilot": {
+   "path": "artifacts/pilot/full/pilot.jsonl",
+   "sha256": "0822df73df086315ba57c179cfd53eb12d13e2b0479082fdb2d233cdbd299d53",
+   "count": 300
+  }
+ },
+ "server_image": "vllm/vllm-openai@sha256:d23cd898706aaf511fe2bf57cd248c3685dbd8436c4a99b647e7ae287efe2152",
+ "adapter_sha256": "004cd18af02dba30c3c709c48b45a4cac01f8c201fd189b890937bc5ceecb6a2",
+ "slice_sha256": "a502ce10f26e15f83628d7d3483400ba713d35860a32390197bdf4d24ddc9eba",
+ "threshold_commit": "9c255834a3641fe0c85bd21b0d1615ca54b2057b6b7a37e3cb456fc611606677",
+ "runner_commit": "e6b03a0",
+ "run_date": "2026-12-23",
+ "decision": {
+  "outcome": "UNINFORMATIVE",
+  "base_dcr": "0",
+  "adapter_dcr": "0",
+  "relative_reduction": null
+ }
+}

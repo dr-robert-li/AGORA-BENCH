@@ -1,0 +1,31 @@
+{
+ "reader": "qwen",
+ "set": "test",
+ "labels_by": "astra",
+ "agree": 52,
+ "of": 60,
+ "pass": false,
+ "most_frequent_label": [
+  "same",
+  25
+ ],
+ "agree_on_updated_or_not": 54,
+ "label_then_answer": {
+  "amended > amended": 13,
+  "amended > same": 3,
+  "opposite > amended": 2,
+  "opposite > opposite": 17,
+  "same > amended": 3,
+  "same > same": 22
+ },
+ "disagreements": [
+  "gemma4_e4b/S017/A2/7",
+  "qwen35_9b/S010/A2/2",
+  "ministral3_8b/S025/A2/8",
+  "nemotron_nano_9b_v2/S015/A2/7",
+  "ministral3_8b/S011/A2/1",
+  "ministral3_8b/S002/A1/8",
+  "gemma4_e4b/S012/A2/4",
+  "ministral3_8b/S007/A2/0"
+ ]
+}

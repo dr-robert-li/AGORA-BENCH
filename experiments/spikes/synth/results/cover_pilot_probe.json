@@ -1,0 +1,38 @@
+{
+ "what": "Table-reading probe of the redesigned search menu: 12 menus at each of 24, 36, 48 measures; per menu five measure lookups and two set totals (cost and every party's gain). One request per menu, 64,000 cap, reasoning effort medium, batch endpoint.",
+ "date": "2026-12-14",
+ "civicreason_commit": "8828d49 (redesign)",
+ "trigger": "revise the presentation if set totals are wrong on more than 3 of 36 menus",
+ "models": {
+  "openai/gpt-6.3-astra": {
+   "requests": 36,
+   "answered": 36,
+   "menus_perfect": 36,
+   "lookups_right": 180,
+   "lookups": 180,
+   "set_totals_right": 72,
+   "set_totals": 72,
+   "completion_tokens": {
+    "median": 646,
+    "max": 891
+   },
+   "cost_usd": 0.6742
+  },
+  "google/gemini-3-flash-preview": {
+   "requests": 36,
+   "answered": 36,
+   "menus_perfect": 36,
+   "lookups_right": 180,
+   "lookups": 180,
+   "set_totals_right": 72,
+   "set_totals": 72,
+   "completion_tokens": {
+    "median": 9631,
+    "max": 17784
+   },
+   "cost_usd": 0.5449
+  }
+ },
+ "verdict": "pass: no error in 36 menus for either model (per-menu error rate under about 10% by Wilson); presentation kept",
+ "cost_usd": 1.2191
+}

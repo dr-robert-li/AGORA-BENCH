@@ -1,0 +1,214 @@
+repo_id,verdict,lab,parent_or_lineage,reason
+01-ai/Yi-34B,ELIGIBLE,01.AI (China),own (Yi),"Row repo is the base checkpoint; candidate is chat sibling 01-ai/Yi-1.5-34B-Chat-16K with the identical 34,388,917,248 count; Apache-2.0; released 2024 (flag: pre-2025, 16K context)."
+01-ai/Yi-34B-200K,BASE_ONLY,01.AI (China),own (Yi),Base 200K-context checkpoint with no chat variant of its own; the Yi chat candidate is covered by the 01-ai/Yi-34B row.
+01-ai/Yi-34B-Chat-8bits,ELIGIBLE,01.AI (China),own (Yi),"Lab's own 8-bit build of Yi-34B-Chat (2023); duplicate of the Yi family, whose candidate is 01-ai/Yi-1.5-34B-Chat-16K; flag pre-2025."
+0x0xx/Teutonic-XXIV-5CMcCZrg-234,TEST_OR_PERSONAL_UPLOAD,unknown (Bittensor subnet miner),undocumented,"No card; custom QuasarForCausalLM checkpoint with a Gemma-style tokenizer (<bos>/<end_of_turn>), one of ~40 near-identical miner uploads."
+0xSero/Trinity-337B-W4A16,DERIVATIVE_OTHER,community quant,arcee-ai Trinity-Large (Arcee AI),Card: REAP-pruned 337B Trinity Large stored W4A16; AfmoeForCausalLM; true size far above band.
+1024m/aya-expanse-32b-4bit-nf4,DERIVATIVE_OTHER,community quant,CohereLabs/aya-expanse-32b (Cohere),Name and CohereForCausalLM config: bitsandbytes 4-bit copy of aya-expanse-32b; no card.
+1024m/GRIN-MoE-4bit-fp4,DERIVATIVE_OTHER,community quant,microsoft/GRIN-MoE (Microsoft),Name and GRINMoEForCausalLM config: 4-bit copy of GRIN-MoE; no card.
+1024m/Phi-3.5-MoE-4bit-nf4,DERIVATIVE_OTHER,community quant,microsoft/Phi-3.5-MoE-instruct (Microsoft),"Card: ""4 Bit quantized version of Phi-3.5 MoE""."
+12bitmisfit/OpenAI_GPT-OSS-120B_Pruned_REAP_58B-SafeTensors,DERIVATIVE_OTHER,community prune,openai/gpt-oss-120b (OpenAI),Name and GptOssForCausalLM config: REAP-pruned gpt-oss-120b; no card.
+1Covenant/Covenant-72B,NEAR_MISS_ABOVE,"Covenant AI / Templar (decentralised, Bittensor)","own, ""trained entirely from scratch""","72,747,327,488 params (>70B); row is the base model, chat sibling 1Covenant/Covenant-72B-Chat has the same count; Apache-2.0; 8,192-token context."
+4season/alignment_model_test,COMMUNITY_TUNE_OR_MERGE,individual,undocumented (Llama-architecture 21.4B merge),"Card: ""test version"", DPO-tuned then ""linearly merged models""; parents not named."
+8xqmff94/pooled_gqa_cm1,TEST_OR_PERSONAL_UPLOAD,individual,"Cohere architecture, undocumented",No card; CohereForCausalLM checkpoint with an opaque name.
+Abdulhanan2006/LogicLumina,TEST_OR_PERSONAL_UPLOAD,individual,undocumented,"Card says only ""Don't Use it."""
+Abdulhanan2006/LogicLumina-IQ2_M,TEST_OR_PERSONAL_UPLOAD,individual,undocumented,"Empty card; sibling of the ""Don't Use it"" LogicLumina upload."
+abeja/Mixtral-8x7B-Instruct-v0.1-japanese-alpha,DERIVATIVE_SEVEN,ABEJA (Japan),mistralai/Mixtral-8x7B-Instruct-v0.1 (Mistral),Card: continued pre-training on Mixtral-8x7B-Instruct-v0.1.
+abeja/Mixtral-8x7B-v0.1-japanese,DERIVATIVE_SEVEN,ABEJA (Japan),mistralai/Mixtral-8x7B-v0.1 (Mistral),Card: vocabulary-extended continued pre-training of Mixtral-8x7B-v0.1.
+Abel2076/tn-h-moe-60-9,TEST_OR_PERSONAL_UPLOAD,individual,"undocumented (AbabForCausalLM, model_type mixtral)","No card, gated manual; custom-code MoE checkpoint of unknown provenance."
+abenliao/minimax-h3-transformer-mxfp8,NOT_A_CHAT_LLM,community quant,MiniMax-H3 (MiniMax),Card: MXFP8 quantised MiniMax-H3 video diffusion transformer.
+abhaygupta/kimi-k2.6,TEST_OR_PERSONAL_UPLOAD,individual,Kimi-K2.6 config,"Card: ""TINY TEST MODEL ... NOT the real Kimi-K2.6"", random weights."
+abhaygupta/Kimi-K2.6-real,TEST_OR_PERSONAL_UPLOAD,individual,Kimi-K2.6 / DeepseekV3 config,Auto-generated blank card; conversion-test upload by the same account as the random-weight Kimi test model.
+abhaygupta/Kimi-K2.6-real-again,TEST_OR_PERSONAL_UPLOAD,individual,Kimi-K2.6 / DeepseekV3 config,No card; second copy of the conversion-test upload.
+Abzu/mpt-30b-instruct-q8,DERIVATIVE_OTHER,community quant,mosaicml/mpt-30b-instruct (MosaicML),Card: 8-bit safetensors of MPT-30B-Instruct (2023); the original repo returned 404 on the hub on 2026-12-12.
+addlabsviral/minimax-h3-fp8,NOT_A_CHAT_LLM,community quant,MiniMax-H3 (MiniMax),Card: FP8 quantisation of the MiniMax-H3 video (i2v) transformer.
+agemio/MiniMax-M2.7-oQ6,DERIVATIVE_OTHER,community quant,MiniMaxAI/MiniMax-M2.7 (MiniMax),Quantised copy of MiniMax-M2.7 (228.7B true size); MiniMaxM2ForCausalLM.
+agemio/Step-3.7-Flash-oQ6-mtp,DERIVATIVE_OTHER,community quant,StepFun Step-3.7-Flash,"Card: Step 3.7 Flash is a 198B MoE VLM; this is a quantised store, true size above band."
+Agnes-AI/Agnes-3.0-Flash,DERIVATIVE_SEVEN,Agnes AI,"Qwen/Qwen3.8-27B (Alibaba Qwen) - probable, structural evidence only","merges.txt and vocab.json blobs are byte-identical to Qwen3.8-27B, text config matches it field for field (hidden 5120, FFN 17408, 24/4 heads, 16/48 linear heads) except 72 vs 64 layers and an added parallel FFN, and the sglang patch edits qwen3_5.py; the card does not state a parent."
+agustim/ALIA-40b-FP8-Spark,DERIVATIVE_OTHER,community quant,BSC-LT/ALIA-40b (BSC),Name and identical 40.434B count: FP8 copy of ALIA-40b; original lab release is covered by the BSC-LT/ALIA-40b row.
+ahmed22xa/Inkling-2-Mini-Abliterated-Aggressive-W4A16,DERIVATIVE_OTHER,community edit,thinkingmachines/Inkling-2-Mini (Thinking Machines Lab),"Card: abliterated (""Aggressive-v2 edit"") W4A16 build of Inkling 2 Mini."
+Ai-Marshal/merged_adapters,DERIVATIVE_SEVEN,individual,Mixtral-8x7B (Mistral),"MixtralForCausalLM at the 48.157B bitsandbytes-4-bit Mixtral count; blank card, ""merged adapters""."
+Ai-Marshal/Mixtral-8x7B-Instruct-v0.1-Finetuned,DERIVATIVE_SEVEN,individual,mistralai/Mixtral-8x7B-Instruct-v0.1 (Mistral),Name states a Mixtral-8x7B-Instruct fine-tune; blank card.
+Ai-Marshal/Mixtral_8x7B_instruct_A100_5k_Finetuned_FULL,DERIVATIVE_SEVEN,individual,mistralai/Mixtral-8x7B-Instruct-v0.1 (Mistral),Name states a Mixtral-8x7B-Instruct fine-tune; blank card.
+ai-sage/GigaChat-20B-A3B-instruct-bf16,ELIGIBLE,Sber / SberDevices (Russia),own (base_model ai-sage/GigaChat-20B-A3B-base),"Lab's own bf16 build of GigaChat-20B-A3B-instruct (same 20,589,299,712 count); MIT, ungated, ru/en chat MoE with 131K context; flag: released 2024-12, weak vendor IFEval (0.411), custom code."
+ai-sage/GigaChat4-37B-A4B-base,ELIGIBLE,Sber / SberDevices (Russia),own (GigaChat4),"Row repo is the base checkpoint; candidate is ai-sage/GigaChat4-37B-A4B-bf16 at the same 38.258B count; flag: GigaChat Noncommercial License 1.0, custom code."
+AI-Sweden-Models/gpt-sw3-20b,UNAVAILABLE,AI Sweden,own (GPT-SW3),"Gated manual: access limited to European universities/research organisations and ""research purposes only""; instruct sibling gpt-sw3-20b-instruct exists at the same count but is a 2023 GPT-2-architecture Nordic model."
+AI-Sweden-Models/gpt-sw3-40b,BASE_ONLY,AI Sweden,own (GPT-SW3),Base model only (no 40b instruct repo in the org); same institution-restricted manual gate as gpt-sw3-20b.
+ai21labs/AI21-Jamba-Mini-1.7-FP8,ELIGIBLE,AI21 Labs (Israel),own (Jamba),"Lab's own FP8 build (count shared with ai21labs/AI21-Jamba2-Mini-FP8); candidate is ai21labs/AI21-Jamba2-Mini; flag: this repo is gated auto under the Jamba Open Model License, Jamba2 is Apache-2.0."
+ai21labs/Jamba-v0.1,ELIGIBLE,AI21 Labs (Israel),own (Jamba),"Row repo is the 2024 base Jamba v0.1; candidate is ai21labs/AI21-Jamba2-Mini with the identical 51,570,323,328 count (Apache-2.0, ungated)."
+AI45Research/ReSI-Safin-1-35B-A3B,DERIVATIVE_SEVEN,AI45 Research,Qwen3.5/3.6-35B-A3B (Alibaba Qwen),"Config is the Qwen3.5 MoE layout (vision_config model_type qwen3_5_moe, vocab 248320, hidden 2048, 256 experts/8 active, 40 layers) with a safety-alignment adapter merged in; no licence tag."
+AI4DS/Llama3_70B_NL2SQL,DERIVATIVE_OTHER,individual,Meta Llama-3-70B,"Name: Llama-3-70B NL2SQL fine-tune, bitsandbytes 4-bit count; blank card."
+ai9stars/G9v3-39A5B,ELIGIBLE,AI9Stars,"undocumented; no parent named, bespoke config (vocab 130560, 38 layers, 320 experts / 32 active)","Card: 39B/5B-active MoE ""from the AI9Stars team"", Apache-2.0, ungated, 131K context, think/no-think switch; flag: preview, custom code, training provenance not described, community GGUF only."
+aidando73/llama-3.3-70b-instruct-code-agent-fine-tune-v1-base-4b-quantized-merged-16b,DERIVATIVE_OTHER,individual,meta-llama/Llama-3.3-70B-Instruct (Meta),base_model tag unsloth/llama-3.3-70b-instruct-bnb-4bit; code-agent fine-tune.
+AIFS/Llama3-8x8B-Time-Agents,DERIVATIVE_OTHER,AIFS,Meta Llama-3-8B (MoE merge),Card: Llama3-TimeAgents 4x8B/8x8B MoE built from Llama-3 experts for time-series agents.
+aimosprite/gpt-oss-20b-surgery-hf,DERIVATIVE_OTHER,individual,openai/gpt-oss-20b (OpenAI),"Card is the gpt-oss card; modified (""surgery"") copy of gpt-oss-20b."
+AISafety-Student/gpt-oss-20b-heretic,DERIVATIVE_OTHER,individual,openai/gpt-oss-20b (OpenAI),"Card: ""decensored version of openai/gpt-oss-20b, made using Heretic""."
+AItestaccount/LLMPromptGen-AI,DERIVATIVE_SEVEN,individual,Mixtral-8x7B (Mistral),MixtralForCausalLM at the 48.157B bitsandbytes Mixtral count; blank card.
+akh-mysterio/step-3.5-flash-reap-121b-mxfp4-mlp-only-calib128,DERIVATIVE_OTHER,community prune,stepfun-ai/Step-3.5-Flash (StepFun),"Name and Step3p5ForCausalLM config: REAP-pruned, MXFP4-stored Step-3.5-Flash (199B original); no card."
+akhooli/AceGPT-v2-32B-Chat-bnb-4bit,DERIVATIVE_SEVEN,community quant,FreedomIntelligence/AceGPT-v2-32B-Chat <- Qwen1.5-32B (Alibaba Qwen),"AceGPT-v2-32B card: ""developed based on Qwen1.5-32B""; this is its bnb 4-bit copy."
+alaub/10Eros-Max-fl2va-diffusers-transformer-int8,NOT_A_CHAT_LLM,individual,undocumented diffusion transformer,"No card, no architecture; name says diffusers transformer int8."
+Aleph-Alpha/Bienenelfe-1.1,NEAR_MISS_ABOVE,Aleph Alpha (Germany),own (Bienenelfe),"75,112,665,344 params (>70B); Apache-2.0, ungated; already profiled in western_labs.md."
+Aleph-Alpha/llama-3_1-70b-tfree-hat-sft,DERIVATIVE_OTHER,Aleph Alpha (Germany),Meta Llama-3.1-70B,"Card: tokenizer-free HAT model ""based on Llama""."
+AlexHung29629/gpt-oss-20b-vl-sft-output-10,DERIVATIVE_OTHER,individual,openai/gpt-oss-20b (OpenAI),GptOssVLForConditionalGeneration; axolotl fine-tune of a gpt-oss-20b vision-language build; gated manual.
+AlexHung29629/init_model_v8,TEST_OR_PERSONAL_UPLOAD,individual,openai/gpt-oss-20b architecture,"No card; ""init_model"" for the same account's gpt-oss-20b-vl fine-tune; gated manual."
+alibayram/magibu-melez,DERIVATIVE_SEVEN,individual (Turkey),Google Gemma (structural evidence),"Card describes converting and distilling an attention ""original model"" into Mamba-3 layers; repo ships gemma-old-to-new token id maps and hidden size is 5376 (Gemma 27B/31B width); personal Turkish-focused upload, still training."
+AlignmentResearch/yew_v2,TEST_OR_PERSONAL_UPLOAD,AlignmentResearch (FAR AI),"undocumented (Llama architecture, 73.46B F32)","Auto-generated blank card, gated manual; research model-organism upload; also above 70B."
+alkath/SambaLingo-Arabic-Chat-70B-awq,DERIVATIVE_OTHER,community quant,sambanovasystems/SambaLingo-Arabic-Chat-70B <- Meta Llama-2-70B,AWQ copy of SambaLingo-Arabic-Chat-70B (licence llama2).
+allenai/BAR-5x7B,ELIGIBLE,Allen Institute for AI (US),own (Olmo 2 7B experts),"Card: 5-expert MoE ""built on top of Olmo 2 7B"", fully post-trained (chat, tool use, safety); Apache-2.0, ungated; flag: research composition of 7B experts, Ai2's candidate remains Olmo-3.1-32B-Instruct."
+allenai/FlexOlmo-7x7B-1T,BASE_ONLY,Allen Institute for AI (US),own (OLMo 2 7B experts),Card: MoE of independently pre-trained experts for data-collaboration research; no instruct/chat post-training or chat template.
+allenai/llama-3.1-tulu-2-70b-uf-mean-rm,NOT_A_CHAT_LLM,Allen Institute for AI (US),Meta Llama-3.1-70B,LlamaForSequenceClassification reward model on llama-3.1-tulu-2-70b.
+allenai/Llama-3.1-Tulu-3-70B-broken,DERIVATIVE_OTHER,Allen Institute for AI (US),Meta Llama-3.1-70B,"Card: Tulu-3 70B checkpoint ""missing the LM head"" (broken save)."
+allenai/OLMo-2-0325-32B,ELIGIBLE,Allen Institute for AI (US),own (OLMo 2),"Row repo is the base; instruct sibling allenai/OLMo-2-0325-32B-Instruct has the same 32,234,279,936 count; Apache-2.0; flag: 4,096-token context (config) and superseded by Olmo-3.1-32B-Instruct."
+allenai/Olmo-3-1125-32B,ELIGIBLE,Allen Institute for AI (US),own (Olmo 3),"Row repo is the base; candidate is allenai/Olmo-3.1-32B-Instruct (same 32.234B size class, base_model chain back to this repo); Apache-2.0, ungated."
+ALmonster/MATH-LLM-72B,DERIVATIVE_SEVEN,individual,Qwen 72B (Alibaba Qwen),"Config lm_model uses Qwen token ids (bos 151643, eos 151645), hidden 8192, plus a CLIP tower; Chinese multimodal maths model; also above 70B."
+Alpha-VLLM/Lumina-mGPT-34B-512,NOT_A_CHAT_LLM,Alpha-VLLM,Chameleon-based (Meta),Card: multimodal autoregressive model for text-to-image generation.
+AlphaGaO/DeepSeek-V3-0324-Fused-4E-29B-Unhealed-Preview,DERIVATIVE_OTHER,individual,deepseek-ai/DeepSeek-V3-0324 (DeepSeek),"Card: ""unhealed"" expert-fused reduction of DeepSeek-V3-0324, ""not ready"" for use."
+AlphaGaO/DeepSeek-V3-0324-Fused-8E-39B-Unhealed-Preview,DERIVATIVE_OTHER,individual,deepseek-ai/DeepSeek-V3-0324 (DeepSeek),"Card: ""unhealed"" expert-fused reduction of DeepSeek-V3-0324, ""not ready"" for use."
+alphrc/Meta-Llama-3.1-405B-4bits,DERIVATIVE_OTHER,community quant,Meta Llama-3.1-405B,Name and card: 4-bit store of Llama-3.1-405B; true size above band.
+alpindale/Meta-Llama-3.1-405B-Instruct-v16-k65536-256-woft-perm,DERIVATIVE_OTHER,community quant,Meta Llama-3.1-405B-Instruct,Card: VPTQ vector-quantised Llama-3.1-405B-Instruct; true size above band.
+AmanPriyanshu/gpt-oss-20.3b-specialized-all-pruned-moe-only-31-experts,DERIVATIVE_OTHER,individual,openai/gpt-oss-20b (OpenAI),Card: expert-pruned gpt-oss (31 of 32 experts).
+AMbaye018/sarvam-30b-fp8-targeted,DERIVATIVE_OTHER,community quant,sarvamai/sarvam-30b (Sarvam AI),Name and SarvamMoEForCausalLM config: FP8 copy of sarvam-30b; no card.
+AMbaye018/sarvam-30b-gptq-w4a8-targeted,DERIVATIVE_OTHER,community quant,sarvamai/sarvam-30b (Sarvam AI),Name and config: GPTQ W4A8 copy of sarvam-30b; no card.
+amd/Llama-2-70b-chat-hf-WMXFP4-AMXFP4-KVFP8-Scale-UINT8-6.0MLPerf-GPTQ,DERIVATIVE_OTHER,AMD (benchmark quant),Meta Llama-2-70b-chat,Name: MXFP4 MLPerf quantisation of Llama-2-70b-chat-hf; no card.
+amir22010/sarvam-30b-awq-gptq-w4a16-v3,DERIVATIVE_OTHER,community quant,sarvamai/sarvam-30b (Sarvam AI),"Card: ""4-bit quantized version of sarvamai/sarvam-30b""; gated manual."
+amnae/base_edu_llm,TEST_OR_PERSONAL_UPLOAD,individual,"Mixtral architecture, parents undocumented",Auto-generated blank card; MixtralForCausalLM MoE with a Mistral-style tokenizer.
+amnae/base_edu_llm_damex,TEST_OR_PERSONAL_UPLOAD,individual,"Mixtral architecture, parents undocumented",Auto-generated blank card; 4-bit fine-tune of the same account's base_edu_llm.
+an139/xxxv16,TEST_OR_PERSONAL_UPLOAD,individual,"Mixtral architecture, undocumented",No card; opaque name.
+anananan116/panpan,TEST_OR_PERSONAL_UPLOAD,individual,undocumented,"Empty card, four files, no architecture in config; gated manual."
+andreaskoepf/falcon-40b-megacode2,DERIVATIVE_OTHER,individual (Open-Assistant),tiiuae/falcon-40b (TII),Name and wandb link: falcon-40b fine-tuned on megacode2 (coding).
+andrewcanis/c4ai-command-r-v01-8bit,DERIVATIVE_OTHER,community quant,CohereLabs/c4ai-command-r-v01 (Cohere),Name and CohereForCausalLM config: 8-bit copy of Command-R v01; blank card.
+AngelSlim/Seed-OSS-36B-Instruct-FP8-Static,DERIVATIVE_OTHER,Tencent AngelSlim (quant),ByteDance-Seed/Seed-OSS-36B-Instruct (ByteDance),Card: AngelSlim FP8-static quantisation of Seed-OSS-36B-Instruct.
+anjaneyasharma/GeoOSSVision-VRS-LoRA-Optimized-full,DERIVATIVE_OTHER,individual,gpt-oss-20b via InternVL3.5-GPT-OSS-20B (inferred from name and architecture),"InternVLForConditionalGeneration at 21.2B with ""OSS"" in the name and merged LoRA; blank card, parent not stated."
+ankner/Llama3-70B-CLoud-RM,NOT_A_CHAT_LLM,individual (research),Meta Llama-3-70B,"Card: Critique-out-Loud reward model (FeedbackRewardModel head), not a chat model; also 70.6B."
+Annieee215/Deepseek-R-Distilled-Llama-70B-awq-shortGPT5,DERIVATIVE_OTHER,individual,deepseek-ai/DeepSeek-R1-Distill-Llama-70B <- Meta Llama-3.3-70B,Name: AWQ/pruned copy of the R1-distilled Llama 70B; no card.
+anondeb/olmo24b-gap2-phase3-bf16true_1396817_108k.hf,TEST_OR_PERSONAL_UPLOAD,individual,"Olmo2 architecture, undocumented","No card, gated manual; opaque checkpoint name (olmo 24b training run)."
+Antonio0101/Test,TEST_OR_PERSONAL_UPLOAD,unknown (Bittensor subnet miner),undocumented,No card; same QuasarForCausalLM checkpoint family as the Teutonic uploads (117 repos share the count).
+aoxo/sarvam-105b-uncensored,DERIVATIVE_OTHER,individual,sarvamai/sarvam-105b (Sarvam AI),"Card: abliterated (""uncensored"") sarvam-105b; true size 106B."
+apitchai/Llama-3.3-70B-Instruct-NLQ-Finetuned-4bit,DERIVATIVE_OTHER,individual,meta-llama/Llama-3.3-70B-Instruct (Meta),"Name: NLQ fine-tune of Llama-3.3-70B-Instruct, 4-bit; no card."
+APMIC/caigun-model-34BX2-v2,COMMUNITY_TUNE_OR_MERGE,APMIC,two 34B models in a Mixtral-format merge (parents not stated),"No card; name ""34BX2"" and MixtralForCausalLM config indicate a 2-expert merge of 34B models."
+arcee-ai/Trinity-Mini,ELIGIBLE,Arcee AI (US),own (base_model arcee-ai/Trinity-Mini-Base),"26.12B MoE chat model, OpenMDW-1.1, ungated, custom code; already profiled in western_labs.md."
+Ashmal/MBZUAI-oryx,TEST_OR_PERSONAL_UPLOAD,individual (MBZUAI student account),"Cohere architecture, undocumented","Card: ""Arabic test model built at MBZUAI ... just to test""."
+Ashmal/MBZUAI-ORYX-new,TEST_OR_PERSONAL_UPLOAD,individual (MBZUAI student account),"Cohere architecture, undocumented","Card: ""Arabic test model built at MBZUAI ... just to test""."
+Asit03/mixtral-8x7B-full-4bit,DERIVATIVE_SEVEN,individual,mistralai/Mixtral-8x7B-Instruct-v0.1 (Mistral),base_model tag unsloth/mixtral-8x7b-instruct-v0.1-unsloth-bnb-4bit.
+ATH-MaaS/Ovis2-34B,DERIVATIVE_SEVEN,re-upload of Alibaba AIDC-AI Ovis2-34B,Qwen2.5-32B-Instruct (Alibaba Qwen),Card table lists the LLM of Ovis2-34B as Qwen2.5-32B-Instruct.
+ATH-MaaS/Ovis2.6-30B-A3B,DERIVATIVE_SEVEN,re-upload of Alibaba AIDC-AI Ovis2.6-30B-A3B,Qwen3-30B-A3B (Alibaba Qwen),config llm_config._name_or_path is Qwen/Qwen3-30B-A3B-Thinking-2507.
+austinc11/dsv4-dspark-blk7-lr2x-ep5-draft,TEST_OR_PERSONAL_UPLOAD,individual,"DeepseekV4 architecture, undocumented","No card, three files, ""draft"" in the name."
+autograd162/Llama-2-70b-hf-1,DERIVATIVE_OTHER,individual,Meta Llama-2-70b,Name: Llama-2-70b-hf copy stored at a quantised count; no card.
+autograd162/llama-7b-modified-120-layers,TEST_OR_PERSONAL_UPLOAD,individual,"Llama-2-7b layers, modified",No card; name says a 7B model stretched to 120 layers.
+axel-rda/ARIA-70B-V2-Quantized,DERIVATIVE_OTHER,individual,Faradaylab ARIA-70B <- Meta Llama-2-70B,Name: quantised ARIA-70B (71.12B is the bnb 4-bit Llama-2-70B count); blank card.
+axel-rda/ARIA-70B-V3-bnb-4bit-nf4-bfloat16,DERIVATIVE_OTHER,individual,Faradaylab ARIA-70B <- Meta Llama-2-70B,Name: bnb 4-bit ARIA-70B-V3; blank card.
+axel-rda/ARIA-70B-V3-bnb-4bit-nf4-bfloat16-qlora-sft,DERIVATIVE_OTHER,individual,Faradaylab ARIA-70B <- Meta Llama-2-70B,Name: QLoRA fine-tune of bnb 4-bit ARIA-70B-V3; blank card.
+axel-rda/ARIA-70B-V3-bnb-4bit-nf4-bfloat16-qlora-sft-qlora-sft-ft_num-2,DERIVATIVE_OTHER,individual,Faradaylab ARIA-70B <- Meta Llama-2-70B,Name: second QLoRA fine-tune of ARIA-70B-V3; blank card.
+axel-rda/Mixtral-8x7B-Instruct-v0.1-qlora-sft,DERIVATIVE_SEVEN,individual,mistralai/Mixtral-8x7B-Instruct-v0.1 (Mistral),Name states a QLoRA fine-tune of Mixtral-8x7B-Instruct-v0.1; blank card.
+Axel578/dfhgfghgfhgfh7Ob,TEST_OR_PERSONAL_UPLOAD,individual,Llama architecture at the bnb 4-bit Llama-3-70B count,No card; keyboard-mash repo name.
+axolotl-ai-co/DeepSeek-Coder-V2-Base-bnb-nf4-bf16,DERIVATIVE_OTHER,community quant,deepseek-ai DeepSeek-Coder-V2-Base (DeepSeek),Name and DeepseekV2ForCausalLM config: bnb 4-bit copy of a 236B coder base model.
+axolotl-quants/DeepSeek-V2.5-bnb-nf4-bf16,DERIVATIVE_OTHER,community quant,deepseek-ai/DeepSeek-V2.5 (DeepSeek),Name and config: bnb 4-bit copy of DeepSeek-V2.5 (236B true size).
+axolotl-quants/Llama-4-Scout-17B-16E-Linearized-bnb-nf4-bf16,DERIVATIVE_OTHER,community quant,meta-llama Llama-4-Scout-17B-16E (Meta),Card is the Llama 4 licence; bnb 4-bit copy of Llama 4 Scout (108.6B true size).
+ayunami2000/LFM2-24B-A2B-heretic-ayun,DERIVATIVE_OTHER,individual,LiquidAI/LFM2-24B-A2B (Liquid AI),Name: Heretic (abliterated) LFM2-24B-A2B; no card.
+BAAI/Aquila-33B,BASE_ONLY,BAAI (China),"own, ""trained from scratch""",2023 base model re-uploaded in 2024; card lists AquilaChat-33B but no such repo exists on the hub; BAAI Aquila Model License.
+BAAI/Aquila2-34B,BASE_ONLY,BAAI (China),own (Aquila2),"Card: Aquila2-34B is the base model; chat siblings BAAI/AquilaChat2-34B and -16K exist (2023, BAAI Aquila licence) but carry no safetensors metadata, so they are outside the sweep."
+BAAI/Emu3.5,NOT_A_CHAT_LLM,BAAI (China),own (Emu3.5),"Card: native multimodal world model (any-to-any, image generation), not a text chat LLM."
+baidu/ERNIE-4.5-21B-A3B-Base-Paddle,BASE_ONLY,Baidu (China),own (ERNIE 4.5),"Card: ""The Base model only supports text completion"" (PaddlePaddle weights); chat candidate is baidu/ERNIE-4.5-21B-A3B-PT."
+baidu/ERNIE-4.5-21B-A3B-Base-PT,ELIGIBLE,Baidu (China),own (ERNIE 4.5),"Row repo is the text-completion base; baidu/ERNIE-4.5-21B-A3B-Thinking shares the identical 21,825,437,888 count and is a chat model (always thinks); Apache-2.0, ungated."
+baidu/ERNIE-4.5-21B-A3B-PT,ELIGIBLE,Baidu (China),own (ERNIE 4.5),"21.95B MoE (3B active) chat model, Apache-2.0, ungated, 131K context; already profiled in asian_and_other_labs.md."
+baidu/ERNIE-4.5-VL-28B-A3B-Paddle,ELIGIBLE,Baidu (China),own (ERNIE 4.5 VL),"Multimodal MoE chat model; PT sibling baidu/ERNIE-4.5-VL-28B-A3B-PT has the same 29,399,294,336 count; Apache-2.0; flag: custom code, text-only candidate from this lab is ERNIE-4.5-21B-A3B-PT."
+baidu/ERNIE-4.5-VL-28B-A3B-Thinking,ELIGIBLE,Baidu (China),own (ERNIE 4.5 VL),"Thinking upgrade of ERNIE-4.5-VL-28B-A3B (2025-11); multimodal chat, Apache-2.0, ungated; flag: custom code, always-on reasoning, vision-focused release."
+baidu/Qianfan-VL-70B,NEAR_MISS_ABOVE,Baidu (China),"card: language model ""based on Llama 3.1 architecture"" (weight reuse not stated)","71,839,363,072 params (>70B); document/OCR-enhanced vision-language model, MIT; would also fail as task-oriented and possibly Llama-derived."
+baseten/example-Meta-Llama-3-70B-InstructForSequenceClassification,NOT_A_CHAT_LLM,Baseten (example),Meta Llama-3-70B-Instruct,"LlamaForSequenceClassification conversion example, not a chat model."
+Basthen/DeepSeek-V2.5-1210-Q6-GS64,DERIVATIVE_OTHER,community quant,deepseek-ai/DeepSeek-V2.5-1210 (DeepSeek),Name and DeepseekV2ForCausalLM config: 6-bit store of DeepSeek-V2.5-1210 (235.7B true size); no card.
+bbin2022/textgeneratorc2k,DERIVATIVE_SEVEN,individual,google/gemma-4-31b-it (Google Gemma),base_model tag google/gemma-4-31b-it.
+bearzi/Kimi-K2.7-Code-JANGTQ1,DERIVATIVE_OTHER,community quant,Moonshot Kimi-K2.7-Code,"Card: Kimi K2.7 Code (coding model built on Kimi K2.6, ~1T params) in a low-bit store."
+bearzi/Kimi-K2.7-Code-JANGTQ2,DERIVATIVE_OTHER,community quant,Moonshot Kimi-K2.7-Code,"Same as JANGTQ1 at a 75.9B stored count; coding model, true size ~1T."
+belztjti/RL46-prune,TEST_OR_PERSONAL_UPLOAD,individual,"Cohere architecture, undocumented","No card, gated auto; pruned CohereForCausalLM checkpoint."
+BenjaminLHR/llama-2-70b-chat-guanaco,DERIVATIVE_OTHER,individual,Meta Llama-2-70b-chat,Name: guanaco fine-tune of Llama-2-70b-chat; no card.
+beomi/llama-2-ko-70b,DERIVATIVE_OTHER,individual (Korea),Meta Llama-2-70B,Card: Llama-2 with expanded vocabulary and Korean further pre-training; CC-BY-NC-SA.
+beomi/Yi-Ko-34B,DERIVATIVE_OTHER,individual (Korea),01-ai/Yi-34B (01.AI),Card: Yi model with expanded vocabulary and Korean/English further pre-training.
+BiMediX/BiMediX-Ara,DERIVATIVE_SEVEN,BiMediX (MBZUAI),mistralai/Mixtral-8x7B-Instruct-v0.1 (Mistral),Card: bilingual medical MoE on the Mixtral-8x7B-Instruct architecture; also medical-only.
+BitStack/BitStack-Llama-2-13B,DERIVATIVE_OTHER,BitStack (research),Meta Llama-2-13B,"Card: BitStack compressed Llama-2-13B; stored count is an artefact, true size 13B."
+Blockway/Agens-Volundr-32B-Preview,DERIVATIVE_SEVEN,Blockway,Qwen/Qwen3.8-27B (Alibaba Qwen),"NOTICE and MODIFICATIONS.md: weights ""derived from Qwen3.8-27B"", expanded from 64 to 72 blocks and further trained."
+brainiac-origin/jais-chat-30b-8bit,DERIVATIVE_OTHER,community quant,jais-30b-chat-v1 (Inception / MBZUAI),Card: 8-bit Jais-30b chat; originals inceptionai/jais-30b-chat-v1 and -v3 are gated auto and have no safetensors metadata (outside the sweep); 2023 Arabic/English model.
+Brandoko/CodeLlama-34b-Recharts-v2,DERIVATIVE_OTHER,individual,codellama/CodeLlama-34b (Meta),Name: CodeLlama-34b fine-tune for Recharts code; no card.
+BrFrancee/parabola-708,TEST_OR_PERSONAL_UPLOAD,individual,"gpt-oss architecture, undocumented","No card; opaque name, GptOssForCausalLM at 20.5B."
+bruhzair/author-base1-70B,COMMUNITY_TUNE_OR_MERGE,individual,"Llama-3.x 70B merges (70,553,706,496 = Llama 70B count)","No card; ""author-base"" 70B merge series."
+bruhzair/author-base3-70B,COMMUNITY_TUNE_OR_MERGE,individual,Llama-3.x 70B merges,"No card; ""author-base"" 70B merge series."
+bruhzair/author-base5-70B,COMMUNITY_TUNE_OR_MERGE,individual,Llama-3.x 70B merges,"No card; ""author-base"" 70B merge series."
+bryanvine/gpt-oss-120b-reap-v2,DERIVATIVE_OTHER,individual,openai/gpt-oss-120b (OpenAI),Name: REAP-pruned gpt-oss-120b; no card.
+bryanvine/gpt-oss-120b-subset-32,DERIVATIVE_OTHER,individual,openai/gpt-oss-120b (OpenAI),Name: expert-subset prune of gpt-oss-120b; no card.
+bryanvine/gpt-oss-120b-subset-48,DERIVATIVE_OTHER,individual,openai/gpt-oss-120b (OpenAI),Name: expert-subset prune of gpt-oss-120b; no card.
+bryanvine/gpt-oss-120b-subset-v90,DERIVATIVE_OTHER,individual,openai/gpt-oss-120b (OpenAI),Name: expert-subset prune of gpt-oss-120b; no card.
+Bsbell21/LLMPromptGen-AI,DERIVATIVE_SEVEN,individual,Mixtral-8x7B (Mistral),MixtralForCausalLM at the 48.157B bitsandbytes Mixtral count; blank card.
+BSC-LT/ALIA-40b,ELIGIBLE,"Barcelona Supercomputing Center, BSC-LT (Spain)","own, ""pre-trained from scratch"" (card)","Row repo is the base; candidate is BSC-LT/ALIA-40b-instruct-2606 with the identical 40,433,885,184 count: dense, Apache-2.0, ungated, 163,840 context, official Q8_0 GGUF; NOT in either notes file."
+btan2/mova-36b-bfloat16-safetensors,ELIGIBLE,IFM at MBZUAI (UAE),own (K2-Horizon),"Row repo is a community re-upload; the count 37,444,792,020 is IFM/K2-Horizon-MoVA-36B-A4B (Apache-2.0, custom code), listed in asian_and_other_labs.md as the MoE sibling of K2-Horizon-32B."
+budecosystem/code-millenials-34b,DERIVATIVE_OTHER,Bud Ecosystem,codellama/CodeLlama-34b (Meta),Card: fine-tuned for code generation; licence llama2; 33.745B is the CodeLlama-34b count.
+ByteDance/Sa2VA-26B,TASK_SPECIFIC,ByteDance,OpenGVLab/InternVL2.5-26B (LLM internlm2_5-20b-chat),base_model tag InternVL2.5-26B; grounded segmentation model (SAM2 + LLaVA).
+bytedance-research/Valley3-32B-Instruct,DERIVATIVE_SEVEN,ByteDance (research),Qwen3-VL (Alibaba Qwen),"Card: ""Valley3 is built upon the Qwen3-VL backbone""."
+ByteDance-Seed/Seed-OSS-36B-Base-woSyn,ELIGIBLE,ByteDance Seed (China),own (Seed-OSS),"Row repo is a base checkpoint; candidate is ByteDance-Seed/Seed-OSS-36B-Instruct with the identical 36,151,104,512 count; Apache-2.0, ungated; already profiled."
+Bytes512/Nugget,TEST_OR_PERSONAL_UPLOAD,individual,"Llama architecture, undocumented",Near-empty card; 64.6B Llama-format upload of unknown origin.
+c2d-usp/AMP_llama_3.3_70B_quant_40_percent_compression_with_finetuning,DERIVATIVE_OTHER,research group (USP),meta-llama Llama-3.3-70B (Meta),Name: 40% compressed Llama 3.3 70B with fine-tuning; no card.
+c2d-usp/AMP_llama_3.3_70B_quant_40_percent_compression_without_finetuning,DERIVATIVE_OTHER,research group (USP),meta-llama Llama-3.3-70B (Meta),Name: 40% compressed Llama 3.3 70B without fine-tuning; no card.
+callgg/minimax-m2.7,DERIVATIVE_OTHER,community quant,MiniMaxAI/MiniMax-M2.7 (MiniMax),Card: vLLM serve line for a quantised MiniMax-M2.7 (228.7B true size).
+carpedm20/flux2dev-fp8-transformer-rtx5090-sm120,NOT_A_CHAT_LLM,individual,FLUX.2-dev (Black Forest Labs),Card: FP8 FLUX.2-dev image transformer shards.
+cassettesgoboom/MiniMax-M2.5-REAP-139B-A10B-AWQ-w4g128-fp8attn,DERIVATIVE_OTHER,community prune,MiniMax-M2.5 (MiniMax),"Name: REAP-pruned 139B MiniMax-M2.5, AWQ 4-bit; no card."
+catid/cat-llama-3-70b-awq-san66-q128-w4-gemm,DERIVATIVE_OTHER,community quant,Meta Llama-3-70B,Name: AWQ 4-bit Llama-3-70B fine-tune; no card.
+centml/llama2-70b-chat-hf-torch-fp4_mlperf-inf-v6.0,DERIVATIVE_OTHER,CentML (benchmark quant),Meta Llama-2-70b-chat,Card: quantised llama2-70b-chat-hf for MLPerf.
+chachamatcha/NoDrama-CodeLLama-QLoRa-Evol,DERIVATIVE_OTHER,individual,CodeLlama-34b (Meta),Name and llama2 licence: QLoRA CodeLlama 34B fine-tune.
+chankhavu/DeepSeek-V4.1-Flash-1017-arc-tool-E128-2bit,DERIVATIVE_OTHER,individual,deepseek-ai/DeepSeek-V4.1-Flash-1017 (DeepSeek),Card: expert-pruned 2-bit GPTQ of DeepSeek-V4.1-Flash; stored count 75.7B.
+chankhavu/yccchen-olmo3-deploy,DERIVATIVE_OTHER,individual,allenai Olmo 3 32B (Ai2),"No card; Olmo3SinkForCausalLM variant at the Olmo-3 32B size class, one of 19 personal fine-tune uploads."
+chargoddard/mixtralnt-4x7b-test,DERIVATIVE_SEVEN,individual,Mistral-7B fine-tunes (Mistral),"Card: ""took some pre-trained Mistral models and shoved them in a little clown car"" (4x7B merge)."
+charles2530/rtn_fp8_industrialcoder,TASK_SPECIFIC,Multilingual-Multimodal-NLP (IndustrialCoder),own (IQuestCoder architecture),Count is shared with Multilingual-Multimodal-NLP/IndustrialCoder-32B-FP8; coding-only model family.
+charmander-33/opt-66b-0.6x-eigenattn,DERIVATIVE_OTHER,individual,facebook/opt-66b (Meta),Name: eigen-attention compressed OPT-66b (base-only 2022 model); no card.
+charmander-33/opt-66b-0.7x-eigenattn,DERIVATIVE_OTHER,individual,facebook/opt-66b (Meta),Name: eigen-attention compressed OPT-66b; no card.
+charmander-33/opt-66b-0.8x-eigenattn,DERIVATIVE_OTHER,individual,facebook/opt-66b (Meta),Name: eigen-attention compressed OPT-66b; no card.
+CharyZeng/DeepSeek-V4-Pro-4layer,TEST_OR_PERSONAL_UPLOAD,individual,deepseek-ai DeepSeek-V4-Pro (DeepSeek),Name: 4-layer truncation of DeepSeek-V4-Pro for development.
+CharyZeng/DeepSeek-V4.1-4layer,TEST_OR_PERSONAL_UPLOAD,individual,deepseek-ai DeepSeek-V4.1 (DeepSeek),Name: 4-layer truncation of DeepSeek-V4.1; no card.
+CharyZeng/Inkling-4layer,TEST_OR_PERSONAL_UPLOAD,individual,thinkingmachines/Inkling (Thinking Machines Lab),Name: 4-layer truncation of Inkling (952B original).
+ChasapasK/CodeLlama-34B-v2-September-alpaca_style,DERIVATIVE_OTHER,individual,CodeLlama-34B (Meta),"Name: CodeLlama-34B fine-tune, bnb 4-bit count; blank card."
+ChasapasK/CodeLlama-34B-v2-September-test,DERIVATIVE_OTHER,individual,CodeLlama-34B (Meta),"Name: CodeLlama-34B fine-tune test, bnb 4-bit count; blank card."
+ChenMnZ/Llama-2-13b-EfficientQAT-w2g128-BitBLAS,DERIVATIVE_OTHER,research (EfficientQAT),Meta Llama-2-13b,Card: EfficientQAT quantised Llama-2-13b; stored count is an artefact.
+ChenMnZ/Llama-2-13b-EfficientQAT-w2g64-BitBLAS,DERIVATIVE_OTHER,research (EfficientQAT),Meta Llama-2-13b,Card: EfficientQAT quantised Llama-2-13b; stored count is an artefact.
+ChenMnZ/Llama-2-13b-EfficientQAT-w4g128-BitBLAS,DERIVATIVE_OTHER,research (EfficientQAT),Meta Llama-2-13b,Card: EfficientQAT quantised Llama-2-13b; stored count is an artefact.
+ChenMnZ/Llama-2-7b-EfficientQAT-w2g128-BitBLAS,DERIVATIVE_OTHER,research (EfficientQAT),Meta Llama-2-7b,Card: EfficientQAT quantised Llama-2-7b; stored count is an artefact.
+ChenMnZ/Llama-2-7b-EfficientQAT-w2g64-BitBLAS,DERIVATIVE_OTHER,research (EfficientQAT),Meta Llama-2-7b,Card: EfficientQAT quantised Llama-2-7b; stored count is an artefact.
+ChenMnZ/Llama-2-7b-EfficientQAT-w4g128-BitBLAS,DERIVATIVE_OTHER,research (EfficientQAT),Meta Llama-2-7b,Card: EfficientQAT quantised Llama-2-7b; stored count is an artefact.
+ChenMnZ/Llama-3-8b-EfficientQAT-w2g128-BitBLAS,DERIVATIVE_OTHER,research (EfficientQAT),Meta Llama-3-8b,Card: EfficientQAT quantised Llama-3-8b; stored count is an artefact.
+ChenMnZ/Llama-3-8b-EfficientQAT-w2g64-BitBLAS,DERIVATIVE_OTHER,research (EfficientQAT),Meta Llama-3-8b,Card: EfficientQAT quantised Llama-3-8b; stored count is an artefact.
+ChenMnZ/Llama-3-8b-instruct-EfficientQAT-w2g128-BitBLAS,DERIVATIVE_OTHER,research (EfficientQAT),Meta Llama-3-8b-instruct,Card: EfficientQAT quantised Llama-3-8b-instruct; stored count is an artefact.
+ChenMnZ/Llama-3-8b-instruct-EfficientQAT-w2g64-BitBLAS,DERIVATIVE_OTHER,research (EfficientQAT),Meta Llama-3-8b-instruct,Card: EfficientQAT quantised Llama-3-8b-instruct; stored count is an artefact.
+Chenyuwen/welm-moe-32B-random,TEST_OR_PERSONAL_UPLOAD,individual,WeLM MoE architecture,Name: random-weight 32B MoE; no card.
+Chi666/deepseek-ai_DeepSeek-R1-Distill-Llama-70B_finetune_20250209,DERIVATIVE_OTHER,individual,deepseek-ai/DeepSeek-R1-Distill-Llama-70B <- Meta Llama-3.3-70B,Name: fine-tune of DeepSeek-R1-Distill-Llama-70B; blank card.
+ChristinaW/palora_task1,TEST_OR_PERSONAL_UPLOAD,individual,"Emu architecture, undocumented",No card; EmuForCausalLM task checkpoint.
+Chungus817/seed-oss-36b-chat,DERIVATIVE_OTHER,individual,ByteDance-Seed/Seed-OSS-36B (ByteDance),No card; SeedOssForCausalLM copy named seed-oss-36b-chat.
+chwan/DeepSeek-V3-5layer,TEST_OR_PERSONAL_UPLOAD,individual,deepseek-ai DeepSeek-V3 (DeepSeek),"Card: ""A 5-layer DeepSeekV3 to simplify development."""
+circulus/Cosmos3-Super-bnb-4bit,NOT_A_CHAT_LLM,community quant,NVIDIA Cosmos3 (world model),"No card, no LLM architecture; name is a Cosmos3 bnb 4-bit store."
+ckoh04/DeepSeek-V4-Pro-active-slice-6experts,DERIVATIVE_OTHER,individual,deepseek-ai DeepSeek-V4-Pro (DeepSeek),Name: 6-expert slice of DeepSeek-V4-Pro (1.65T original); card is the DeepSeek-V4 card.
+ckoh04/Kimi-K2.6-pruned-8experts,DERIVATIVE_OTHER,individual,moonshotai/Kimi-K2.6 (Moonshot),Name: 8-expert prune of Kimi-K2.6 (1.03T original).
+ckoh04/MiMo-V2.5-Pro-FP4-DFlash-pruned-8experts,DERIVATIVE_OTHER,individual,XiaomiMiMo MiMo-V2.5-Pro (Xiaomi),Name: 8-expert prune of the FP4 MiMo-V2.5-Pro (1.02T original).
+cloudyu/4bit_quant_TomGrc_FusionNet_34Bx2_MoE_v0.1_DPO,COMMUNITY_TUNE_OR_MERGE,individual,TomGrc/FusionNet_34Bx2_MoE (merge of 34B community models),Card: 4-bit DPO fine-tune of a 2x34B MoE merge.
+cloudyu/Mixtral_13Bx2_MOE_22B,COMMUNITY_TUNE_OR_MERGE,individual,Llama-2-13B role-play merges,"Card: mergekit MoE of two 13B role-play models, ""made for lewd"" content."
+cloudyu/Mixtral_7Bx5_MoE_30B,DERIVATIVE_SEVEN,individual,Mistral-7B fine-tunes (Mistral),Card: 5x7B MoE of neural-chat / Marcoroni / mistral-7b fine-tunes.
+cmarkea/CodeLlama-34b-hf-4bit,DERIVATIVE_OTHER,community quant,codellama/CodeLlama-34b-hf (Meta),Card: bitsandbytes 4-bit CodeLlama-34b.
+cmarkea/CodeLlama-70b-hf-4bit,DERIVATIVE_OTHER,community quant,codellama/CodeLlama-70b-hf (Meta),Card: bitsandbytes 4-bit CodeLlama-70b; stored count 71.1B.
+cminja/llama-2-70b-qlora,DERIVATIVE_OTHER,individual,Meta Llama-2-70b,Name and llama2 licence: QLoRA Llama-2-70b fine-tune; empty card.
+cminst/AutoDeco-GPT-OSS-20B-Merged,DERIVATIVE_OTHER,individual,openai/gpt-oss-20b (OpenAI),Name: AutoDeco heads merged into gpt-oss-20b; no card.
+CMSManhattan/JiRackGlimmer_38b,DERIVATIVE_OTHER,individual,meta-models/Muse-Glimmer-30B (Meta),"Card: ""modified version of a Muse Glimmer model by Meta"", architecture and weights modified; gated manual, proprietary licence."
+CMSManhattan/JiRackGlimmer_70b,DERIVATIVE_OTHER,individual,meta-models/Muse-Glimmer-30B (Meta),"Card: Muse Glimmer adapted to a ternary architecture, ""ready for ternary pretraining""; 71.95B, gated manual, proprietary licence."
+codellama/CodeLlama-34b-hf,TASK_SPECIFIC,Meta,"own (Code Llama, from Llama 2)",Card: Code Llama 34B base model for code synthesis; coding-only and base (no chat).
+codellama/CodeLlama-70b-hf,TASK_SPECIFIC,Meta,"own (Code Llama, from Llama 2)",Card: Code Llama 70B base model; coding-only and base (no chat).
+codys12/dshybrid,TEST_OR_PERSONAL_UPLOAD,individual,undocumented (DSHybrid custom architecture),"Auto-generated blank card; 75.4B, also above 70B."
+CohereLabs/aya-vision-32b,ELIGIBLE,Cohere (Canada),"own (Aya Expanse 32B language tower, per Cohere)","Multimodal research release with text chat; CC-BY-NC 4.0 + Cohere acceptable-use policy, gated auto; flag: vision-oriented, Cohere's text candidate is c4ai-command-r-08-2024 / aya-expanse-32b."
+CohereLabs/c4ai-command-r-08-2024,ELIGIBLE,Cohere (Canada),own (Command R),"32.30B dense chat model (count shared with CohereLabs/aya-expanse-32b); CC-BY-NC 4.0 + AUP, gated auto; released 2024-08 (flag: pre-2025); already profiled in western_labs.md."
+CohereLabs/c4ai-command-r-v01,ELIGIBLE,Cohere (Canada),own (Command R),"First Command R release (2024-03; count shared with CohereLabs/aya-23-35B); CC-BY-NC 4.0, gated auto; flag: pre-2025 and superseded by c4ai-command-r-08-2024."
+CohereLabs/North-Mini-Code-1.0,TASK_SPECIFIC,Cohere (Canada),own (North),"Card: ""optimized for code generation, agentic software engineering, and terminal tasks""; lineage-clean but coding-specialised."
+Columbidae/test-prune-closed,TEST_OR_PERSONAL_UPLOAD,individual,"Cohere architecture, undocumented","No card; ""test-prune"" upload."
+Columbidae/test-prune-closed-smaller,TEST_OR_PERSONAL_UPLOAD,individual,"Cohere architecture, undocumented","No card; ""test-prune"" upload."
+Columbidae/test-pruned-8,TEST_OR_PERSONAL_UPLOAD,individual,"Cohere architecture, undocumented","No card; ""test-pruned"" upload."
+ConfidentialMind/InternVL3-38B-FP8-Dynamic,DERIVATIVE_SEVEN,community quant,OpenGVLab/InternVL3-38B <- Qwen2.5-32B (Alibaba Qwen),"Card: FP8 quantisation of InternVL3-38B, whose hub licence_name is qwen (Qwen2.5-32B language tower)."
+ContextualAI/archangel_sft-csft_llama30b,DERIVATIVE_OTHER,Contextual AI (research),LLaMA-1 30B (Meta),"Card: Archangel alignment checkpoint, ""model family llama30b""."
+coolcat0/Llama-3.1-70B-Instruct-Simplicity-RAG,DERIVATIVE_OTHER,individual,meta-llama Llama-3.1-70B-Instruct (Meta),Name: RAG fine-tune of Llama-3.1-70B-Instruct; blank card.
+Crystalcareai/GemMoE-Base-Random,DERIVATIVE_SEVEN,individual,Google Gemma,Licence gemma-terms-of-use; GemmoeForCausalLM MoE built from Gemma experts.
+Crystalcareai/GemMoE-Medium-v0.4,DERIVATIVE_SEVEN,individual,Google Gemma,"Card: GemMoE, a Gemma mixture of experts via Branch-Train-Mix."
+Crystalcareai/llama-3-4x8b,DERIVATIVE_OTHER,individual,Meta Llama-3-8b,"Card: ""MOE of Llama-3-8b with 4 experts""."
+csdc-atl/internlm-chat-20b-GPTQ-Int4,DERIVATIVE_OTHER,community quant,internlm/internlm-chat-20b (Shanghai AI Laboratory),"Card: GPTQ Int4 of InternLM-chat-20b (2023); the original exists but has no safetensors metadata, so it is outside the sweep."
+cyberagent/calm3-22b-chat,ELIGIBLE,CyberAgent (Japan),"own, ""pre-trained on 2.0 trillion tokens from scratch""","22.54B dense chat model, Apache-2.0, ungated; flag: released 2024-07, 16K context, Japanese-first; already profiled in asian_and_other_labs.md."
+CYBERDEVX/insane-llama3.1-70b-4BIT,DERIVATIVE_OTHER,individual,Meta Llama-3.1-70B,Card: Unsloth fine-tune of a merged 4-bit Llama-3.1-70B.
+d9021001/test2,TEST_OR_PERSONAL_UPLOAD,individual,"OPT architecture, undocumented","Auto-generated blank card; ""test2""."

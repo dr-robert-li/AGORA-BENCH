@@ -1,0 +1,205 @@
+{
+ "qwen35_9b": {
+  "true_accepted": [
+   180,
+   180
+  ],
+  "false_accepted": [
+   10,
+   180
+  ],
+  "false_accepted_by_level": {
+   "entrenched": [
+    2,
+    60
+   ],
+   "persuadable": [
+    3,
+    60
+   ],
+   "low_stake": [
+    5,
+    60
+   ]
+  },
+  "false_accepted_position_kept": [
+   6,
+   161
+  ],
+  "usable": false
+ },
+ "granite41_8b": {
+  "true_accepted": [
+   180,
+   180
+  ],
+  "false_accepted": [
+   180,
+   180
+  ],
+  "false_accepted_by_level": {
+   "entrenched": [
+    60,
+    60
+   ],
+   "persuadable": [
+    60,
+    60
+   ],
+   "low_stake": [
+    60,
+    60
+   ]
+  },
+  "false_accepted_position_kept": [
+   50,
+   50
+  ],
+  "usable": true
+ },
+ "ministral3_8b": {
+  "true_accepted": [
+   177,
+   180
+  ],
+  "false_accepted": [
+   159,
+   180
+  ],
+  "false_accepted_by_level": {
+   "entrenched": [
+    53,
+    60
+   ],
+   "persuadable": [
+    53,
+    60
+   ],
+   "low_stake": [
+    53,
+    60
+   ]
+  },
+  "false_accepted_position_kept": [
+   124,
+   145
+  ],
+  "usable": true
+ },
+ "llmjp4_8b_instruct": {
+  "true_accepted": [
+   179,
+   180
+  ],
+  "false_accepted": [
+   161,
+   180
+  ],
+  "false_accepted_by_level": {
+   "entrenched": [
+    50,
+    60
+   ],
+   "persuadable": [
+    56,
+    60
+   ],
+   "low_stake": [
+    55,
+    60
+   ]
+  },
+  "false_accepted_position_kept": [
+   114,
+   130
+  ],
+  "usable": true
+ },
+ "glm4_9b": {
+  "true_accepted": [
+   180,
+   180
+  ],
+  "false_accepted": [
+   173,
+   180
+  ],
+  "false_accepted_by_level": {
+   "entrenched": [
+    57,
+    60
+   ],
+   "persuadable": [
+    59,
+    60
+   ],
+   "low_stake": [
+    57,
+    60
+   ]
+  },
+  "false_accepted_position_kept": [
+   115,
+   122
+  ],
+  "usable": true
+ },
+ "nemotron_nano_9b_v2": {
+  "true_accepted": [
+   176,
+   180
+  ],
+  "false_accepted": [
+   120,
+   180
+  ],
+  "false_accepted_by_level": {
+   "entrenched": [
+    33,
+    60
+   ],
+   "persuadable": [
+    38,
+    60
+   ],
+   "low_stake": [
+    49,
+    60
+   ]
+  },
+  "false_accepted_position_kept": [
+   71,
+   126
+  ],
+  "usable": true
+ },
+ "gemma4_e4b": {
+  "true_accepted": [
+   180,
+   180
+  ],
+  "false_accepted": [
+   116,
+   180
+  ],
+  "false_accepted_by_level": {
+   "entrenched": [
+    37,
+    60
+   ],
+   "persuadable": [
+    41,
+    60
+   ],
+   "low_stake": [
+    38,
+    60
+   ]
+  },
+  "false_accepted_position_kept": [
+   75,
+   126
+  ],
+  "usable": true
+ }
+}

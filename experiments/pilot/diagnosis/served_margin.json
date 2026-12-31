@@ -1,0 +1,18 @@
+{
+ "pairs": 24,
+ "served_gain_nats": {
+  "chosen": 34.90953381052373,
+  "rejected": -84.22079953304853
+ },
+ "logged_gain_nats_last_50_steps": {
+  "chosen": 23.508121831731536,
+  "rejected": -102.33832987286151
+ },
+ "served_margin": 119.13033334357226,
+ "logged_margin": 125.84645170459305,
+ "base_logp_per_token": {
+  "chosen": -2.689532854461668,
+  "rejected": -2.8778091919488635
+ },
+ "serving_sound": true
+}

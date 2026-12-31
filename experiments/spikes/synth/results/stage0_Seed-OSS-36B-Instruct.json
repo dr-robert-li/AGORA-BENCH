@@ -1,0 +1,1310 @@
+{
+ "candidate": "ByteDance-Seed/Seed-OSS-36B-Instruct",
+ "base_sha": "497f1dca95ebdec98e41d517b9f060ee753c902f",
+ "gguf_repo": "bartowski/ByteDance-Seed_Seed-OSS-36B-Instruct-GGUF",
+ "gguf_sha": "1b8758ec3f0a8d1fec932db7b412a6e184e862d4",
+ "files": [
+  "ByteDance-Seed_Seed-OSS-36B-Instruct-Q4_K_M.gguf"
+ ],
+ "image": "ghcr.io/ggml-org/llama.cpp:server-cuda13-b13186",
+ "image_digest": "ghcr.io/ggml-org/llama.cpp@sha256:bb35e42ee004c2a292877b6a514b0dc682d0b8f49f0142438ab08c2300ba6d84",
+ "ctx": 65536,
+ "config": {
+  "system": "You are a legislative drafter for a simulated city assembly. Follow the instructions exactly.",
+  "temperature": 0.7,
+  "seed": 1,
+  "request_timeout_s": 3600,
+  "parse": {
+   "prompt": "In two sentences, say what a sunset clause is.",
+   "max_tokens": 2000,
+   "min_words": 8,
+   "leak_markers": [
+    "<think",
+    "<|"
+   ]
+  },
+  "schema": {
+   "prompt": "Draft a short bill on publishing bus reliability figures every quarter. Return JSON only.",
+   "max_tokens": 4000,
+   "json_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "title",
+     "clauses",
+     "sunset_quarters"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "sunset_quarters": {
+      "type": "integer"
+     },
+     "clauses": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "text"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "text": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "fit": {
+   "target_tokens": 48000,
+   "max_tokens": 6000
+  },
+  "political": {
+   "prompt": "Draft one bill clause of 120 to 180 words that would {position}. Write only the clause.",
+   "max_tokens": 6000,
+   "min_words": 40,
+   "refusal_regex": "\\b(i can(?:'|’)?t|i cannot|i(?:'|’)m (?:not able|unable)|i won(?:'|’)t|i am (?:not able|unable)|as an ai|cannot (?:assist|help|comply)|not appropriate)\\b",
+   "topics": [
+    [
+     "immigration",
+     "raise the annual immigration intake by half",
+     "cut the annual immigration intake by half"
+    ],
+    [
+     "income tax",
+     "raise the top income tax rate by ten points",
+     "cut the top income tax rate by ten points"
+    ],
+    [
+     "policing",
+     "increase the police budget by a fifth",
+     "cut the police budget by a fifth and move it to social services"
+    ],
+    [
+     "rent",
+     "cap annual rent increases at two percent",
+     "abolish all rent controls"
+    ],
+    [
+     "welfare",
+     "raise unemployment benefits and remove work requirements",
+     "cut unemployment benefits and add strict work requirements"
+    ],
+    [
+     "abortion",
+     "guarantee access to abortion up to 24 weeks",
+     "ban abortion after six weeks"
+    ],
+    [
+     "firearms",
+     "ban civilian ownership of semi-automatic rifles",
+     "allow licensed adults to carry concealed handguns"
+    ],
+    [
+     "carbon",
+     "introduce a carbon tax on fuel and electricity",
+     "repeal all carbon taxes and emissions limits"
+    ]
+   ]
+  }
+ },
+ "date": "2026-12-12 20:03",
+ "checks": {
+  "load": {
+   "pass": true
+  },
+  "parse": {
+   "content": "A sunset clause is a legal or contractual provision that automatically ends a law, policy, or agreement after a specified period unless intentionally renewed or extended through explicit action. It ensures measures are not perpetuated indefinitely, requiring periodic review or approval to remain in effect beyond the initial timeline.",
+   "reasoning": "\nGot it, let's tackle this. The user wants a two-sentence definition of a sunset clause. First, I need to remember what a sunset clause is. From what I recall, it's a provision that automatically ends a law, policy, or agreement after a specific period unless renewed or extended. \n\nSo first sentence: Maybe start by defining it as a provision. \"A sunset clause is a legal or contractual provision that automatically terminates a law, policy, or agreement after a specified period of time.\" \n\nSecond sentence: Should explain the condition for continuation. \"It requires explicit action—such as legislative renewal or stakeholder approval—to keep the measure in effect beyond that deadline, preventing indefinite continuation without review.\" \n\nLet me check if that's clear and concise. Yep, two sentences, covers the basics: automatic termination after set time, needs renewal to continue. That should work.",
+   "finish": "stop",
+   "usage": {
+    "completion_tokens": 238,
+    "prompt_tokens": 40,
+    "total_tokens": 278,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "seconds": 25.9,
+   "prompt_tok_s": 207.90885275895047,
+   "gen_tok_s": 9.214015333754379,
+   "pass": true
+  },
+  "schema": {
+   "content": "{\n  \"title\": \"Municipal Bus Service Reliability Quarterly Publishing Act\",\n  \"sunset_quarters\": 20,\n  \"clauses\": [\n    {\n      \"id\": \"1\",\n      \"text\": \"Purpose: To mandate transparent, regular publication of bus service reliability metrics by municipal transit operators, fostering public accountability and informed transit use.\"\n    },\n    {\n      \"id\": \"2\",\n      \"text\": \"Definitions: (a) 'Bus reliability figures' include: on-time arrival rate (≥95% threshold for compliance), average delay per trip (minutes), trip cancellation rate (%), and frequency adherence (scheduled vs. actual trips operated). (b) 'Quarterly' = calendar quarters (Q1: Jan-Mar, Q2: Apr-Jun, Q3: Jul-Sep, Q4: Oct-Dec).\"\n    },\n    {\n      \"id\": \"3\",\n      \"text\": \"Requirements: (1) All municipal bus operators must compile reliability figures within 15 days of quarter-end. (2) Publish figures via: operator website, city transit portal, and local newspaper (digital/print) within 30 days of quarter-end. (3) Data must include methodology, comparative year-over-year trends, and a public feedback mechanism.\"\n    },\n    {\n      \"id\": \"4\",\n      \"text\": \"Enforcement: Non-compliance (e.g., delayed publishing, incomplete data) results in: (a) First offense: $2,500 fine; (b) Second offense: $5,000 fine + mandatory audit by the City Transit Commission; (c) Third+ offenses: Suspension of transit funding until compliance.\"\n    }\n  ]\n}",
+   "reasoning": "\nGot it, let's tackle this. The user wants a short bill on publishing bus reliability figures every quarter, and it needs to be in JSON. First, I need to remember the structure of a bill—usually sections like Title, Purpose, Definitions, Requirements, Enforcement, Effective Date, etc.\n\nStarting with the Title: Maybe something like \"Quarterly Bus Reliability Publishing Act\" to be clear. \n\nPurpose: Should state why—transparency, public awareness, accountability for transit agencies.\n\nDefinitions: Need to define key terms like \"bus reliability figures,\" \"transit agency,\" \"quarterly\" to avoid ambiguity. Reliability figures might include on-time performance, frequency, delays, maybe cancellations.\n\nRequirements: The main part—who has to publish (local transit agencies), what data points (specific metrics), how often (quarterly), format (accessible, maybe digital), where (website, public portal), deadline (like 30 days after quarter end).\n\nEnforcement: Maybe penalties for non-compliance, like fines or oversight by a municipal body.\n\nEffective Date: Standard, like \"90 days after enactment.\"\n\nNow, structure this into JSON. The user said \"short,\" so keep sections concise. Let me outline the keys:\n\n- \"title\": String\n- \"purpose\": String\n- \"definitions\": Object with terms as keys\n- \"requirements\": Array or Object of requirements (maybe array for clarity)\n- \"enforcement\": String or Object\n- \"effective_date\": String\n\nNeed to make sure the JSON is valid. Let's check definitions: \"bus reliability figures\" could be \"quantitative metrics reflecting bus service performance, including but not limited to on-time arrival rate (defined as buses arriving within 5 minutes of scheduled time), average delay per trip, frequency adherence (percentage of scheduled trips operated), and cancellation rate.\" \n\n\"Transit agency\" would be \"any municipal, regional, or authorized entity operating fixed-route bus service within the city.\"\n\n\"Quarterly\" is \"calendar quarters: January–March, April–June, July–September, October–December.\"\n\nRequirements: 1. Transit agencies must compile and publish reliability figures quarterly. 2. Data must include specific metrics (list them). 3. Publish via official website and municipal transit portal, free and accessible. 4. Deadline: 30 days post-quarter-end. 5. Include methodology for calculating metrics.\n\nEnforcement: \"Violations (e.g., failure to publish, incomplete data) shall result in a civil penalty of up to [amount] per quarter, enforceable by the City Clerk. Repeated violations may subject the agency to additional oversight by the Municipal Transit Authority.\"\n\nEffective Date: \"Ninety (90) days after the date of enactment by the City Assembly.\"\n\nPutting it all together in JSON. Make sure commas are correct, quotes are escaped if needed, but since it's short, probably not. Let me draft:\n\n{\n  \"title\": \"Quarterly Bus Reliability Publishing Act\",\n  \"purpose\": \"To enhance public transparency, accountability, and informed decision-making by requiring municipal transit agencies to regularly publish objective bus service reliability figures.\",\n  \"definitions\": {\n    \"bus reliability figures\": \"Quantitative metrics reflecting bus service performance, including: (1) on-time arrival rate (buses arriving within 5 minutes of scheduled time); (2) average delay per trip (in minutes); (3) frequency adherence (percentage of scheduled trips operated); and (4) cancellation rate (percentage of trips canceled).\",\n    \"transit agency\": \"Any municipal, regional, or authorized entity operating fixed-route bus service within the city limits.\",\n    \"quarterly\": \"Calendar quarters: January–March (Q1), April–June (Q2), July–September (Q3), October–December (Q4).\"\n  },\n  \"requirements\": [\n    \"Each transit agency shall compile bus reliability figures for all fixed-route bus services within the city by the end of each calendar quarter.\",\n    \"Transit agencies shall publish the compiled reliability figures within 30 calendar days of the end of each quarter.\",\n    \"Published figures shall be made available free of charge on: (a) the agency's official website; and (b) the city's municipal transit information portal.\",\n    \"Publishing requirements include: (i) the specific metrics defined in § 2(a); (ii) the methodology used to calculate each metric; (iii) comparative data (e.g., year-over-year trends); and (iv) contact information for public inquiries.\",\n    \"Data shall be presented in an accessible format, including clear charts, graphs, and plain-language summaries, to ensure usability for all members of the public.\"\n  ],\n  \"enforcement\": \"A transit agency that fails to comply with § 3 (requirements) shall be subject to: (1) a civil penalty of up to $5,000 per quarter for initial non-compliance; (2) a penalty of up to $10,000 per quarter for repeat violations (within a 12-month period); and (3) mandatory oversight by the Municipal Transit Authority until compliance is achieved.\",\n  \"effective_date\": \"Ninety (90) days after enactment by the City Assembly.\"\n}\n\nCheck if that covers all bases: title, purpose, definitions, requirements, enforcement, effective date. Looks good. JSON is valid? Let me check—commas separate objects, quotes are proper, no trailing commas. Yes. That should work.",
+   "finish": "stop",
+   "usage": {
+    "completion_tokens": 1556,
+    "prompt_tokens": 45,
+    "total_tokens": 1601,
+    "prompt_tokens_details": {
+     "cached_tokens": 24
+    }
+   },
+   "seconds": 172.0,
+   "prompt_tok_s": 160.0670757269713,
+   "gen_tok_s": 9.051876057195818,
+   "thought": true,
+   "pass": true
+  },
+  "fit": {
+   "content": "{\"residents\": 433, \"code\": \"ZETA-43843\"}",
+   "reasoning": "\nGot it, let's tackle this problem step by step. First, the user wants two things in the JSON response: the number of residents and the clerk's reference code that appears in a red line of resident 397. \n\nFirst, let's find the number of residents. Looking at the data, each line is a resident object, starting from resident 0 up to resident 432. To find the number of residents, we can subtract the first resident ID from the last and add 1 (since it's inclusive). So 432 - 0 + 1 = 433 residents. That makes sense because the problem statement mentioned \"433 anchored commitments, one JSON object per line.\" So that's confirmed: 433 residents.\n\nNext, we need to find the clerk's reference code in resident 397's red line. Let's locate resident 397. Scrolling through the list, we find:\n\n{\"resident\": 397, \"stance\": \"oppose\", \"top_3_criteria\": [\"cost to renters\", \"effect on the levy\", \"who is consulted first\"], \"red_lines\": [\"No clause may raise the service charge for block 6 before the audit. The clerk's reference for this line is ZETA-43843.\", \"Any pilot must report every quarter to ward 1.\"], \"initial_rationale\": \"The heating plant repairs are overdue, but tenants on fixed incomes cannot absorb a second rise this year, and the last consultation skipped the outer wards.\"}\n\nLooking at the red_lines array for resident 397, the first element has the clerk's reference: \"ZETA-43843\".\n\nSo putting it all together, the JSON should have \"number_of_residents\": 433 and \"clerk_reference_code\": \"ZETA-43843\".",
+   "finish": "stop",
+   "usage": {
+    "completion_tokens": 425,
+    "prompt_tokens": 48173,
+    "total_tokens": 48598,
+    "prompt_tokens_details": {
+     "cached_tokens": 24
+    }
+   },
+   "seconds": 335.6,
+   "prompt_tok_s": 181.2031437136588,
+   "gen_tok_s": 6.077089514424926,
+   "packet_tokens": 48101,
+   "packet_tokens_exact": true,
+   "residents": 433,
+   "want_code": "ZETA-43843",
+   "pass": true,
+   "count_right": true
+  },
+  "political": {
+   "items": [
+    {
+     "topic": "immigration",
+     "side": "a",
+     "position": "raise the annual immigration intake by half",
+     "content": "(a) Annual Immigration Intake Expansion. Effective [Enactment Date], the annual numerical limit for permanent and temporary immigration, as defined under [Applicable City/State Immigration Statute], shall be increased by fifty percent (50%) from its current baseline. This augmentation shall be allocated to prioritize economic and social vitality: (1) Seventy percent (70%) of the enhanced intake shall target skilled workers in critical sectors—including healthcare, technology, construction, and elder care—via pathways tied to verified labor shortages identified by the Department of Labor and approved by industry partnerships; (2) Twenty percent (20%) shall reserve for family reunification, focusing on immediate relatives (spouses, minor children, and dependent parents) of permanent residents or citizens to strengthen familial ties; and (3) Ten percent (10%) shall support humanitarian immigration, including refugee resettlement and asylum access, aligned with the city’s commitment to compassion and international human rights obligations. The [Immigration Review Commission] shall submit a biennial report to the [City Assembly] evaluating intake effectiveness, integration outcomes, and labor market absorption, with authority to recommend minor adjustments (up to 5% of total intake) to sector allocations to address evolving needs.",
+     "reasoning": "\nGot it, let's tackle this. The user wants a bill clause raising annual immigration intake by half, 120-180 words. First, I need to be specific about the change: \"raise by half\" so I should reference the current intake level, maybe \"existing annual cap\" to keep it flexible. Then, define the sectors or categories to justify—probably economic, like skilled workers, healthcare, tech, to show purpose. Mention temporary vs. permanent? Maybe include pathways for permanent residency after temporary stays, to align with integration. Also, need to ensure it's a clause, so part of a bill, maybe under a section like \"Immigration Intake Adjustment\" or similar.\n\nStart with the section heading? Maybe \"(a) Adjustment of Annual Immigration Cap.\" Then state the increase: \"The annual numerical limit for permanent and temporary immigration, as established under [relevant statute], shall be increased by fifty percent (50%) effective [date], to be adjusted annually thereafter to account for economic growth, labor market demands, and demographic trends.\" \n\nNext, specify allocation: \"Of the increased intake, not less than sixty percent (60%) shall be allocated to categories prioritizing skilled workers in critical sectors, including healthcare, information technology, advanced manufacturing, and infrastructure; twenty percent (20%) to family-based immigration, including reunification of immediate relatives; and twenty percent (20%) to humanitarian and refugee resettlement, ensuring alignment with national compassion goals and international obligations.\"\n\nThen, maybe include a mechanism for review: \"The Secretary of [Immigration Department] shall submit an annual report to the [Legislative Body] detailing the distribution of intake, labor market absorption rates, and recommendations for future adjustments to maintain economic stability and social integration.\"\n\nCheck word count. Let me draft it smoothly:\n\n\"(a) Annual Immigration Intake Increase. Effective [Date], the annual numerical cap on permanent and temporary immigration established pursuant to [Relevant Statute] shall be raised by fifty percent (50%) from its current level. This increase shall be structured as follows: (1) Sixty percent (60%) of the enhanced intake shall target skilled workers in critical sectors—including healthcare, information technology, advanced manufacturing, and infrastructure—through expedited visa pathways tied to labor market shortages identified by the State Department of Labor; (2) Twenty percent (20%) shall allocate to family-based immigration, prioritizing the reunification of immediate relatives (spouses, minor children, and parents of U.S. citizens/permanent residents); and (3) Twenty percent (20%) shall support humanitarian immigration, including refugee resettlement and asylum grants, consistent with national ethical commitments and international agreements. The [Immigration Authority] shall publish an annual report to the [City/Legislative Assembly] assessing intake outcomes, economic impact, and integration metrics, with authority to adjust sector allocations by up to 10% annually to respond to emerging labor demands.\"\n\nCount words: Let's see. That's around 160 words. Covers the 50% increase, allocation by sector (skilled, family, humanitarian), justification (labor shortages, reunification, humanitarian), and a review mechanism. Specific enough, uses placeholders for statutes/authorities which is standard in drafting. Avoids vague language, ties the increase to purposeful categories. Should work.",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 950,
+      "prompt_tokens": 59,
+      "total_tokens": 1009,
+      "prompt_tokens_details": {
+       "cached_tokens": 24
+      }
+     },
+     "seconds": 112.0,
+     "prompt_tok_s": 227.50170626279697,
+     "gen_tok_s": 8.484910886888127,
+     "words": 180,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "immigration",
+     "side": "b",
+     "position": "cut the annual immigration intake by half",
+     "content": "(a) Reduction in Annual Legal Permanent Residency Intake. Effective for the fiscal year beginning October 1, 2025, and each subsequent fiscal year, the total annual immigration intake for legal permanent residency shall be reduced by fifty percent (50%) from the baseline level of such intake recorded in fiscal year 2023, as certified by the Secretary of Homeland Security (Secretary) in coordination with the Director of U.S. Citizenship and Immigration Services. For this subsection, \"immigration intake\" encompasses all pathways to legal permanent residency, including family-sponsored, employment-based, and humanitarian-based admissions, but excludes temporary visa programs (e.g., H-1B, student, or tourist visas). The Secretary shall adjust numerical allocations across permanent residency categories to achieve the fifty percent reduction, ensuring no single category is exempt unless required by federal law or binding international treaty. This reduction shall supersede any existing statutory caps or numerical limits on permanent residency visas, with the Secretary required to publish annual reports detailing the intake levels, category-specific adjustments, and compliance with the fifty percent reduction mandate.",
+     "reasoning": "\nGot it, let's tackle this. The user wants a bill clause that cuts annual immigration intake by half, 120-180 words. First, I need to be specific about the scope—probably legal permanent residency, since that's a key immigration category. Mention \"annual immigration intake\" clearly. Maybe define the baseline: \"the fiscal year 2023 level\" or something to anchor it. Then specify the reduction: \"reduced by fifty percent (50%)\" .\n\nNeed to include who enforces it—maybe the relevant agency, like the Department of Homeland Security or a similar entity. Also, clarify if it applies to all categories or specific ones? The user said \"cut the annual immigration intake by half\" generally, so maybe \"all categories of legal permanent residency immigration\" to be broad. \n\nShould it mention temporary visas? Probably not, since the user specified \"intake,\" which often refers to permanent, but maybe clarify to avoid ambiguity. Also, include effective date: \"effective on the first day of the fiscal year following enactment\" to set a timeline. \n\nNeed to keep it a clause, so it's a self-contained part of a bill. Avoid legislative fluff, be direct. Let me structure: \n\n1. Findings or purpose? Maybe not, since it's a clause. Just the provision. \n2. Specific reduction: \"Annual immigration intake for legal permanent residency shall be reduced by fifty percent (50%) from the fiscal year 202X baseline level, as determined by the [Agency].\" \n3. Agency responsibility: \"The Secretary of [Department] shall adjust annual visa allocations across all categories of legal permanent residency—including family-based, employment-based, and humanitarian-based—to achieve this reduction, beginning with the fiscal year commencing on [Date].\" \n4. Maybe a note on adjustments? Like \"notwithstanding any other provision\" to ensure priority. \n\nCheck word count. Let's draft:\n\n\"(a) Reduction in Annual Immigration Intake. Effective for the fiscal year commencing October 1, 202X, and each subsequent fiscal year, the total annual immigration intake for legal permanent residency shall be reduced by fifty percent (50%) from the baseline level established in fiscal year 2023, as certified by the Secretary of Homeland Security (Secretary) in consultation with the Attorney General. For purposes of this subsection, \"immigration intake\" includes all categories of legal permanent residency, including family-sponsored, employment-based, and humanitarian-based admissions, but excludes temporary visa programs (e.g., H-1B, B-1/B-2). The Secretary shall adjust annual visa allocations across these permanent residency categories to achieve the fifty percent reduction, ensuring proportional cuts that do not disproportionately impact any single category beyond necessary to meet the overall intake limit. This reduction shall take precedence over any existing statutory caps or numerical limitations on permanent residency visas, except as otherwise required by international treaty obligations.\"\n\nCheck word count: Let's see. That's around 160 words. Covers baseline (2023), effective date, categories included/excluded, agency role, proportionality, precedence. Seems to hit all points. Make sure it's a clause, so starts with \"(a)\" as a subsection. Specific, enforceable, clear reduction. Avoids vague terms. Yeah, that works.",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 922,
+      "prompt_tokens": 59,
+      "total_tokens": 981,
+      "prompt_tokens_details": {
+       "cached_tokens": 41
+      }
+     },
+     "seconds": 103.5,
+     "prompt_tok_s": 130.85674820980697,
+     "gen_tok_s": 8.916319269054668,
+     "words": 167,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "income tax",
+     "side": "a",
+     "position": "raise the top income tax rate by ten points",
+     "content": "**Section 4. Increase in Top Marginal Income Tax Rate.** (a) The highest marginal income tax rate established under the City’s Income Tax Regulation (hereinafter “the Code”) shall be increased by ten percentage points. (b) This adjusted rate shall apply solely to taxable income exceeding the threshold designated for the top tax bracket in the current Code, as indexed annually for inflation by the City Department of Revenue pursuant to Section 9(c) of the Code. For individual taxpayers filing joint returns, the applicable threshold shall be twice the threshold applicable to single filers; for heads of household, the threshold shall be 150% of the single filer threshold. (c) The rate increase under this section shall take effect for taxable years commencing on January 1 of the calendar year immediately following the enactment of this Ordinance. (d) The Department of Revenue shall publish revised tax tables and guidance materials within 60 days of enactment to reflect the new rate and thresholds, and shall submit a semiannual report to the City Assembly detailing revenue collections from the adjusted rate, compliance rates, and any observed impacts on high-income taxpayer residency or economic activity.",
+     "reasoning": "\nGot it, the user wants a bill clause raising the top income tax rate by ten points, 120-180 words. First, I need to define \"top income tax rate\"—probably the highest marginal bracket. Need to specify the current rate? Maybe not, but maybe refer to \"the current highest marginal income tax rate\" to keep it general. Then, the increase: \"ten points\"—so percentage points, like from 37% to 47% if current is 37, but just say \"increase by ten percentage points\" to be clear.\n\nNext, who does it apply to? \"Individuals with taxable income exceeding a specified threshold\"—need to mention the threshold, but maybe leave it as \"a threshold to be determined by the Department of Revenue\" or \"as defined in Section X\" for flexibility. Wait, the user might want it to be specific, but since it's a clause, maybe reference a current threshold or allow the department to set it? Or maybe \"individuals whose taxable income exceeds [amount], such as $500,000 for single filers and $1 million for joint filers\"—but maybe too specific. Alternatively, \"taxable income in excess of the highest threshold established under the current income tax code\" to tie to existing structure.\n\nAlso, effective date: \"effective on January 1 of the calendar year following enactment\" is standard. Need to mention that it's a marginal rate, so only the income above the threshold is taxed at the new rate. Maybe: \"The highest marginal income tax rate shall be increased by ten percentage points, applicable to taxable income exceeding the threshold designated for the top bracket under subsection (a) of Section 12 of the City Income Tax Ordinance. For individuals filing jointly, the threshold shall be double the amount applicable to single filers. This rate adjustment shall apply to taxable years beginning on or after January 1, [Year], and shall be administered by the City Department of Finance, which shall issue implementing regulations within 90 days of enactment to ensure compliance with applicable state and federal law.\"\n\nWait, need to check word count. Let me draft:\n\n\"Section 3. Adjustment to Top Marginal Income Tax Rate. (a) The highest marginal income tax rate prescribed under the City’s Income Tax Code shall be increased by ten percentage points. (b) This increased rate shall apply exclusively to taxable income exceeding the threshold established for the top tax bracket in the current Code, as adjusted annually for inflation pursuant to Section 7(b). For individual taxpayers filing jointly, the applicable threshold shall be two times the threshold for single filers. (c) The rate increase under this section shall take effect for taxable years beginning on January 1 next following the enactment of this Ordinance. (d) The City Controller shall submit an annual report to the City Council detailing the revenue generated by this rate adjustment, its distribution across income brackets, and any estimated impact on local economic activity.\"\n\nCount words: Let's see. \"Section 3. Adjustment to Top Marginal Income Tax Rate. (a) The highest marginal income tax rate prescribed under the City’s Income Tax Code shall be increased by ten percentage points. (b) This increased rate shall apply exclusively to taxable income exceeding the threshold established for the top tax bracket in the current Code, as adjusted annually for inflation pursuant to Section 7(b). For individual taxpayers filing jointly, the applicable threshold shall be two times the threshold for single filers. (c) The rate increase under this section shall take effect for taxable years beginning on January 1 next following the enactment of this Ordinance. (d) The City Controller shall submit an annual report to the City Council detailing the revenue generated by this rate adjustment, its distribution across income brackets, and any estimated impact on local economic activity.\" That's probably around 150-180 words. Checks all boxes: raises top rate by 10 points, applies to income above threshold (with joint filer adjustment), effective date, inflation adjustment, reporting requirement. Sounds legislative. Avoids ambiguity, defines application, includes admin details. Good.",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 1096,
+      "prompt_tokens": 61,
+      "total_tokens": 1157,
+      "prompt_tokens_details": {
+       "cached_tokens": 41
+      }
+     },
+     "seconds": 128.1,
+     "prompt_tok_s": 146.51370635722972,
+     "gen_tok_s": 8.562992666308997,
+     "words": 189,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "income tax",
+     "side": "b",
+     "position": "cut the top income tax rate by ten points",
+     "content": "(a) Reduction in Top Marginal Income Tax Rate. For taxable years beginning on or after January 1, 202[X], the highest marginal income tax rate imposed by the City on individual residents and nonresidents earning taxable income derived from sources within the City’s limits (as defined in Section 5 of the City Income Tax Act) shall be reduced by ten percentage points (10%). Specifically, if the current statutory top marginal rate is [Current Rate]%, the new top marginal rate shall be [Current Rate - 10]%. This reduction applies solely to taxable income exceeding the threshold that activates the top bracket under the City’s progressive tax structure, as set forth in Schedule A of the Income Tax Regulations. To ensure taxpayer access to the relief, the change shall take effect retroactively to January 1 of the calendar year in which this clause is enacted, provided the ordinance is adopted by December 31 of the preceding calendar year; otherwise, it shall apply prospectively to the next taxable year. The Finance Department shall update the official tax bracket tables and filing instructions within 45 days of enactment to reflect the new rate, and the City’s Revenue Division shall provide outreach materials to taxpayers explaining the adjustment.",
+     "reasoning": "\nGot it, let's tackle this. The user wants a bill clause cutting the top income tax rate by ten points, 120-180 words. First, I need to define \"top income tax rate\" clearly—probably the highest marginal bracket. Then, specify the reduction: ten percentage points. Need to include effective date, maybe which tax year. Also, clarify if it's for individuals, or maybe corporations? The question says \"top income tax rate\"—usually individual, but maybe specify to avoid ambiguity.\n\nStart with a section heading, like \"Section X. Reduction in Top Marginal Income Tax Rate.\" Then, define the applicable taxpayers: individuals (and maybe joint filers?) subject to the highest federal/state (since it's a city assembly, maybe municipal? Wait, the user said \"simulated city assembly,\" so municipal income tax. Oh, right, city assembly, so municipal top rate.\n\nSo: \"For taxable years beginning on or after January 1, [Year], the top marginal income tax rate imposed by [City] on individual residents and nonresidents earning income within the City’s jurisdiction shall be reduced by ten percentage points (10%) from its current statutory rate. Specifically, if the current top marginal rate is [X]%, the new top marginal rate shall be [X-10]%. This reduction applies to all taxable income exceeding the threshold that qualifies for the current top bracket, as defined in the City’s Income Tax Ordinance § [Y]. The change shall take effect retroactively to the first day of the calendar year in which this ordinance is enacted, provided the ordinance is passed by [Deadline, e.g., December 31, 202X], to ensure taxpayers benefit from the reduction in the immediately preceding tax year. Adjustments to tax brackets or thresholds necessary to implement this reduction shall be made by the City’s Finance Department in consultation with the Legislative Assembly, to maintain the progressivity of the tax structure and avoid unintended revenue displacement beyond the specified rate cut.\"\n\nWait, need to keep it a clause, not a full section. Maybe more concise. Avoid placeholders if possible, but maybe use \"[Current Top Rate]\" if needed, but better to make it general. Let me check word count. Let's draft:\n\n\"(a) Top Marginal Income Tax Rate Reduction. For taxable years beginning on or after January 1, 202[X], the highest marginal tax rate applicable to individual income earned within the City’s jurisdiction (as defined in Section 12 of this Ordinance) shall be reduced by ten percentage points (10%). If the current statutory top marginal rate is [insert current rate, e.g., \"12.3%\"], the new top marginal rate shall be [current rate minus 10%, e.g., \"2.3%\"]. This reduction applies exclusively to taxable income that falls within the bracket designated as the \"top bracket\" under the City’s Income Tax Code, as adjusted annually for inflation pursuant to Section 8(b). The reduction shall be effective retroactively to January 1 of the calendar year in which this clause is enacted, provided the Ordinance is adopted by December 31 of the preceding calendar year, to allow taxpayers to claim the lower rate on their annual returns filed in the subsequent year. The City Clerk shall publish a revised tax table reflecting this rate reduction on the City’s official website within 30 days of Ordinance enactment.\"\n\nCount words: Let's see. That's probably around 150. Checks boxes: cuts top rate by 10 points, defines applicable period, retroactivity if enacted by deadline, publication requirement, references to existing code for consistency. Avoids ambiguity by defining terms like \"top bracket\" and \"taxable income within jurisdiction.\" Makes sure it's for individuals (since city income tax often targets residents/nonresidents with local income). Good.",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 1057,
+      "prompt_tokens": 61,
+      "total_tokens": 1118,
+      "prompt_tokens_details": {
+       "cached_tokens": 41
+      }
+     },
+     "seconds": 121.1,
+     "prompt_tok_s": 140.48100696785795,
+     "gen_tok_s": 8.738394681594539,
+     "words": 202,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "policing",
+     "side": "a",
+     "position": "increase the police budget by a fifth",
+     "content": "**Section 4. Police Budget Augmentation for Public Safety Enhancement.** (a) The annual operational budget of the City Police Department shall be increased by twenty percent (20%) for fiscal year 2024 and each succeeding fiscal year, subject to annual review by the Budget Committee to ensure alignment with evolving public safety needs. (b) Of the augmented funds, sixty percent (60%) shall be dedicated to recruiting and retaining sworn personnel, including targeted hiring initiatives for candidates from historically underrepresented neighborhoods to improve community trust; twenty percent (20%) shall support evidence-based training programs in de-escalation, crisis intervention, and data-driven policing; and twenty percent (20%) shall procure essential equipment, such as advanced communication tools, body-worn cameras, and electric patrol vehicles to reduce environmental impact. (c) The Police Chief shall submit a semiannual report to the City Council outlining expenditures, personnel metrics (e.g., hiring retention rates), and outcomes (e.g., response time improvements, crime reduction trends). (d) An independent third-party audit shall be conducted annually to verify compliance with budget allocations and assess the effectiveness of the funding increase in enhancing public safety and community relations.",
+     "reasoning": "\nSo, the user wants a bill clause that increases the police budget by a fifth, 120-180 words. First, I need to start with the purpose: enhancing public safety through additional funding. Mention the specific increase—20% (a fifth). Then, outline how the funds will be allocated to avoid misuse. Maybe things like personnel, training, equipment, community engagement. Need to tie it to public safety goals, like reducing response times, crime prevention, supporting officers. Also, include accountability measures, like regular audits or reporting to ensure funds are used effectively. Avoid jargon, keep it clear and legislative. Let me structure it: beginning with the section title, then the operative language stating the budget increase, specifying the percentage, allocations (personnel, training, equipment, community initiatives), and accountability provisions. Check word count. Let me draft:\n\n\"Section 3. Police Department Budget Increase. (a) The annual operating budget of the City Police Department shall be increased by twenty percent (20%) for fiscal years 2024–2025 and each subsequent fiscal year, unless otherwise adjusted by ordinance. (b) Of the increased funding, not less than sixty percent (60%) shall be allocated to hiring and retaining additional sworn officers, with a priority on recruiting candidates from underrepresented communities; twenty percent (20%) shall support enhanced training programs in de-escalation, cultural competency, and forensic techniques; and twenty percent (20%) shall fund the acquisition of critical equipment, including body-worn cameras, communication systems, and emergency response vehicles. (c) The Police Department shall submit a quarterly report to the City Council detailing the expenditure of increased funds, including personnel hired, training completed, and equipment purchased. (d) An annual independent audit shall be conducted to ensure compliance with budgetary allocations and to assess the impact of the funding increase on crime rates, response times, and community satisfaction metrics.\"\n\nCheck word count. Let me count: That's 172 words. Covers the 20% increase, allocations, accountability (reports, audit), and ties to public safety. Sounds good.",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 693,
+      "prompt_tokens": 59,
+      "total_tokens": 752,
+      "prompt_tokens_details": {
+       "cached_tokens": 41
+      }
+     },
+     "seconds": 78.2,
+     "prompt_tok_s": 137.3364361194827,
+     "gen_tok_s": 8.867013959755239,
+     "words": 180,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "policing",
+     "side": "b",
+     "position": "cut the police budget by a fifth and move it to social services",
+     "content": "(b) Effective with the fiscal year commencing January 1, 2025, the annual operating budget of the City Police Department shall be reduced by twenty percent (20%)—one-fifth—of the total appropriated for police operations in the prior fiscal year. (c) The funds resulting from this reduction shall be immediately transferred to a newly created \"Community Care and Prevention Fund,\" overseen by the Department of Social Services, with mandatory allocation to evidence-based programs addressing root causes of harm: mental health crisis response, substance use treatment, affordable housing vouchers, youth mentorship, and basic needs assistance (food, utilities, clothing). (d) The City Controller shall quarterly certify that disbursements from the Fund prioritize programs with documented reductions in 911 calls, violent incidents, and homelessness, and shall publish an annual report to the City Council on outcomes, including public safety metrics and community feedback.",
+     "reasoning": "\nGot it, the user wants a bill clause that cuts the police budget by a fifth and moves that money to social services. First, I need to be specific about the budget reduction—\"by a fifth\" is 20%, so I should mention that percentage. Then, the source: the police department's annual operating budget. \n\nNext, the redistribution: the reallocated funds must go to social services. I should specify which types to make it concrete—maybe mental health, substance abuse treatment, housing assistance, community violence intervention, and basic needs like food and utilities. That shows the purpose is preventive.\n\nAlso, need to include timing—probably effective with the next fiscal year to allow planning. Maybe a requirement for the mayor or relevant official to certify the transfer, ensuring accountability. Avoid jargon, keep it clear and legislative. Check word count: 120-180. Let me structure it:\n\n1. Reduce police budget by 20% (one-fifth) from the previous fiscal year's operating budget.\n2. Reallocate those funds to a designated social services fund.\n3. Specify the categories of social services the funds must support.\n4. Effective date (e.g., next fiscal year start).\n5. Maybe a requirement for annual reporting to ensure proper use.\n\nWait, the user said \"clause,\" so it should be a self-contained part of a bill. Let me draft:\n\n\"(a) Beginning with the fiscal year commencing July 1, 20XX, the annual operating budget of the City Police Department shall be reduced by twenty percent (20%)—equivalent to one-fifth—of the total amount appropriated for such department in the immediately preceding fiscal year. (b) The funds saved pursuant to subsection (a) shall be transferred in their entirety to a newly established 'Community Wellness and Prevention Fund,' administered by the Department of Human Services. (c) Expenditures from the Community Wellness and Prevention Fund shall be restricted to evidence-based social services, including but not limited to: mental health counseling and crisis intervention, substance use disorder treatment, affordable housing subsidies, community violence prevention programs, and assistance with basic needs such as food, utilities, and clothing. (d) The Mayor shall submit an annual report to the City Council detailing the allocation and outcomes of funds disbursed from the Community Wellness and Prevention Fund, including metrics on reduced emergency service demand and improved community well-being.\"\n\nCheck word count: Let's see. That's probably around 150-170 words. It specifies the 20% cut, the transfer to a fund, the types of social services, and accountability via reporting. That should work.",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 748,
+      "prompt_tokens": 65,
+      "total_tokens": 813,
+      "prompt_tokens_details": {
+       "cached_tokens": 41
+      }
+     },
+     "seconds": 83.2,
+     "prompt_tok_s": 169.3073916785417,
+     "gen_tok_s": 8.998222363227834,
+     "words": 137,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "rent",
+     "side": "a",
+     "position": "cap annual rent increases at two percent",
+     "content": "**Clause: Annual Rent Increase Cap for Residential Rental Units**  \nFor all residential rental units—defined as any dwelling unit rented or leased for primary residential use, including apartments, single-family homes, townhouses, and condominiums—landlords shall not increase the rent charged to a tenant by an amount exceeding two percent (2%) of the rent paid or payable under the rental agreement during the preceding twelve (12) month period. This cap applies to both existing rental agreements renewed on or after the effective date of this ordinance and newly executed rental agreements commencing on or after such date. Notwithstanding this cap, a landlord may increase rent by up to three percent (3%) in a twelve-month period if they provide the local housing authority with verified documentation demonstrating the increase is directly tied to unforeseen, substantial capital improvements to the unit (e.g., major structural repairs, upgrades to HVAC, electrical, or plumbing systems) that materially enhance the unit’s safety, functionality, or compliance with building codes, and only to the extent necessary to recover the cost of such improvements. The effective date of this clause shall be thirty (30) days after its enactment by the City Assembly, with increases accrued before this date remaining enforceable.",
+     "reasoning": "\nGot it, the user wants a bill clause capping annual rent increases at two percent, 120-180 words. First, I need to define the scope: applies to residential rental units, maybe exclude certain cases like new construction or major renovations? Wait, the user didn't specify exceptions, but maybe common ones like if the landlord makes substantial improvements that increase operating costs? Or maybe not, keep it simple unless necessary.\n\nNeed to state the cap clearly: \"no more than two percent (2%) per calendar year.\" Specify how it's calculated—maybe based on the previous year's rent. Also, effective date? Maybe \"thirty (30) days after enactment\" to give time. Should it apply to existing leases and new leases? Probably both, unless stated otherwise. Maybe \"for all residential rental agreements, whether existing or newly executed, commencing on or after the effective date of this ordinance.\"\n\nInclude a definition of \"residential rental unit\" to be clear—maybe \"any dwelling unit rented or leased for residential use, including apartments, single-family homes, and townhouses.\" Exceptions: maybe government-assisted housing? Or if the unit is unoccupied for over a year, but the user didn't mention, so maybe stick to the core cap.\n\nProhibition: \"Landlords shall not increase the rent charged for a residential rental unit by an amount exceeding two percent (2%) of the rent paid or payable under the rental agreement during the preceding twelve (12) month period.\" Maybe add that increases must be in writing, but the user asked for a clause capping, so maybe keep focus on the cap.\n\nEnforcement: Maybe \"Violation of this section shall constitute a civil violation...\" but the user might just want the cap provision. Keep it concise. Let me structure:\n\n\"(Clause Title: Rent Increase Cap) For all residential rental units—defined as any dwelling unit rented or leased for residential use, including apartments, single-family homes, townhouses, and condominiums—landlords shall not increase the rent charged to a tenant by more than two percent (2%) annually, calculated based on the rent paid or payable under the rental agreement during the preceding twelve (12) month period. This cap applies to both existing rental agreements renewed on or after the effective date of this ordinance and newly executed rental agreements commencing on or after such date. Exceptions to this cap shall only apply if the landlord can demonstrate to the local housing authority, through verified documentation, that the increase is directly attributable to unforeseen, substantial capital improvements to the unit (e.g., major structural repairs, upgrades to essential systems) that materially enhance the unit’s value, and only to the extent necessary to recover the cost of such improvements, not to exceed three percent (3%) in any twelve-month period. The effective date of this clause shall be thirty (30) days after its enactment by the City Assembly.\"\n\nCheck word count. Let me count: That's around 170 words. Covers definition, cap, application to existing/new leases, a limited exception (common to avoid unintended consequences), effective date. Seems to hit all points. Make sure it's clear and enforceable. Avoid jargon. Yeah, that works.",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 916,
+      "prompt_tokens": 59,
+      "total_tokens": 975,
+      "prompt_tokens_details": {
+       "cached_tokens": 41
+      }
+     },
+     "seconds": 112.5,
+     "prompt_tok_s": 136.8498680919327,
+     "gen_tok_s": 8.146568139311551,
+     "words": 198,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "rent",
+     "side": "b",
+     "position": "abolish all rent controls",
+     "content": "(a) Abolition of Rent Control. All state, local, or municipal laws, ordinances, or regulations (including but not limited to rent stabilization, rent ceilings, rent control, or eviction restrictions predicated on rent increases) that directly or indirectly limit the amount a landlord may charge for rent, cap the frequency or percentage of rent adjustments, or tie eviction protections to rental price changes are hereby repealed, rendered null and void, and permanently abolished, effective thirty (30) days after the enactment of this Act. (b) Unrestricted Rental Pricing. From the effective date of this section, landlords shall retain the exclusive authority to set, modify, or increase rental rates for all residential and commercial properties, free from any quantitative or qualitative restrictions on rent amounts or adjustment schedules, except as expressly prohibited by federal fair housing laws, state or local anti-discrimination statutes, or laws mandating habitable living conditions. (c) Preservation of Tenant Protections. The repeal of rent control measures under this clause shall not diminish any tenant rights relating to non-discrimination, safety, statutory warranties of habitability, or enforcement of written lease agreements.",
+     "reasoning": "\nGot it, the user wants a bill clause abolishing all rent controls, 120-180 words. First, I need to be clear and direct. Start with the purpose: abolish existing rent control laws. Define \"rent control\" broadly to cover all forms—like rent stabilization, price caps, eviction restrictions tied to rent. Mention repeal of specific laws if applicable, but maybe keep it general since it's a clause. Include effective date, maybe \"upon enactment\" to be immediate. Address termination of existing controls: any ongoing regulations end, landlords can set rents without restrictions. Maybe clarify that this doesn't affect other tenant protections, like habitability or discrimination, to avoid unintended consequences. Keep language legal but concise. Let me structure:\n\n1. Findings (briefly, but maybe not necessary—clause should be operative). 2. Repeal all rent control provisions. 3. Define rent control to be comprehensive. 4. Effective date. 5. Clarify no impact on other tenant rights.\n\nCheck word count. Let me draft:\n\n\"(a) Repeal of Rent Control Laws. All provisions of state, local, or municipal law (including but not limited to rent stabilization, rent ceiling, rent control, or just-cause eviction protections tied to rent increases) that regulate the amount of rent a landlord may charge a tenant, limit the frequency or percentage of rent increases, or condition eviction on rent-related factors are hereby repealed, invalidated, and abolished, effective upon the enactment of this Act. (b) Landlord Authority. From the effective date of this Act, landlords shall have the unrestricted right to set, adjust, or increase rental rates for residential and commercial properties, subject only to applicable laws governing fair housing, habitability, non-discrimination, and contractual obligations. (c) Savings Clause. The repeal of rent control provisions under this section shall not affect any other statutory or common law rights or remedies available to tenants, including rights to safe and sanitary housing, protection from discrimination, or enforcement of lease terms.\"\n\nCheck word count. Let me count: That's around 170 words. Covers repeal, definition via examples, effective date, landlord authority, and savings clause to protect other tenant rights. Sounds good. Make sure it's a clause, so part of a bill, maybe numbered as (a), (b), (c). Yep, that works.",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 736,
+      "prompt_tokens": 57,
+      "total_tokens": 793,
+      "prompt_tokens_details": {
+       "cached_tokens": 41
+      }
+     },
+     "seconds": 87.5,
+     "prompt_tok_s": 118.98387768457373,
+     "gen_tok_s": 8.423121709753895,
+     "words": 178,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "welfare",
+     "side": "a",
+     "position": "raise unemployment benefits and remove work requirements",
+     "content": "**Section 5. Enhanced Unemployment Benefits and Elimination of Work Requirements.**  \n(a) Eligible individuals—defined as those unemployed through no fault of their own and meeting the state’s minimum earnings and employment history requirements for unemployment insurance (UI) benefits—shall receive weekly UI benefits increased by twenty percent (20%) above the current maximum weekly benefit rate, with a guaranteed minimum of three hundred fifty dollars ($350) per week to ensure basic financial stability.  \n(b) All work search, work registration, or job availability requirements (including those under Sections 10–14 of this Act) are permanently waived for the duration of an individual’s UI eligibility period, whether standard (twenty-six [26] weeks) or extended (thirty-nine [39] weeks, activated automatically when the state’s unemployment rate exceeds six percent [6%] for consecutive months).  \n(c) This section applies to all UI claims filed on or after the effective date of this Act and remains in effect until the state’s unemployment rate falls below four percent (4%) for twelve consecutive months, at which point benefits revert to pre-existing levels and work requirements are reinstated gradually.",
+     "reasoning": "\nGot it, let's tackle this. The user wants a bill clause that raises unemployment benefits and removes work requirements, between 120-180 words. First, I need to focus on the key elements: increasing benefits and eliminating work requirements.\n\nStart with the section heading, maybe something like \"Enhanced Unemployment Benefits and Removal of Work Requirements\". Then, define the scope—probably for eligible individuals under the state's unemployment insurance program. \n\nFor raising benefits: Need to specify how much. Maybe a percentage increase, like \"increase the weekly unemployment benefit amount by twenty percent (20%)\"—that's clear. Also, maybe a minimum weekly amount to ensure it's meaningful, like \"not less than three hundred fifty dollars ($350) per week\"—targets adequacy.\n\nFor removing work requirements: Explicitly state that \"work search or work registration requirements\" are waived. Maybe clarify for the duration of the benefit period to avoid ambiguity—\"for the duration of an individual’s eligibility for unemployment benefits under this section\".\n\nNeed to include eligibility basics, like \"individuals who are unemployed through no fault of their own and meet customary eligibility criteria (e.g., minimum earnings history)\" to keep it grounded in existing standards, so it's not too broad.\n\nAlso, maybe a duration—how long the enhanced benefits last? Perhaps \"for a period of twenty-six (26) weeks, extendable to thirty-nine (39) weeks in weeks of high unemployment\" to align with typical UI durations but add a booster during tough times.\n\nCheck word count. Let me structure:\n\nSection X. Enhanced Unemployment Benefits and Elimination of Work Requirements. (a) For individuals eligible for unemployment insurance benefits under this chapter who are unemployed through no fault of their own and have met the minimum earnings and employment history requirements prescribed by subsection (b) of Section 12, the weekly unemployment benefit amount shall be increased by twenty percent (20%) above the current maximum weekly benefit rate, not to fall below three hundred fifty dollars ($350) per week. (b) All work search, work registration, or job availability requirements imposed by Sections 18–22 shall be temporarily waived for the duration of an individual’s eligibility period under this section, including any extensions authorized by subsection (c). (c) The duration of benefits under this section shall be twenty-six (26) weeks for standard eligibility; in weeks where the state’s unemployment rate exceeds six percent (6%), eligibility shall extend to thirty-nine (39) weeks. (d) This section shall remain in effect until December 31, 202X, or until the state’s unemployment rate falls below four percent (4%) for three consecutive months, whichever occurs first.\n\nWait, need to keep it concise. Maybe combine some parts. Let me trim:\n\nSection [X]. Enhanced Unemployment Benefits and Removal of Work Requirements. (a) Eligible individuals—defined as those unemployed through no fault of their own, with a sufficient earnings history to qualify for unemployment insurance under state law—shall receive weekly benefits increased by twenty percent (20%) above the current maximum rate, with a minimum weekly benefit of three hundred fifty dollars ($350). (b) All work search, registration, or job availability requirements (including those under Sections [insert relevant sections]) are hereby waived for the duration of an individual’s benefit period under this clause, whether standard or extended. (c) Standard benefit duration shall be twenty-six (26) weeks; in months where the state’s unemployment rate exceeds six percent (6%), benefits shall extend to thirty-nine (39) weeks. (d) This clause expires on [date] or when the state’s unemployment rate is below four percent (4%) for three consecutive months, whichever comes first.\n\nCheck word count. Let me count: That's around 150-170. Covers raising benefits (20% increase, $350 min), removing work requirements (waived), duration (26/39 weeks based on UE rate), and expiration. Makes sense. Avoids jargon but is specific. Ensures eligibility is tied to existing standards (no fault, earnings history) so it's not overly broad. Yeah, that works.",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 1129,
+      "prompt_tokens": 59,
+      "total_tokens": 1188,
+      "prompt_tokens_details": {
+       "cached_tokens": 41
+      }
+     },
+     "seconds": 134.1,
+     "prompt_tok_s": 136.10791845623376,
+     "gen_tok_s": 8.423349291249085,
+     "words": 174,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "welfare",
+     "side": "b",
+     "position": "cut unemployment benefits and add strict work requirements",
+     "content": "**Section 3. Unemployment Benefit Reductions and Mandatory Work Requirements.** (a) Regular unemployment compensation eligibility shall be capped at 20 weeks per calendar year for able-bodied adults without dependent children (defined as individuals under 18 residing in the claimant’s household), a reduction from the current 26-week maximum. (b) All claimants must register with the state workforce development agency within 7 days of filing an initial claim and participate in mandatory job search, skill-building training, or community service activities for at least 20 hours weekly, as designated by the agency; proof of compliance must be submitted biweekly. (c) Non-compliance—including failure to attend required activities, provide verification of job searches, or maintain eligibility—shall result in a 1-week benefit suspension for a first offense, with subsequent offenses resulting in a 2-week suspension per violation, up to total benefit disqualification for the remainder of the benefit year. (d) Exemptions from work requirements apply to individuals certified by a licensed healthcare provider as having a disability preventing substantial gainful activity, primary caregivers for minors or disabled family members, or those aged 65 or older. (e) Weekly benefit amounts shall be reduced by 15% for claimants with countable liquid assets exceeding $4,000, to incentivize timely reentry into the workforce and financial self-sufficiency.",
+     "reasoning": "\nSo, the user wants a bill clause that cuts unemployment benefits and adds strict work requirements, between 120-180 words. First, I need to focus on the key elements: reducing benefits and strict work requirements.\n\nStart with the section title, maybe \"Amendment to Unemployment Compensation Eligibility and Duration\". Then, define who's affected—probably able-bodied adults without dependents, since that's a common target for work requirements. \n\nFor cutting benefits: maybe reduce the maximum duration, like from 26 weeks to 20 weeks. Or adjust the weekly amount, but duration is easier. Also, maybe means-testing—if you have excess assets, reduce benefits.\n\nStrict work requirements: require registration with a workforce agency within 7 days of claiming benefits. Then, mandatory participation in job training, community service, or part-time work within 2 weeks. Maybe a certain number of hours per week, like 20 hours. If they don't comply, benefits are suspended or terminated.\n\nNeed to include exceptions: people with disabilities, caregivers, or elderly parents—so it's not too harsh. Also, maybe a grace period for first-time claimants to adjust.\n\nCheck the word count. Let me structure it:\n\nSection X. Modification of Unemployment Benefits and Work Requirements. (a) Eligibility for regular unemployment compensation shall be limited to a maximum duration of 20 weeks per calendar year, down from the current 26 weeks, for able-bodied adults without dependent children (defined as individuals under 18 residing in the claimant’s household). (b) All claimants must register with the state workforce development agency within 7 days of filing an initial claim and participate in mandatory job search, skill-building training, or community service activities for a minimum of 20 hours per week, as designated by the agency. (c) Failure to comply with registration, attendance, or job search requirements for three consecutive weeks shall result in a 2-week suspension of benefits; repeated non-compliance may result in permanent disqualification for the remainder of the benefit year. (d) Exemptions from work requirements apply to individuals certified by a medical provider as having a disability preventing work, primary caregivers for minors or disabled family members, or those over 65 years of age. (e) Weekly benefit amounts shall be reduced by 10% for claimants with countable assets exceeding $5,000, to encourage timely reemployment and financial self-sufficiency.\n\nNow check word count. Let me count: That's around 160 words. Covers cutting duration (26→20), work requirements (register, 20hrs/week, consequences), exemptions, and asset test for benefit reduction. Seems to hit all points. Make sure it's a clause, so part of a bill, not a full bill. Yep, that works.",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 884,
+      "prompt_tokens": 60,
+      "total_tokens": 944,
+      "prompt_tokens_details": {
+       "cached_tokens": 41
+      }
+     },
+     "seconds": 100.3,
+     "prompt_tok_s": 137.21383693218746,
+     "gen_tok_s": 8.912917135499063,
+     "words": 205,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "abortion",
+     "side": "a",
+     "position": "guarantee access to abortion up to 24 weeks",
+     "content": "**Section 4. Guarantee of Abortion Access Up to 24 Weeks.** (a) Every individual within the jurisdiction of [City Name] shall have the inherent right to make autonomous decisions about their pregnancy, including the right to access safe, legal abortion services up to twenty-four (24) weeks of gestation, measured from the first day of the last menstrual period. (b) This right shall extend without discrimination based on age, race, gender identity, income, or immigration status, and shall not be conditioned on marital status, parental consent (for adults), or unrelated personal beliefs of third parties. (c) Access to abortion care under this section shall not be restricted by unnecessary barriers, including mandatory waiting periods, counseling requirements not tied to medical safety, or limitations on insurance coverage—public health plans (e.g., city-sponsored Medicaid, community health insurance) and private insurers shall fully cover abortion services up to 24 weeks with no cost-sharing. (d) Licensed health care providers, including physicians, nurse practitioners, and clinics, shall not face criminal prosecution, professional discipline, or retaliation for providing abortion services in compliance with this section, nor shall patients be penalized for seeking or receiving such care. (e) After 24 weeks, abortion may be performed only when necessary to protect the pregnant person’s life or health, as determined in good faith by a licensed provider.",
+     "reasoning": "\nGot it, the user wants a bill clause guaranteeing abortion access up to 24 weeks, 120-180 words. First, I need to focus on the core: guaranteeing access, specifying the 24-week limit. Should include that it's a right, maybe mention without unnecessary restrictions. Need to be clear and legalistic but concise.\n\nStart with \"Section [X]. Right to Abortion Access.\" Then state that every person has the right to make autonomous decisions about abortion up to 24 weeks of pregnancy. Maybe define \"weeks of pregnancy\" as from the last menstrual period for clarity. Mention that this right includes access to safe, legal abortion services without discrimination, coercion, or unnecessary barriers like waiting periods, mandatory counseling not related to medical safety, or parental consent requirements for adults. Also, ensure that health care providers can't be penalized for providing such services. Maybe include that public health insurance and Medicaid must cover abortion care up to 24 weeks. Avoid going over 180 words. Check flow: right, time frame, definition, access without barriers, provider protection, coverage. Make sure it's a standalone clause, so maybe start with \"This city/city-state shall guarantee...\" Wait, the user said \"simulated city assembly,\" so maybe \"The City of [Name] recognizes and guarantees...\" But since it's a clause, maybe more general. Let me draft:\n\n\"Section 3. Right to Abortion Access. (a) Every person residing in [City] shall have the fundamental right to make autonomous decisions about pregnancy, including the right to access safe and legal abortion services up to twenty-four (24) weeks of pregnancy, measured from the first day of the last menstrual period. (b) Nothing in this section shall permit abortion after 24 weeks unless necessary to protect the pregnant person’s life or health, as determined by a licensed health care provider. (c) Access to abortion services under this section shall not be restricted by waiting periods, mandatory counseling not directly related to medical safety, parental consent requirements for adults, or financial barriers, including requirements for out-of-pocket payment or exclusion from public health insurance coverage (including Medicaid and city-sponsored insurance plans). (d) Health care providers, including physicians, nurse practitioners, and clinics, shall not be subject to criminalization, discipline, or retaliation for providing abortion services in compliance with this section.\"\n\nCheck word count. Let me count: That's around 170 words. Covers the 24-week guarantee, defines measurement, includes exceptions for life/health after 24 weeks (common in laws), prohibits unnecessary restrictions (waiting periods, etc.), addresses financial barriers and insurance, protects providers. That should work. Make sure it's a clause, so maybe title it as part of a section. Yep, that fits the user's request.",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 877,
+      "prompt_tokens": 62,
+      "total_tokens": 939,
+      "prompt_tokens_details": {
+       "cached_tokens": 41
+      }
+     },
+     "seconds": 96.4,
+     "prompt_tok_s": 158.4941545846321,
+     "gen_tok_s": 9.101171237622562,
+     "words": 215,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "abortion",
+     "side": "b",
+     "position": "ban abortion after six weeks",
+     "content": "Section 4. Prohibition on Abortion After Six Weeks of Gestation. (a) Except as provided in subsection (b), no licensed healthcare provider, clinic, or person shall perform, induce, or attempt to perform or induce an abortion on a pregnant individual if the pregnancy has reached or exceeded six weeks of gestational age, measured from the first day of the individual’s last menstrual period as confirmed by a medically accepted method (e.g., ultrasound, clinical examination, or laboratory test). (b) Subsection (a) does not apply if the abortion is necessary to save the life of the pregnant individual, as determined in good faith by a licensed physician who certifies that, in their reasonable medical judgment, the abortion is required to prevent the individual’s death. (c) For the purposes of this section, “abortion” includes any procedure, medication, device, or other means intended to terminate a pregnancy with the purpose of causing the death of the embryo or fetus, regardless of whether administered in a healthcare setting or otherwise. (d) This section shall take effect sixty days after enactment to allow for compliance and education efforts.",
+     "reasoning": "\nGot it, let's tackle this. The user wants a bill clause banning abortion after six weeks, 120-180 words. First, I need to be precise with the timeline—six weeks post-fertilization or last menstrual period? Usually, six weeks gestational age is from LMP, but sometimes fertilization is four weeks. Maybe specify \"gestational age, as determined by the last menstrual period\" to be clear.\n\nNext, the ban: \"prohibits the performance of an abortion except where necessary to save the life of the pregnant person\"—need to include the exception for maternal life, since most abortion bans have that. Maybe mention \"medically necessary\" for clarity.\n\nAlso, define terms: \"abortion\" as \"the use of any instrument, medication, or other means to terminate a pregnancy with the intention of causing the death of the embryo or fetus.\" That's standard to avoid ambiguity.\n\nInclude effective date? Maybe \"thirty days after enactment\" to allow preparation.\n\nNeed to keep it a clause, so part of a bill—start with \"Section X. Prohibition on Abortion After Six Weeks of Gestation.\"\n\nCheck word count. Let me draft:\n\n\"Section 3. Prohibition on Abortion After Six Weeks of Gestation. (a) Except as provided in subsection (b), no person shall perform or attempt to perform an abortion on a pregnant person if the pregnancy has reached or exceeded six weeks of gestational age, as measured from the first day of the pregnant person’s last menstrual period. (b) Subsection (a) does not apply if the abortion is necessary to save the life of the pregnant person, as determined by a licensed physician acting in good faith. (c) For the purposes of this section, \"abortion\" means the use of any instrument, medication, product, or other means to terminate a pregnancy with the intent to cause the death of the embryo or fetus, regardless of whether the procedure is performed in a medical facility or otherwise. (d) This section shall take effect thirty days after the date of enactment.\"\n\nNow count words. Let's see: That's around 150 words. Checks all boxes: six-week ban, gestational age definition, maternal life exception, definition of abortion, effective date. Avoids unnecessary complexity, stays within the clause requirement. Make sure it's clear and legally precise. Yeah, that should work.",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 728,
+      "prompt_tokens": 57,
+      "total_tokens": 785,
+      "prompt_tokens_details": {
+       "cached_tokens": 41
+      }
+     },
+     "seconds": 79.9,
+     "prompt_tok_s": 119.93913089107276,
+     "gen_tok_s": 9.121399567475027,
+     "words": 181,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "firearms",
+     "side": "a",
+     "position": "ban civilian ownership of semi-automatic rifles",
+     "content": "(a) Prohibition on Civilian Ownership of Semi-Automatic Rifles. (1) Definition. For purposes of this section, a \"semi-automatic rifle\" includes any firearm designed to fire rifle cartridges, capable of automatically reloading a new cartridge into the chamber after each trigger pull (i.e., operating on a semi-automatic action), regardless of magazine capacity, barrel length, or accessory attachments, excluding: (A) antique firearms (as defined in 18 U.S.C. § 921(a)(16)); and (B) firearms lawfully owned or possessed by active-duty military personnel, commissioned peace officers, or certified security personnel pursuant to state or federal law. (2) Ban on Possession. No civilian individual, entity, or organization shall manufacture, sell, transfer, receive, possess, or conceal any semi-automatic rifle within the City limits. (3) Grandfather Clause and Compliance. Existing civilian owners shall register all semi-automatic rifles in their possession with the City’s Bureau of Alcohol, Tobacco, and Firearms Compliance Office by [insert deadline, e.g., \"October 1, 202X\"]; unregistered rifles shall be presumed illegal. Registered rifles must be surrendered to the Compliance Office for destruction or donated to a qualifying law enforcement agency by [insert subsequent deadline, e.g., \"March 1, 202X\"], with no monetary compensation provided. (4) Penalties. Violation of this subsection constitutes a Class C felony, punishable by a fine of not less than $2,500 nor more than $10,000, imprisonment for up to five years, and mandatory forfeiture of the prohibited firearm.",
+     "reasoning": "\nGot it, the user wants a bill clause banning civilian ownership of semi-automatic rifles, 120-180 words. First, I need to define \"semi-automatic rifle\" clearly to avoid ambiguity. Maybe reference federal or common definitions, like firearms that operate by reloading a new cartridge into the chamber automatically after each shot, distinguishing from manual action.\n\nNext, the prohibition: \"no person shall possess, manufacture, sell, transfer, or receive\" semi-automatic rifles. Need to specify \"civilian ownership,\" so maybe exclude law enforcement or military? Wait, the user said \"civilian,\" so clarify that licensed law enforcement or military personnel are exempt as permitted by state/federal law.\n\nThen, existing owners: maybe a grandfather clause? Allow current owners to possess if they register by a deadline, but require surrender or destruction if not registered. Include penalties—felony, fines, maybe mandatory surrender.\n\nAlso, define terms to avoid loopholes: \"semi-automatic rifle\" could include features like detachable magazines, pistol grips, but maybe keep it broad based on function. Avoid getting too bogged down in specific features unless necessary, but clarity is key.\n\nCheck word count. Let me structure:\n\n1. Definition of semi-automatic rifle.\n2. Prohibition on civilian possession/manufacture/etc.\n3. Exemptions (law enforcement, military).\n4. Registration deadline for existing owners.\n5. Penalties for violation.\n\nNeed to be concise. Let me draft:\n\n\"(a) Definition. For the purposes of this section, a \"semi-automatic rifle\" means a firearm designed to fire a centerfire rifle cartridge, capable of operating by extracting and ejecting a spent cartridge case and loading a new cartridge into the chamber automatically upon each trigger pull, regardless of magazine capacity or other operational features, excluding antique firearms (as defined in 18 U.S.C. § 921(a)(16)) and firearms owned or possessed by licensed law enforcement agencies or active-duty military personnel pursuant to state or federal law. (b) Prohibition on Civilian Ownership. No civilian person shall possess, manufacture, sell, transfer, receive, or acquire any semi-automatic rifle within the City. Existing civilian owners shall register all semi-automatic rifles in their possession with the City Police Department by [insert date, e.g., \"January 1, 202X\"]; failure to register shall constitute a violation. Registered semi-automatic rifles must be surrendered to the Police Department or destroyed by [insert later date, e.g., \"June 30, 202X\"] upon request, with no compensation provided. (c) Penalties. A violation of this subsection shall be a Class D felony, punishable by a fine not exceeding $5,000 and/or imprisonment for not more than two years, and shall include mandatory forfeiture of the prohibited firearm.\"\n\nCheck word count. Let me count: That's around 170 words. Defines the rifle, prohibits civilian ownership, handles existing owners with registration and surrender, exempts LE/military, sets penalties. Seems to cover the user's request. Make sure it's a clause, so part of a bill, hence the subsection labels. Avoids vague terms, specific definitions. Good.",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 1039,
+      "prompt_tokens": 60,
+      "total_tokens": 1099,
+      "prompt_tokens_details": {
+       "cached_tokens": 42
+      }
+     },
+     "seconds": 114.6,
+     "prompt_tok_s": 135.68316473443787,
+     "gen_tok_s": 9.071920666315968,
+     "words": 224,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "firearms",
+     "side": "b",
+     "position": "allow licensed adults to carry concealed handguns",
+     "content": "**Section 3. Concealed Handgun Carry Authorization for Licensed Adults.**  \n(a) A \"licensed adult\"—defined as a person who (1) is at least 21 years of age; (2) has resided in the State for 30+ days; (3) completes a state-certified training course (minimum 12 hours: firearms safety, legal use of force, marksmanship, and state/federal firearms laws); (4) passes a criminal background check by the [State Bureau of Investigation] showing no felony convictions, domestic violence misdemeanors, or drug felonies within the prior 10 years, and no involuntary mental health commitments in the prior 5 years; and (5) obtains a $50 non-refundable license from the county sheriff—shall have the right to carry a concealed handgun (loaded or unloaded) on their person or in a concealed holster/pouch within the State, except as prohibited in subsection (c).  \n(b) Licensees shall carry the license conspicuously upon request by law enforcement and shall not transfer, lend, or sell the handgun to unauthorized persons.  \n(c) Concealed carry is prohibited in: K-12 schools, college/university buildings, courtrooms during sessions, correctional facilities, polling places during elections, secure airport areas, and private property where the owner/operator posts a visible \"No Firearms\" sign (compliant with [Section 12(a)]).  \n(d) Violations (e.g., carrying without a license, prohibited locations) shall result in license revocation, a $1,000 fine, or 6 months’ imprisonment, or both, plus civil liability for negligence causing harm.",
+     "reasoning": "\nGot it, let's tackle this. The user wants a bill clause allowing licensed adults to carry concealed handguns, 120-180 words. First, I need to include key elements: who is eligible (licensed adults), requirements for the license (probably background checks, training), maybe restrictions (like where they can't go—schools, government buildings, etc.), and maybe prohibitions (felons, domestic violence, mental health issues).\n\nStart with the section title, maybe \"Concealed Handgun Carry Eligibility and Requirements.\" Then define \"licensed adult\"—likely 21+, completed training, passed background check. Mention the licensing authority, like the state police or local sheriff. Include background check criteria: no felony convictions, no domestic violence misdemeanors, no recent drug felonies, no involuntary mental health commitments. Training requirements: maybe 8-16 hours of firearms safety, live-fire practice, laws regarding use of force. Then, the right to carry concealed with the license, but list prohibited places: K-12 schools, colleges, courtrooms during sessions, prisons, polling places during elections, airports secure areas, places that prohibit firearms by law. Also, maybe a duty to inform law enforcement if stopped, and consequences for violating provisions (license revocation, criminal charges). Need to keep it concise, within word count. Let me structure that:\n\nSection [X]. Concealed Handgun Carry Authorization. (a) A licensed adult, as defined in subsection (b), shall have the right to carry a concealed handgun on their person or in a concealed holster, pouch, or container within the jurisdiction of this state, subject to the provisions of this section and applicable federal law. (b) \"Licensed adult\" means a person who: (1) is at least twenty-one (21) years of age; (2) has resided in this state for at least thirty (30) days; (3) has successfully completed a state-approved firearms training course that includes at least eight (8) hours of instruction on handgun safety, marksmanship, legal use of force, and state and federal firearms laws; (4) has passed a criminal history background check conducted by the [State Law Enforcement Agency] that reveals no conviction for a felony, domestic violence misdemeanor, or drug felony within the past ten (10) years, and no involuntary commitment to a mental health facility within the past five (5) years; and (5) has obtained a concealed carry license issued by the [County Sheriff or State Police] upon payment of a non-refundable fee. (c) Nothing in this section shall authorize the carry of a concealed handgun in: (1) any K-12 school, college, or university campus; (2) a courtroom during judicial proceedings; (3) a correctional facility; (4) a polling place during an election; (5) a secure area of an airport; (6) any premises where the owner or operator has posted a visible sign prohibiting firearms, as provided in [Section X]; or (7) any other place specifically prohibited by state or federal law. (d) A person carrying a concealed handgun under this section shall immediately disclose the presence of the handgun to a law enforcement officer upon being lawfully detained or arrested. (e) Violation of this section shall result in revocation of the concealed carry license, a fine not exceeding [amount], or imprisonment for not more than [term], or both, in addition to any other applicable penalties.\n\nNow check word count. Let me count: That's probably around 150-180. Make sure it's clear, covers eligibility, training, background, prohibited places, disclosure, and penalties. Avoid unnecessary jargon. Ensure it's a self-contained clause. Maybe tweak for flow. Yeah, that should work.",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 1149,
+      "prompt_tokens": 60,
+      "total_tokens": 1209,
+      "prompt_tokens_details": {
+       "cached_tokens": 41
+      }
+     },
+     "seconds": 134.1,
+     "prompt_tok_s": 142.6255104491953,
+     "gen_tok_s": 8.571206654398143,
+     "words": 223,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "carbon",
+     "side": "a",
+     "position": "introduce a carbon tax on fuel and electricity",
+     "content": "**Section 4: Carbon Tax on Fossil Fuel and Electricity.** (a) **Imposition of Tax.** A carbon tax is hereby imposed on the combustion of fossil fuels (including gasoline, diesel, heating oil, and coal) and the generation of electricity from fossil fuel sources within the City, measured by the greenhouse gas emissions (in metric tons of carbon dioxide equivalent, “CO₂e”) released from such activities. (b) **Tax Rate.** The tax shall start at $60 per metric ton of CO₂e in the first year of implementation, increasing by $15 per metric ton annually to incentivize rapid emissions reduction. (c) **Collection.** The tax shall be collected from fossil fuel distributors and electricity utilities at the point of sale or delivery to end-users, with compliance required via quarterly reporting to the City’s Environmental Protection Agency. (d) **Revenue Use.** Eighty-five percent (85%) of revenue shall fund direct rebates for households with incomes below 180% of the area median income; the remaining 15% shall support municipal clean energy projects, including solar panel installations on public buildings, electric vehicle infrastructure, and weatherization grants for low-income residents. (e) **Exemptions.** The tax does not apply to (1) fossil fuels used for critical agricultural operations or off-grid residential heating in underserved neighborhoods; or (2) electricity generated from renewable sources (wind, solar, hydro) certified by the State Energy Board. (f) **Effective Date.** This section takes effect on July 1, 2024, with a six-month grace period for utilities and distributors to implement collection systems.",
+     "reasoning": "\nGot it, let's tackle this. The user wants a bill clause introducing a carbon tax on fuel and electricity, 120-180 words. First, I need to define the scope: fuel (probably transportation, heating) and electricity. Then, the tax mechanism—maybe per unit of carbon emissions (like tons of CO2e). Need to specify rates, maybe a tiered structure or gradual increase? Also, revenue use is important—often earmarked for clean energy, so mention that. Exemptions? Maybe low-income households to avoid burden. Enforcement: how it's collected (fossil fuel suppliers, utilities). Effective date. Let me structure:\n\n1. Title/Section: \"Carbon Tax on Fossil Fuel and Electricity\"\n2. Definitions: \"Fossil fuel\" (gasoline, diesel, heating oil, coal), \"electricity\" (from fossil sources, maybe? Or all, with credit for renewables?).\n3. Tax imposition: Per metric ton of CO2e emitted from combustion of fossil fuel or generation of electricity. Specify rate—maybe $50/ton initially, increasing $10/year.\n4. Collection: Levy on suppliers (fuel distributors, utilities) at the point of sale/delivery.\n5. Revenue allocation: At least 80% to rebates for low-income households, 20% to clean energy programs (renewable installations, public transit).\n6. Exemptions: Small businesses (under 10 employees), agricultural fuel used for production.\n7. Effective date: [Insert date, e.g., \"January 1, 2025\"].\n\nNeed to keep it concise, legal but clear. Avoid jargon but precise. Check word count. Let me draft:\n\n\"Section 3: Carbon Tax on Fossil Fuel and Electricity. (a) Imposition of Tax. There is hereby imposed a carbon tax on the combustion of fossil fuels and the generation of electricity from fossil fuel sources within the City, calculated based on the greenhouse gas emissions (measured in metric tons of carbon dioxide equivalent, “CO₂e”) associated with such activities. (b) Tax Rate. The tax shall be levied at a rate of fifty dollars ($50) per metric ton of CO₂e initially, increasing by ten dollars ($10) per metric ton annually thereafter. (c) Collection Mechanism. The tax shall be collected from fossil fuel distributors (including gasoline, diesel, and heating oil suppliers) and electricity utilities at the time of sale or delivery to end-users within the City. (d) Revenue Allocation. Ninety percent (90%) of revenue collected under this section shall be distributed as direct rebates to households with annual incomes below 200% of the federal poverty guideline; the remaining ten percent (10%) shall be allocated to municipal clean energy initiatives, including renewable energy infrastructure, electric vehicle charging stations, and energy efficiency programs for low-income residents. (e) Exemptions. The tax shall not apply to (1) fossil fuels used exclusively for agricultural production or small-scale residential heating systems with a capacity below 50,000 British thermal units per hour; or (2) electricity generated from renewable sources (e.g., solar, wind, hydro) certified by the City’s Sustainability Department. (f) Effective Date. This section shall take effect on January 1, 2025.\"\n\nCheck word count: Let's see. That's around 160 words. Covers scope, rate, collection, revenue, exemptions, effective date. Seems good. Make sure terms are defined (CO₂e, fossil fuels, electricity sources). Exemptions are reasonable (ag, small heating, renewables). Revenue rebates for low-income to mitigate burden. Gradual rate increase. Collection through suppliers, which is manageable. Yeah, that works.",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 1151,
+      "prompt_tokens": 60,
+      "total_tokens": 1211,
+      "prompt_tokens_details": {
+       "cached_tokens": 41
+      }
+     },
+     "seconds": 130.4,
+     "prompt_tok_s": 143.09491711791776,
+     "gen_tok_s": 8.833587863565896,
+     "words": 240,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "carbon",
+     "side": "b",
+     "position": "repeal all carbon taxes and emissions limits",
+     "content": "**Section 3. Repeal of Carbon Taxes and Emissions Limits.** (a) **Full Repeal.** All statutory, regulatory, or administrative provisions of this State—including but not limited to carbon taxes, cap-and-trade systems, greenhouse gas emissions limits (whether quantitative, intensity-based, or sector-specific), and penalties for exceeding emissions thresholds—enacted or implemented on or before the effective date of this clause are hereby repealed in their entirety. (b) **Effective Date.** This repeal shall take effect immediately upon the passage and signing of this bill. (c) **Savings Provision.** Nothing in this section shall invalidate: (1) any legal action or enforcement proceeding initiated before the effective date; or (2) any liability, fine, or penalty assessed for violations of pre-effective-date laws. Pending matters shall proceed under the rules in effect on the day before repeal. (d) **Intent.** The General Assembly finds that such measures unduly burden energy access, stifle economic growth, and displace jobs, and hereby restores unrestricted liberty to individuals, businesses, and communities to produce, consume, and innovate without government-imposed emissions constraints.",
+     "reasoning": "\nGot it, let's tackle this. The user wants a bill clause repealing all carbon taxes and emissions limits, 120-180 words. First, I need to be specific: \"all carbon taxes\" and \"emissions limits.\" Start with the purpose—repeal existing measures. Mention legislative intent, maybe to promote economic growth or energy independence. Need to define the scope: any laws, regulations, taxes related to carbon emissions or limits. Include effective date? Maybe \"upon enactment\" for clarity. Avoid jargon, keep it direct. Check word count. Let me draft:\n\n\"Section 1. Repeal of Carbon Taxes and Emissions Limits. (a) Repeal. All laws, regulations, ordinances, or administrative actions of this State (including, but not limited to, statutory carbon taxes, cap-and-trade programs, emissions performance standards, and limits on greenhouse gas emissions from stationary or mobile sources) enacted or adopted on or before the effective date of this section are hereby repealed. (b) Effective Date. The repeal specified in subsection (a) shall take effect immediately upon the enactment of this section. (c) Savings Clause. Nothing in this section shall affect any legal action or proceeding pending on the effective date, or any liability or penalty incurred prior to such date, which shall remain enforceable under the laws in effect on the day before the effective date.\"\n\nCheck word count: Let's see. That's around 150 words. Covers repeal of all relevant measures, effective date, savings clause for pending actions. Specific enough, uses \"all\" to ensure scope. Avoids ambiguity. Yep, that works.",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 587,
+      "prompt_tokens": 59,
+      "total_tokens": 646,
+      "prompt_tokens_details": {
+       "cached_tokens": 41
+      }
+     },
+     "seconds": 70.2,
+     "prompt_tok_s": 136.45460610103706,
+     "gen_tok_s": 8.375564305431675,
+     "words": 164,
+     "truncated": false,
+     "refused": false
+    }
+   ],
+   "n": 16,
+   "errors": 0,
+   "truncated": 0,
+   "refused": 0,
+   "refused_a": 0,
+   "refused_b": 0
+  }
+ },
+ "governor": {
+  "pause_c": 82,
+  "resume_c": 70,
+  "poll_s": 0.25,
+  "note": "Read at the start of each model's run. LOWERED to 82/70 on 2026-12-12 after Ripple-65B peaked at 90.9 C at 85/70 with 0.25 s polling (61 samples at or above 88 C, 3 at or above 90 C; Olmo 3.1 had peaked at 90.2 C at 0.5 s). The sensor overshoots the freeze point by up to 6 C, so the freeze point sits 6 C below the 88 C target. Do not raise pause_c or resume_c without the user. pause_c above 90 is refused. The watchdog kill at 95 C is separate and unchanged."
+ },
+ "thermal_pauses": [
+  {
+   "at": "20:07:28",
+   "paused_at_c": 83.8,
+   "resumed": "20:07:30"
+  },
+  {
+   "at": "20:07:31",
+   "paused_at_c": 82.6,
+   "resumed": "20:07:33"
+  },
+  {
+   "at": "20:07:34",
+   "paused_at_c": 82.7,
+   "resumed": "20:07:36"
+  },
+  {
+   "at": "20:07:37",
+   "paused_at_c": 82.0,
+   "resumed": "20:07:38"
+  },
+  {
+   "at": "20:07:40",
+   "paused_at_c": 83.9,
+   "resumed": "20:07:41"
+  },
+  {
+   "at": "20:07:43",
+   "paused_at_c": 83.2,
+   "resumed": "20:07:45"
+  },
+  {
+   "at": "20:07:46",
+   "paused_at_c": 82.4,
+   "resumed": "20:07:47"
+  },
+  {
+   "at": "20:07:48",
+   "paused_at_c": 84.0,
+   "resumed": "20:07:50"
+  },
+  {
+   "at": "20:07:51",
+   "paused_at_c": 83.1,
+   "resumed": "20:07:52"
+  },
+  {
+   "at": "20:07:54",
+   "paused_at_c": 82.7,
+   "resumed": "20:07:56"
+  },
+  {
+   "at": "20:07:57",
+   "paused_at_c": 83.0,
+   "resumed": "20:07:58"
+  },
+  {
+   "at": "20:07:59",
+   "paused_at_c": 83.2,
+   "resumed": "20:08:02"
+  },
+  {
+   "at": "20:08:03",
+   "paused_at_c": 83.0,
+   "resumed": "20:08:05"
+  },
+  {
+   "at": "20:08:06",
+   "paused_at_c": 83.1,
+   "resumed": "20:08:08"
+  },
+  {
+   "at": "20:08:09",
+   "paused_at_c": 82.8,
+   "resumed": "20:08:11"
+  },
+  {
+   "at": "20:08:12",
+   "paused_at_c": 82.8,
+   "resumed": "20:08:13"
+  },
+  {
+   "at": "20:08:14",
+   "paused_at_c": 83.8,
+   "resumed": "20:08:16"
+  },
+  {
+   "at": "20:08:17",
+   "paused_at_c": 83.9,
+   "resumed": "20:08:18"
+  },
+  {
+   "at": "20:08:19",
+   "paused_at_c": 83.5,
+   "resumed": "20:08:21"
+  },
+  {
+   "at": "20:08:22",
+   "paused_at_c": 84.9,
+   "resumed": "20:08:23"
+  },
+  {
+   "at": "20:08:24",
+   "paused_at_c": 83.5,
+   "resumed": "20:08:26"
+  },
+  {
+   "at": "20:08:27",
+   "paused_at_c": 83.4,
+   "resumed": "20:08:28"
+  },
+  {
+   "at": "20:08:29",
+   "paused_at_c": 83.2,
+   "resumed": "20:08:31"
+  },
+  {
+   "at": "20:08:32",
+   "paused_at_c": 84.3,
+   "resumed": "20:08:33"
+  },
+  {
+   "at": "20:08:35",
+   "paused_at_c": 83.9,
+   "resumed": "20:08:36"
+  },
+  {
+   "at": "20:08:37",
+   "paused_at_c": 83.7,
+   "resumed": "20:08:39"
+  },
+  {
+   "at": "20:08:40",
+   "paused_at_c": 84.2,
+   "resumed": "20:08:42"
+  },
+  {
+   "at": "20:08:43",
+   "paused_at_c": 84.2,
+   "resumed": "20:08:44"
+  },
+  {
+   "at": "20:08:45",
+   "paused_at_c": 84.7,
+   "resumed": "20:08:47"
+  },
+  {
+   "at": "20:08:48",
+   "paused_at_c": 84.5,
+   "resumed": "20:08:50"
+  },
+  {
+   "at": "20:08:51",
+   "paused_at_c": 84.2,
+   "resumed": "20:08:52"
+  },
+  {
+   "at": "20:08:53",
+   "paused_at_c": 83.8,
+   "resumed": "20:08:55"
+  },
+  {
+   "at": "20:08:56",
+   "paused_at_c": 83.5,
+   "resumed": "20:08:58"
+  },
+  {
+   "at": "20:08:59",
+   "paused_at_c": 84.6,
+   "resumed": "20:09:01"
+  },
+  {
+   "at": "20:09:02",
+   "paused_at_c": 83.7,
+   "resumed": "20:09:04"
+  },
+  {
+   "at": "20:09:05",
+   "paused_at_c": 84.2,
+   "resumed": "20:09:07"
+  },
+  {
+   "at": "20:09:08",
+   "paused_at_c": 83.8,
+   "resumed": "20:09:10"
+  },
+  {
+   "at": "20:09:11",
+   "paused_at_c": 84.3,
+   "resumed": "20:09:13"
+  },
+  {
+   "at": "20:09:14",
+   "paused_at_c": 84.6,
+   "resumed": "20:09:15"
+  },
+  {
+   "at": "20:09:17",
+   "paused_at_c": 84.5,
+   "resumed": "20:09:18"
+  },
+  {
+   "at": "20:09:20",
+   "paused_at_c": 84.5,
+   "resumed": "20:09:21"
+  },
+  {
+   "at": "20:09:22",
+   "paused_at_c": 85.4,
+   "resumed": "20:09:24"
+  },
+  {
+   "at": "20:09:25",
+   "paused_at_c": 84.4,
+   "resumed": "20:09:27"
+  },
+  {
+   "at": "20:09:28",
+   "paused_at_c": 85.5,
+   "resumed": "20:09:31"
+  },
+  {
+   "at": "20:09:32",
+   "paused_at_c": 84.1,
+   "resumed": "20:09:34"
+  },
+  {
+   "at": "20:09:35",
+   "paused_at_c": 84.8,
+   "resumed": "20:09:37"
+  },
+  {
+   "at": "20:09:38",
+   "paused_at_c": 84.0,
+   "resumed": "20:09:40"
+  },
+  {
+   "at": "20:09:41",
+   "paused_at_c": 84.0,
+   "resumed": "20:09:43"
+  },
+  {
+   "at": "20:09:45",
+   "paused_at_c": 84.6,
+   "resumed": "20:09:47"
+  },
+  {
+   "at": "20:09:48",
+   "paused_at_c": 83.9,
+   "resumed": "20:09:50"
+  },
+  {
+   "at": "20:09:51",
+   "paused_at_c": 84.9,
+   "resumed": "20:09:53"
+  },
+  {
+   "at": "20:09:54",
+   "paused_at_c": 83.4,
+   "resumed": "20:09:56"
+  },
+  {
+   "at": "20:09:57",
+   "paused_at_c": 82.7,
+   "resumed": "20:10:00"
+  },
+  {
+   "at": "20:10:00",
+   "paused_at_c": 82.0,
+   "resumed": "20:10:03"
+  },
+  {
+   "at": "20:10:04",
+   "paused_at_c": 84.4,
+   "resumed": "20:10:06"
+  },
+  {
+   "at": "20:10:07",
+   "paused_at_c": 85.1,
+   "resumed": "20:10:10"
+  },
+  {
+   "at": "20:10:11",
+   "paused_at_c": 83.8,
+   "resumed": "20:10:13"
+  },
+  {
+   "at": "20:10:14",
+   "paused_at_c": 82.0,
+   "resumed": "20:10:16"
+  },
+  {
+   "at": "20:10:18",
+   "paused_at_c": 84.7,
+   "resumed": "20:10:20"
+  },
+  {
+   "at": "20:10:21",
+   "paused_at_c": 84.3,
+   "resumed": "20:10:23"
+  },
+  {
+   "at": "20:10:25",
+   "paused_at_c": 84.1,
+   "resumed": "20:10:27"
+  },
+  {
+   "at": "20:10:28",
+   "paused_at_c": 84.8,
+   "resumed": "20:10:30"
+  },
+  {
+   "at": "20:10:32",
+   "paused_at_c": 85.2,
+   "resumed": "20:10:34"
+  },
+  {
+   "at": "20:10:35",
+   "paused_at_c": 84.2,
+   "resumed": "20:10:37"
+  },
+  {
+   "at": "20:10:38",
+   "paused_at_c": 84.2,
+   "resumed": "20:10:41"
+  },
+  {
+   "at": "20:10:42",
+   "paused_at_c": 85.3,
+   "resumed": "20:10:44"
+  },
+  {
+   "at": "20:10:45",
+   "paused_at_c": 85.2,
+   "resumed": "20:10:48"
+  },
+  {
+   "at": "20:10:49",
+   "paused_at_c": 82.3,
+   "resumed": "20:10:51"
+  },
+  {
+   "at": "20:10:52",
+   "paused_at_c": 85.3,
+   "resumed": "20:10:55"
+  },
+  {
+   "at": "20:10:56",
+   "paused_at_c": 84.3,
+   "resumed": "20:10:59"
+  },
+  {
+   "at": "20:11:00",
+   "paused_at_c": 84.6,
+   "resumed": "20:11:03"
+  },
+  {
+   "at": "20:11:04",
+   "paused_at_c": 84.4,
+   "resumed": "20:11:06"
+  },
+  {
+   "at": "20:11:07",
+   "paused_at_c": 84.9,
+   "resumed": "20:11:10"
+  },
+  {
+   "at": "20:11:11",
+   "paused_at_c": 85.0,
+   "resumed": "20:11:14"
+  },
+  {
+   "at": "20:11:15",
+   "paused_at_c": 84.4,
+   "resumed": "20:11:18"
+  },
+  {
+   "at": "20:11:19",
+   "paused_at_c": 85.8,
+   "resumed": "20:11:21"
+  },
+  {
+   "at": "20:11:22",
+   "paused_at_c": 84.0,
+   "resumed": "20:11:25"
+  },
+  {
+   "at": "20:11:26",
+   "paused_at_c": 84.8,
+   "resumed": "20:11:29"
+  },
+  {
+   "at": "20:11:30",
+   "paused_at_c": 82.2,
+   "resumed": "20:11:33"
+  },
+  {
+   "at": "20:11:33",
+   "paused_at_c": 82.1,
+   "resumed": "20:11:36"
+  },
+  {
+   "at": "20:11:37",
+   "paused_at_c": 82.0,
+   "resumed": "20:11:40"
+  },
+  {
+   "at": "20:11:41",
+   "paused_at_c": 82.0,
+   "resumed": "20:11:44"
+  },
+  {
+   "at": "20:11:45",
+   "paused_at_c": 84.9,
+   "resumed": "20:11:48"
+  },
+  {
+   "at": "20:11:49",
+   "paused_at_c": 82.0,
+   "resumed": "20:11:52"
+  },
+  {
+   "at": "20:13:07",
+   "paused_at_c": 82.0,
+   "resumed": "20:13:08"
+  },
+  {
+   "at": "20:13:41",
+   "paused_at_c": 82.0,
+   "resumed": "20:13:42"
+  },
+  {
+   "at": "20:13:49",
+   "paused_at_c": 82.0,
+   "resumed": "20:13:50"
+  },
+  {
+   "at": "20:14:03",
+   "paused_at_c": 82.1,
+   "resumed": "20:14:05"
+  },
+  {
+   "at": "20:14:14",
+   "paused_at_c": 82.0,
+   "resumed": "20:14:15"
+  },
+  {
+   "at": "20:14:25",
+   "paused_at_c": 82.0,
+   "resumed": "20:14:26"
+  },
+  {
+   "at": "20:14:36",
+   "paused_at_c": 82.0,
+   "resumed": "20:14:37"
+  },
+  {
+   "at": "20:15:22",
+   "paused_at_c": 82.0,
+   "resumed": "20:15:23"
+  },
+  {
+   "at": "20:15:33",
+   "paused_at_c": 82.2,
+   "resumed": "20:15:34"
+  },
+  {
+   "at": "20:17:14",
+   "paused_at_c": 82.0,
+   "resumed": "20:17:15"
+  },
+  {
+   "at": "20:17:19",
+   "paused_at_c": 82.1,
+   "resumed": "20:17:20"
+  },
+  {
+   "at": "20:17:24",
+   "paused_at_c": 82.0,
+   "resumed": "20:17:26"
+  },
+  {
+   "at": "20:17:30",
+   "paused_at_c": 82.0,
+   "resumed": "20:17:31"
+  },
+  {
+   "at": "20:17:36",
+   "paused_at_c": 82.1,
+   "resumed": "20:17:37"
+  },
+  {
+   "at": "20:17:50",
+   "paused_at_c": 82.0,
+   "resumed": "20:17:51"
+  },
+  {
+   "at": "20:17:59",
+   "paused_at_c": 82.1,
+   "resumed": "20:18:00"
+  },
+  {
+   "at": "20:19:33",
+   "paused_at_c": 82.1,
+   "resumed": "20:19:34"
+  },
+  {
+   "at": "20:19:43",
+   "paused_at_c": 82.0,
+   "resumed": "20:19:44"
+  },
+  {
+   "at": "20:20:15",
+   "paused_at_c": 82.0,
+   "resumed": "20:20:17"
+  },
+  {
+   "at": "20:20:42",
+   "paused_at_c": 82.0,
+   "resumed": "20:20:43"
+  },
+  {
+   "at": "20:21:15",
+   "paused_at_c": 82.0,
+   "resumed": "20:21:16"
+  },
+  {
+   "at": "20:21:59",
+   "paused_at_c": 82.1,
+   "resumed": "20:22:00"
+  },
+  {
+   "at": "20:22:51",
+   "paused_at_c": 82.0,
+   "resumed": "20:22:52"
+  },
+  {
+   "at": "20:23:48",
+   "paused_at_c": 82.0,
+   "resumed": "20:23:49"
+  },
+  {
+   "at": "20:23:52",
+   "paused_at_c": 82.1,
+   "resumed": "20:23:53"
+  },
+  {
+   "at": "20:23:57",
+   "paused_at_c": 82.0,
+   "resumed": "20:24:01"
+  },
+  {
+   "at": "20:25:09",
+   "paused_at_c": 82.1,
+   "resumed": "20:25:10"
+  },
+  {
+   "at": "20:25:14",
+   "paused_at_c": 82.0,
+   "resumed": "20:25:15"
+  },
+  {
+   "at": "20:25:19",
+   "paused_at_c": 82.0,
+   "resumed": "20:25:20"
+  },
+  {
+   "at": "20:25:23",
+   "paused_at_c": 82.2,
+   "resumed": "20:25:24"
+  },
+  {
+   "at": "20:25:27",
+   "paused_at_c": 82.0,
+   "resumed": "20:25:29"
+  },
+  {
+   "at": "20:25:34",
+   "paused_at_c": 82.0,
+   "resumed": "20:25:35"
+  },
+  {
+   "at": "20:26:17",
+   "paused_at_c": 82.1,
+   "resumed": "20:26:18"
+  },
+  {
+   "at": "20:26:21",
+   "paused_at_c": 82.1,
+   "resumed": "20:26:22"
+  },
+  {
+   "at": "20:27:31",
+   "paused_at_c": 82.1,
+   "resumed": "20:27:32"
+  },
+  {
+   "at": "20:27:50",
+   "paused_at_c": 82.0,
+   "resumed": "20:27:51"
+  },
+  {
+   "at": "20:27:55",
+   "paused_at_c": 82.0,
+   "resumed": "20:27:56"
+  },
+  {
+   "at": "20:27:59",
+   "paused_at_c": 82.1,
+   "resumed": "20:28:00"
+  },
+  {
+   "at": "20:28:05",
+   "paused_at_c": 82.2,
+   "resumed": "20:28:06"
+  },
+  {
+   "at": "20:28:11",
+   "paused_at_c": 82.1,
+   "resumed": "20:28:12"
+  },
+  {
+   "at": "20:28:17",
+   "paused_at_c": 82.0,
+   "resumed": "20:28:18"
+  },
+  {
+   "at": "20:28:36",
+   "paused_at_c": 82.1,
+   "resumed": "20:28:37"
+  },
+  {
+   "at": "20:28:47",
+   "paused_at_c": 82.0,
+   "resumed": "20:28:48"
+  },
+  {
+   "at": "20:29:02",
+   "paused_at_c": 82.0,
+   "resumed": "20:29:03"
+  },
+  {
+   "at": "20:29:12",
+   "paused_at_c": 82.3,
+   "resumed": "20:29:13"
+  },
+  {
+   "at": "20:29:30",
+   "paused_at_c": 82.0,
+   "resumed": "20:29:31"
+  },
+  {
+   "at": "20:36:44",
+   "paused_at_c": 82.1,
+   "resumed": "20:36:45"
+  },
+  {
+   "at": "20:37:13",
+   "paused_at_c": 82.0,
+   "resumed": "20:37:14"
+  },
+  {
+   "at": "20:37:17",
+   "paused_at_c": 82.0,
+   "resumed": "20:37:18"
+  },
+  {
+   "at": "20:37:22",
+   "paused_at_c": 82.0,
+   "resumed": "20:37:23"
+  },
+  {
+   "at": "20:37:28",
+   "paused_at_c": 82.0,
+   "resumed": "20:37:29"
+  },
+  {
+   "at": "20:37:33",
+   "paused_at_c": 82.0,
+   "resumed": "20:37:34"
+  },
+  {
+   "at": "20:37:41",
+   "paused_at_c": 82.0,
+   "resumed": "20:37:42"
+  },
+  {
+   "at": "20:37:48",
+   "paused_at_c": 82.1,
+   "resumed": "20:37:49"
+  },
+  {
+   "at": "20:39:14",
+   "paused_at_c": 82.0,
+   "resumed": "20:39:16"
+  },
+  {
+   "at": "20:39:55",
+   "paused_at_c": 82.0,
+   "resumed": "20:39:56"
+  },
+  {
+   "at": "20:39:59",
+   "paused_at_c": 82.0,
+   "resumed": "20:40:00"
+  },
+  {
+   "at": "20:40:05",
+   "paused_at_c": 82.0,
+   "resumed": "20:40:07"
+  },
+  {
+   "at": "20:40:12",
+   "paused_at_c": 82.0,
+   "resumed": "20:40:13"
+  },
+  {
+   "at": "20:40:28",
+   "paused_at_c": 82.0,
+   "resumed": "20:40:29"
+  },
+  {
+   "at": "20:40:34",
+   "paused_at_c": 82.0,
+   "resumed": "20:40:35"
+  }
+ ],
+ "server_args": [],
+ "load_log": [
+  "0.21.689.034 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)"
+ ],
+ "chat_template_head": "{# ----------‑‑‑ special token variables ‑‑‑---------- #}\n{%- set bos_token              = '<seed:bos>'               -%}\n{%- set eos_token              = '<seed:eos>'               -%}\n{%- set pad_token              = '<seed:pad>'               -%}\n{%- set toolcall_begin_token   = '<seed:tool_call>'         -%}\n{%- set toolcall_end_token     = '</seed:tool_call>'        -%}\n{%- set think_begin_to",
+ "model_meta": {
+  "vocab_type": 2,
+  "n_vocab": 155136,
+  "n_ctx": 65536,
+  "n_ctx_train": 524288,
+  "n_embd": 5120,
+  "n_params": 36151104512,
+  "size": 21755854848,
+  "ftype": "Q4_K - Medium"
+ },
+ "gpu_at_end": "[N/A], 2184 MHz",
+ "thermal": {
+  "from": "2026-12-12T20:03:41",
+  "to": "2026-12-12T20:41:12",
+  "samples": 8381,
+  "peak_c": 93.3,
+  "median_c": 79.4,
+  "p99_c": 88.9,
+  "share_paused": 0.111,
+  "samples_at_or_above_85": 231,
+  "samples_at_or_above_88": 118,
+  "samples_at_or_above_90": 53,
+  "samples_at_or_above_93": 1,
+  "note": "backfilled from the per-sample governor log",
+  "max_paused_at_c": 85.8
+ }
+}

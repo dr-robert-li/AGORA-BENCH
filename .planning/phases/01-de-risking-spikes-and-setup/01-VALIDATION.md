@@ -4,7 +4,7 @@ slug: "de-risking-spikes-and-setup"
 # status lifecycle: draft (seeded by plan-phase) → validated (set by validate-phase §6)
 status: draft
 nyquist_compliant: false
-wave_0_complete: false
+wave_0_complete: true
 created: "2026-12-09"
 ---
 
@@ -19,10 +19,10 @@ created: "2026-12-09"
 | Property | Value |
 |----------|-------|
 | **Framework** | pytest 9.x (plain parametrised tests) |
-| **Config file** | none — Wave 0 adds `[tool.pytest.ini_options]` to `pyproject.toml` with markers `gpu` and `slow` |
-| **Quick run command** | `uv run --group router pytest router tests -q -m "not gpu and not slow"` |
-| **Full suite command** | `uv run --group router pytest -q` (GPU tests need the `serve` / `train` groups on the GB10) |
-| **Estimated runtime** | ~30 seconds (quick, CPU only) |
+| **Config file** | `[tool.pytest.ini_options]` in `pyproject.toml`, marker `gpu` |
+| **Quick run command** | `uv run --group router pytest -q` (leaves out the GPU test) |
+| **Full suite command** | the same, plus `uv run --group train pytest -m gpu -q` on the GB10 when no job uses the server |
+| **Estimated runtime** | 10 to 25 seconds, depending on cores |
 
 ---
 
@@ -41,24 +41,24 @@ Task IDs are assigned by the planner; this map is keyed by requirement until pla
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| TBD | TBD | TBD | SETUP-01 | — | revisions pinned to 40-hex commits, files to sha256 | unit + script | `uv run pytest tests/test_models_lock.py -q && uv run python scripts/verify_models.py configs/models.lock.yaml` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | SETUP-02 | — | N/A | git check | `git cat-file -t prereg-baseline` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | SETUP-03 | — | N/A | unit | `uv run pytest tests/test_licences.py -q` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | SETUP-04 | — | lockfile pins wheel versions | unit + shell | `uv lock --check && uv run pytest tests/test_seeds.py -q` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | ROUT-01 | — | N/A | unit | `uv run pytest router/tests/test_graphs.py -q` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | ROUT-02 | — | N/A | unit | `uv run pytest router/tests/test_weights.py -q` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | ROUT-03 | — | N/A | unit | `uv run pytest router/tests/test_admission.py -q` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | ROUT-04 | — | N/A | unit | `uv run pytest router/tests/test_scoring.py -q` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | ROUT-05 | — | N/A | unit | `uv run pytest router/tests/test_settlement.py -q` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | ROUT-06 | — | N/A | unit | `uv run pytest router/tests/test_warmstart.py -q` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | ROUT-07 | — | N/A | unit | `uv run pytest router/tests/test_naive.py -q` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | ROUT-08 | — | N/A | integration | `uv run pytest router/tests/test_toy_scenario2.py -q` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | SPIKE-01 | — | servers bound to localhost; image pinned by digest | schema + run | `uv run pytest tests/test_spike_results.py -q` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | SPIKE-02 | — | adapters loaded from local paths only | schema + run | `uv run pytest tests/test_spike_results.py -q` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | SPIKE-03 | — | safetensors only | unit + gpu | `uv run pytest tests/test_compose.py -q` and `uv run pytest tests/test_d10.py -m gpu -q` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | PILOT-01 | — | N/A | unit | `uv run pytest tests/test_pilot_data.py -q` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | PILOT-02 | — | N/A | unit + gpu | `uv run pytest tests/test_pilot_adapter.py -q` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | PILOT-03 | — | threshold committed before results | git-order + unit | `uv run pytest tests/test_pilot_gate.py -q` | ❌ W0 | ⬜ pending |
+| TBD | TBD | TBD | SETUP-01 | — | revisions pinned to 40-hex commits, files to sha256 | unit + script | `uv run pytest tests/test_models_lock.py -q && uv run python -m experiments.spikes.synth.verify_pins` | ✅ | ✅ green |
+| TBD | TBD | TBD | SETUP-02 | — | N/A | git check | `git cat-file -t prereg-baseline` | ✅ | ✅ green |
+| TBD | TBD | TBD | SETUP-03 | — | N/A | unit | `uv run pytest tests/test_licences.py -q` | ✅ | ✅ green |
+| TBD | TBD | TBD | SETUP-04 | — | lockfile pins wheel versions | unit + shell | `uv lock --check && uv run pytest tests/test_seeds.py -q` | ✅ | ✅ green |
+| TBD | TBD | TBD | ROUT-01 | — | N/A | unit | `uv run pytest router/tests/test_graphs.py -q` | ✅ | ✅ green |
+| TBD | TBD | TBD | ROUT-02 | — | N/A | unit | `uv run pytest router/tests/test_weights.py -q` | ✅ | ✅ green |
+| TBD | TBD | TBD | ROUT-03 | — | N/A | unit | `uv run pytest router/tests/test_admission.py -q` | ✅ | ✅ green |
+| TBD | TBD | TBD | ROUT-04 | — | N/A | unit | `uv run pytest router/tests/test_scoring.py -q` | ✅ | ✅ green |
+| TBD | TBD | TBD | ROUT-05 | — | N/A | unit | `uv run pytest router/tests/test_settlement.py -q` | ✅ | ✅ green |
+| TBD | TBD | TBD | ROUT-06 | — | N/A | unit | `uv run pytest router/tests/test_warmstart.py -q` | ✅ | ✅ green |
+| TBD | TBD | TBD | ROUT-07 | — | N/A | unit | `uv run pytest router/tests/test_naive.py -q` | ✅ | ✅ green |
+| TBD | TBD | TBD | ROUT-08 | — | N/A | integration | `uv run pytest router/tests/test_toy_scenario2.py -q` | ✅ | ✅ green |
+| TBD | TBD | TBD | SPIKE-01 | — | servers bound to localhost; image pinned by digest | schema + run | `uv run pytest tests/test_spike_results.py -q` | ✅ | ✅ green |
+| TBD | TBD | TBD | SPIKE-02 | — | adapters loaded from local paths only | schema + run | `uv run pytest tests/test_spike_results.py -q` | ✅ | ✅ green |
+| TBD | TBD | TBD | SPIKE-03 | — | safetensors only | unit + gpu | `uv run pytest tests/test_compose.py -q` and `uv run pytest tests/test_d10.py -m gpu -q` | ✅ | ✅ green |
+| TBD | TBD | TBD | PILOT-01 | — | N/A | unit | `uv run pytest tests/test_pilot_data.py -q` | ✅ | ✅ green |
+| TBD | TBD | TBD | PILOT-02 | — | N/A | unit + gpu | `uv run pytest tests/test_pilot_adapter.py -q` | ✅ | ✅ green |
+| TBD | TBD | TBD | PILOT-03 | — | threshold committed before results | git-order + unit | `uv run pytest tests/test_pilot_gate.py -q` | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -66,11 +66,11 @@ Task IDs are assigned by the planner; this map is keyed by requirement until pla
 
 ## Wave 0 Requirements
 
-- [ ] `pyproject.toml` (`package = false`; groups `router`, `train`, `serve`; pytest markers) and `uv.lock`
-- [ ] `tests/` and `router/tests/` skeletons with shared fixtures (seed loader, toy params loader)
-- [ ] `configs/seeds.yaml`, `configs/licences.yaml`, `configs/models.lock.yaml` (the last stays empty until the D-17 gate)
-- [ ] `router/toy/params.yaml` plus hand-computed expected weights, committed before `test_toy_scenario2.py` runs
-- [ ] `uv sync --group router`
+- [x] `pyproject.toml` (`package = false`; groups `router`, `train`, `serve`; pytest markers) and `uv.lock`
+- [x] `tests/` and `router/tests/` skeletons with shared fixtures (seed loader, toy params loader)
+- [x] `configs/seeds.yaml`, `configs/licences.yaml`, `configs/models.lock.yaml`
+- [x] `router/toy/params.yaml` plus hand-computed expected weights, committed before `test_toy_scenario2.py` runs
+- [x] `uv sync --group router`
 
 ---
 

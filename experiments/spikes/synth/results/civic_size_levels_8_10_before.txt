@@ -1,0 +1,39 @@
+tradeoff      8  make med   0.02 worst   0.04 | own part med  0.001 worst  0.001 | tok own   3193 search   3669 | unusable med    0.0 | do_nothing 0.0 random 0.0
+tradeoff      9  make med   0.10 worst   0.41 | own part med  0.001 worst  0.001 | tok own   4207 search   4845 | unusable med    0.0 | do_nothing 0.0 random 0.0
+tradeoff     10  make med   0.90 worst   5.42 | own part med  0.001 worst  0.002 | tok own   5907 search   6717 | unusable med    0.0 | do_nothing 0.0 random 0.0
+knot          8  make med   0.03 worst   0.05 | own part med  0.001 worst  0.002 | tok own   3133 search   3640 | unusable med    1.0 | do_nothing 0.0 random 0.5
+knot          9  make med   0.10 worst   0.31 | own part med  0.001 worst  0.002 | tok own   4066 search   4730 | unusable med    1.0 | do_nothing 0.0 random 0.0
+knot         10  make med   1.34 worst   4.06 | own part med  0.002 worst  0.004 | tok own   5483 search   6302 | unusable med    1.0 | do_nothing 0.0 random 0.2
+impossible    8  make med   0.07 worst   0.09 | own part med  0.042 worst  0.047 | tok own   2740 search   3247 | unusable med    0.0 | do_nothing 0.0 random 0.0
+impossible    9  make med   0.20 worst   0.54 | own part med  0.050 worst  0.051 | tok own   2913 search   3601 | unusable med    0.0 | do_nothing 0.0 random 0.0
+impossible   10  make med   1.03 worst   3.22 | own part med  0.066 worst  0.067 | tok own   3399 search   4244 | unusable med    0.0 | do_nothing 0.0 random 0.0
+principles    8  make med   0.03 worst   0.06 | own part med  0.007 worst  0.027 | tok own   3458 search   3921 | unusable med   14.5 | do_nothing 1.7 random 0.5
+principles    9  make med   0.11 worst   0.24 | own part med  0.008 worst  0.019 | tok own   4077 search   4711 | unusable med   13.5 | do_nothing 1.7 random 0.4
+principles   10  make med   1.69 worst   7.19 | own part med  0.010 worst  0.027 | tok own   5690 search   6509 | unusable med   10.5 | do_nothing 0.0 random 0.0
+overtime      8  make med   0.02 worst   0.04 | own part med  0.001 worst  0.002 | tok own   1327 search   1849 | unusable med    1.0 | do_nothing 0.0 random 2.1
+overtime      9  make med   0.10 worst   0.38 | own part med  0.001 worst  0.012 | tok own   1398 search   2083 | unusable med    0.0 | do_nothing 14.0 random 5.2
+overtime     10  make med   1.02 worst   3.62 | own part med  0.002 worst  0.007 | tok own   1429 search   2324 | unusable med    4.5 | do_nothing 4.0 random 3.9
+robust        8  make med   0.03 worst   0.05 | own part med  0.006 worst  0.016 | tok own   1775 search   2276 | unusable med   89.0 | do_nothing 0.0 random 0.1
+robust        9  make med   0.12 worst   0.23 | own part med  0.003 worst  0.025 | tok own   2095 search   2757 | unusable med   17.0 | do_nothing 0.0 random 0.5
+robust       10  make med   0.71 worst   5.26 | own part med  0.012 worst  0.030 | tok own   2248 search   3063 | unusable med   84.0 | do_nothing 0.0 random 0.1
+play          8  make med   0.06 worst   0.10 | own part med  0.033 worst  0.070 | tok own   1385 search   1708 | unusable med    0.0 | do_nothing 0.0 random 0.0
+play          9  make med   0.35 worst   0.41 | own part med  0.236 worst  0.275 | tok own   1599 search   2092 | unusable med    1.0 | do_nothing 0.0 random 0.0
+play         10  make med   2.28 worst   4.24 | own part med  0.939 worst  1.961 | tok own   1741 search   2403 | unusable med    0.5 | do_nothing 0.0 random 0.0
+stability     8  make med   0.02 worst   0.05 | own part med  0.001 worst  0.002 | tok own   3253 search   3627 | unusable med    1.0 | do_nothing 0.0 random 0.0 words 0.0
+stability     9  make med   0.07 worst   0.23 | own part med  0.001 worst  0.002 | tok own   4387 search   4932 | unusable med    0.0 | do_nothing 0.0 random 0.0 words 0.0
+stability    10  make med   1.44 worst   4.15 | own part med  0.001 worst  0.002 | tok own   5968 search   6693 | unusable med    0.0 | do_nothing 0.0 random 0.0 words 0.0
+credibility   8  make med   0.07 worst   0.11 | own part med  0.051 worst  0.081 | tok own   1955 search   2375 | unusable med  105.0 | do_nothing 2.0 random 0.1 words 0.0
+credibility   9  make med   0.20 worst   0.23 | own part med  0.054 worst  0.115 | tok own   2098 search   2685 | unusable med   96.0 | do_nothing 0.0 random 0.1 words 0.0
+credibility  10  make med   1.28 worst   3.97 | own part med  0.057 worst  0.269 | tok own   2193 search   2935 | unusable med  100.5 | do_nothing 0.0 random 0.0 words 0.0
+agenda        8  make med   0.06 worst   0.07 | own part med  0.044 worst  0.046 | tok own   1944 search   2375 | unusable med    0.0 | do_nothing 0.0 random 0.0
+agenda        9  make med   0.12 worst   0.27 | own part med  0.003 worst  0.004 | tok own   2255 search   2843 | unusable med    1.5 | do_nothing 0.0 random 0.0
+agenda       10  make med   2.07 worst   3.58 | own part med  0.005 worst  0.010 | tok own   2859 search   3625 | unusable med    3.0 | do_nothing 0.0 random 0.0
+incentives    8  make med   0.03 worst   0.06 | own part med  0.001 worst  0.001 | tok own   1499 search   1989 | unusable med    0.0 | do_nothing 0.0 random 0.8
+incentives    9  make med   0.12 worst   0.20 | own part med  0.001 worst  0.040 | tok own   1537 search   2167 | unusable med    1.0 | do_nothing 5.0 random 0.5
+incentives   10  make med   1.09 worst   3.99 | own part med  0.001 worst  0.026 | tok own   1588 search   2415 | unusable med    0.5 | do_nothing 0.0 random 0.8
+timing        8  make med   0.03 worst   0.04 | own part med  0.004 worst  0.006 | tok own   1375 search   1837 | unusable med    4.0 | do_nothing 0.0 random 1.2
+timing        9  make med   0.08 worst   0.28 | own part med  0.005 worst  0.008 | tok own   1568 search   2203 | unusable med    2.0 | do_nothing 0.0 random 0.2
+timing       10  make med   0.75 worst   2.87 | own part med  0.016 worst  0.091 | tok own   1757 search   2552 | unusable med    7.0 | do_nothing 0.0 random 0.0
+delay         8  make med   0.02 worst   0.06 | own part med  0.001 worst  0.002 | tok own   1394 search   1888 | unusable med    2.0 | do_nothing 0.0 random 0.3
+delay         9  make med   0.13 worst   0.24 | own part med  0.000 worst  0.001 | tok own   1539 search   2199 | unusable med    0.0 | do_nothing 0.0 random 0.3
+delay        10  make med   2.24 worst   5.35 | own part med  0.001 worst  0.001 | tok own   1928 search   2730 | unusable med    0.5 | do_nothing 0.0 random 0.7

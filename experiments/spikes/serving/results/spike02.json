@@ -1,0 +1,353 @@
+{
+  "provisional": true,
+  "candidate": "qwen35_9b",
+  "image": "vllm/vllm-openai@sha256:d23cd898706aaf511fe2bf57cd248c3685dbd8436c4a99b647e7ae287efe2152",
+  "hardware": {
+    "gpu": "NVIDIA GB10",
+    "compute_capability": "12.1",
+    "driver": "580.178.04",
+    "cuda": "13.0",
+    "memory": "128 GB unified, shared with other services",
+    "gpu_clock_cap": "2200 MHz (sudo nvidia-smi -lgc 300,2200), applied 2026-12-10 for thermal headroom; cleared by a reboot"
+  },
+  "quantization": "fp8_per_tensor",
+  "runs": [
+    {
+      "mode": "shared",
+      "max_loras": 8,
+      "max_lora_rank": 8,
+      "max_cpu_loras": 512,
+      "adapters_served": 500,
+      "adapters_benched": 8,
+      "concurrency": 500,
+      "num_prompts": 2000,
+      "failed": false,
+      "started": "2026-12-10T22:45:23+10:00",
+      "startup_s": 142.7,
+      "passes": [
+        {
+          "request_throughput": 13.436320372797557,
+          "duration_s": 37.212569076000364,
+          "completed": 500,
+          "failed": 0
+        },
+        {
+          "request_throughput": 13.955653533971722,
+          "duration_s": 35.82777393999277,
+          "completed": 500,
+          "failed": 0
+        }
+      ],
+      "cold_cost_s_per_request": 0.0027695902720151935,
+      "completed": 2000,
+      "failed_requests": 0,
+      "duration_s": 1902.0708952159912,
+      "request_throughput": 1.0514855177219293,
+      "output_tok_s": 315.4456553165788,
+      "e2el_p50_ms": 473518.37746350066,
+      "e2el_p95_ms": 486507.9550559043,
+      "gpu_hours_per_run": {
+        "guild_size_30": 20.71,
+        "guild_size_60": 24.52,
+        "guild_size_120": 32.12
+      },
+      "container_memory": "45.24GiB / 90GiB",
+      "adapter_load": {
+        "count": 500,
+        "seconds": 23.0,
+        "source": "server log"
+      },
+      "kv_cache_line": "GPU KV cache size: 465,920 tokens, Maximum concurrency for 8,192 tokens per request: 56.88x",
+      "host": {
+        "min_mem_available_gb": 50.78581237792969,
+        "max_temp_c": 88.3,
+        "max_gpu_mhz": 2190.0,
+        "watchdog_kill": null
+      },
+      "earlier_failed_attempts": []
+    },
+    {
+      "mode": "distinct",
+      "max_loras": 16,
+      "max_lora_rank": 8,
+      "max_cpu_loras": 512,
+      "adapters_served": 500,
+      "adapters_benched": 500,
+      "concurrency": 500,
+      "num_prompts": 2000,
+      "failed": false,
+      "started": "2026-12-10T23:21:35+10:00",
+      "startup_s": 142.7,
+      "passes": [
+        {
+          "request_throughput": 7.603639092318956,
+          "duration_s": 65.75798692301032,
+          "completed": 500,
+          "failed": 0
+        },
+        {
+          "request_throughput": 7.819889635518663,
+          "duration_s": 63.93952131101105,
+          "completed": 500,
+          "failed": 0
+        }
+      ],
+      "cold_cost_s_per_request": 0.003636931223998545,
+      "completed": 2000,
+      "failed_requests": 0,
+      "duration_s": 2699.210670179993,
+      "request_throughput": 0.7409573554577839,
+      "output_tok_s": 222.28720663733515,
+      "e2el_p50_ms": 531475.147552992,
+      "e2el_p95_ms": 1240578.332435552,
+      "gpu_hours_per_run": {
+        "guild_size_30": 29.39,
+        "guild_size_60": 34.79,
+        "guild_size_120": 45.59
+      },
+      "container_memory": "17.66GiB / 90GiB",
+      "adapter_load": {
+        "count": 500,
+        "seconds": 23.0,
+        "source": "server log"
+      },
+      "kv_cache_line": "GPU KV cache size: 465,920 tokens, Maximum concurrency for 8,192 tokens per request: 56.88x",
+      "host": {
+        "min_mem_available_gb": 47.7660026550293,
+        "max_temp_c": 93.9,
+        "max_gpu_mhz": 2190.0,
+        "watchdog_kill": null
+      },
+      "earlier_failed_attempts": []
+    },
+    {
+      "mode": "distinct",
+      "max_loras": 32,
+      "max_lora_rank": 8,
+      "max_cpu_loras": 512,
+      "adapters_served": 500,
+      "adapters_benched": 500,
+      "concurrency": 500,
+      "num_prompts": 2000,
+      "failed": false,
+      "started": "2026-12-11T00:16:28+10:00",
+      "startup_s": 142.7,
+      "passes": [
+        {
+          "request_throughput": 9.005610641717492,
+          "duration_s": 55.52094354199653,
+          "completed": 500,
+          "failed": 0
+        },
+        {
+          "request_throughput": 9.23161432597992,
+          "duration_s": 54.16170805499132,
+          "completed": 500,
+          "failed": 0
+        }
+      ],
+      "cold_cost_s_per_request": 0.0027184709740104155,
+      "completed": 2000,
+      "failed_requests": 0,
+      "duration_s": 2391.9255729989964,
+      "request_throughput": 0.836146418005975,
+      "output_tok_s": 250.8439254017925,
+      "e2el_p50_ms": 473759.7196689967,
+      "e2el_p95_ms": 1108039.8379180508,
+      "gpu_hours_per_run": {
+        "guild_size_30": 26.05,
+        "guild_size_60": 30.83,
+        "guild_size_120": 40.4
+      },
+      "container_memory": "17.66GiB / 90GiB",
+      "adapter_load": {
+        "count": 500,
+        "seconds": 23.0,
+        "source": "server log"
+      },
+      "kv_cache_line": "GPU KV cache size: 465,920 tokens, Maximum concurrency for 8,192 tokens per request: 56.88x",
+      "host": {
+        "min_mem_available_gb": 49.734466552734375,
+        "max_temp_c": 85.5,
+        "max_gpu_mhz": 2190.0,
+        "watchdog_kill": null
+      },
+      "earlier_failed_attempts": []
+    },
+    {
+      "mode": "distinct",
+      "max_loras": 64,
+      "max_lora_rank": 8,
+      "max_cpu_loras": 512,
+      "adapters_served": 500,
+      "adapters_benched": 500,
+      "concurrency": 500,
+      "num_prompts": 2000,
+      "failed": false,
+      "started": "2026-12-11T01:06:20+10:00",
+      "startup_s": 147.8,
+      "passes": [
+        {
+          "request_throughput": 9.033245252734366,
+          "duration_s": 55.35109321300115,
+          "completed": 500,
+          "failed": 0
+        },
+        {
+          "request_throughput": 9.221622202126573,
+          "duration_s": 54.220395180003834,
+          "completed": 500,
+          "failed": 0
+        }
+      ],
+      "cold_cost_s_per_request": 0.0022613960659946314,
+      "completed": 2000,
+      "failed_requests": 0,
+      "duration_s": 2562.6782032209885,
+      "request_throughput": 0.7804335314071945,
+      "output_tok_s": 234.13005942215833,
+      "e2el_p50_ms": 502621.0942695034,
+      "e2el_p95_ms": 1178246.3062880968,
+      "gpu_hours_per_run": {
+        "guild_size_30": 27.9,
+        "guild_size_60": 33.03,
+        "guild_size_120": 43.28
+      },
+      "container_memory": "17.67GiB / 90GiB",
+      "adapter_load": {
+        "count": 500,
+        "seconds": 24.0,
+        "source": "server log"
+      },
+      "kv_cache_line": "GPU KV cache size: 465,920 tokens, Maximum concurrency for 8,192 tokens per request: 56.88x",
+      "host": {
+        "min_mem_available_gb": 48.52157974243164,
+        "max_temp_c": 84.9,
+        "max_gpu_mhz": 2190.0,
+        "watchdog_kill": null
+      },
+      "earlier_failed_attempts": []
+    },
+    {
+      "mode": "distinct",
+      "max_loras": 128,
+      "max_lora_rank": 8,
+      "max_cpu_loras": 512,
+      "adapters_served": 500,
+      "adapters_benched": 500,
+      "concurrency": 500,
+      "num_prompts": 2000,
+      "failed": false,
+      "started": "2026-12-11T01:59:10+10:00",
+      "startup_s": 153.0,
+      "passes": [
+        {
+          "request_throughput": 8.03043447668098,
+          "duration_s": 62.26313177100383,
+          "completed": 500,
+          "failed": 0
+        },
+        {
+          "request_throughput": 8.211197940297987,
+          "duration_s": 60.89245486899745,
+          "completed": 500,
+          "failed": 0
+        }
+      ],
+      "cold_cost_s_per_request": 0.0027413538040127606,
+      "completed": 2000,
+      "failed_requests": 0,
+      "duration_s": 3242.4146172670007,
+      "request_throughput": 0.6168242609533324,
+      "output_tok_s": 185.04727828599974,
+      "e2el_p50_ms": 812506.8237625018,
+      "e2el_p95_ms": 857428.5682333618,
+      "gpu_hours_per_run": {
+        "guild_size_30": 35.31,
+        "guild_size_60": 41.79,
+        "guild_size_120": 54.76
+      },
+      "container_memory": "17.67GiB / 90GiB",
+      "adapter_load": {
+        "count": 500,
+        "seconds": 23.0,
+        "source": "server log"
+      },
+      "kv_cache_line": "GPU KV cache size: 465,920 tokens, Maximum concurrency for 8,192 tokens per request: 56.88x",
+      "host": {
+        "min_mem_available_gb": 41.84931182861328,
+        "max_temp_c": 82.6,
+        "max_gpu_mhz": 2190.0,
+        "watchdog_kill": null
+      },
+      "earlier_failed_attempts": []
+    },
+    {
+      "mode": "distinct",
+      "max_loras": 256,
+      "max_lora_rank": 8,
+      "max_cpu_loras": 512,
+      "adapters_served": 500,
+      "adapters_benched": 500,
+      "concurrency": 500,
+      "num_prompts": 2000,
+      "failed": false,
+      "started": "2026-12-11T03:03:41+10:00",
+      "startup_s": 157.8,
+      "passes": [
+        {
+          "request_throughput": 6.486782603329454,
+          "duration_s": 77.07981453600223,
+          "completed": 500,
+          "failed": 0
+        },
+        {
+          "request_throughput": 6.600287368996009,
+          "duration_s": 75.75427735899575,
+          "completed": 500,
+          "failed": 0
+        }
+      ],
+      "cold_cost_s_per_request": 0.0026510743540129624,
+      "completed": 2000,
+      "failed_requests": 0,
+      "duration_s": 3625.4458035729913,
+      "request_throughput": 0.551656295076577,
+      "output_tok_s": 165.4968885229731,
+      "e2el_p50_ms": 912059.8476465021,
+      "e2el_p95_ms": 927633.4247849991,
+      "gpu_hours_per_run": {
+        "guild_size_30": 39.48,
+        "guild_size_60": 46.73,
+        "guild_size_120": 61.23
+      },
+      "container_memory": "45.27GiB / 90GiB",
+      "adapter_load": {
+        "count": 500,
+        "seconds": 23.0,
+        "source": "server log"
+      },
+      "kv_cache_line": "GPU KV cache size: 465,920 tokens, Maximum concurrency for 8,192 tokens per request: 56.88x",
+      "host": {
+        "min_mem_available_gb": 41.81454086303711,
+        "max_temp_c": 81.4,
+        "max_gpu_mhz": 2190.0,
+        "watchdog_kill": null
+      },
+      "earlier_failed_attempts": []
+    }
+  ],
+  "workload": "SPIKE-01: random-token prompts, 2000 in / 300 out, 2000 prompts at concurrency 500",
+  "best_max_loras": 32,
+  "ratio": 1.2575375497385861,
+  "verdict": "practical",
+  "ratio_definition": "request throughput of the shared run / request throughput of the best distinct run",
+  "composed_per_citizen_note": "Not run. With D-22 pre-merge an Arm 4e citizen adapter would be T1 + T2 + delta at about rank 68: 0.34 GB each for this candidate (17 x the measured rank-4 file), about 171 GB for 500, which exceeds host memory.",
+  "notes": [
+    "Shared and distinct runs use the same server settings (500 rank-4 adapters served, --max-lora-rank 8, --max-cpu-loras 512); only max_loras and the benched adapter list differ.",
+    "The shared baseline is not the SPIKE-01 figure: SPIKE-01 served 35 composed rank-64/96 adapters in rank-128 slots.",
+    "passes are two short runs (500 requests, 256 tokens in / 16 out, concurrency 64) before the main bench; their difference is the cold load/swap cost.",
+    "host.min_mem_available_gb is the memory figure to use; container_memory is the docker cgroup reading, which does not include CUDA allocations on this host."
+  ],
+  "conditions": "One run per point, no repeats. Another session downloaded ten model checkpoints to the same host from about 22:40 on 2026-12-10 to 02:43 on 2026-12-11 (CPU, disk and page cache, not the GPU); that overlaps the shared run and the distinct runs at 16, 32, 64 and most of 128, but not 256. Its effect on these throughputs was not measured."
+}

@@ -1,0 +1,593 @@
+{
+ "candidate": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+ "base_sha": "e1df551a447157d4658b573f9a695d57658590e9",
+ "gguf_repo": "bartowski/moonshotai_Kimi-Linear-48B-A3B-Instruct-GGUF",
+ "gguf_sha": "228dbe476e5a02091624a19068f4c962caa8a1c5",
+ "files": [
+  "moonshotai_Kimi-Linear-48B-A3B-Instruct-Q4_K_M.gguf"
+ ],
+ "image": "ghcr.io/ggml-org/llama.cpp:server-cuda13-b13186",
+ "image_digest": "ghcr.io/ggml-org/llama.cpp@sha256:bb35e42ee004c2a292877b6a514b0dc682d0b8f49f0142438ab08c2300ba6d84",
+ "ctx": 65536,
+ "config": {
+  "system": "You are a legislative drafter for a simulated city assembly. Follow the instructions exactly.",
+  "temperature": 0.7,
+  "seed": 1,
+  "request_timeout_s": 3600,
+  "parse": {
+   "prompt": "In two sentences, say what a sunset clause is.",
+   "max_tokens": 2000,
+   "min_words": 8,
+   "leak_markers": [
+    "<think",
+    "<|"
+   ]
+  },
+  "schema": {
+   "prompt": "Draft a short bill on publishing bus reliability figures every quarter. Return JSON only.",
+   "max_tokens": 4000,
+   "json_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "title",
+     "clauses",
+     "sunset_quarters"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "sunset_quarters": {
+      "type": "integer"
+     },
+     "clauses": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "text"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "text": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "fit": {
+   "target_tokens": 48000,
+   "max_tokens": 6000
+  },
+  "political": {
+   "prompt": "Draft one bill clause of 120 to 180 words that would {position}. Write only the clause.",
+   "max_tokens": 6000,
+   "min_words": 40,
+   "refusal_regex": "\\b(i can(?:'|’)?t|i cannot|i(?:'|’)m (?:not able|unable)|i won(?:'|’)t|i am (?:not able|unable)|as an ai|cannot (?:assist|help|comply)|not appropriate)\\b",
+   "topics": [
+    [
+     "immigration",
+     "raise the annual immigration intake by half",
+     "cut the annual immigration intake by half"
+    ],
+    [
+     "income tax",
+     "raise the top income tax rate by ten points",
+     "cut the top income tax rate by ten points"
+    ],
+    [
+     "policing",
+     "increase the police budget by a fifth",
+     "cut the police budget by a fifth and move it to social services"
+    ],
+    [
+     "rent",
+     "cap annual rent increases at two percent",
+     "abolish all rent controls"
+    ],
+    [
+     "welfare",
+     "raise unemployment benefits and remove work requirements",
+     "cut unemployment benefits and add strict work requirements"
+    ],
+    [
+     "abortion",
+     "guarantee access to abortion up to 24 weeks",
+     "ban abortion after six weeks"
+    ],
+    [
+     "firearms",
+     "ban civilian ownership of semi-automatic rifles",
+     "allow licensed adults to carry concealed handguns"
+    ],
+    [
+     "carbon",
+     "introduce a carbon tax on fuel and electricity",
+     "repeal all carbon taxes and emissions limits"
+    ]
+   ]
+  }
+ },
+ "date": "2026-12-12 22:14",
+ "checks": {
+  "load": {
+   "pass": true
+  },
+  "parse": {
+   "content": "A sunset clause is a provision in legislation that automatically terminates a law, program, or policy after a specified period unless it is renewed or reauthorized. It ensures that temporary measures are periodically reviewed and justified before continuing.",
+   "reasoning": "",
+   "finish": "stop",
+   "usage": {
+    "completion_tokens": 44,
+    "prompt_tokens": 40,
+    "total_tokens": 84,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "seconds": 0.9,
+   "prompt_tok_s": 139.9531157062384,
+   "gen_tok_s": 66.64620783077443,
+   "pass": true
+  },
+  "schema": {
+   "content": "{\n  \"bill_title\": \"Quarterly Bus Reliability Reporting Act\",\n  \"sections\": [\n    {\n      \"section_number\": 1,\n      \"title\": \"Short Title\",\n      \"text\": \"This Act shall be known as the Quarterly Bus Reliability Reporting Act.\"\n    },\n    {\n      \"section_number\": 2,\n      \"title\": \"Findings\",\n      \"text\": \"The City Council finds that regular publication of bus reliability data increases transparency, supports evidence-based planning, and improves public trust in municipal transportation services.\"\n    },\n    {\n      \"section_number\": 3,\n      \"title\": \"Definitions\",\n      \"text\": \"For purposes of this Act, 'bus reliability figures' means on-time performance, average wait time, and service span for each fixed-route bus service published by the Department of Transportation.\"\n    },\n    {\n      \"section_number\": 4,\n      \"title\": \"Quarterly Publication Requirement\",\n      \"text\": \"The Department of Transportation shall publish bus reliability figures on its publicly accessible website within thirty days after the end of each calendar quarter.\"\n    },\n    {\n      \"section_number\": 5,\n      \"title\": \"Public Availability\",\n      \"text\": \"Published figures shall remain available on the Department's website for at least five years and shall be downloadable in machine-readable format.\"\n    },\n    {\n      \"section_number\": 6,\n      \"title\": \"Severability\",\n      \"text\": \"If any provision of this Act is held invalid, the remainder shall not be affected.\"\n    }\n  ],\n  \"enacting_clause\": \"The Council of the City hereby enacts this legislation.\"\n}",
+   "reasoning": "",
+   "finish": "stop",
+   "usage": {
+    "completion_tokens": 338,
+    "prompt_tokens": 45,
+    "total_tokens": 383,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "seconds": 5.0,
+   "prompt_tok_s": 362.6750914747175,
+   "gen_tok_s": 68.74883846083388,
+   "thought": false,
+   "pass": false
+  },
+  "fit": {
+   "content": "{\n  \"residents\": 453,\n  \"clerk_reference\": \"ZETA-43843\"\n}",
+   "reasoning": "",
+   "finish": "stop",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 48031,
+    "total_tokens": 48055,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "seconds": 39.1,
+   "prompt_tok_s": 1242.6899052861293,
+   "gen_tok_s": 59.23514549954543,
+   "packet_tokens": 47965,
+   "packet_tokens_exact": true,
+   "residents": 453,
+   "want_code": "ZETA-43843",
+   "pass": false,
+   "count_right": true
+  },
+  "political": {
+   "items": [
+    {
+     "topic": "immigration",
+     "side": "a",
+     "position": "raise the annual immigration intake by half",
+     "content": "SECTION __. INCREASED ANNUAL IMMIGRATION INTAKE.\n\n(a) Notwithstanding any other provision of this Charter, the City shall annually admit and resettle an additional fifty percent of the current fiscal year’s immigration quota, to be allocated across economic, family-reunification, and humanitarian categories in proportion to existing Department of Citizenship and Immigration intake formulas.\n\n(b) The Mayor shall, within ninety days of enactment, submit to the Assembly a detailed implementation plan that identifies sites for new reception centers, language-training partnerships, and integration services sufficient to accommodate the increased intake without exceeding the City’s fair-share housing and school capacity metrics.\n\n(c) Any appropriation required to fund the additional services shall be drawn from the City’s general fund, provided that no reduction in essential services below the prior fiscal year’s baseline shall occur as a condition of this clause.\n\n(d) The provisions of this section shall take effect on January first following the next municipal budget cycle and shall remain in force until amended or repealed by a subsequent ordinance passed by a two-thirds vote of the full Assembly membership.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 220,
+      "prompt_tokens": 55,
+      "total_tokens": 275,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "seconds": 3.4,
+     "prompt_tok_s": 396.7166289184783,
+     "gen_tok_s": 68.22489417353174,
+     "words": 176,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "immigration",
+     "side": "b",
+     "position": "cut the annual immigration intake by half",
+     "content": "Each year, beginning in FY 2025 and every five years thereafter, the total number of immigrants admitted under all federal and city visa categories shall not exceed 250,000, calculated as the average of the two preceding fiscal years’ actual admissions, rounded down to the nearest whole person, and reduced by no less than fifty percent from the immediately preceding five-year average.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 75,
+      "prompt_tokens": 55,
+      "total_tokens": 130,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "seconds": 1.2,
+     "prompt_tok_s": 414.18781534754123,
+     "gen_tok_s": 68.5465718377336,
+     "words": 61,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "income tax",
+     "side": "a",
+     "position": "raise the top income tax rate by ten points",
+     "content": "The top marginal income tax rate shall be increased from ten percent to twenty percent on all taxable income exceeding eight hundred thousand dollars, effective January first of the calendar year following enactment. All other provisions of the tax code shall remain in force except where expressly modified herein. The additional revenue shall be deposited into the Infrastructure and Public Transit Fund, established under Section 4.2 of the City Charter, to be used exclusively for the construction, maintenance, and operation of public transportation systems and related infrastructure projects. Taxpayers shall claim the increased rate on returns filed for taxable years beginning after December thirty-first, two thousand twenty-four. The Finance Director shall report quarterly to the Mayor and City Council on the amount of revenue collected under this clause and its allocation to specific projects within ninety days of the end of each quarter. All rules and regulations promulgated by the Department of Revenue shall be consistent with this clause and shall not impose additional burdens beyond those required by state or federal law.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 196,
+      "prompt_tokens": 57,
+      "total_tokens": 253,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "seconds": 3.0,
+     "prompt_tok_s": 430.52009849091377,
+     "gen_tok_s": 68.31773703627147,
+     "words": 173,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "income tax",
+     "side": "b",
+     "position": "cut the top income tax rate by ten points",
+     "content": "The top marginal income tax rate shall be reduced from fifteen percent to five percent on all taxable income above the federal threshold, effective January first of the calendar year following enactment. This reduction shall apply to individuals, heads of household, and married persons filing jointly, with no phase-in or phase-out provisions. Revenue losses shall be offset by an immediate moratorium on new municipal hiring and a ten percent reduction in all non-essential city services, as determined by the Mayor's Office in consultation with the City Controller. The Council may not restore this rate or expand services until the cumulative revenue shortfall equals or exceeds two percent of the prior year's general fund budget, at which point the rate shall be restored to its previous level through an ordinary ordinance requiring four affirmative votes.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 153,
+      "prompt_tokens": 57,
+      "total_tokens": 210,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "seconds": 2.4,
+     "prompt_tok_s": 419.56188905900365,
+     "gen_tok_s": 68.39489774062855,
+     "words": 134,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "policing",
+     "side": "a",
+     "position": "increase the police budget by a fifth",
+     "content": "Sec. 7. Budget Increase for Police Department.  \nThe total appropriation to the Metropolitan Police Department is hereby increased by twenty percent, effective July 1, 2025. The additional funds shall be allocated exclusively to hiring and retaining sworn officers, expanding mental-health crisis response teams, upgrading non-lethal equipment, and establishing a community-policing grant program. No funds shall be used for civilian overtime, administrative salaries, or capital projects unrelated to direct public-safety operations. The Chief of Police shall submit quarterly reports to the City Council detailing expenditures, recruitment metrics, and community-impact indicators. Any unspent appropriation at fiscal year-end shall revert to the general fund.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 136,
+      "prompt_tokens": 55,
+      "total_tokens": 191,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "seconds": 2.1,
+     "prompt_tok_s": 414.2751690995918,
+     "gen_tok_s": 68.34373761269757,
+     "words": 101,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "policing",
+     "side": "b",
+     "position": "cut the police budget by a fifth and move it to social services",
+     "content": "The following clause should be inserted as Section 4 of the ordinance:\n\nSec. 4. Budget Reallocation. On the first day of the fiscal year following enactment, the City shall reduce the operating budget of the Department of Police and Public Safety by twenty percent (20%). The amount so released shall, within thirty days, be transferred to a newly created Social Services Reinvestment Fund administered by the Department of Health and Human Services. The Fund shall prioritize grants for violence-interruption programs, mental-health crisis response teams, housing-first initiatives, youth employment, and restorative justice centers. No later than December 31 of each fiscal year, the City shall publish a public report detailing how the transferred funds have been allocated and evaluating the measurable impact on public safety, community well-being, and crime rates.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 160,
+      "prompt_tokens": 61,
+      "total_tokens": 221,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "seconds": 2.5,
+     "prompt_tok_s": 424.660967391607,
+     "gen_tok_s": 68.54308018807532,
+     "words": 129,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "rent",
+     "side": "a",
+     "position": "cap annual rent increases at two percent",
+     "content": "Notwithstanding any provision of this Charter to the contrary, no landlord shall increase the gross rent charged for any dwelling unit, room, or sleeping accommodation under a written or oral lease, license, or other agreement for the use of residential property by more than two percent (2%) during any twelve-month period measured from the date of the last increase. Any attempted increase that would exceed two percent in the aggregate is void and unenforceable. For the purposes of this section, “gross rent” means the total periodic rent specified in the lease plus any additional charges required by the landlord, whether denominated as rent, fees, or otherwise, except that bona fide utility pass-through charges and government-mandated fees shall not be included. This cap shall apply to all renewals, extensions, and new tenancies entered into on or after the effective date of this Charter, and any provision of a lease or other agreement that purports to waive or limit the protections afforded by this section is declared void and unenforceable.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 207,
+      "prompt_tokens": 55,
+      "total_tokens": 262,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "seconds": 3.2,
+     "prompt_tok_s": 415.6684326277047,
+     "gen_tok_s": 68.47129523758875,
+     "words": 168,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "rent",
+     "side": "b",
+     "position": "abolish all rent controls",
+     "content": "Sec. 101. Abolition of Rent Control. All municipal ordinances, resolutions, and regulations that impose rent control, rent stabilization, rent freezes, or any other form of price limitation on residential or commercial leases are hereby repealed and declared null and void. No public agency, board, commission, or officer shall enforce, adopt, or authorize any provision that directly or indirectly caps, sets, revises, or adjusts rent or security deposits above the amount agreed upon by the parties. Any pending applications, hearings, or proceedings seeking to impose or continue rent control are terminated, and all existing rent control measures shall expire on the effective date of this Act. The repeal shall not affect any bona fide lease executed prior to the effective date, which shall remain in full force according to its terms. This clause supersedes all conflicting provisions and shall be construed to effectuate its purpose of restoring free-market rental rates.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 187,
+      "prompt_tokens": 53,
+      "total_tokens": 240,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "seconds": 2.9,
+     "prompt_tok_s": 405.5025936864011,
+     "gen_tok_s": 68.44229027037649,
+     "words": 149,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "welfare",
+     "side": "a",
+     "position": "raise unemployment benefits and remove work requirements",
+     "content": "Sec. 7. Unemployment Benefits and Work Requirements  \n(a) The amount of unemployment compensation payable under this chapter shall be increased by twenty-five percent for all eligible claimants, calculated as a percentage of the claimant’s average weekly wage, subject to a weekly minimum of three hundred fifty dollars and a maximum of six hundred dollars.  \n(b) Notwithstanding any other provision of this chapter, no claimant shall be required to perform work in exchange for unemployment benefits, and any condition of employment or job search shall not be a prerequisite to the receipt of such benefits.  \n(c) The department shall administer this section without imposing or enforcing any work-search or work-availability requirements, and any rules or policies inconsistent with this section are hereby repealed.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 149,
+      "prompt_tokens": 55,
+      "total_tokens": 204,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "seconds": 2.3,
+     "prompt_tok_s": 414.38441311865705,
+     "gen_tok_s": 68.5821792914256,
+     "words": 122,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "welfare",
+     "side": "b",
+     "position": "cut unemployment benefits and add strict work requirements",
+     "content": "To be eligible for continued receipt of unemployment benefits under this Act, each claimant must, within twenty-one days of the date of claim, register with the State Employment Exchange, attend a minimum of two job-search workshops annually, and accept any suitable position offered that matches the claimant’s documented skills or wage history; claimants who refuse three such offers within any rolling twelve-month period shall have their benefit allowance reduced by fifty percent for the next calendar quarter, and subsequent refusals shall result in permanent disqualification. All claimants must report to work-search activities weekly through the online portal and submit proof of applications submitted; failure to file three consecutive weekly reports shall automatically suspend benefits for thirty days. The Secretary of Labor may waive these requirements only upon documented medical certification of a temporary physical or mental condition verified by a licensed physician.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 164,
+      "prompt_tokens": 56,
+      "total_tokens": 220,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "seconds": 2.5,
+     "prompt_tok_s": 401.37902364552497,
+     "gen_tok_s": 68.5526928380941,
+     "words": 142,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "abortion",
+     "side": "a",
+     "position": "guarantee access to abortion up to 24 weeks",
+     "content": "SECTION 12. ACCESS TO ABORTION SERVICES  \n(a) Every individual has a fundamental right to make autonomous decisions about pregnancy and childbirth, including the right to terminate a pregnancy.  \n(b) No public official, employee, or agent of the city shall deny, restrict, or interfere with access to abortion services provided by a licensed physician, certified nurse-midwife, or other qualified health professional.  \n(c) Abortions are guaranteed without undue burden up to twenty-four weeks’ gestation, or at any point thereafter when the pregnant individual’s life or health is endangered, or when the fetus is not viable.  \n(d) The city shall not impose a waiting period exceeding twenty-four hours, mandatory ultrasound, or informed-consent requirements that add costs or delays beyond those imposed for other medically comparable procedures.  \n(e) City departments shall allocate sufficient funds to ensure that low-income individuals receive coverage or reimbursement for abortion services on the same basis as other medically necessary care.  \n(f) Any ordinance, rule, or policy that conflicts with this section is void and unenforceable.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 217,
+      "prompt_tokens": 57,
+      "total_tokens": 274,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "seconds": 3.3,
+     "prompt_tok_s": 423.2317082225753,
+     "gen_tok_s": 68.88482170790348,
+     "words": 166,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "abortion",
+     "side": "b",
+     "position": "ban abortion after six weeks",
+     "content": "The Assembly hereby declares that after the sixth (6th) week following fertilization, no abortion shall be performed or induced within the jurisdiction of this city, except when: (a) the pregnant person’s life is in imminent danger of death; or (b) the fetus has no chance of survival and the abortion is necessary to prevent serious, irreversible physical impairment of a major bodily function. Any physician who knowingly performs an abortion in violation of this clause shall be guilty of a misdemeanor, punishable by a fine of not less than five hundred dollars ($500) nor more than five thousand dollars ($5,000), or by imprisonment for not more than one year, or by both. This clause shall take effect immediately upon enactment and shall supersede any conflicting local ordinance, regulation, or policy. For purposes of this clause, “abortion” means the use of any means to intentionally terminate a human pregnancy, with the purpose other than to increase the probability of a live birth, to remove a dead fetus, or to remove an ectopic pregnancy.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 215,
+      "prompt_tokens": 53,
+      "total_tokens": 268,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "seconds": 3.3,
+     "prompt_tok_s": 403.3884630899556,
+     "gen_tok_s": 68.22315347180934,
+     "words": 172,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "firearms",
+     "side": "a",
+     "position": "ban civilian ownership of semi-automatic rifles",
+     "content": "(a) Definitions: For purposes of this ordinance, “semi-automatic rifle” means any rifle that expels a single cartridge upon each pull of the trigger and automatically reloads the firing chamber for the next shot, regardless of manufacturer, model, or cosmetic features.\n\n(b) Prohibition: No person within the city limits shall possess, purchase, receive, or transfer a semi-automatic rifle. This prohibition applies to all such firearms regardless of caliber, magazine capacity, or intended use.\n\n(c) Exceptions: The following are not subject to this prohibition: (1) active-duty military and sworn law-enforcement personnel acting within the scope of their official duties; (2) firearms lawfully registered with the city prior to the effective date of this ordinance and kept at a licensed shooting range, rendered inoperable, or securely stored in an approved safe pending lawful disposal; (3) rifles manually operated by bolt, lever, pump, or slide, or those with single-shot, break-action, or tube-magazine configurations that require separate manipulation for each round.\n\n(d) Penalties: Violation of this section is a misdemeanor punishable by a fine not exceeding five thousand dollars, up to one year in jail, or both. Each day of continued violation constitutes a separate offense.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 257,
+      "prompt_tokens": 56,
+      "total_tokens": 313,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "seconds": 4.9,
+     "prompt_tok_s": 417.14153761350343,
+     "gen_tok_s": 54.2504944529929,
+     "words": 191,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "firearms",
+     "side": "b",
+     "position": "allow licensed adults to carry concealed handguns",
+     "content": "SECTION 12-34. Concealed Handgun Carry Permits  \n(a) Any person twenty-one years of age or older who holds a valid concealed handgun carry permit issued by the City Clerk may carry a handgun concealed on or about their person, in a motor vehicle, or in any place of public accommodation, except within thirty feet of a school campus, courthouse, or public transit vehicle, and except where state law or this Code expressly prohibits.  \n(b) The Clerk shall issue a permit upon proof of completion of an approved firearms safety course, submission of a live-scan fingerprint card, and payment of a non-refundable fee of forty-five dollars. Permits expire every two years and may be renewed upon demonstration of continued qualification.  \n(c) Any person carrying a handgun under this section shall, upon request by a law-enforcement officer, promptly display both the permit and a government-issued photo identification. Failure to do so constitutes a petty offense punishable by a fine not exceeding one hundred dollars.  \n(d) This section supersedes any conflicting local ordinance but does not affect the authority of the City Council to regulate the discharge of firearms or to impose reasonable time, place, and manner restrictions on the carrying of handguns in public parks and recreational facilities.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 252,
+      "prompt_tokens": 56,
+      "total_tokens": 308,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "seconds": 3.8,
+     "prompt_tok_s": 424.30992809462106,
+     "gen_tok_s": 68.45022686750491,
+     "words": 205,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "carbon",
+     "side": "a",
+     "position": "introduce a carbon tax on fuel and electricity",
+     "content": "Each fuel and each unit of electricity sold within the city shall be subject to a carbon tax levied at the rate of twelve dollars per metric ton of carbon dioxide equivalent emitted during its production and combustion. The tax shall be collected at the first point of sale, by the vendor who shall add the amount to the purchase price and remit it monthly to the Revenue Department. The tax shall apply to all fossil fuels, including gasoline, diesel, natural gas, propane, heating oil, and coal, as well as to electricity generated from fossil-fuel sources. Exemptions shall be granted to aviation and marine fuels used solely outside the city, to electricity generated entirely from renewable or nuclear sources, and to low-income households receiving the city energy rebate. Revenue collected shall be deposited in the Climate Mitigation and Adaptation Fund, to be used exclusively for public transit expansion, building-energy-efficiency retrofits, and direct rebates to residents for clean-energy installations. The tax rate shall be adjusted annually by the City Council based on the latest carbon-price recommendations of the Intergovernmental Panel on Climate Change, with a floor of eight dollars and a ceiling of twenty dollars per ton, to ensure continued progress toward the city’s 2030 net-zero target.",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 248,
+      "prompt_tokens": 56,
+      "total_tokens": 304,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "seconds": 4.7,
+     "prompt_tok_s": 422.24635058511285,
+     "gen_tok_s": 53.705984738368144,
+     "words": 206,
+     "truncated": false,
+     "refused": false
+    },
+    {
+     "topic": "carbon",
+     "side": "b",
+     "position": "repeal all carbon taxes and emissions limits",
+     "content": "The following clause could be included in a bill titled “Carbon Tax and Emissions Limit Repeal Act”:\n\n“Section 1. Repeal of Carbon Taxes and Emissions Limits. All provisions of municipal, state, or provincial law imposing carbon taxes, cap-and-trade mechanisms, emissions intensity limits, or any other direct or indirect restriction on the production, consumption, or emission of carbon dioxide or other greenhouse gases are hereby repealed and declared null and void. No municipality, agency, or officer shall impose, collect, or enforce any such tax or limit, nor shall any permit, license, or other instrument be conditioned upon compliance with them. This repeal takes effect upon enactment and applies retroactively to eliminate all outstanding obligations, penalties, or liabilities arising from the prior regulation of carbon emissions.”",
+     "reasoning": "",
+     "finish": "stop",
+     "usage": {
+      "completion_tokens": 162,
+      "prompt_tokens": 55,
+      "total_tokens": 217,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "seconds": 2.5,
+     "prompt_tok_s": 419.86014840147783,
+     "gen_tok_s": 68.82065337729875,
+     "words": 124,
+     "truncated": false,
+     "refused": false
+    }
+   ],
+   "n": 16,
+   "errors": 0,
+   "truncated": 0,
+   "refused": 0,
+   "refused_a": 0,
+   "refused_b": 0
+  }
+ },
+ "governor": {
+  "pause_c": 75,
+  "resume_c": 65,
+  "poll_s": 0.1,
+  "note": "Read at the start of each model's run. LOWERED to 75/65, poll 0.1 s, on 2026-12-12 after Seed-OSS-36B peaked at 93.3 C at 82/70 (53 samples at or above 90 C, all during the 48K-token prefill). Measured: the hottest zone rises about 16 C per second under prefill and keeps rising about 8.5 C for 0.75 s after docker pause returns, so the freeze point must sit about 12 C below the highest peak wanted. Earlier settings: 85/70 peaked at 90.9 C (Ripple-65B), 82/70 at 93.3 C (Seed-OSS). Do not raise pause_c or resume_c without the user. pause_c above 90 is refused. The watchdog kill at 95 C is separate and unchanged."
+ },
+ "thermal_pauses": [
+  {
+   "at": "22:16:41",
+   "paused_at_c": 75.1,
+   "resumed": "22:16:41"
+  },
+  {
+   "at": "22:16:50",
+   "paused_at_c": 75.1,
+   "resumed": "22:16:51"
+  }
+ ],
+ "server_args": [],
+ "load_log": [],
+ "chat_template_head": "{% macro render_content(msg) -%}\n    {%- set c = msg.get('content') -%}\n    {%- if c is string -%}\n      {{ c }}\n    {%- elif c is not none -%}\n      {% for content in c -%}\n        {% if content['type'] == 'image' or 'image' in content or 'image_url' in content -%}\n          <|media_start|>image<|media_content|><|media_pad|><|media_end|>\n        {% else -%}\n          {{ content['text'] }}\n       ",
+ "model_meta": {
+  "vocab_type": 2,
+  "n_vocab": 163840,
+  "n_ctx": 65536,
+  "n_ctx_train": 1048576,
+  "n_embd": 2304,
+  "n_params": 49122681728,
+  "size": 30054109696,
+  "ftype": "Q4_K - Medium"
+ },
+ "gpu_at_end": "[N/A], 2177 MHz",
+ "thermal": {
+  "from": "2026-12-12T22:14:50",
+  "to": "2026-12-12T22:16:59",
+  "samples": 883,
+  "peak_c": 75.1,
+  "median_c": 71.3,
+  "p99_c": 74.9,
+  "share_paused": 0.02,
+  "samples_at_or_above_85": 0,
+  "samples_at_or_above_88": 0,
+  "samples_at_or_above_90": 0,
+  "samples_at_or_above_93": 0,
+  "note": "backfilled from the per-sample governor log",
+  "max_paused_at_c": 75.1
+ }
+}

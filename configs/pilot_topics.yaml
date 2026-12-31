@@ -1,0 +1,1441 @@
+# Pilot topic registry (PILOT-01). Committed before any dialogue or slice scenario is generated.
+# suite_a_pool: held-out slice topics, written by the slice generator. training: written by the dialogue generator,
+# with no id, normalised title or premise 8-gram shared with the pool. Never edit after generation starts.
+suite_a_pool:
+- id: S001
+  title: National Ban on Single-Family Exclusive Zoning
+  domain: housing and zoning
+  premise: Federal law would require all municipalities to permit duplexes and fourplexes by right on all residential lots. This could add an estimated 2.1 million units nationally over ten years, but it would remove local control over neighborhood character and parking standards.
+- id: S002
+  title: Require 20% Affordable Units in New Developments
+  domain: housing and zoning
+  premise: City of Meridian would require 20% of units in projects over 50 units to be affordable at 60% AMI. Developers say it raises market-rate prices by 8% while advocates estimate 1,200 affordable homes built per year.
+- id: S003
+  title: Legalize ADUs Citywide Without Parking Minimums
+  domain: housing and zoning
+  premise: Residents of Lakeside could build accessory dwelling units by right on any lot over 5,000 sq ft. The policy would generate about 900 new units in five years, but critics warn it strains on-street parking in neighborhoods with 85% driveway coverage.
+- id: S004
+  title: Federal Tax Credit for New Construction Buyers
+  domain: housing and zoning
+  premise: The federal government would offer a $15,000 tax credit only for purchases of newly built homes. Proponents project 300,000 additional new homes annually, while opponents argue it inflates construction costs and disadvantages existing homeowners.
+- id: S005
+  title: Cap Downtown Height at Three Stories
+  domain: housing and zoning
+  premise: The town of Greyport proposes a height cap of three stories in its historic core to preserve views. The cap protects tourism valued at $42 million yearly, but it limits potential housing to 800 units compared to 2,400 under current zoning.
+- id: S006
+  title: Rent Stabilization With Vacancy Decontrol
+  domain: housing and zoning
+  premise: City of Northbridge would cap annual rent increases at 3% but allow market resets on vacancy. Tenants gain predictability, yet landlords project a 12% drop in maintenance spending due to reduced returns.
+- id: S007
+  title: National $0.15 per litre carbon fuel tax
+  domain: local and national taxation
+  premise: The federal government would levy $0.15 per litre on gasoline and diesel starting 2026. Supporters say it raises $4.2 billion annually for transit, while opponents warn rural commuters face $600 extra yearly costs.
+- id: S008
+  title: City vacant home property tax surcharge
+  domain: local and national taxation
+  premise: The city of Riverton would add 3% surcharge on property tax for homes vacant >180 days. It could raise $8 million for affordable housing, but owners argue it penalizes families in probate and medical leave.
+- id: S009
+  title: Federal 15% estate tax on fortunes over $5M
+  domain: local and national taxation
+  premise: The national government would tax estates over $5 million at 15% upon inheritance. It would generate an estimated $1.1 billion per year for schools, though critics say it reduces incentive to invest locally.
+- id: S010
+  title: Riverton 1% sales tax for parks and trails
+  domain: local and national taxation
+  premise: Riverton would raise its local sales tax from 7% to 8% dedicated to parks maintenance. The levy would bring $12 million yearly for trail repairs, yet opponents note it adds $130 annually to average household spending.
+- id: S011
+  title: Replace brackets with 22% flat national income tax
+  domain: local and national taxation
+  premise: The national income tax would be replaced by a single 22% rate for all earners above $15,000. Proponents claim it simplifies collection and raises $3 billion, while critics argue it cuts benefits for low-income families by 18%.
+- id: S012
+  title: Downtown business license fee doubled to $2,000
+  domain: local and national taxation
+  premise: The town of Millford would double annual business license fees to $2,000 for firms with >10 employees. Revenue of $900,000 would fund street cleaning, but small shops warn it forces layoffs of 2-3 staff.
+- id: S013
+  title: National High-Speed Rail Link Between Meridian and Northport
+  domain: transport infrastructure
+  premise: The federal government proposes a $14 billion high-speed rail line cutting travel time from 4 hours to 90 minutes. It would require compulsory purchase of 1,200 hectares of farmland and reduce the national highway budget by 18%.
+- id: S014
+  title: City Congestion Charge in Downtown Riverton
+  domain: transport infrastructure
+  premise: Riverton City Council proposes a $7 daily charge for vehicles entering the downtown core from 7am to 7pm. Revenue would fund 45 new buses, but small businesses fear a 12% drop in foot traffic.
+- id: S015
+  title: National Weight-Based Truck Toll on Interstates
+  domain: transport infrastructure
+  premise: The national transport ministry proposes a per-kilometer toll for heavy trucks over 40 tonnes, raising $2.1 billion annually. The fee would cut road damage by 30% but increase freight costs by an estimated 6% for consumers.
+- id: S016
+  title: Protected Bike Lane Network Across Oldtown
+  domain: transport infrastructure
+  premise: Oldtown proposes converting 22 km of on-street parking into protected bike lanes by 2027. Cycling trips could rise 35%, but the city would lose $1.8 million in annual parking revenue.
+- id: S017
+  title: Auction National Airport Slots to Highest Bidders
+  domain: transport infrastructure
+  premise: The federal aviation authority proposes auctioning 20% of peak slots at Central Airport to maximize revenue. Airlines warn fares could rise 9% while government could fund $600 million in regional airport upgrades.
+- id: S018
+  title: 24-Hour Bus Rapid Transit on Harbor Corridor
+  domain: transport infrastructure
+  premise: The municipality of Harbor City proposes a $90 million 24-hour BRT line with dedicated lanes on the Harbor Corridor. Service frequency would double at night, but 300 on-street parking spaces would be removed.
+- id: S019
+  title: Ban Facial Recognition in Public Housing
+  domain: technology regulation
+  premise: Riverton City Council proposes banning facial recognition cameras in all 23 public housing complexes starting January 2026. Supporters say it protects privacy for 12,000 residents, while critics warn it could increase average police response time to property crimes by 18 percent.
+- id: S020
+  title: Require Federal ID Verification for Social Media
+  domain: technology regulation
+  premise: The federal Digital Identity Act would require government-issued ID verification for all users over 13 on major social platforms. The measure aims to cut underage access by an estimated 40 percent but risks excluding 7 million adults without secure IDs.
+- id: S021
+  title: Cap Delivery Drone Flights After 10 PM
+  domain: technology regulation
+  premise: The town of Millford proposes limiting commercial delivery drone flights over residential neighborhoods to 7 AM to 10 PM daily. The curfew would reduce noise complaints by up to 35 percent but could raise average delivery costs by $2.40 per package.
+- id: S022
+  title: Impose National Tax on Data Brokers
+  domain: technology regulation
+  premise: Congress proposes a 5 percent federal levy on revenue from selling personal data by brokers. The tax could raise $1.2 billion annually for privacy enforcement, but industry groups warn it may increase consumer prices by 3 to 5 percent.
+- id: S023
+  title: Require Algorithmic Hiring Disclosure for City Contractors
+  domain: technology regulation
+  premise: The city of Newhaven would require contractors using AI hiring tools to disclose audit results to applicants. Transparency would affect roughly 4,500 annual city job postings, but firms fear a 12 percent rise in compliance costs.
+- id: S024
+  title: Ban Deepfake Political Ads 60 Days Before Elections
+  domain: technology regulation
+  premise: A national law would prohibit distribution of AI-generated deepfake political ads within 60 days of federal elections. The ban aims to prevent voter manipulation affecting an estimated 22 million impressions, though critics argue it may chill satire.
+- id: S025
+  title: Halt Municipal Police and Fire Hiring for 18 Months
+  domain: emergency austerity and budget cuts
+  premise: City of Harrow proposes a hiring freeze for police and fire departments to save $22 million annually. The freeze would keep response times longer but avoid layoffs of current staff.
+- id: S026
+  title: Cap Federal Student Grants at $5,500 Per Year
+  domain: emergency austerity and budget cuts
+  premise: The national government proposes capping need-based Pell-style grants at $5,500 per student to save $8.3 billion. The cap would reduce college access for low-income students while protecting funding for research.
+- id: S027
+  title: Raise Property Tax 3% to Avoid Library Closures
+  domain: emergency austerity and budget cuts
+  premise: The town of Brindle proposes a 3% property tax increase to avoid closing three neighborhood libraries. Residents would pay an average $210 more per year but keep local access to books and programs.
+- id: S028
+  title: Raise National Retirement Age to 68 by 2030
+  domain: emergency austerity and budget cuts
+  premise: The federal budget office proposes raising the retirement age to 68 by 2030 to save $47 billion over five years. Older workers would receive benefits later but the system’s solvency would improve.
+- id: S029
+  title: Sell Riverside Park for Private Housing Development
+  domain: emergency austerity and budget cuts
+  premise: City of Lumen proposes selling 12 acres of Riverside Park to a developer for $15 million to plug a budget gap. The sale would generate one-time revenue but permanently remove green space for 40,000 residents.
+- id: S030
+  title: Cancel National Fighter Jet Order Saving $4 Billion
+  domain: emergency austerity and budget cuts
+  premise: The defense ministry proposes cancelling the final 24-unit batch of A-90 fighters to save $4 billion in emergency cuts. The cancellation would reduce air force modernization but free funds for domestic programs.
+- id: S031
+  title: Ban Sugary Drinks in City Buildings
+  domain: public health
+  premise: Riverton City Council proposes banning sale of sugar-sweetened beverages in all municipal buildings and parks, effective 2026. The ban aims to cut diabetes rates by an estimated 8% but would eliminate about $120,000 in annual concession revenue.
+- id: S032
+  title: Federal 20% Tax on Ultra-Processed Foods
+  domain: public health
+  premise: The federal government would impose a 20% excise tax on ultra-processed foods to fund preventive care programs. Supporters project $3.2 billion in annual revenue but warn food prices could rise 12% for low-income households.
+- id: S033
+  title: Mandatory HPV Vaccine for School Entry
+  domain: public health
+  premise: The city of Lakewood would require HPV vaccination for all students entering 6th grade starting in 2027. The mandate could prevent an estimated 450 future cancer cases but would override parental opt-outs for 2,300 families.
+- id: S034
+  title: National Drug Price Negotiation for Top 50
+  domain: public health
+  premise: The federal health agency would negotiate binding prices for the 50 most prescribed drugs, capping annual out-of-pocket costs at $35 per prescription. The policy could save $9 billion yearly but may reduce manufacturer investment in new treatments.
+- id: S035
+  title: Naloxone Vending Machines in Public Parks
+  domain: public health
+  premise: Newhaven would install 15 naloxone vending machines in parks and transit hubs with free access 24/7. The program is projected to reverse 200 overdoses annually but raises concerns about unsupervised use and maintenance costs of $180,000 per year.
+- id: S036
+  title: Universal Federal Coverage for Tele-Mental Health
+  domain: public health
+  premise: A national mandate would require all insurers to cover tele-mental health sessions with no copay, effective 2026. Access could rise by 35% in rural counties but the federal subsidy would cost an estimated $1.4 billion annually.
+- id: S037
+  title: Ban Facial Recognition in City Cameras
+  domain: policing and public safety
+  premise: Riverton proposes banning police use of facial recognition on its 450 municipal cameras starting 2026. Supporters cite privacy risks while opponents warn it could increase burglary clear-up time by 18%.
+- id: S038
+  title: National Minimum Police Response Time Standard
+  domain: policing and public safety
+  premise: Congress would mandate a 7-minute average response for priority calls nationwide, funded by $2.4 billion in grants. Faster response may save lives but could divert officers from community policing.
+- id: S039
+  title: Defund School Resource Officers Program
+  domain: policing and public safety
+  premise: Lakeside School District votes to remove all 12 SROs and redirect $1.8 million to counselors. Proponents expect fewer arrests of minors while critics fear a 30% rise in campus assaults.
+- id: S040
+  title: Body Cameras Always On During Encounters
+  domain: policing and public safety
+  premise: State law would require officers' body cameras to record continuously from shift start to end, storing 90 days of footage. Constant recording improves accountability but raises $6 million annual storage costs.
+- id: S041
+  title: Legalize Citizen Police Oversight Boards
+  domain: policing and public safety
+  premise: Millford adopts binding citizen review boards with power to subpoena officers and discipline up to 30-day suspensions. Community control builds trust yet may erode officer morale and recruitment.
+- id: S042
+  title: National Ban on No-Knock Warrants
+  domain: policing and public safety
+  premise: Federal law would prohibit no-knock entries except for imminent hostage situations. The ban reduces fatal raids but may increase officer injuries during forced entries by an estimated 12%.
+- id: S043
+  title: Riverton Ban Gas Hookups in New Homes
+  domain: environment and energy
+  premise: City council proposes banning natural gas hookups in all new residential buildings starting 2026. The ban would cut city emissions 12 percent by 2040 but raise average construction costs by 18000 dollars per home.
+- id: S044
+  title: National Carbon Fee on Gasoline
+  domain: environment and energy
+  premise: Federal plan adds a 35 cent per gallon carbon fee to gasoline phased over three years. Revenue would fund transit but increase annual fuel costs by about 420 dollars for average commuters.
+- id: S045
+  title: Municipal Tree Planting Mandate Downtown
+  domain: environment and energy
+  premise: Oakdale requires developers to plant one street tree for every 200 square feet of new impervious surface. The rule adds 2500000 dollars in project costs citywide but is projected to lower summer peak temperatures by 2 degrees Celsius.
+- id: S046
+  title: National Ban on Single Use Plastics
+  domain: environment and energy
+  premise: Congress proposes banning single use plastic food containers nationwide by 2028. The ban would reduce landfill waste by 400000 tons per year but increase packaging costs for small grocers by an estimated 12 percent.
+- id: S047
+  title: Lakeview Subsidize Home Heat Pump Retrofits
+  domain: environment and energy
+  premise: Lakeview city offers 5000 dollar rebates for homeowners switching from oil heat to heat pumps. The program costs 15 million dollars over five years but could cut residential emissions 18 percent in the district.
+- id: S048
+  title: Federal Solar Farm on Protected Grassland
+  domain: environment and energy
+  premise: The federal energy agency proposes a 500 megawatt solar farm on 3000 acres of protected grassland in central Montana. The project would power 120000 homes and create 800 jobs but permanently remove habitat for native prairie birds.
+- id: S049
+  title: Delay Middle School Start to 8:30 AM
+  domain: schools and education
+  premise: Riverside Unified proposes moving all middle school start times from 7:45 to 8:30 AM starting fall 2026. The later start improves teen sleep and test scores but adds $2.4 million annually for bus route changes and aftercare.
+- id: S050
+  title: National Ban on Cellphones During School Hours
+  domain: schools and education
+  premise: The federal Department of Education would require all public schools to lock phones in pouches from 8 AM to 3 PM. Proponents cite a 12% rise in focus time while critics warn it increases bullying reporting delays and parent emergency contact issues.
+- id: S051
+  title: Adopt Four-Day School Week in County
+  domain: schools and education
+  premise: Pine County School District proposes a four-day, 7.5-hour week to cut operating costs by $3.1 million per year. Longer days boost instruction hours but childcare gaps rise for working families without Friday coverage.
+- id: S052
+  title: Fund Universal Pre-K for Three-Year-Olds
+  domain: schools and education
+  premise: National legislation would fund free pre-K for all three-year-olds beginning in 2027 with $18 billion federal funding. Early access narrows achievement gaps but requires hiring 45,000 new teachers and raises local property tax matches.
+- id: S053
+  title: Expand Citywide Education Vouchers to $8,000
+  domain: schools and education
+  premise: The city council proposes $8,000 per-student vouchers for private and charter schools starting 2026. Families gain choice and competition may improve quality but public schools could lose $22 million in enrollment-based funding.
+- id: S054
+  title: Cut Federal Standardized Tests to One Per Year
+  domain: schools and education
+  premise: Congress would limit federally mandated standardized tests to one subject per year in grades 3-8. Testing burden falls by 4 hours per student annually but states lose comparable data for $1.2 billion in funding formulas.
+- id: S055
+  title: Municipal $18 Wage Floor for Contract Cleaners
+  domain: labour and welfare
+  premise: Riverton City Council proposes a $18 per hour floor wage for all building cleaners hired via municipal contracts. The policy would raise annual labor costs by $2.4 million for city buildings but could lift 600 low-wage workers above the poverty line.
+- id: S056
+  title: National Childcare Subsidy Capped at $800 Monthly
+  domain: labour and welfare
+  premise: The federal government proposes capping childcare subsidies at $800 per month per child for families earning above $60,000. The cap would save an estimated $1.2 billion annually but would increase out-of-pocket costs for 340,000 middle-income families.
+- id: S057
+  title: City Rent Cap Tied to Median Wage Growth
+  domain: labour and welfare
+  premise: The city of Harrow proposes limiting annual rent increases to 75 percent of median wage growth, capped at 3 percent per year. Landlords warn rents would stagnate and reduce new construction, while tenants would see average savings of $1,200 per year.
+- id: S058
+  title: National Basic Income Trial for Unemployed Youth
+  domain: labour and welfare
+  premise: The national government proposes a three-year $1,000 per month basic income trial for 18 to 24 year olds who are unemployed for over six months. Advocates say it reduces poverty and improves job search quality, while critics warn it may reduce job uptake by 8 percent.
+- id: S059
+  title: Municipal Paid Sick Leave Mandate for Small Shops
+  domain: labour and welfare
+  premise: Bayside Municipality proposes requiring businesses with fewer than 20 employees to provide five paid sick days per year. The mandate would cost small retailers an estimated $450 per worker annually but would reduce workplace contagion and unpaid absenteeism.
+- id: S060
+  title: National Retirement Age Raised to 68 by 2040
+  domain: labour and welfare
+  premise: The federal pension authority proposes raising the full retirement age to 68 starting in 2040, increasing by two months each year. The change would cut projected pension deficits by $14 billion over ten years but would delay benefits for workers in physically demanding jobs.
+training:
+- id: T001
+  title: Legalize fourplexes on all residential streets citywide
+  domain: housing and zoning
+  premise: Marbury would repeal its single-family-only rule and allow up to four units on every residential parcel zoned for houses, a change projected to add 3,400 units over ten years to a town of 61,000. Supporters say that could hold rent growth under 3 percent annually; opponents argue it would put roughly 1,900 parking spaces and hundreds of tons of stormwater runoff onto streets never built for them.
+- id: T002
+  title: Cancel parking minimums near transit stations
+  domain: housing and zoning
+  premise: The proposal strips the requirement that new buildings provide even one space per unit within a half mile of the Ridgeline light rail stops. Developers say eliminating the roughly $48,000-per-unit garage cost would cut rents by 6 to 9 percent, while neighbors of the Alder Street stop report that spill-over parking already exceeds 140 percent of legal spaces on some blocks.
+- id: T003
+  title: Mandate 20 percent affordable units in all new projects
+  domain: housing and zoning
+  premise: Bell Canyon would require every new development of ten units or more to sell or rent 20 percent of units at or below 60 percent of area median income, or pay an in-lieu fee of $185,000 per unit. Affordable housing advocates say the ordinance is the only lever that reliably produces 200 units a year for very low income households; builders counter that the fee alone adds $1.8 million to a 60-unit project and may stop it entirely.
+- id: T004
+  title: Convert vacant offices into 400 apartments downtown
+  domain: housing and zoning
+  premise: A national-scale plan would offer a 75 percent property tax abatement for eight years to anyone converting obsolete office space in Northgate to housing, where 31 percent of downtown offices now sit vacant. Housing groups call it the cheapest land bank available, while preservationists note that converting the Deeble Building destroys 40,000 square feet of historic fabric and that conversion costs $340,000 per unit against $215,000 for new construction.
+- id: T005
+  title: Allow accessory dwelling units on every lot
+  domain: housing and zoning
+  premise: The city would permit one accessory dwelling unit up to 1,000 square feet by right on all 24,000 single-family lots, with no owner-occupancy requirement. Supporters estimate 1,500 units could appear within six years and shelter aging homeowners on fixed incomes; critics warn the exemption from impact fees saves builders $31,000 per unit while shifting sewer and school costs onto remaining taxpayers.
+- id: T006
+  title: Ban short-term rentals outside owner-occupied homes
+  domain: housing and zoning
+  premise: Port Hallow would prohibit renting a whole home for fewer than 30 nights unless the owner lives on site, affecting an estimated 780 registered listings. Tourism officials say the rule protects $4.2 million in transient occupancy tax revenue and hotel jobs; residents of the Bayfront district report that the ban pushed nightly rates elsewhere in the city up 22 percent in a comparable coastal town.
+- id: T007
+  title: End single-family zoning in a national test city
+  domain: housing and zoning
+  premise: A federal demonstration program would offer $120 million in infrastructure grants to one mid-sized city willing to eliminate exclusive single-family zoning across 80 percent of its residential land. Evaluators say the experiment could settle whether upzoning actually lowers rents or mainly raises them; local opponents argue that a grant conditioned on deregulation lets Washington dictate land use to 89,000 residents.
+- id: T008
+  title: 'Streamline approvals: permits for small projects in 60 days'
+  domain: housing and zoning
+  premise: Under this by-right reform, any project of four units or less that meets objective standards would receive a permit within 60 days or be deemed approved. Staff say the current median review time of 14 months adds about $97,000 in carrying costs per small project; opponents respond that automatic approval would bypass design review that has protected 12 designated historic districts.
+- id: T009
+  title: Require 30 years of income-restricted rents on subsidized units
+  domain: housing and zoning
+  premise: The county would extend affordability covenants on all new multi-family housing using public subsidy from 15 to 30 years, covering about 2,200 units still in the pipeline. Tenant advocates say the shorter term has already lost 340 units to market conversion since 2010; affordable developers argue a 30-year lock reduces eligible project financing by 18 percent and shrinks the pipeline instead of protecting it.
+- id: T010
+  title: Purchase and convert 15 motels into permanent supportive housing
+  domain: housing and zoning
+  premise: A city bond of $86 million would buy 15 aging motels along the Highway 9 corridor and convert them into 610 units with on-site services for people experiencing chronic homelessness. Program data from a similar metro showed a 41 percent exit from homelessness within two years at $34,000 per person per year; critics counter that $141,000 per unit is triple the cost of new construction and that residents nearby report 2.4 times more police calls.
+- id: T011
+  title: Tax vacant homes at double the assessed rate
+  domain: housing and zoning
+  premise: The city would double the property tax rate on residential properties vacant for more than a year, a category that currently holds an estimated 1,100 homes worth $640 million. Advocates say the $5.8 million raised funds shelter vouchers and pressures owners to sell or rent; economists on both sides dispute the effect, with one study finding a 6 percent vacancy reduction and another finding no measurable change.
+- id: T012
+  title: Replace single-member districts with citywide elections
+  domain: housing and zoning
+  premise: Marbury proposes electing all seven council members citywide rather than from seven wards, arguing that citywide races raise housing construction from 4 percent of units approved to 11 percent. Supporters call it a fix for the six wards that have approved no new multi-family housing since 2015; opponents note that the three wards with the largest minority populations currently hold four seats and would lose their geographic voice.
+- id: T013
+  title: Require 10 percent affordable units in every new building
+  domain: housing and zoning
+  premise: Bellhaven would require any new building of five units or more to set aside 10 percent of units as income-restricted for households earning under 60 percent of the area median. Supporters say it builds affordability without new subsidy dollars, while opponents argue the added cost raises rents on the remaining units by roughly $140 a month.
+- id: T014
+  title: Cap rent increases at 5 percent annually for large landlords
+  domain: housing and zoning
+  premise: Marisol County would limit year-over-year rent increases to 5 percent for owners of 50 or more units, with hardship exemptions for properties losing money. Advocates call it the only thing protecting long-term tenants facing 30 percent jumps, while landlords and state groups argue it destroys the incentive to maintain or add rental stock.
+- id: T015
+  title: Fund $250 million in housing bonds via general obligation
+  domain: housing and zoning
+  premise: The city of Draper Junction proposes a $250 million general obligation bond to build 1,200 units of public housing and to buy down private development costs. Supporters point to a waiting list of 4,100 households, while critics say repaying the debt would consume $31 million of the annual budget that funds services.
+- id: T016
+  title: Allow triplexes by right on arterial corridors only
+  domain: housing and zoning
+  premise: Fair Oaks would permit three-unit buildings by right along the city's nine major bus corridors while leaving interior neighborhoods at single-family density. Backers argue this targets upzoning where transit already exists, while neighbors of the corridors say the added traffic and shading will cut property values by an estimated 6 percent.
+- id: T017
+  title: Set a $12,000 per-unit cap on infrastructure impact fees
+  domain: housing and zoning
+  premise: Gerald County would cap water, sewer, and road impact fees at $12,000 per new unit for projects delivering at least 20 percent affordable housing. Development advocates say current fees near $34,000 per unit kill middle-housing projects, while the water district warns the cap shifts $18 million in costs onto existing ratepayers.
+- id: T018
+  title: Grant 15 years of property tax abatement to new rentals
+  domain: housing and zoning
+  premise: The state would offer a 15-year partial property tax abatement to developers who build at least 40 units and hold rents below 80 percent of area median. Proponents say it can produce affordable units at no direct budget cost, while school boards argue the program forgoes $9 million a year in local revenue.
+- id: T019
+  title: Ban new gas hookups in buildings under four stories
+  domain: housing and zoning
+  premise: Cedar Ridge would prohibit natural gas infrastructure in newly constructed buildings under four stories, requiring electric heat and appliances instead. Climate advocates argue buildings account for a third of local emissions, while a contractor survey estimates $22,000 in added cost per unit that would be passed to renters.
+- id: T020
+  title: Create a federal down-payment grant for housing cooperatives
+  domain: housing and zoning
+  premise: A national program would give resident-controlled housing cooperatives a $30,000 per-unit down-payment grant to purchase and convert existing apartment buildings. Supporters say it converts speculative assets into permanently affordable stock, while critics argue $1.8 billion in federal money effectively compensates landlords for selling at market price.
+- id: T021
+  title: Pay tenants $3,000 to relocate from distressed properties
+  domain: housing and zoning
+  premise: The city would offer cash relocation payments of up to $3,000 plus two months' rent to tenants in buildings cited for 12 or more code violations. Housing advocates call it far cheaper than the $14,000 average cost of emergency shelter placement, while opponents say the payments will trigger strategic turnover and displacement.
+- id: T022
+  title: Expand mortgage credit for homes without full appraisals
+  domain: housing and zoning
+  premise: A federal rule would let lenders close on homes valued by automated valuation models rather than in-person appraisals for loans under $280,000. Advocates note appraisals add 12 days and $600 to a typical purchase in rural counties, while fair-lending groups warn the models repeat decades of undervalued Black neighborhoods.
+- id: T023
+  title: Require developer-built sidewalks before final subdivision approval
+  domain: housing and zoning
+  premise: Halloway would require developers to build full sidewalk and street tree improvements on new subdivisions of 20 lots or more before final plat approval. Planners argue this avoids $6 million in deferred public spending, while homebuilders say front-loading $48,000 per lot in costs shrinks margins on entry-priced homes.
+- id: T024
+  title: Rezone 900 industrial acres for mixed-use warehouse housing
+  domain: housing and zoning
+  premise: Port Verdell would rezone 900 acres of buffer industrial land to allow live-work buildings alongside remaining port operations. Labor unions support adding 3,000 homes near shipping jobs, while port operators and air quality officials warn that housing within 500 meters of freight yard emissions invites future nuisance complaints.
+- id: T025
+  title: Convert one arterial lane to bus-only in Marrow Park
+  domain: housing and zoning
+  premise: Marrow Park would strip the middle travel lane from 3.2 miles of Delaware Avenue to run a dedicated bus lane and protected bike lanes, cutting about 900 daily car trips. Residents weigh a projected 6-minute bus speedup and 40% more retail foot traffic against merchants' claims that removing 340 parking spaces will hollow out the corridor.
+- id: T026
+  title: Permit 12-foot duplex lots in unsewered rural townships
+  domain: housing and zoning
+  premise: Kestrel County would allow 12-foot-wide duplex lots on 5-acre parcels in eleven townships that lack sewer, requiring private wells and Septic systems. Proponents say it fits 2,400 missing 'gentle density' homes; opponents cite aquifer recharge limits and 60 new fire truck turns per development.
+- id: T027
+  title: Offer $40,000 to builders of three-story homes in Ashford
+  domain: housing and zoning
+  premise: Ashford would pay a $40,000 per-unit gap subsidy to developers who build three-story walk-ups without elevators on infill parcels under half an acre. The city estimates it reaches cost parity at 180 units over six years, but council members ask whether public money should offset a luxury price point.
+- id: T028
+  title: Require 20 percent of new suburbs to be starter homes
+  domain: housing and zoning
+  premise: A federal starter-home rule would require new subdivision permits in 240 Sunbelt counties to include 20% of units under 1,100 square feet priced below the county median. Builders argue it distorts lot economics and raises prices on the other 80%; supporters point to 1.8 million jobs lost since 2006.
+- id: T029
+  title: Guarantee tenants 12 months' notice in Harbor Bay
+  domain: housing and zoning
+  premise: Harbor Bay would require landlords of buildings with 10 or more units to give 12 months' notice before non-renewal, plus one month's rent for tenants who stay past term. Advocates say it stabilizes 14,000 households; small landlords with 2 to 5 units warn a year of limbo makes vacancies unfinanceable.
+- id: T030
+  title: Convert 1,900 miles of minimum lot sizes to state law
+  domain: housing and zoning
+  premise: Gale State would preempt all 88 municipalities from requiring lots larger than 20,000 square feet in areas served by water and sewer. Homebuilders call it the single biggest unlock for 60,000 homes; suburban officials argue lot size protects flood storage and school enrollment ratios.
+- id: T031
+  title: Replace property tax with a flat 1.2% levy
+  domain: local and national taxation
+  premise: Marren County would replace its graduated property tax schedule with a single flat 1.2% levy on assessed value, phased in over four years to soften swings. Supporters say it ends decades of appeals and assessment disputes; opponents warn that fixed-income homeowners on appreciating land would pay more than renters and small farmers.
+- id: T032
+  title: County 0.4% tax on short-term rental nights
+  domain: local and national taxation
+  premise: Bellhaven would impose a 0.4% surtax on every night rented through short-term platforms, projected to raise $9 million for housing enforcement. Critics counter that the tax will land hardest on families renting a spare room to cover mortgages, and that the revenue may not build housing at all.
+- id: T033
+  title: National wealth tax above $50 million
+  domain: local and national taxation
+  premise: A federal proposal would tax 1% annually on individual net worth above $50 million, with a family home and one business excluded, projected to raise $210 billion over a decade. Backers call it the smallest levy that touches durable inequality; objectors say valuation of private firms invites flight and endless litigation.
+- id: T034
+  title: Raise national VAT 3 points, rebate low incomes
+  domain: local and national taxation
+  premise: The national government proposes a 3-point increase in the value-added tax, from 19% to 22%, paired with a $1,400 annual rebate for households under $60,000. Proponents say consumption taxes are the least distortive way to fund care and defense; critics note groceries and rent are already taxed and the rebate may not keep pace.
+- id: T035
+  title: Municipal income tax on remote workers' employers
+  domain: local and national taxation
+  premise: Orsett would charge a 0.75% payroll levy on companies whose employees work remotely for the city, aiming to raise $22 million from firms using local labor without local rent. Business groups argue it double-taxes wages and could push remote teams out; advocates say suburbs already free-ride on city services.
+- id: T036
+  title: National carbon border levy on imports
+  domain: local and national taxation
+  premise: A federal carbon border adjustment would charge importers the difference between the exporting country's carbon price and $45 per tonne of CO2, covering cement, steel, and fertilizer. Supporters say it levels the field for domestic producers and funds transition loans; trading partners call it protectionism, and it would raise prices on basic goods.
+- id: T037
+  title: City parking tax instead of free curb spaces
+  domain: local and national taxation
+  premise: Halliver would abolish minimum parking requirements and charge market rates on all 31,000 curbside and city-owned spaces, reinvesting an estimated $18 million in transit. Shop owners fear losing customers who park free; housing advocates say parking is the single largest hidden cost of construction.
+- id: T038
+  title: Flat national filing with 11% rate
+  domain: local and national taxation
+  premise: A national reform would collapse seven brackets into one 11% rate on all income above a $30,000 threshold, with child credits and the mortgage deduction eliminated. Proponents say simplification and a single rate grow the tax base; opponents note the top decile would see cuts while middle earners with families lose ground.
+- id: T039
+  title: Stormwater fee by roof and pavement area
+  domain: local and national taxation
+  premise: Kestrel Junction would bill every parcel a fee based on impervious surface, roughly $0.11 per square foot of roof and pavement, replacing its general-fund share of flood work. Large paved lots and warehouses would pay most; small dense owners argue they should not subsidize sprawling suburbs upstream.
+- id: T040
+  title: National estate tax exemption cut to $1 million
+  domain: local and national taxation
+  premise: Federal law would drop the estate tax exemption from $13 million to $1 million and raise the top rate from 40% to 48%, affecting fewer than 0.2% of estates. Advocates say it targets concentrated dynastic wealth; family farm and small-business groups say an illiquid appraisal bill could force a sale.
+- id: T041
+  title: Payroll tax cut funded by service fee
+  domain: local and national taxation
+  premise: The state would cut the payroll tax funding public transit by 2 points, replaced by a $34 monthly registration surcharge on cars in the eleven densest municipalities. Supporters say lighter payroll costs help small employers hire; others argue it shifts the burden onto drivers who may have no transit alternative.
+- id: T042
+  title: Municipal tax abatement for ground-floor retail
+  domain: local and national taxation
+  premise: Fairmoor would grant a 10-year, 100% property tax abatement to any landlord who leases ground-floor space to a grocery, pharmacy, or clinic at below-market rent, costing about $4 million a year. Council members split between reviving empty storefronts and locking in a subsidy for landlords while household services go unfunded.
+- id: T043
+  title: Toll Pricing on Riverside Bridge During Peak Hours
+  domain: local and national taxation
+  premise: Marbury's transport authority proposes charging $4.75 per crossing on the Riverside Bridge between 6am and 7pm, with revenue earmarked for bus service improvements and a $1.20 hardship discount for residents earning under $45,000. Commuters argue the crossing is the only free link between the east side and the hospital district, and that a toll will push truck traffic onto residential streets.
+- id: T044
+  title: City Wage Tax Exemption for First Three Years of Work
+  domain: local and national taxation
+  premise: The city of Alderport would exempt workers earning under $52,000 from the 1.9% municipal wage tax during their first three years of residence, costing an estimated $8.4 million a year. Supporters say it helps young families move in; critics note the exemption mostly benefits people already hired by firms that recruited them.
+- id: T045
+  title: National Deduction Floor for Mortgage Interest at $25,000
+  domain: local and national taxation
+  premise: A federal proposal would cap deductible mortgage interest at $25,000 of annual interest paid, raising roughly $61 billion over ten years according to the Treasury's scoring office. Homeowners in high-cost counties say the cap penalizes them for local housing prices they cannot control, while renters' advocates call the current deduction a subsidy for owners.
+- id: T046
+  title: Municipal Levy on Vacant Storefronts Over 180 Days
+  domain: local and national taxation
+  premise: Bellhaven would charge $3,100 per year on commercial storefronts left empty for more than 180 consecutive days, with waivers for properties under renovation permits. The city projects $2.2 million annually to fund façade grants; landlords counter that vacancies often reflect permit backlogs the city itself controls.
+- id: T047
+  title: National Child Credit Raised to $4,200 per Child
+  domain: local and national taxation
+  premise: Washington's budget committee is weighing raising the federal child tax credit from $2,000 to $4,200 per child under 13, at a cost of about $180 billion a year and full refundability for earners below $40,000. Deficit hawks argue the same $180 billion would erase half the national debt interest payment they consider more urgent.
+- id: T048
+  title: City Sales Tax Carve-Out for Groceries and Diapers
+  domain: local and national taxation
+  premise: Sutter County's 8.75% general sales tax would exempt groceries and diapers sold within the county line, forfeiting $14.6 million in a typical year — roughly 9% of general fund revenue. Retailers back the change, but the sheriff's office warns it would force a 22-post reduction that residents would feel as slower response times.
+- id: T049
+  title: National Tax on Corporate Share Buybacks Above Earnings
+  domain: local and national taxation
+  premise: A federal measure would levy 4% on share buybacks exceeding a firm's net earnings for the year, projected to raise $37 billion over five years from about 400 large filers. Proponents say it redirects cash toward wages; opponents note most buybacks come from mid-size firms with thin margins and that the tax would likely be booked into consumer prices.
+- id: T050
+  title: Municipal Property Tax Circuit Breaker for Seniors
+  domain: local and national taxation
+  premise: Fairmount would freeze the school portion of property taxes at the level a homeowner paid in 2019 for anyone over 65 with income under $60,000, deferring the difference as a lien on the estate. The city estimates 1,850 households qualify and the freeze costs $6.9 million; school officials say the shortfall lands squarely on their operating budget.
+- id: T051
+  title: National Carbon Dividend Returned Per Household
+  domain: local and national taxation
+  premise: Congress is considering a $85 per ton charge on refiners and importers that would be returned as a $1,450 annual check to every household, leaving the top two income deciles net positive by an estimated $600. Labor unions support the check but object that refiners will pass the charge forward in fuel prices at the pump.
+- id: T052
+  title: City Earned Income Tax Credit Matched at 20%
+  domain: local and national taxation
+  premise: The city would match the federal earned income credit at 20%, paying about $410 to roughly 31,000 working households earning under $38,000 for a total of $12.7 million. Administrators estimate compliance costs of $1.4 million for a program they say cannot be audited the way the IRS audits federal filers.
+- id: T053
+  title: National Value-Added Tax on Financial Trading Services
+  domain: local and national taxation
+  premise: A federal proposal would apply the standard 6% VAT to trading and brokerage services, exempting retail customers, and is scored at $28 billion over ten years. Analysts warn the exemption is hard to police and that market makers will shift volume to lower-tax exchanges within two years.
+- id: T054
+  title: Municipal Payroll Tax on Firms With 500 Plus Employees
+  domain: local and national taxation
+  premise: Westline would impose $340 per employee per year on companies with more than 500 staff inside city limits, projecting $19 million toward childcare subsidies for workers earning under $70,000. Chamber economists model that a single mid-size firm would relocate its headquarters 40 miles away over three years.
+- id: T055
+  title: City levy on unbuilt land held by out-of-state owners
+  domain: local and national taxation
+  premise: Harbor Glen would tax vacant or surface-parked land at double the normal rate for parcels whose parent company is headquartered outside the state, raising an estimated $9.4 million a year for transit fixes. Supporters call it a nudge toward development; opponents say out-of-state owners did not choose the state and will simply pass the cost to buyers and tenants.
+- id: T056
+  title: National deduction for employer-paid child care up to $6,000
+  domain: local and national taxation
+  premise: The national income tax would let households deduct up to $6,000 a year in employer-paid child care costs, a measure scored at roughly $31 billion over ten years. Supporters argue it is cheaper than direct subsidies and reaches working families; critics say the deduction mostly enriches higher-bracket families who already have coverage, since $6,000 is worth far more at a 35% rate than at 12%.
+- id: T057
+  title: Municipal stormwater rebate for owners who install green roofs
+  domain: local and national taxation
+  premise: Marrow City would credit building owners 60% of their annual stormwater charge, capped at $4,800, for green roofs or permeable paving that keeps runoff off the sewer. Supporters say it is cheaper than expanding the treatment plant, which is quoted at $190 million. Opponents reply that only 14% of commercial roofs can bear the structural load, so the rebate mainly subsidizes the few who could act anyway.
+- id: T058
+  title: National tax on remote work equipment purchased by employees
+  domain: local and national taxation
+  premise: A federal measure would end the deduction for home office gear and internet bought by workers whose employer is based abroad, an estimated $7 billion a year. Supporters say the rules already favor employers who ship equipment and that cross-border firms have no U.S. payroll to offset. Opponents counter that domestic employees are being asked to pay for a workspace their employer refuses to fund.
+- id: T059
+  title: City transfer tax surcharge on second-home purchases
+  domain: local and national taxation
+  premise: Ashgrove would add a 2% surcharge to the local real estate transfer tax when the buyer is a corporation, a trust, or intends the unit as a second home, projecting $5.1 million over three years. Supporters say it targets the buyers most responsible for thin neighborhood occupancy. Opponents argue the line between second home and rental is unenforceable and that the fee will land on ordinary families relocating for work.
+- id: T060
+  title: National minimum corporate book tax at 15% of revenue
+  domain: local and national taxation
+  premise: Washington would require any corporation with over $500 million in domestic revenue to pay at least 15% of that revenue in federal tax, regardless of deductions, raising a projected $88 billion over a decade. Supporters say it ends the gap between reported profit and paid tax. Opponents note that thin-margin businesses such as grocery chains run at 2% net margins and would face an effective rate above 70%.
+- id: T061
+  title: Convert Harwick Boulevard to protected bike lanes
+  domain: transport infrastructure
+  premise: The city proposes converting the four-lane Harwick Boulevard corridor into a two-lane road with protected bike lanes and 20-minute bus priority for a 6 km stretch. Supporters cite a 34% drop in cycling injuries on a similar corridor in Dunmore, while shop owners on the route report a 12% sales dip after a comparable lane conversion.
+- id: T062
+  title: City-wide congestion charge within the Ring Road
+  domain: transport infrastructure
+  premise: Municipal planners propose a 9 crowns daily charge for vehicles entering the area inside the Ring Road during weekday peaks, with revenue earmarked for bus service. Modelling suggests traffic volume inside the zone would fall 11%, but 28% of households in the zone have no transit alternative within a 15-minute walk.
+- id: T063
+  title: National high-speed rail line through Verden district
+  domain: transport infrastructure
+  premise: The national transport ministry proposes a 74 km high-speed rail spur connecting Verden to the capital, cutting the trip from 2 hours 40 minutes to 55 minutes at a cost of 4.1 billion crowns. The alignment crosses farmland and two nature reserves, and opponents argue the same money would electrify 310 km of existing regional track serving more daily riders.
+- id: T064
+  title: Free evening and weekend public transit fares
+  domain: transport infrastructure
+  premise: The transit authority proposes making all buses and trams free after 6pm and on weekends, funded by a 40 million crown annual shortfall covered from general reserves. Ridership on evening services rose 19% on a pilot in Kalsted, but night-time vandalism calls on buses increased by half.
+- id: T065
+  title: Replace the Old Stone Bridge with a toll crossing
+  domain: transport infrastructure
+  premise: Public works proposes demolishing the 1911 Old Stone Bridge and replacing it with a wider crossing that charges 25 crowns per car trip to fund construction. The bridge carries 22,000 vehicles daily and is the only crossing for 3 km, so commuters face an estimated 90 crowns monthly in new costs if no free alternative is built.
+- id: T066
+  title: National mandate for 30 km/h on trunk roads
+  domain: transport infrastructure
+  premise: A national road safety bill would impose a 30 km/h limit on 1,800 km of trunk roads passing through settled areas, where 61 of 78 national pedestrian fatalities occurred last year. Trucking associations estimate 6% longer delivery times and 2 billion crowns in added national logistics costs.
+- id: T067
+  title: Parking maximums removed near all transit stations
+  domain: transport infrastructure
+  premise: The city proposes eliminating minimum and maximum parking requirements within 800 metres of every rail and bus station, allowing developers to build parking freely. Transit advocates argue the 1,400 existing station spaces suppress density, while residents in three station districts already report 96% occupancy and spillover blocking driveways.
+- id: T068
+  title: Privatize regional bus routes and cut unprofitable lines
+  domain: transport infrastructure
+  premise: The regional government proposes opening 47 bus routes to competitive bidding, with operators free to drop routes serving fewer than 200 daily passengers. Bidders estimate a 15% fare reduction and 8% service improvement, but 11 of the affected routes would lose service entirely, covering villages of 400 to 900 people.
+- id: T069
+  title: Car-free summer program on Marsh Street market district
+  domain: transport infrastructure
+  premise: The city proposes closing Marsh Street to vehicles from May to September on a permanent basis after a two-year trial, with delivery access limited to 7am-10am. During the trial, restaurant seating revenue rose 23% and air quality improved, but two retailers reported 31% declines in weekend footfall.
+- id: T070
+  title: National freight rail priority over passenger schedules
+  domain: transport infrastructure
+  premise: The national rail operator proposes reordering the timetable so 14 daily freight trains take priority slots on the southern corridor, adding 9 minutes to average passenger journeys. The change would move 1.2 million tonnes of freight from road annually, cutting an estimated 47,000 heavy truck trips per year.
+- id: T071
+  title: Municipal subsidy for e-cargo bike loan scheme
+  domain: transport infrastructure
+  premise: The city proposes a 6 million crown subsidy lending 900 e-cargo bikes to households earning under the median income, replacing a car-owning trip with a bike trip. Pilot data from Fennmark showed 71% of borrowers kept the bike after a year, though a 14-month waiting list formed within three weeks of launch.
+- id: T072
+  title: National retirement of diesel buses by 2032
+  domain: transport infrastructure
+  premise: A national proposal requires all publicly funded bus operators to run zero-emission vehicles by 2032, replacing roughly 3,400 diesel buses. Operators warn that depot electrification costs of 1.8 million crowns per depot cannot be financed on current farebox revenue, risking a 20% cut in rural winter service.
+- id: T073
+  title: 'National rule: kerbside charging on every new street'
+  domain: transport infrastructure
+  premise: A national building code would require every new residential street of ten or more homes to have kerbside EV charging points wired in before handover, adding an estimated 4,100 euros per unit. Supporters say it prevents a future wave of unplanned chargers and blocked footways; opponents argue the cost lands on first-time buyers and that drivers of older homes get nothing.
+- id: T074
+  title: Municipal purchase of two airport parking lots for housing
+  domain: transport infrastructure
+  premise: The city proposes to buy two municipal airport parking lots, 4.8 hectares in total, and lease them to a housing association for 620 apartments. Supporters point to a shortfall of 1,900 units per year and to land already served by bus; opponents say the lots are the airport's only surplus and that quiet residential density next to flight paths is a bad trade.
+- id: T075
+  title: National freight-only bypass replacing Vinterhald river crossing
+  domain: transport infrastructure
+  premise: A national roads agency plans a 14 km freight bypass that would divert 3,400 heavy goods vehicles per day away from the 1897 Vinterhald river crossing and its two villages. Supporters cite a 41 percent drop in recorded collisions and slower bridges; opponents call it a 610 million euro spend that carves a third village in half.
+- id: T076
+  title: Close Brannvik rail halt, replace with demand-response buses
+  domain: transport infrastructure
+  premise: The national operator proposes closing the Brannvik halt, used by 61 passengers per weekday, and substituting on-demand minibuses with a 30-minute booking window. Supporters note the halt costs 88,000 euros a year to keep staffed and accessible; opponents argue a booking rule strands shift workers and elderly residents who cannot plan ahead.
+- id: T077
+  title: Municipal daylighting of the Kettle Road culvert
+  domain: transport infrastructure
+  premise: The public works department proposes to uncover 300 metres of the Kettle Road culvert and rebuild the street as a linear park with two traffic lanes instead of four. Supporters expect flood peak flows to fall by a fifth and retail footfall to rise; opponents fear a 12-minute average delay increase during school drop-off.
+- id: T078
+  title: National scrapback scheme for cars over fifteen years
+  domain: transport infrastructure
+  premise: A national scheme would pay 3,500 euros to owners who scrap vehicles older than fifteen years and take no replacement car subsidy. Supporters estimate it would remove 9 percent of the highest-emitting fleet; critics say the payment is below market value for working cars and mainly transfers money to scrap dealers.
+- id: T079
+  title: Municipal paid parking at all eleven school gates
+  domain: transport infrastructure
+  premise: The city proposes a 0.80 euro per fifteen minute parent parking charge at eleven school gates between 08:00 and 09:00, with revenue earmarked for walking-bus staff. Supporters say 63 percent of gate-hour traffic is single-occupancy idling; opponents argue families on night shifts get fined and the charge is a tax on pickups.
+- id: T080
+  title: National night rail curfew on the eastern corridor
+  domain: transport infrastructure
+  premise: The national rail plan would end freight running between 23:00 and 05:00 on the eastern corridor to give passenger services twelve spare slot paths per day. Supporters cite resident complaints from 19 towns and faster projected intercity timings; opponents say freight would need 22 percent more daytime paths, colliding with commuter peaks.
+- id: T081
+  title: Municipal conversion of Ring Road to boulevards
+  domain: transport infrastructure
+  premise: The city proposes to lower the six-lane Ring Road to four lanes with a planted median, raised crossings and on-street parking, cutting design speed to 50 km/h. Supporters argue it would reconnect two neighbourhoods split since 1968; opponents warn that a 20 percent capacity cut pushes 14,000 daily trips onto quiet residential streets.
+- id: T082
+  title: National rural post office bus trailer trial
+  domain: transport infrastructure
+  premise: A national pilot would attach 2.5 tonne cargo trailers to twelve existing rural bus routes, carrying parcels to post offices that closed since 2015. Supporters say 71 villages would regain same-day parcel service at no new route subsidy; opponents argue trailers block wheelchair space and add three minutes per stop.
+- id: T083
+  title: Municipal road space levy on delivery warehouse doors
+  domain: transport infrastructure
+  premise: The city proposes charging logistics operators 9,000 euros a year per kerbside loading bay used more than four hours daily within the central district. Supporters say 380 bay-hours are lost each morning to double-parking; opponents claim the fee raises delivery prices for small shops and cannot be verified.
+- id: T084
+  title: National ban on new drive-throughs outside centres
+  domain: transport infrastructure
+  premise: A national planning rule would refuse permits for new drive-through facilities more than 800 metres from a defined town centre, while allowing renewals. Supporters cite counts of 260 car trips per hour at one Saldholm outlet; opponents say the rule protects incumbent high street landlords and ignores lorry driver demand.
+- id: T085
+  title: Municipal metered toll on Portway tunnels at peak
+  domain: transport infrastructure
+  premise: The city proposes charging 4.50 per passage through the two Portway road tunnels during the 7am-7pm window, with revenue ring-fenced for tunnel ventilation upgrades and a shuttle bus to the Ferriby industrial estate. Opponents argue a peak toll on the only free crossing of the estuary hits shift workers and tradespeople hardest, and that 31,000 daily users will simply divert onto residential streets behind the tunnel mouths.
+- id: T086
+  title: National subsidy for 400 rural demand-and-response minibus routes
+  domain: transport infrastructure
+  premise: National government offers counties a grant covering 70 percent of the cost of 400 on-demand minibus routes in parishes with under 3,000 people, replacing fixed 9am and 3pm services. Residents who value guaranteed times object that app-based booking excludes people without smartphones, and county engineers estimate the same money would keep only two of every five fixed rural buses running.
+- id: T087
+  title: Municipal cordon for freight deliveries before 10am downtown
+  domain: transport infrastructure
+  premise: A proposal would bar goods vehicles over 3.5 tonnes from the Old Mill quarter between 7am and 10am, with a 22 euro permit for the dozen businesses that need early drops. Shopkeepers fear losing 15 percent of morning deliveries and pushing lorries onto narrow lanes around the cordon, while residents backed the trial by 62 percent in a consultation, citing noise and loading conflicts.
+- id: T088
+  title: National requirement for bike bays in new supermarket builds
+  domain: transport infrastructure
+  premise: Planning rules would oblige any new store above 2,000 square metres to fund a secure cycle parking hub and a 1.2 km link to the nearest existing cycle route, adding an estimated 90,000 per store. Chain operators counter that the cost lands on staff already cycling and that 80 percent of their customers arrive by car, so the money would do more on store-level shower and locker facilities.
+- id: T089
+  title: Municipal trial of 2.50 flat ferry fare across Kell Sound
+  domain: transport infrastructure
+  premise: The port authority and city council want to cut the Kell Sound ferry to a flat 2.50 single, funded by a 6 million annual municipal top-up, to pull 4,000 daily car trips off the longest bridge approach. Ferry staff warn the service would need two extra sailings a day to cope, and bridge users who already pay a toll argue they would be subsidising other people's crossings.
+- id: T090
+  title: National obligation for coaches to use one kerbside lay-by
+  domain: transport infrastructure
+  premise: Regulation would require intercity coaches in twelve host cities to load only at designated kerbside bays instead of taxi ranks and bus stops, with each bay costing about 40,000 to build. Coach operators say fixed bays add 12 minutes to journeys and lose them airport contracts, while residents and shopkeepers near the central ranks report 40 minute blockages most afternoons.
+- id: T091
+  title: Municipal licensing for home-based ride-hail drivers
+  domain: technology regulation
+  premise: The city of Marrow Bay would require every household-based ride-hail driver to hold a $75 annual permit, pass a vehicle inspection, and complete a 4-hour local orientation. Supporters say it curbs unregulated competition and noise around neighborhoods; opponents argue the fee and paperwork will push out the 600 mostly part-time drivers who rely on the income.
+- id: T092
+  title: National right to delete personal data on demand
+  domain: technology regulation
+  premise: Congress is considering a law that would let any consumer demand deletion of their personal data from commercial brokers within 30 days, with fines up to $50,000 per violation. Advocates call it the strongest privacy tool since 1974; critics warn the compliance cost will fall hardest on small credit unions and regional retailers.
+- id: T093
+  title: Ban on municipal facial recognition in public spaces
+  domain: technology regulation
+  premise: A city council proposal would prohibit all police and transit agencies in Verity Falls from using facial recognition, and bar the city from buying it for 10 years. Supporters frame it as protecting protest and assembly rights; opponents cite a 2023 audit showing 41 unresolved false matches in the current system.
+- id: T094
+  title: National age verification for anonymous social media
+  domain: technology regulation
+  premise: A federal bill would require social platforms to verify users' ages through government ID or a credit check before allowing anonymous accounts, with penalties of $2 million per breach. Sponsors say it will cut youth exposure to predatory contact; opponents estimate it would strip anonymity from the 30 million Americans who use pseudonymous accounts for health, immigration, or abuse-related discussions.
+- id: T095
+  title: City procurement rules for algorithmic hiring tools
+  domain: technology regulation
+  premise: Marrow Bay would require every contractor supplying hiring algorithms to the city to submit their models to an independent audit costing about $40,000 per tool. Advocates argue it prevents biased screening across 2,000 municipal jobs; opponents say the audit burden will shrink the vendor pool from 38 firms to roughly a dozen, raising prices.
+- id: T096
+  title: National standard for repairable electronics
+  domain: technology regulation
+  premise: A federal measure would force appliance and electronics makers to sell schematics and parts to independent shops and keep them stocked for seven years. Proponents say it would cut e-waste by an estimated 2.3 million tons a year; manufacturers counter that forced disclosure invites copying and could cost 11,000 U.S. manufacturing jobs.
+- id: T097
+  title: Municipal broadband as a public utility
+  domain: technology regulation
+  premise: The city of Verity Falls would borrow $90 million to build a fiber network open to all residents, financed by a $22 monthly fee on households that choose it. Supporters point to the 34,000 residents currently paying $70 for slow cable; opponents say the city should not compete with private ISPs and could face a $90 million loss if uptake stalls below 40 percent.
+- id: T098
+  title: National requirement to disclose AI-generated political ads
+  domain: technology regulation
+  premise: A federal statute would compel any political advertisement using synthetic voices or faces to carry a visible disclaimer and a machine-readable label, with a $100,000 fine per non-compliant ad. Sponsors argue voters deserve to know what is synthetic; free-speech advocates counter that labels on parody and commentary could chill protected expression.
+- id: T099
+  title: City moratorium on new data-center construction
+  domain: technology regulation
+  premise: Marrow Bay would pause approvals for new data centers for three years while a planning commission studies water and grid impacts, with hearings in 14 affected districts. Supporters cite a projected 9 million gallons of daily cooling water; opponents, including the local trades union, warn the pause will eliminate 1,800 construction jobs.
+- id: T100
+  title: National ban on surveillance pricing for essentials
+  domain: technology regulation
+  premise: Congress would prohibit retailers from charging different prices for groceries or medicine based on a customer's inferred data, with state attorneys general empowered to seek $25,000 penalties. Advocates call dynamic surging on essentials exploitative; economists reply that the rule would eliminate routine discounting that already saves low-income shoppers about $300 a year.
+- id: T101
+  title: Municipal requirement for human review of traffic tickets
+  domain: technology regulation
+  premise: Verity Falls would require a human officer to review every automated traffic citation before it is mailed, adding an estimated $1.4 million in annual staffing costs. Supporters say drivers deserve recourse against a system with a 9 percent error rate; opponents note the same cameras have cut collisions by 27 percent and could be defunded.
+- id: T102
+  title: National licensing rule for chatbot counselors
+  domain: technology regulation
+  premise: A federal bill would require any AI service offering mental-health or legal guidance to meet the same supervision and disclosure standards as licensed human providers, enforced by fines up to $1 million. Sponsors say vulnerable users cannot tell a bot from a counselor; opponents argue the rule would shut down free tools that currently serve 15 million people who cannot afford care.
+- id: T103
+  title: City drone delivery permits inside一环 neighborhoods
+  domain: technology regulation
+  premise: Marisol City would issue 150 permits over three years to companies landing autonomous delivery drones at building rooftops, with each delivery logged in a public registry. Supporters call it the lowest-cost last-mile option for a city with 42,000 ground-delivery injuries a year; opponents say the noise from roughly 900 nightly flights will push residents near the airport corridor out of the program's benefits.
+- id: T104
+  title: National rule requiring phone makers to unlock stolen devices
+  domain: technology regulation
+  premise: A federal bill would require manufacturers to disable a handset's service lock when the owner reports it stolen, verified against a police report, within 48 hours. Phone-theft rates in Ashfield fell 19% after a similar state law, but civil liberties groups argue the unlock tool becomes a searchable database that could be abused in custody disputes.
+- id: T105
+  title: Municipal cash-back lanes at all city transit fare gates
+  domain: technology regulation
+  premise: Tarrow Bend's transit authority would keep 60 of its 210 fare gates as cash or card-free lanes, funded by a $4.1 million annual subsidy. Riders earning under $30,000 make up 31% of cash users and would keep access, while the authority estimates the lanes add 90 seconds to average boarding time on the busiest lines.
+- id: T106
+  title: National tax on cloud compute used for training models
+  domain: technology regulation
+  premise: Congress would levy a per-hour charge of $0.12 on data-center compute dedicated to training large models, projected to raise $6 billion over five years. Domestic training work would migrate to countries without the charge, while the revenue is sized to fund a national grid-upgrade program costing $23 billion.
+- id: T107
+  title: City ordinance capping delivery-app commission at 15 percent
+  domain: technology regulation
+  premise: Harrow Falls would bar delivery platforms from charging restaurants more than 15% of menu price, with fines of $10,000 per violation for repeat offenders. Restaurant margins in the city average 6%, but the three platforms employing 2,800 local couriers say the cap would cut couriers' hourly earnings by about $3.
+- id: T108
+  title: National mandate for watermarking all AI-generated images
+  domain: technology regulation
+  premise: A federal standard would require image generators to embed an invisible provenance mark in every output above 512 pixels, with penalties for tools that strip it deliberately. Newsroom misinformation complaints in Verity State dropped 34% after a comparable rule, but artists and privacy advocates warn the metadata travels with the file and can expose editing histories.
+- id: T109
+  title: Municipal right to audit smart meter data hourly
+  domain: technology regulation
+  premise: Bellhaven would give its utility oversight office hourly access to smart meter readings from all 118,000 homes, stored on city servers rather than with the utility. Advocates say the granularity is needed to catch billing errors that cost residents an estimated $2.7 million a year; critics note hourly patterns reveal when people sleep, cook, and leave home.
+- id: T110
+  title: National ban on minors' accounts without guardian consent
+  domain: technology regulation
+  premise: Platforms serving 40 million or more users would have to verify parental consent before opening an account for anyone under 16, using an existing bank or school credential. Youth screen-time averages fell to 3.1 hours daily in one pilot region, but the verification vendor would hold consent records for every minor, creating a breach target of unknown scale.
+- id: T111
+  title: City requirement that police drones follow warrant rule
+  domain: technology regulation
+  premise: Kestrel Row would require a signed warrant before any city or county drone flies above 400 feet over residential property, with footage purged after 30 days. Two-thirds of residents in a 2023 survey supported it, while the sheriff's office estimates the rule will slow response times on roughly 300 calls a year where aerial search is used.
+- id: T112
+  title: National standard for a universal device unlock order
+  domain: technology regulation
+  premise: Federal rules would let any court with jurisdiction order a tech company to unlock one device, binding nationwide, replacing the current patchwork of state orders. Prosecutors report an average 71-day delay per device under the fragmented system, while defense attorneys worry the single order would bypass state-level privacy protections in 14 states.
+- id: T113
+  title: Municipal mandate that all city software be open source
+  domain: technology regulation
+  premise: Orling County would require every new procurement above $100,000 to publish its source code within 90 days of delivery, or pay a 12% escrow fee. Officials argue openness will let 400 local developers spot bugs in the county's 60 resident-facing systems; vendors counter that disclosure will cut bids by an estimated third.
+- id: T114
+  title: National requirement for opt-in consent on location data sales
+  domain: technology regulation
+  premise: Brokers holding location traces from more than 10 million devices would need affirmative, per-app consent before selling that data to advertisers. A 2022 study tied location-data resale to 8,400 stalking cases a year, but the consent prompt would slow onboarding for a mapping sector that adds roughly 1.5 million users monthly.
+- id: T115
+  title: City delivery robots on the sidewalk with a permit fee
+  domain: technology regulation
+  premise: Marrow Bend would allow up to 400 licensed sidewalk delivery robots, each paying $250 a year and carrying $500,000 in liability insurance. Supporters say they move groceries without taking parking spaces; opponents say 400 blocked units would narrow already tight sidewalks for wheelchair users and people with strollers.
+- id: T116
+  title: National right to sue over leaked biometric templates
+  domain: technology regulation
+  premise: A federal statute would let any person sue a company for $5,000 per instance when a fingerprint or face template leaks, without proving harm. Backers call it the only penalty that matches the permanence of biometric data; business groups warn it invites filing firms to chase millions of claims over a single breached database.
+- id: T117
+  title: City requirement that new homes wire for fiber
+  domain: technology regulation
+  premise: Calderon Heights would require every building permit for 4 or more units to include conduit and a licensed installer registration, adding an estimated $1,100 per unit. Builders argue the fee delays affordable projects; the housing director estimates conduit installed later costs 9 times as much as conduit pulled during construction.
+- id: T118
+  title: National default-off rule for home camera uploads
+  domain: technology regulation
+  premise: Federal rules would require smart cameras and doorbells to ship with cloud recording and third-party sharing switched off, with the owner opting in during setup. Vendors say the change will cut setup completion by a third and strand elderly users who want remote monitoring; privacy advocates note 71 percent of current buyers never change the factory setting.
+- id: T119
+  title: Municipal ban on algorithmic rent-setting for public housing
+  domain: technology regulation
+  premise: Port Assembly would prohibit its housing authority from using automated pricing models to set rents in its 6,300 subsidized units, requiring a named caseworker sign-off on every figure. Critics of the rule say human reviewers produce wider unexplained variance; the authority's own audit found 4 percent of algorithmic rents deviated more than 20 percent from comparables.
+- id: T120
+  title: National rule that layoffs above 100 require 90 days notice
+  domain: technology regulation
+  premise: Congress would require companies with 500 or more employees to give 90 days' written notice before mass layoffs, including a description of the systems that flagged affected roles. Workers' advocates point to 62 percent of notified employees who learn of a layoff the same day; tech employers argue the notice period destroys any chance of retraining.
+- id: T121
+  title: Close the Eastside fire station, share apparatus
+  domain: emergency austerity and budget cuts
+  premise: The city would close Fire Station 9 on the Eastside, saving $1.4 million a year, and rely on Station 4 and a shared engine for calls in that district. Supporters call it a routine consolidation; residents point out the average response time in the district would rise from 6 to 11 minutes.
+- id: T122
+  title: Freeze municipal hiring for two years
+  domain: emergency austerity and budget cuts
+  premise: The city council is considering a two-year hiring freeze covering all but legally mandated posts, which would avoid roughly $8.9 million in salaries and benefits. Opponents argue the freeze would leave the sanitation and permitting departments short-staffed, with permit backlogs already running 14 weeks.
+- id: T123
+  title: Cut national student grants by a third
+  domain: emergency austerity and budget cuts
+  premise: The national government proposes reducing need-based student grants by 33 percent, freeing $2.1 billion for debt service. Supporters say the money must be found somewhere; opponents note the cut would push eligibility below the income of half of current recipients.
+- id: T124
+  title: Replace bus service with a voucher subsidy
+  domain: emergency austerity and budget cuts
+  premise: The transit authority would cut unprofitable bus routes by 40 percent and replace them with $75 monthly vouchers for riders who still travel. Defenders say it ends a $12 million annual shortfall; critics say riders on the cut routes, mostly elderly and low-income, would lose trips they cannot substitute.
+- id: T125
+  title: Sell the municipal hospital to a private operator
+  domain: emergency austerity and budget cuts
+  premise: The county would sell its 220-bed public hospital to a private operator for $180 million and use the proceeds to retire debt. Supporters frame it as the only way to close a $30 million yearly operating gap; opponents warn the buyer has committed to no service levels and may drop the emergency ward.
+- id: T126
+  title: Means-test the national elderly pension
+  domain: emergency austerity and budget cuts
+  premise: The national pension would become means-tested above $28,000 in annual income, saving an estimated $4.6 billion over five years. Advocates call it fair that wealthier retirees stop receiving a safety net; others object that the means test would penalize couples who own a home but no other assets.
+- id: T127
+  title: End the city's guaranteed minimum staffing floor
+  domain: emergency austerity and budget cuts
+  premise: The city would drop its ordinance requiring two officers per patrol car, allowing single-officer units and saving $6.2 million. Supporters say the ordinance is a leftover from a boom year; opponents cite a national study linking single-unit patrols to slower backup on calls involving weapons.
+- id: T128
+  title: Cut national foreign aid to zero
+  domain: emergency austerity and budget cuts
+  premise: A spending bill would eliminate the $9.3 billion foreign assistance budget and redirect it to domestic infrastructure. Supporters argue no country should give abroad while roads crumble at home; opponents note the budget funds disease surveillance that has previously caught outbreaks before they reached borders.
+- id: T129
+  title: Convert city parks to paid parking
+  domain: emergency austerity and budget cuts
+  premise: The parks department would lease 1,100 parking spaces in six city parks to a private operator for $4 million over a decade. Proponents say unused land should generate revenue; opponents say families in the surrounding neighborhoods, where 60 percent of homes lack air conditioning, use those parks as the only shaded public space.
+- id: T130
+  title: Delay the national retirement age to 67
+  domain: emergency austerity and budget cuts
+  premise: The proposal raises the full national retirement age from 64 to 67 over twelve years, projected to save $18 billion by 2040. Supporters point to rising life expectancy; opponents note that manual laborers and people with chronic conditions are far less likely to reach 67 in good health.
+- id: T131
+  title: Merge the school district with the county
+  domain: emergency austerity and budget cuts
+  premise: Two overlapping school districts serving 34,000 students would merge into one, eliminating 90 duplicate administrative posts and saving $5.7 million. Supporters say the overlap is pure waste; opponents worry the larger bureaucracy will be less responsive to individual schools, which already report principal vacancies in a third of buildings.
+- id: T132
+  title: Cap national healthcare reimbursement for rare drugs
+  domain: emergency austerity and budget cuts
+  premise: The national health service would stop reimbursing drugs priced above $90,000 per patient per year, saving an estimated $1.2 billion. Supporters say a fixed ceiling is the only way to keep the system solvent; opponents note that four conditions in the region would lose all funded treatment under the cap.
+- id: T133
+  title: Replace municipal library weekend hours with a booking fee
+  domain: emergency austerity and budget cuts
+  premise: The city of Halden Vale proposes cutting weekend library staffing from 46 hours to 18 per branch and charging a $4 daily booking fee for study rooms to close a $3.1 million shortfall. Supporters say paid room reservations will fund a modest revenue offset without touching weekday openings; opponents argue the fee locks out the students, job seekers, and unhoused residents who rely on the branch as the only heated indoor space they can access.
+- id: T134
+  title: Cut national unemployment benefits duration from 26 to 18 weeks
+  domain: emergency austerity and budget cuts
+  premise: A federal budget package would shorten maximum unemployment insurance eligibility from 26 weeks to 18 weeks, saving an estimated $14 billion annually in a $2.4 trillion budget. Advocates say shorter durations push workers back into jobs faster and free funds for a payroll tax credit; critics counter that in regions with 9 percent unemployment, 18 weeks runs out before vacancies appear, shifting hardship onto local food banks.
+- id: T135
+  title: Move city snow removal to a private single contractor
+  domain: emergency austerity and budget cuts
+  premise: Riverside County proposes dissolving its 31-person public snow and ice crews and contracting a single private firm for a fixed $8.9 million seasonal fee instead of the current $11.2 million in-house cost. The city manager argues the switch saves 20 percent and sheds pension liability for hazardous winter work; resident engineers and union members reply that the contractor's performance clauses are unenforceable during a multi-day blizzard and that stranded residents bear the risk.
+- id: T136
+  title: Eliminate the national small-farm subsidy program entirely
+  domain: emergency austerity and budget cuts
+  premise: Congress would terminate a federal program paying $1,850 per acre-year to roughly 210,000 small and mid-sized farms, freeing $2.7 billion a year for deficit reduction. Proponents say the payments mostly accrue to part-time landowners and that the money should instead fund crop insurance; opponents note that 62 percent of recipient households earn under half their income from farming and that termination would strip credit access from farms already failing debt tests.
+- id: T137
+  title: Convert city emergency shelter beds to year-round supportive housing
+  domain: emergency austerity and budget cuts
+  premise: The city would shutter 340 of its 900 emergency shelter beds and convert those facilities into 260 permanent supportive housing units with case managers, at a net five-year cost of $21 million after $9 million in severance. Shelter staff argue permanent housing reduces repeat 911 calls and jail bookings; families on the 700-name waiting list argue that removing winter overflow beds kills people who cannot pass the new tenancy readiness screening.
+- id: T138
+  title: Raise the national VAT by two points for three years
+  domain: emergency austerity and budget cuts
+  premise: A federal finance ministry proposes a temporary two-percentage-point value-added tax increase lasting three years, projected to raise $88 billion against a $310 billion deficit. Economists supporting it say a temporary consumption tax is less distortive than permanent income tax hikes and signals fiscal credibility to bond markets; labor groups counter that the tax is regressive, hitting low-income households an extra $1,100 a year while doing nothing for capital income.
+- id: T139
+  title: Close 12 neighborhood health clinics, open two super-clinics
+  domain: emergency austerity and budget cuts
+  premise: The municipal health system would close 12 small neighborhood clinics and consolidate their 180 staff into two large super-clinics, promising a $16 million annual saving and 30 percent shorter wait times for specialists. Public health nurses argue the consolidation loses walk-in and after-hours access for elderly and shift-working residents; the budget director notes that the 12 buildings carry $7 million in deferred maintenance the city cannot otherwise afford.
+- id: T140
+  title: Freeze all federal court-ordered grant renewals for one year
+  domain: emergency austerity and budget cuts
+  premise: A national administration would place a one-year freeze on renewing discretionary grants to roughly 4,300 community organizations, holding $1.9 billion in a reserve fund until deficits fall below 3 percent of GDP. Officials say a pause forces program evaluation and prevents unchecked growth; grantees including disability service providers and rural legal aid groups say they would have to lay off 40 percent of staff mid-case and that few would be reauthorized afterward.
+- id: T141
+  title: Cut city police training academy from 26 to 14 weeks
+  domain: emergency austerity and budget cuts
+  premise: The police department proposes shortening recruit academy from 26 weeks to 14 weeks and dropping three weeks of de-escalation and crisis-intervention training, saving $4.4 million and putting 90 additional officers on patrol within a year. The chief argues vacancies in an understaffed force are more dangerous than thinner training; mental health clinicians and veteran sergeants counter that shortened academy correlates with more use-of-force incidents and higher officer injury rates.
+- id: T142
+  title: Abolish the national rural postal delivery obligation
+  domain: emergency austerity and budget cuts
+  premise: The postal service would end six-day delivery to 27,000 rural routes, switching those addresses to twice-weekly service and saving $1.3 billion annually. Management says the routes cost $6.10 per piece mailed against $2.85 revenue and that e-commerce has replaced most mail; rural residents and pharmacists argue that 19 percent of the affected townships have no other parcel carrier and that prescription delays would follow.
+- id: T143
+  title: Sell city water utilities' debt to fund a one-time tax cut
+  domain: emergency austerity and budget cuts
+  premise: The city would issue $240 million in bonds against future water rate revenue and use the proceeds to cut the property tax rate by 15 percent for the current year only. The treasurer argues this shifts the burden to metered users and gives immediate relief to fixed-income homeowners; ratepayer advocates warn that debt service will force a 40 percent rate increase within five years and that the tax cut's one-time benefit will not outlast it.
+- id: T144
+  title: Cut national defense procurement by canceling two programs
+  domain: emergency austerity and budget cuts
+  premise: A federal budget deal would cancel two weapons programs slated for $31 billion in future procurement, redirecting the funds to infrastructure repairs in 40 disadvantaged districts. Lawmakers supporting cancellation say neither system is deployable before 2034 and that the congressional districts of defense contractors lobby hardest against it; defense analysts and workers in 14 plant towns argue cancellation costs 8,700 skilled jobs and weakens alliances that regional security depends on.
+- id: T145
+  title: Replace city property tax with a flat 1.5% surcharge
+  domain: emergency austerity and budget cuts
+  premise: The city of Marrow Bay proposes to eliminate its property tax and fund municipal operations with a flat 1.5% surcharge on all household spending, which would shift roughly $210 million of the annual $640 million burden from property owners onto consumption. Supporters argue it spares fixed-income homeowners whose assessments have tripled since 2015; opponents note that a flat surcharge falls hardest on the poorest residents, who spend a larger share of income, and that the city would lose its most stable revenue base.
+- id: T146
+  title: Close the national tax authority's 40 field offices
+  domain: emergency austerity and budget cuts
+  premise: The national revenue agency proposes to shut 40 of its 118 regional field offices and replace in-person filing with a call center, projecting $340 million in savings over five years. The ministry insists audits will continue through remote review, but residents in the affected regions — many of them small fishing and farming towns — say the nearest office would be 200 kilometers away and that informal-collection networks will simply fill the vacuum.
+- id: T147
+  title: Cut municipal street tree planting to zero for a decade
+  domain: emergency austerity and budget cuts
+  premise: Kestrel Harbor's parks department has proposed suspending all street tree planting for ten years, freeing $11 million annually for water main replacement, on the grounds that mature trees cost $9,000 each to plant, water, and remove. Climate planners counter that the city's canopy cover would fall from 31% to 22% and that heat-related emergency calls, already 4,400 a summer, would rise accordingly.
+- id: T148
+  title: Suspend the national minimum wage indexation for five years
+  domain: emergency austerity and budget cuts
+  premise: A national finance ministry proposal would freeze the statutory minimum wage at its current $14.20 per hour for five years, saving an estimated $27 billion and protecting small employers employing 9 million people. Labor economists estimate real minimum wage would lose about 16% of its purchasing power over that period, while small-business associations argue the freeze prevents 40,000 job losses in the weakest sectors.
+- id: T149
+  title: Charge non-residents double for municipal emergency care
+  domain: emergency austerity and budget cuts
+  premise: The city of Dunmore Vale would bill out-of-jurisdiction ambulance and emergency department patients at 200% of cost, a step expected to raise $18 million a year as the city treats 61,000 non-resident visits annually. Regional hospital officials warn that the surcharge will delay triage decisions at exactly the wrong moment, while city auditors say residents are subsidizing care for people who neither pay taxes nor vote.
+- id: T150
+  title: Abolish the national civil service pension, convert to 401k
+  domain: emergency austerity and budget cuts
+  premise: A federal proposal would end the defined-benefit pension covering 2.3 million current civil servants and shift new hires to a defined-contribution plan with a 6% government match, saving $19 billion over a decade. Union representatives note that the average 22-year career employee would end up with roughly 40% less retirement income, while budget analysts say the existing plan is already 1.4 times underfunded.
+- id: T151
+  title: Sewage testing in city wastewater starting this fall
+  domain: public health
+  premise: Velmora's water authority proposes spending $1.4 million a year to sample wastewater at four treatment plants and publish weekly viral-load readings on a public dashboard. Supporters say early warning could trigger targeted support before emergency rooms fill; opponents argue residents will act on noisy data, and the county already runs a $600,000 flu surveillance program that few check.
+- id: T152
+  title: Mandate vaccines for all city child care workers
+  domain: public health
+  premise: Harmon County would require child care employees at 310 licensed centers to show vaccination records or submit to testing every four weeks, with fines up to $2,000 per violation. Backers call it the only way to protect 22,000 children in group care; opponents say it shrinks an already thin workforce and pushes families toward unlicensed providers.
+- id: T153
+  title: Nationwide soda tax to fund school meals
+  domain: public health
+  premise: A federal excise tax of 2 cents per ounce on sweetened drinks would raise roughly $11 billion a year and be directed to free breakfast and lunch in 43,000 schools. Advocates say it both cuts childhood diabetes and pays for itself; critics counter that it hits household budgets regressively, with low-income families spending about 4 percent more of income on groceries.
+- id: T154
+  title: Supervised consumption site for Estrellita Park district
+  domain: public health
+  premise: The city proposes a $9 million supervised injection and consumption facility serving an estimated 400 daily users, staffed by nurses and connected to two detox beds. Supporters cite a 31 percent drop in overdose deaths in comparable cities; residents within 1,500 feet have organized against it, saying it will increase open drug use near the elementary school.
+- id: T155
+  title: Medicare negotiating drug prices for 40 more medicines
+  domain: public health
+  premise: A national expansion would let Medicare negotiate prices on 40 additional high-cost drugs beginning in 2028, with the Congressional Budget Office projecting $78 billion in savings over a decade. Pharmaceutical supporters argue the caps will slow the 14 new cancer therapies now in the pipeline; patient groups say the savings are real but arrive years after the people who need them.
+- id: T156
+  title: Airborne monitoring towers around the Ridgeway refinery corridor
+  domain: public health
+  premise: A state health agency wants to install 24 sensors within two miles of the Ridgeway refinery, reporting benzene and particulate levels every 15 minutes to a public map. Residents who have reported headaches for years want the data; the operator warns that fenceline readings can spike from harmless sources and has offered to fund asthma clinic services instead.
+- id: T157
+  title: Free long-acting contraception at all county clinics
+  domain: public health
+  premise: Tallgrass County would make intrauterine devices and implants free at its six public health clinics, at an estimated $3.2 million over three years, offset by projected Medicaid delivery-cost savings. Supporters point to a 12 percent unintended-pregnancy decline in similar programs; opponents say free coverage removes the counseling conversation and will be contested on religious grounds.
+- id: T158
+  title: Cover burn treatment with over-the-counter sales limits
+  domain: public health
+  premise: A national rule would cap consumer purchases of topical burn creams at two tubes per transaction and require pharmacist logging, following 1,900 poison-control calls in the last two years. The manufacturer argues the product saves families money versus urgent care; burn specialists say the calls involve deliberate self-harm that logging will not catch.
+- id: T159
+  title: Car-free school streets within a half mile of campuses
+  domain: public health
+  premise: The transport department proposes closing 18 streets to cars during school arrival and dismissal hours for a pilot year costing $850,000 in signage, crossing guards, and enforcement. Public health staff estimate a 20 percent cut in nearby child asthma attacks from exhaust reduction; parents of the 600 kids with special-ed busing worry about pickup delays.
+- id: T160
+  title: Universal newborn hearing and heart screening at 48 hours
+  domain: public health
+  premise: A national mandate would require hearing and congenital heart screening before discharge for all 3.8 million annual births, including 41,000 babies born at home or in unlicensed settings. Advocates say early detection prevents lifelong delay; the home-birth community objects to hospital visits they see as unnecessary and points to existing volunteer nurse visits.
+- id: T161
+  title: Licensing rules for home meal delivery kitchens
+  domain: public health
+  premise: The city would require inspection and a $470 annual permit for 2,600 ghost kitchens operating out of residential and commercial prep spaces. Health officials trace 84 foodborne illness reports in the past year to unlicensed operations; small vendors say the fee and the retrofit costs will close more businesses than sick ones.
+- id: T162
+  title: Expand national needle exchange to rural mail delivery
+  domain: public health
+  premise: A federal demonstration would pair sterile syringe access with existing rural mail routes in 120 counties where the nearest pharmacy is 51 miles away, budgeted at $22 million. Public health reviewers call it the cheapest option for a population with 3 times the overdose rate; local sheriffs and postmaster associations fear mail handling and community backlash.
+- id: T163
+  title: Citywide paid sick leave for gig delivery couriers
+  domain: public health
+  premise: Marisol County would require delivery platforms to pay sick leave at $14 an hour for couriers logging 250 hours or more, funded by a per-trip surcharge. Supporters say it keeps ill workers home and cuts restaurant-hall outbreaks; opponents argue the surcharge pushes independent couriers out of the county within two years.
+- id: T164
+  title: National requirement that nursing homes post staffing floors
+  domain: public health
+  premise: A federal rule would oblige every Medicare-certified nursing home to publish daily registered-nurse hours per resident, with citations after four consecutive shortfalls. Advocates point to a state pilot where infection rates fell 22 percent, while operators warn that hiring to meet a fixed floor costs $1.1 million a facility they cannot pass to families.
+- id: T165
+  title: City bans drive-through liquor sales near transit stops
+  domain: public health
+  premise: Halden City would refuse liquor licenses within 600 feet of any light-rail platform or bus transfer center. Public health staff link the 1,400 nearby alcohol outlets to higher assault-call volumes, but small grocers say the buffer strips them of a third of revenue.
+- id: T166
+  title: Medicaid coverage for obesity screening and counseling
+  domain: public health
+  premise: Federal rules would let states bill Medicaid for annual obesity screening plus six counseling visits, with an estimated 11 million newly eligible adults. Cost models show $4 billion in decade-one spending against projected savings from later diabetes cases, but critics call the counseling benefit thin and hard to verify.
+- id: T167
+  title: City mandates carbon monoxide detectors in all rental units
+  domain: public health
+  premise: Marisol County would require landlords to install and certify detectors in every rental unit by 2028, with a $400 retrofit grant for owners renting below-market units. Fire data shows 71 county deaths in fifteen years, while housing advocates worry owners will raise rents or reduce units rather than pay.
+- id: T168
+  title: National alert standard for antibiotic-resistant infections
+  domain: public health
+  premise: A federal program would require hospitals of 50 beds or more to report resistant-infection labs to a shared registry within 48 hours. Early adopters report catching spread faster across wards, but hospital groups object to the reporting staff and the risk that registries become inspection lists.
+- id: T169
+  title: City taxes sugary drinks at food-court vending only
+  domain: public health
+  premise: Halden City would apply a 2-cent-per-ounce levy only to soda and sweetened juice sold in vending machines and city-run food courts. Revenue projections of $2.8 million would fund free water bottle fillers, while merchants argue the narrow base invites litigation and shifts shoppers to convenience stores across the line.
+- id: T170
+  title: Universal flu vaccination covered for adults over 50 nationally
+  domain: public health
+  premise: Medicare would drop cost-sharing for seasonal flu shots for all beneficiaries 50 and older, not just 65, at an estimated $900 million over five years. Clinics report 31 percent of the 50-to-64 group unvaccinated, but actuaries dispute whether earlier shots reduce hospital days enough to pay for themselves.
+- id: T171
+  title: City requires calorie labels at chain restaurants' delivery listings
+  domain: public health
+  premise: Marisol County would extend its calorie-labeling rule to online menus of chains with 20 or more local outlets, with a two-year compliance window. Inspectors say delivery listings hide the 900-calorie items most often ordered, while chains say per-menu-item data costs are unmanageable at 40,000 SKUs.
+- id: T172
+  title: National paid leave for exposed health workers
+  domain: public health
+  premise: A federal wage-supplement program would pay 80 percent of pay for nurses and aides quarantined after exposure, capped at six weeks and $1,200 weekly. Hospitals report chronic short-staffing from uncovered shifts, but small clinics warn the cap and paperwork will exclude the staff who need it most.
+- id: T173
+  title: City funds community health workers through emergency departments
+  domain: public health
+  premise: Halden City would spend $6 million over three years placing 40 trained community health workers in its two public hospitals to arrange follow-up for high-frequency users. The hospital system cites a 19 percent drop in 30-day readmissions among early enrollees, but unionized case managers fear displaced positions and blurred clinical roles.
+- id: T174
+  title: National limits on marketing junk food to children under 12
+  domain: public health
+  premise: A federal rule would bar television, streaming, and toy-bundle advertising aimed at viewers under 12, with a transition period ending 18 months after passage. Dietitians note that 84 percent of food characters in kids' viewing are cereal or candy brands, while media companies estimate $700 million in lost placement revenue and challenge the age-targeting standard.
+- id: T175
+  title: City e-bike rebate program capped at 12,000 riders
+  domain: public health
+  premise: The city would spend $6.2 million on rebates of up to $1,000 for e-bikes and cargo bikes, capped at 12,000 residents in the six census tracts with the lowest car ownership. Supporters say the rebates cut commuting costs and ER admissions from traffic injuries, while opponents argue $517 per rider is a steep price for a benefit that mostly accrues to people who already ride in protected lanes.
+- id: T176
+  title: Nationwide federal funding for county mental health crisis teams
+  domain: public health
+  premise: A federal bill would give counties $4 billion over five years to staff mobile mental health crisis teams, with $200,000 grants available to counties under 100,000 people. Backers say these teams divert calls that now end in arrests or emergency holds, while critics counter that grants without a matching staffing pipeline just raise expectations counties cannot meet.
+- id: T177
+  title: City requires allergen info on every catering order over 50
+  domain: public health
+  premise: Ordinance language would require caterers serving 50 or more people at city-permitted events to file ingredient and allergen sheets with the health department 48 hours ahead. Supporters point to 31 severe reactions logged at city events last year, while caterers warn the paperwork adds two staff hours per event and pushes small vendors out of municipal contracts.
+- id: T178
+  title: National coverage of at-home stool tests for colon cancer
+  domain: public health
+  premise: Medicare would cover one at-home stool test every two years starting at age 45, at a projected 9.4 million enrollees in the first decade. Proponents cite the drop in late-stage diagnoses in countries using mail-in kits, while gastroenterologists argue most positive results still need a colonoscopy and the system already has a 4.1 million person endoscopy backlog.
+- id: T179
+  title: City converts three closed pools into year-round swim sites
+  domain: public health
+  premise: The parks department would reopen three drained pools as free swim sites with lifeguards from June to September, at a cost of $1.9 million a year. Supporters say the tracts around these sites average 94 degrees without air conditioning, while lifeguard unions say the budget only covers 60 percent of the shifts needed to keep ratios legal.
+- id: T180
+  title: National rule requiring heat standards in warehouses
+  domain: public health
+  premise: OSHA would set an enforceable 95 degree indoor ceiling for warehouses and distribution centers, with fines up to $84,000 for repeated violations. Labor groups note 14 heat-related deaths in these buildings since 2019, while warehouse operators say cooling to that level costs $0.60 per square foot a year and would push 200,000 jobs offshore.
+- id: T181
+  title: Replace dispatch center with armed patrol officers
+  domain: policing and public safety
+  premise: Northgate's city council would put 18 armed patrol officers into neighborhoods full-time and fund the position by shifting 911 dispatch calls to a regional call center 40 miles away in Merritt County. Supporters say visible patrols cut response times for violent crime; opponents note that roughly a third of Northgate's 62,000 annual calls are non-emergency and would then wait an average of 11 minutes longer for help.
+- id: T182
+  title: Ban body cameras on county sheriff's deputies
+  domain: policing and public safety
+  premise: A state bill would let sheriff's departments in towns under 10,000 residents opt out of mandatory body-camera use to save an estimated $180,000 a year in storage and maintenance. Advocates argue rural deputies lose trust when residents know they are recorded during home visits; critics counter that without footage, the county would have no way to adjudicate the complaint filings it logged last year.
+- id: T183
+  title: Pay police recruits $15,000 signing bonuses
+  domain: policing and public safety
+  premise: Fairhaven is considering a $15,000 signing bonus plus a two-year tuition stipend to fill 14 vacant police seats and cut its current average hiring time from 9 months to 4. The $490,000 cost would come from a general-obligation levy, and residents split over whether the money is better spent on recruitment or on the two additional fire engines the levy would displace.
+- id: T184
+  title: Fund a second response team of paramedics
+  domain: policing and public safety
+  premise: Delray County would dispatch a two-person paramedic crew, without police, to the lowest-acuity 20 percent of 911 calls, about 9,400 calls last year, at a cost of $1.2 million. Supporters point to 214 overdoses reversed in the pilot zone; opponents argue mental-health crisis calls still turn violent often enough that unarmed crews would be exposed to real danger.
+- id: T185
+  title: End cash bail for misdemeanors statewide
+  domain: policing and public safety
+  premise: A national model bill would eliminate money bail for all offenses punishable by less than a year, affecting an estimated 1.1 million bookings a year across adopting states. Proponents say 68 percent of those detainees were poor and held simply because they could not post $500; opponents worry that without any financial condition, repeat low-level offenders would face no consequence between arrests.
+- id: T186
+  title: Decriminalize marijuana possession with civil fines
+  domain: policing and public safety
+  premise: A state proposal would replace misdemeanor charges for possession under 3 ounces with a $150 civil fine and no criminal record, freeing an estimated 8,700 court hours a year. Backers cite 4,200 annual arrests that disproportionately fall on Black residents; opponents say a fine still punishes low-income defendants and that removing any penalty would embolden public use.
+- id: T187
+  title: Require police unions to disclose contract terms
+  domain: policing and public safety
+  premise: State legislation would make all collective bargaining agreements between municipalities and police unions public within 10 days of signing, including arbitration and disciplinary provisions. Supporters argue residents cannot fairly evaluate a $31 million police budget while key terms stay sealed; opponents warn that publishing active grievance details would compromise officer privacy and slow disciplinary appeals.
+- id: T188
+  title: Cut the police budget by 10 percent
+  domain: policing and public safety
+  premise: Sable Creek would reduce its $42 million police department budget by $4.2 million over three years and redirect the funds to housing navigators and street lighting. Supporters note the city's violent crime rate is 14 percent below its 2009 level despite the department growing 30 percent; opponents point to 2,900 unsolved property and burglary reports from last year and fear 911 response times would slip past the 12-minute standard.
+- id: T189
+  title: Give residents veto power over police settlements
+  domain: policing and public safety
+  premise: A federal bill would require a public hearing and a published fiscal impact statement before any police department settles a misconduct claim above $250,000 without admitting fault. Advocates say 19 settlements totaling $6.8 million in one state were resolved quietly over five years; opponents caution that public scrutiny of settlements would push claimants to litigate instead, raising costs.
+- id: T190
+  title: Arm school resource officers in middle schools
+  domain: policing and public safety
+  premise: The Kestrel school board would place armed, certified officers in all six middle schools at a cost of $780,000 a year, reversing a 2021 policy that used unarmed student-wellbeing liaisons. One parent survey showed 61 percent support and 39 percent opposed; a rival survey of the same families found teachers less supportive than parents by 17 points, complicating any claim of shared mandate.
+- id: T191
+  title: Expand license plate readers on all city buses
+  domain: policing and public safety
+  premise: A state agency would install automated license plate readers on 340 transit buses, capturing about 2 million plate scans a day, to support homicide and vehicle-theft investigations. Supporters cite a 22 percent drop in vehicle thefts in a pilot city; civil liberties groups object that 99.5 percent of scanned drivers would be retained in a database without ever being suspect.
+- id: T192
+  title: Let neighborhoods hire their own safety monitors
+  domain: policing and public safety
+  premise: Ashbury would let residents in five districts vote to levy a $60 per household assessment funding 20 civilian safety monitors who patrol, log incidents, and refer problems but carry no arrest power. A pilot in one district saw 40 percent of reported issues resolved without police; opponents in three other districts argue a two-tier system leaves them with less protection during real emergencies.
+- id: T193
+  title: Publish officer misconduct records within 30 days
+  domain: policing and public safety
+  premise: Harbor City would post the outcome of every sustained misconduct complaint on a public database within 30 days of the final decision, including the officer's rank, the finding, and the discipline imposed. Supporters argue transparency is the only accountability mechanism that currently doesn't exist; opponents counter that officers fired after a single published finding will sue, and that a 4,200-officer department generates roughly 300 sustained findings a year, many of which involve mental health crises or ambiguous use-of-force calls.
+- id: T194
+  title: Require court approval for no-knock search warrants
+  domain: policing and public safety
+  premise: The county would have to obtain a judge's signed approval, supported by named informant testimony, before executing any no-knock entry, and would track every waiver it sought. Advocates say unreviewed no-knock entries have risen from 40 to 210 annually in the county and often land in wrong homes; sheriffs' representatives argue the approval backlog already runs 11 days, which would leave narcotics teams unable to act on time-sensitive tips.
+- id: T195
+  title: Replace traffic enforcement with average-speed cameras
+  domain: policing and public safety
+  premise: Statewide, the proposal would remove fixed speed-trap posts from 600 miles of highway and replace them with average-speed camera pairs, with all ticket revenue directed to rural ambulance service. Its backers point to a 34 percent drop in fatal crashes on the eleven test corridors; rural residents object that the state loses 1,900 posts, that camera tickets don't appear on criminal records, and that the revenue swap is a bait-and-switch.
+- id: T196
+  title: Let 911 callers choose unarmed crisis responders
+  domain: policing and public safety
+  premise: Ashfield would let 911 dispatchers offer callers a choice between a police response and an unarmed two-person crisis team for mental health, homelessness, and welfare-check calls. Roughly 22 percent of the city's 88,000 annual calls fall into those categories; critics say the teams can't be dispatched in under 15 minutes, that two people can't handle a crisis turning violent, and that offering a choice at the end of a panicked call is unrealistic.
+- id: T197
+  title: Bar quit attempts as a route to a pension
+  domain: policing and public safety
+  premise: The state would prohibit officers from cashing out accrued pension credits after fewer than 25 years of service, a practice that currently lets some veterans collect a full pension at 44. Reform groups note 61 officers did so last year with an average payout of $74,000 funded by the general fund; the police association argues the rule punishes officers for a department that won't schedule them, and that shifting shifts to light duty is already a demotion.
+- id: T198
+  title: Fund a 24/7 mobile crisis unit for three districts
+  domain: policing and public safety
+  premise: The city would spend $6.1 million to run four mobile crisis teams across the three districts logging the most 911 calls, staffed by a clinician, a peer navigator, and a driver. The mayor calls it the cheapest serious alternative to more officers; council members representing lower-call districts want the money spread citywide, and a 2022 pilot in one district saw only 380 activations against a projected 900.
+- id: T199
+  title: Require a two-officer minimum for welfare checks
+  domain: policing and public safety
+  premise: A midsize department would bar single-officer entry on non-emergency welfare checks, meaning at least two units or a wait of up to 40 minutes. Commanders argue solo entries produced three of the last nine contested fatal encounters; others note that a diabetic call in Ridgeview averaged a 31-minute wait for the second unit last year, and that the rule effectively converts welfare checks into next-day visits.
+- id: T200
+  title: Put a public safety budget to a citizen vote
+  domain: policing and public safety
+  premise: Marlow would require that any annual increase in the police budget above inflation go to a binding citywide referendum, with a $48 million base budget exempt. Proponents say six straight years of 7 percent increases passed without a public hearing; opponents argue voters won't show up for a November ballot on a technical budget line, and that emergency summer hiring would be hostage to a campaign cycle.
+- id: T201
+  title: Expand civil liability beyond qualified immunity
+  domain: policing and public safety
+  premise: The state would let residents sue officers directly in state court for constitutional violations, removing the federal qualified immunity defense for state claims. Sponsors cite 27 dismissed suits in the last decade where officers were named but immunity barred recovery; the attorney general's office warns that municipal insurers have already projected a 300 percent rise in payouts and that small departments will simply stop hiring.
+- id: T202
+  title: Move juvenile curfew enforcement to parks and outreach
+  domain: policing and public safety
+  premise: Westport would stop issuing curfew tickets to 15- and 16-year-olds and instead station two outreach workers at the four parks where curfew violations cluster, at a cost of $640,000. Police say 71 percent of curfew contacts involve no other offense and mostly burden families with court fees; a coalition of shop owners along the transit mall wants the tickets kept, arguing the outreach posts have no authority to ask anyone to leave.
+- id: T203
+  title: Certify all officers in de-escalation every two years
+  domain: policing and public safety
+  premise: The state licensing board would require 40 hours of recertification training, with a practical scenario exam, every two years for all 14,000 sworn officers, at an estimated $19 million. Supporters note that only 12 percent of officers have had formal scenario-based de-escalation training since 2019; the Fraternal Order of Equity objects that 40 hours off the street means overtime backfill, and that a written-and-scenario test doesn't predict whether someone stays calm on a bad night.
+- id: T204
+  title: Open federal task force raids to state review
+  domain: policing and public safety
+  premise: A state would require the attorney general to review and log every local partnership with a federal task force before it operates in-jurisdiction, including the equipment transferred and the rules of entry. Advocates point to nine unlogged partnerships in a state of 400,000 people and equipment left over from federal programs; county prosecutors counter that the review requirement would slow the one type of case where federal partners bring resources locals genuinely lack.
+- id: T205
+  title: Publish full traffic stop data monthly online
+  domain: policing and public safety
+  premise: The city of Marrow Bay would post every traffic stop, including the driver's reported race, stop location, and whether a search or citation resulted, in a downloadable public file updated on the first of each month. Supporters argue the data exposes uneven enforcement; opponents worry residents will read month-to-month shifts as proof of racism, since a single officer's discretionary stops can swing a small district's numbers wildly.
+- id: T206
+  title: Convert two precincts to civilian-led community stations
+  domain: policing and public safety
+  premise: Two of Harborline's six police precincts would be run by a civilian director with a budget of $2.4 million each, handling noise complaints, code enforcement, and mental health calls while sworn officers stay in a centralized response pool. Residents split on whether stripping patrol supervisors of precinct command speeds up violent-crime response or quietly abandons two neighborhoods of 41,000 people.
+- id: T207
+  title: Impose a 90-day departmental social media ban
+  domain: policing and public safety
+  premise: State law would bar officers from posting anything about their investigations, arrests, or opinions on policing for 90 days after any use of force, with a first offense costing five days' pay. Supporters call it the only fix for the viral videos that escalate before an investigation finishes; critics say it silences officers who want to speak about their own work and is unenforceable on personal accounts.
+- id: T208
+  title: Require a second jurisdiction to audit every shooting
+  domain: policing and public safety
+  premise: Every officer-involved shooting in Vernal County would be reviewed by investigators from a neighboring county with no mutual aid history, at a projected cost of $180,000 per case. Defenders say outside review is the only credible answer to conflict-of-interest complaints; skeptics point to a backlog of 11 open cases and argue a two-to-four month delay leaves the local department unable to answer its own officers' questions.
+- id: T209
+  title: Fund neighborhood camera networks with police access
+  domain: policing and public safety
+  premise: A $3.1 million grant program would pay 600 residents $4,000 each to install private cameras on their facades, with footage stored for 30 days and released to police on request. Some residents see it as cheap coverage for alleys no patrol car ever enters; others object that a private surveillance grid, unelected and unregulated, will follow neighbors into their doorways.
+- id: T210
+  title: Set a hard cap on overtime pay for detectives
+  domain: policing and public safety
+  premise: The metro police budget would cap overtime at 12 percent of base salary, with excess hours requiring chief's approval and a public tally each quarter. Command staff argue the cap forces better shift scheduling; union representatives counter that detectives already work 14 hours unpaid on average per week to close cases, and the cap simply pushes the work into unrecorded hours.
+- id: T211
+  title: City bans gas hookups in new buildings
+  domain: environment and energy
+  premise: Marlow Creek would require all new residential and commercial construction after 2027 to be all-electric, with no natural gas piping. Builders estimate this adds $9,000 to $14,000 per unit for heat pumps and upgraded electrical panels, and residents split on whether that cost is worth a 22% cut in building emissions.
+- id: T212
+  title: National carbon fee with household rebate check
+  domain: environment and energy
+  premise: A federal carbon fee starting at $55 per tonne, rising $12 yearly, with all revenue returned as a $620 annual check to every household. Many families would come out ahead, but manufacturers representing about 8% of national emissions argue the fee raises their input costs before cleaner alternatives exist.
+- id: T213
+  title: Convert municipal parking lots to solar canopies
+  domain: environment and energy
+  premise: The city of Delhart would spend $18 million installing solar canopies over 11 municipal parking lots, supplying roughly 9% of city electricity use. Supporters call it a low-risk use of idle land; opponents say the same $18 million would retire 40 miles of bus routes faster.
+- id: T214
+  title: Pay landowners to retire farmland from production
+  domain: environment and energy
+  premise: 'A national program would lease 4 million acres of marginal cropland out of production for 30 years at $110 per acre annually to restore wetlands and reduce downstream flooding. Farm groups are divided: some see stable income without commodity price risk, while others warn the leases lock land away permanently and depress rural business activity.'
+- id: T215
+  title: Curfew on streetlight brightness after midnight
+  domain: environment and energy
+  premise: Bell Harbor would dim all non-emergency streetlights to 40% after midnight, cutting about 1,300 tonnes of carbon dioxide a year and reducing light pollution. Residents split sharply, with some valuing the energy savings and darker skies while others, particularly seniors on poorly lit walks, call the darkness a safety hazard.
+- id: T216
+  title: Nationwide ban on new natural gas plants
+  domain: environment and energy
+  premise: The national grid operator would halt permitting for new gas-fired power plants starting 2029, forcing reliance on existing gas capacity plus wind, solar, and storage. Grid reliability analysts estimate a 3-in-10 chance of summer blackouts in the first six years, and reasonable people weigh that risk against faster decarbonization.
+- id: T217
+  title: Municipal buyout of floodplain homes
+  domain: environment and energy
+  premise: Ashfork would purchase 340 homes in a recurring floodplain at pre-flood assessed value, then convert the land to permanent open space. Homeowners split on whether the buyout price is fair, since many saw their assessed values drop 20% once flood maps were published and fear being stranded with unsellable property elsewhere.
+- id: T218
+  title: Subsidize rooftop solar only for low-income households
+  domain: environment and energy
+  premise: A state program would fund 100% of rooftop solar and battery installation for households below the median income, capped at $21,000 per home, while offering no incentive to others. Some argue targeted subsidies fix energy equity; others object that wealthier residents also cut bills, and that panel costs fall anyway.
+- id: T219
+  title: National right for utilities to own storage
+  domain: environment and energy
+  premise: The federal government would let investor-owned utilities own and operate battery storage directly rather than contracting it out, with rate recovery guaranteed. Supporters say this speeds a 6-gigawatt buildout; consumer advocates counter that guaranteed recovery makes customers absorb construction overruns estimated at $400 million.
+- id: T220
+  title: Charging fee for single-occupant car commutes
+  domain: environment and energy
+  premise: Downtown Corley would charge $6 per weekday entry for solo drivers inside the central district, with revenue funding a $2 flat-fare transit pass. Surveys of 2,400 commuters show 41% support the congestion cut, while suburban drivers argue $6 a day is a regressive tax on people with no transit option.
+- id: T221
+  title: Nuclear plant life extension past 80 years
+  domain: environment and energy
+  premise: A national licensing body would approve 20-year operating extensions for 14 nuclear plants currently scheduled to close by 2040, preserving about 11 gigawatts of carbon-free power. Labor and climate groups back it, while some residents near the sites oppose longer operation of plants built in the 1970s and cite unresolved spent-fuel storage.
+- id: T222
+  title: Mandate composting for all multifamily buildings
+  domain: environment and energy
+  premise: The city would require buildings with five or more units to provide separate organics collection, diverting an estimated 26,000 tonnes of food waste from landfill annually. Landlords estimate $340 per unit per year in extra hauling and bin costs and want a subsidy, while tenants object to any cost passed into rent.
+- id: T223
+  title: Municipal deadline to retire coal-fired peaker plant
+  domain: environment and energy
+  premise: The Riverton Municipal Utility Board proposes shutting its 140-megawatt coal peaker plant by 2029 rather than running it to 2038 as originally planned, replacing capacity with a contracted battery and demand-response program. Residents must weigh an estimated $180 million in transition costs and a likely 4 to 7 percent winter rate increase against air-quality gains that health officials say would prevent 60 to 90 asthma emergency visits a year in the Eastside corridor.
+- id: T224
+  title: National mandate for used cooking oil to biodiesel
+  domain: environment and energy
+  premise: A federal rule would require commercial food-service operations handling more than 25,000 gallons of oil annually to divert used cooking oil to biodiesel or renewable-diesel blending instead of sewer disposal. Supporters say the roughly 900 million gallons captured nationally would displace imported diesel and cut sewer fatbergs; opponents, including small restaurant associations, estimate compliance and recordkeeping would cost chains and independents combined about $1.2 billion a year.
+- id: T225
+  title: City pays for curb-side greywater retrofit piping
+  domain: environment and energy
+  premise: The city of Halveston would fund 70 percent of the cost, up to $4,500 per unit, to install dual plumbing that sends sink and washing-machine water to landscape irrigation in buildings of five units or more. Roughly 12,000 households could qualify over ten years at a projected $340 million total, but critics note that in a wet year the saved water is worth under 20 cents per gallon and the plumbing work disturbs tenants.
+- id: T226
+  title: National leasing of federal onshore land for wind
+  domain: environment and energy
+  premise: Federal agencies plan to lease 3.5 million additional acres of interior federal grassland for wind and solar development over the next decade, targeting 60 gigawatts of new capacity. Rural counties argue the royalty payments, perhaps $1,100 per county resident annually in the largest lease areas, offset lost grazing and property-tax base, while ranchers and bird-conservation groups point to 40-year lease terms that convert shared rangeland to industrial use.
+- id: T227
+  title: Municipal ban on lawn chemicals in public parks
+  domain: environment and energy
+  premise: The Parks Commission would prohibit synthetic herbicides and neonicotinoid insecticides across all 2,400 acres of city parks, converting 300 acres of meadow to native planting. Staff estimate the change saves $210,000 a year in chemical costs but adds 180,000 in mowing and manual weeding, and some residents warn that fewer pollinator-friendly spray-free zones in the first two years will look like neglect rather than restoration.
+- id: T228
+  title: Nationwide time-of-use rates for all households
+  domain: environment and energy
+  premise: A national retail rule would move every residential customer with smart-meter access onto time-of-use pricing, with evening peak rates about 2.6 times the midday off-peak rate. Regulators project a 9 percent shift of load out of the 5 to 8 p.m. window and enough deferred peaker spending to lower average bills 3 percent, but households with electric resistance heat or elderly residents at home all day would face higher costs.
+- id: T229
+  title: City requires diesel retrofit on all port trucks
+  domain: environment and energy
+  premise: The Port of Cattanway would require every drayage trucking company operating at its terminals to run only engines certified to the 2010 emissions standard or fitted with aftertreatment retrofits costing about $28,000 per truck. Terminal operators say the fleet of 1,900 trucks would cut nitrogen oxides 76 percent near schools and warehouse districts, while owner-operators earning a median $52,000 argue they cannot amortize the retrofit on five-year financing.
+- id: T230
+  title: National efficiency standard for data-center cooling
+  domain: environment and energy
+  premise: Federal legislation would set a minimum power-usage-effectiveness ratio of 1.25 for new data centers above 20 megawatts and require quarterly public disclosure of water withdrawals. Sponsors estimate the rule trims 14 terawatt-hours of annual electricity as AI capacity triples, while operators of the 340 facilities covered say liquid-cooling buildouts raise construction cost 11 percent and would slow projects in states with high land and power costs.
+- id: T231
+  title: Municipal purchase of backyard chickens and beehives ban repeal
+  domain: environment and energy
+  premise: The city council would lift its 90-year ban on keeping hens and beehives within city limits, allowing up to eight birds and two hives per parcel with a $40 permit. A 2024 survey found 61 percent of residents supportive, but the health department warns that unregulated compost and feed storage could draw rodents, and neighbors of two pilot flocks have already complained about noise and odor.
+- id: T232
+  title: National pipeline conversion to hydrogen blending
+  domain: environment and energy
+  premise: A federal program would offer $2.4 billion to allow 60 interstate natural-gas pipelines to blend up to 15 percent hydrogen by volume, starting with 1,800 miles of pipe serving 4 million homes. The energy department claims the blend cuts pipeline carbon about 9 percent without new construction, while appliance-safety engineers argue 15 percent causes flame instability and metering errors that would require replacing 12 million furnaces over 20 years.
+- id: T233
+  title: City pays contractors to weatherize private homes
+  domain: environment and energy
+  premise: The Bloomfield Energy Office would spend $26 million to fully weatherize 3,200 owner-occupied homes, prioritizing those below 200 percent of the federal poverty line, with air sealing, insulation, and heat-pump conversion at no upfront cost to the household. Modeling suggests 1.9 million therms of saved gas a year, but residents of the 6,800 homes excluded from the program have petitioned, arguing that income should not determine who gets a warm house.
+- id: T234
+  title: National requirement for battery second-life disclosure labels
+  domain: environment and energy
+  premise: A consumer rule would require every electric-vehicle and grid battery sold in the country to carry a standardized label stating usable-cycle life, recyclable material share, and the name of an approved recycler. The agencies estimate the rule raises retail prices 1 to 2 percent through added testing but cuts battery waste reaching landfills by 340,000 tons by 2035; importers counter that 1,400 small suppliers cannot afford certification and would exit the market.
+- id: T235
+  title: Curbside collection pays residents for sorted recycling
+  domain: environment and energy
+  premise: Marrow Bay would pay households $8 per month for participation in a pay-by-weight recycling program, funded by a $14 million reallocation from general waste hauling. Supporters say it could triple capture rates for aluminum and cardboard; opponents call it a $9 million annual subsidy for households that already sort.
+- id: T236
+  title: National feed-in tariff for community-owned microgrid projects
+  domain: environment and energy
+  premise: A federal program would guarantee 12 cents per kilowatt-hour for 20 years to projects majority-owned by residents, with a $4 billion budget cap. Rural organizers say it is the only route to local ownership; grid planners warn the guaranteed price exceeds avoided-cost estimates in some regions by 4 cents.
+- id: T237
+  title: City converts public buildings to all-electric by 2031
+  domain: environment and energy
+  premise: Fairmount would replace gas heat and stoves in 41 municipal buildings, prioritizing the four largest, at an estimated $27 million with $3.1 million added annual maintenance. Critics note the district's sewer rates already cover 60 percent of the bill and question whether libraries should absorb energy costs.
+- id: T238
+  title: National withdrawal of rural aquifer water for irrigated ag
+  domain: environment and energy
+  premise: A federal agency would cut permitted groundwater pumping in the High Plains aquifer district by 25 percent over a decade, with $600 million for transition to drip irrigation. Farm groups estimate 18 percent of irrigated acreage becomes marginal; hydrologists say pumping has dropped 40 feet since 1990 and must stop.
+- id: T239
+  title: Municipal ban on plastic bottled water at city events
+  domain: environment and energy
+  premise: Westlake would prohibit vendors from selling bottled water at all 90 city-permitted events and require refill stations at a cost of $1.2 million. Vendors argue the rule costs them $400,000 in concessions revenue; city staff estimate it removes 62 tons of bottles from landfills annually.
+- id: T240
+  title: Start high school at 9:30 a.m. district-wide
+  domain: schools and education
+  premise: The Fairhaven school board is weighing whether to push the start of high school classes from 7:45 a.m. to 9:30 a.m. to align with adolescent sleep research. Supporters cite a district survey in which 61 percent of juniors report getting under seven hours of sleep, while opponents point to the 40-minute later bus arrivals that would collide with parents' 8:00 a.m. shifts and delay after-school athletics.
+- id: T241
+  title: Replace standardized tests with portfolio reviews
+  domain: schools and education
+  premise: A national proposal would replace grade 3-8 standardized testing with twice-yearly portfolio reviews in which teachers and students present work to a panel of parents and educators. Backers argue the change would cut the 11 testing days now lost annually and reduce the reported 34 percent of teachers who spend days reviewing test prep. Critics counter that portfolios are harder to compare across districts and that without a common measure, families without advocates may get worse information about school quality.
+- id: T242
+  title: Fund school meals with a 2 percent property levy
+  domain: schools and education
+  premise: Ridgeway County proposes a 2 percent property tax levy dedicated exclusively to converting its 22 schools to scratch-cooked meals, adding roughly $4.1 million a year. Supporters say current frozen-meal participation sits at 38 percent and that fresh food is the cheapest lever on attendance and focus. Opponents note the median household would pay about $690 more annually while the district's 19 percent of students on free or reduced meals would see no change in what they are served unless the menu changes too.
+- id: T243
+  title: Ban homework in grades K-5 nationwide
+  domain: schools and education
+  premise: A federal education act would prohibit assigned homework in kindergarten through fifth grade and tie grant eligibility to compliance. Advocates point to research showing homework's academic benefit is statistically negligible before middle school, and to a state sample where 44 percent of third-graders reported weekly homework stress. Opponents argue the ban would strip low-income students of the only structured academic practice available at home and push the burden onto unregulated private tutoring.
+- id: T244
+  title: Convert half of high school to year-round calendar
+  domain: schools and education
+  premise: The Marisol Independent School District asks voters to move six of its nine high schools to a year-round calendar with 45-day intercessions, at an estimated cost of $6.8 million in staffing and facilities. Proponents say year-round schedules cut the summer learning slide that costs entering freshmen an average of two months of math gains. Detractors warn that constant session changes disrupt shift workers' childcare, complicate transfers between the three calendars, and cost more per pupil than simply extending the school day.
+- id: T245
+  title: Give families $7,500 per child in public choice funds
+  domain: schools and education
+  premise: A national plan would deposit $7,500 per public-school student into a restricted account usable for tutoring, materials, or private tuition at accredited schools. Supporters describe it as the largest expansion of parental choice in decades and note that 30 percent of families currently could not afford the $12,000 average tutoring cost that lifts a struggling reader a grade level. Opponents estimate the accounts would draw 8 percent of per-pupil funding away from schools serving the highest-need students and leave no public accountability mechanism for private providers.
+- id: T246
+  title: Require computer science in all middle schools
+  domain: schools and education
+  premise: The Ashbury school district proposes adding a year of computer science to the required curriculum for grades 6-8, hiring eight teachers at a first-year cost of $620,000. Supporters argue the region's tech employers have posted 1,400 open positions and that fewer than one in ten students currently take an introductory course. Opponents say the eight hires would displace equivalent sections of art or physical education, and that the field's tooling changes so fast that a fixed course may not age well.
+- id: T247
+  title: Lower the voting age to 16 for school board elections
+  domain: schools and education
+  premise: The state of Kestrel is considering a law letting 16- and 17-year-olds vote in school board and municipal elections, on the argument that students bear the consequences of decisions made decades out. A district pilot in two towns found 58 percent youth voter turnout among registered 16-year-olds, well above the 41 percent among adults. Opponents respond that school budgets are set by adults who pay them, that 16-year-olds are a small share of the electorate, and that campaign exposure at that age carries its own risks.
+- id: T248
+  title: Cut class sizes to 20 in grades K-3 only
+  domain: schools and education
+  premise: Bellhaven proposes capping early elementary classes at 20 students, down from the current average of 26, requiring 74 new classrooms and roughly $19 million in bonds. Supporters cite evidence that small classes in early grades raise reading scores by an average of 0.15 standard deviations, with the largest effect for students who enter behind. Skeptics note the gains often fade by grade 4, that the district would need to hire 90 teachers into a shortage, and that the money could instead fund half-day pre-K for all four-year-olds.
+- id: T249
+  title: Pay high school seniors a $500 grade bonus
+  domain: schools and education
+  premise: A national demonstration would pay seniors $500 for passing each core course, with about 12,000 students across 40 districts and a total price tag near $24 million. Proponents say the modest, immediate reward targets the 27 percent senior-year failure rate that most derails graduation and college enrollment. Critics argue the incentive rewards test-taking rather than learning, that $500 is too small to change study habits for the students who need most help, and that it invites grade inflation.
+- id: T250
+  title: Make civics the fourth core subject, tested
+  domain: schools and education
+  premise: Federal legislation would add a standards-based civics course in grade 11 with an end-of-course exam counting toward school accountability ratings. A coalition of historians and civic groups reports that only 23 percent of high school seniors can name three branches of government, down from 36 percent two decades ago. Opponents warn that adding a tested subject to an already crowded schedule squeezes out electives, and that a single exam measures memorization poorly compared with the deliberation and debate they actually want.
+- id: T251
+  title: Convert underperforming schools into community learning centers
+  domain: schools and education
+  premise: The city of Dunmore proposes reopening three of its lowest-enrolling schools as year-round community centers offering adult literacy, childcare, and job training alongside extended student hours, at $3.2 million annually. Supporters note the buildings sit empty 90 hours a week and that the same three neighborhoods have no library or after-school program within a mile. Opponents question whether adult and student users conflict, and argue that converting buildings avoids the harder question of why the schools lost students in the first place.
+- id: T252
+  title: Ten-week unpaid teacher internships tied to certification
+  domain: schools and education
+  premise: The state would require anyone seeking a new teaching license to complete a ten-week, unpaid residency in a high-need district before classroom assignment, with districts paying a $6,000 stipend instead of a salary. Supporters argue it fixes the theory-practice gap that new teachers report; opponents note it shuts out career-changers who cannot forgo a paycheck for three months, shrinking the applicant pool in districts that most need them.
+- id: T253
+  title: Free breakfast and lunch for all students nationally
+  domain: schools and education
+  premise: A federal program would make breakfast and lunch free at every public school for all students regardless of income, costing an estimated $31 billion a year funded by general revenue. Advocates say it removes the stigma of means-tested meals and ends lunch-shaming debates; critics counter that universal free meals cost roughly four times more than targeted ones and would drain aid from schools serving the highest-need students.
+- id: T254
+  title: Elect district school boards by ranked-choice voting
+  domain: schools and education
+  premise: Marrow County would move its at-large school board elections to ranked-choice balloting, adding about $180,000 to the annual election budget for tabulation software and voter outreach. Proponents say it pulls candidates toward the center and lifts turnout among voters of color from 22 to 41 percent in comparable counties; opponents argue ranked ballots confuse low-information voters and that the county should spend that money on civics materials instead.
+- id: T255
+  title: Cap out-of-school suspension at two days
+  domain: schools and education
+  premise: The Ridgeway district would limit any single out-of-school suspension to two days, reserving longer removals for weapons and assault cases and reallocating $400,000 to behavior coaches. Supporters report suspensions currently cut missed instructional time by a third but rarely change behavior; opponents warn that without real consequences, chronic disruptors will drive good teachers from the hardest schools.
+- id: T256
+  title: Replace letter grades with narrative reports K-8
+  domain: schools and education
+  premise: All K-8 classrooms in Bellhaven would shift from letter grades to three-times-yearly narrative reports plus a single mastery scale, with teachers given six paid hours to write them. Fans say it cuts grade inflation and reduces cheating; skeptics point out that high schools and colleges still sort students by GPA, and that narrative reports take 22 minutes per student where letter grades take four.
+- id: T257
+  title: Fund textbooks and buses with a $340 millage
+  domain: schools and education
+  premise: A proposed $340 million bond in Kestrel Township would buy a one-to-one device per student and replace 61 aging buses, raising the average homeowner's bill by $71 a year for eighteen years. Backers say both fleets and devices are past end-of-life and a bond beats the alternative of a 4 percent operating levy; opponents say eighteen years of debt locks the district out of raising pay during an inflation cycle.
+- id: T258
+  title: Weight high school GPA 25 percent for honors courses
+  domain: schools and education
+  premise: State universities would give a 25 percent GPA boost for honors, AP, and dual-enrollment courses rather than the current flat 10 percent, applying to admissions starting with the 2029 freshman class. Supporters argue it pushes students in rural districts to take rigorous courses they currently skip; critics counter that it advantages schools already offering those courses and penalizes students at the 1,900 schools that don't.
+- id: T259
+  title: Close the school year's last three weeks
+  domain: schools and education
+  premise: Pinehurst would shorten the school year by three weeks in late June and add those weeks as instructional time in August and September, keeping total contact hours unchanged. Advocates say June learning is already lost to vacations and heat with no air conditioning in 14 buildings; opponents cite childcare collapse for families in summer and the cost of tutoring camps at roughly $1,400 per child.
+- id: T260
+  title: Require 30 minutes daily of recess before lunch
+  domain: schools and education
+  premise: State law would require every elementary school to schedule at least thirty minutes of outdoor recess before lunch, shifting the midday block and adding $22 million for recess supervisors and covered play space. Pediatric researchers link pre-lunch recess to 15 percent less plate waste; superintends argue the schedule change eats into a literacy block already under pressure and that rain days will make compliance unenforceable.
+- id: T261
+  title: Hire teachers at 30 students with a $9,000 bonus
+  domain: schools and education
+  premise: The state would offer a $9,000 signing bonus, renewable for five years, to teachers who accept placements over 30 students in hard-to-staff schools, funded at $140 million. Supporters say the bonus beats the current lottery of substitutes and empty classrooms; unions counter that throwing money at class size without cutting it just pays teachers to absorb conditions the legislature refuses to fix.
+- id: T262
+  title: Let 16-year-olds enroll in any community college course
+  domain: schools and education
+  premise: A national-style dual enrollment guarantee would let any 16-year-old take community college courses tuition-free, capped at twelve credits a year and projected at $2.1 billion in state cost. Proponents note that 44 percent of eligible highers still don't enroll and call it the cheapest access lever available; community college presidents warn they will lose a third of their continuing-education revenue and lack seats for teenagers.
+- id: T263
+  title: Publish school-level teacher turnover rankings annually
+  domain: schools and education
+  premise: The education department would release an annual public ranking of every school's teacher turnover rate, along with three years of exit interview summaries, starting next spring. Advocates say transparency forces districts to confront why 38 percent of teachers leave Marrow's two schools; opponents fear the ranking will punish principals in poor neighborhoods, trigger defensive staffing games, and drive good teachers out before families see improvement.
+- id: T264
+  title: Mandate three days weekly in-person instruction, high school
+  domain: schools and education
+  premise: The Kestrel County school board would require high schools to hold three of five instructional days in person, cutting flexible scheduling to protect in-person time for hands-on courses. Supporters say attendance in district high schools fell from 88 to 79 percent since 2021 and that labs and shop classes cannot be done remotely; opponents say the mandate strips families in two townships, 34 miles from the nearest building, of any workable option.
+- id: T265
+  title: Tie 20 percent of teacher pay to student growth scores
+  domain: schools and education
+  premise: A national proposal would shift 20 percent of classroom teachers' salaries onto a value-added measure calculated from state test growth over three years. Advocates argue it targets the widest-pay-gap schools, where starting salaries in Marrow County run $11,000 below the state median; critics counter that a single-year score can swing 8 percentile points by chance and would push new teachers out of the lowest-scoring buildings first.
+- id: T266
+  title: Fund universal pre-K with a $190 million state bond
+  domain: schools and education
+  premise: State legislators would issue a $190 million bond to make pre-education free for all four-year-olds over ten years, phasing in 900 new slots per year. Backers point to a county study showing 41 percent of incoming first-graders read below grade level; opponents note the bond adds roughly $23 monthly to the median homeowner's tax bill and locks funding before the state settles its pension shortfall.
+- id: T267
+  title: Give schools 40 minutes daily for unstructured outdoor time
+  domain: schools and education
+  premise: A district would carve 40 minutes out of the instructional day for unstructured outdoor play in every grade through 6, funded by trimming 25 minutes from each of two other periods. Administrators say the change is needed after walking audits found 6 of 14 elementary schools lack a shaded play area; teachers' union officials say losing 50 minutes of reading and math time will widen the gap for the 31 percent of students already a year behind.
+- id: T268
+  title: Ban cell phones in schools through the tenth grade
+  domain: schools and education
+  premise: A statewide bill would prohibit personal phone use during the school day in grades K-10, with districts writing their own enforcement rules and no state funding for storage lockers. A pilot in three districts reported a 27 percent drop in classroom discipline referrals; parents of students with medical-monitoring devices and those who ride two buses home argue the ban ignores real supervision gaps.
+- id: T269
+  title: Convert 15 surplus buildings to neighborhood adult colleges
+  domain: schools and education
+  premise: The Fairhaven district would turn 15 underused buildings into evening adult colleges offering high school completion and trade certificates, using $46 million in deferred maintenance funds. Supporters say 3,100 local residents lack a diploma and the buildings sit empty six nights a week; the teachers' union warns that 220 classified staff faces layoff and that evening programs will draw money from the same facilities budget.
+- id: T270
+  title: City could pay 40% of municipal bus drivers' wages
+  domain: labour and welfare
+  premise: The city of Harrow Bend would create a municipal bus company, with the city budget covering 40% of driver wages — about $14 million of the $35 million annual payroll — instead of contracting the routes to a private operator. Supporters argue this stabilises service and pay; opponents say the same money would be needed to protect existing routes if the transit system's pension deficit also had to be funded.
+- id: T271
+  title: Raise city minimum wage to $22 by 2028
+  domain: labour and welfare
+  premise: The council is considering raising the municipal minimum wage for large employers from $17 to $22 per hour by 2028, covering roughly 41,000 workers in the city. Advocates say this closes the gap between wages and a two-bedroom rent of $1,650 a month; opponents counter that small businesses would cut hours or raise prices, and that the city cannot subsidise the difference.
+- id: T272
+  title: National two-week paid carer's leave mandate
+  domain: labour and welfare
+  premise: A national proposal would require all employers with more than 20 staff to provide two weeks of fully paid carer's leave per year, costing employers an estimated $3.1 billion a year. Proponents say it formalises support for people caring for ageing parents; opponents argue the cost would fall hardest on small firms and small-region employers who cannot spread the risk.
+- id: T273
+  title: City rents 200 empty flats for homeless families
+  domain: labour and welfare
+  premise: The city of Kestrel Bay would lease 200 empty apartments at market rates to house homeless families for two years, funded by a $6.2 million line in the housing budget. Supporters say this is faster than building new shelters; opponents say the money would do more as a permanent voucher programme, and that landlords would raise rents on the remaining stock.
+- id: T274
+  title: Four-day week for national civil service
+  domain: labour and welfare
+  premise: A national civil service reform would pilot a four-day week with no loss of pay for 62,000 federal employees over 18 months, at an estimated cost of $380 million. Advocates say it would raise retention and cut overtime; opponents argue that some services, like processing benefits claims, would simply shift to a five-day schedule and lose continuity.
+- id: T275
+  title: Guaranteed city interview for laid-off workers
+  domain: labour and welfare
+  premise: The city would guarantee an interview with a municipal employer to any resident who has been laid off from a job of at least a year and earns under $45,000, an estimated 9,400 people. Supporters say this removes a screening barrier; opponents say it wastes hiring managers' time and that the city cannot promise a job, only a meeting.
+- id: T276
+  title: National childcare wage subsidy for workers
+  domain: labour and welfare
+  premise: A national policy would give parents of children under six a wage subsidy covering 60% of childcare costs up to $1,100 a month per child, costing about $9 billion a year. Proponents say it makes work pay for second earners; opponents say the subsidy is capitalised into higher childcare fees, so providers capture most of the benefit.
+- id: T277
+  title: City to require disability quota on contracts
+  domain: labour and welfare
+  premise: The city would require companies bidding on municipal contracts worth over $250,000 to hire at least 5% of their workforce from a city disability registry, affecting about 180 contracts a year. Supporters say this opens doors for people who face persistent hiring bias; opponents argue it forces employers to hire on criteria they cannot control and invites token compliance.
+- id: T278
+  title: National right to disconnect after hours
+  domain: labour and welfare
+  premise: A national labour law would let employees refuse work calls or emails outside contracted hours without penalty, with an estimated 3.4 million workers in salaried roles affected. Advocates say it protects recovery time and reduces burnout; opponents say shift workers and small teams would be forced to overstaff to cover coverage gaps.
+- id: T279
+  title: City universal basic pension for over-65s
+  domain: labour and welfare
+  premise: The city of Northvale would pay a $520 monthly basic pension to every resident over 65 who has lived there ten years, at a cost of roughly $47 million a year. Supporters say it prevents elder poverty among people who missed national coverage; opponents say the city cannot sustain it alongside pension obligations and that it draws in higher-income retirees.
+- id: T280
+  title: National wage insurance for laid-off workers
+  domain: labour and welfare
+  premise: A national programme would top up the wages of workers who take a lower-paying job after a layoff, paying 50% of the wage gap for two years, capped at $9,000. Proponents say it smooths the income dip without discouraging job-taking; opponents argue employers would use it to justify cutting wages at hiring, and that it costs more than unemployment benefits.
+- id: T281
+  title: City to fund a guaranteed 30-hour workweek
+  domain: labour and welfare
+  premise: The city would contract with employers in three districts to guarantee workers at least 30 hours a week, covering roughly 6,700 people in retail and hospitality, funded by a $12 million levy. Supporters say it turns unpredictable gig-style hours into a livable floor; opponents say employers would replace the affected roles with automation or shift work to other districts.
+- id: T282
+  title: City to convert night parking enforcement to contractors
+  domain: labour and welfare
+  premise: Harborline would strip municipal parking enforcement of its 90 officers and hand the 3 a.m. shift to two private contractors paid per ticket issued. Defenders say it cuts a $6.1 million overrun; critics note officers who ticketed 40 citations a night now face contractors targeting 75.
+- id: T283
+  title: National sick-pay floor at 60% of wages
+  domain: labour and welfare
+  premise: A federal bill would force employers to pay 60% of wages for the first ten sick days, currently owed only in six countries in the bloc. Small firms say the average cost is $3,400 per employee per year; unions say unpaid leave pushes low-wage workers into shifts while feverish.
+- id: T284
+  title: City to scrap contractor-only ambulance standby shifts
+  domain: labour and welfare
+  premise: Marrow Bay pays a contractor $11 million to keep two ambulances on standby in the outer districts, and proposes folding those shifts into the city fire payroll. The city says in-house staffing saves $2.3 million a year; responders counter that fire crews cannot be pulled from calls for 12-hour standby.
+- id: T285
+  title: National extension of jobseeker benefits to 24 months
+  domain: labour and welfare
+  premise: The jobseeker benefit would run 24 months instead of the current 12, with payments tapering after month 14. The treasury scores it at 0.4% of GDP; a labour ministry study found 61% of long-term unemployment in Kestrel begins after month 13.
+- id: T286
+  title: City to pay scrap collectors per-kilometre for routes
+  domain: labour and welfare
+  premise: Vellsworth would pay its 140 informal scrap collectors a flat $0.42 per kilometre on certified routes, replacing a per-tonne rate they call unpredictable. Budget staff price the change at $1.8 million; collectors on flat rates earn about $610 a month more, but route audits could take six months.
+- id: T287
+  title: National retraining vouchers tradable between workers
+  domain: labour and welfare
+  premise: Each worker laid off in a covered trade would receive a $9,000 retraining voucher that could be sold to an employer for $6,000 in exchange for a two-year commitment. Government modelling says 38% of vouchers would be sold; trainer groups warn the market sets the price of training below cost.
+- id: T288
+  title: City to bar city-funded projects from subcontractor bidding
+  domain: labour and welfare
+  premise: Ardmore would require that any firm bidding on a $500,000-or-more city contract employ its own crews rather than subcontract more than 30% of the work. City hall estimates it will cut the bidder pool from 210 firms to 74; small builders call it the only route past the incumbent cartels.
+- id: T289
+  title: National pension age lifted to 68 by 2035
+  domain: labour and welfare
+  premise: The state pension age would rise in two-year steps from 66 to 68, reaching the new floor for anyone turning 60 after 2031. The actuarial office says it saves $14 billion a decade; a lifetime-earnings study puts median retirement age for men without degrees at 66.4.
+- id: T290
+  title: City to fund a paid summer apprenticeship ladder
+  domain: labour and welfare
+  premise: Northgate would pay 600 teenagers $19 an hour for 20-week summer apprenticeships with city trades departments, at a cost of $13.6 million a year. Apprenticeship directors say 71% convert to year-round posts; budget staff note the same money covers 900 hours of adult retraining.
+- id: T291
+  title: National shift-differential pay for night and weekend work
+  domain: labour and welfare
+  premise: A federal standard would add 25% to the base rate for any shift starting between 10 p.m. and 6 a.m., and 15% for Saturdays. Retail and hospital employers together estimate a $7.2 billion national bill; a 2019 survey found 34% of night-shift staff are under 25.
+- id: T292
+  title: City to end rent supplements for new welfare recipients
+  domain: labour and welfare
+  premise: Marrow Bay would stop issuing its $800-a-month rent supplement to anyone whose welfare case opened after July, while honouring existing recipients for their five-year term. The housing office calls the cap a $4.9 million saving; shelter staff say 42% of new cases are families already evicted.
+- id: T293
+  title: National right to demand a written shift schedule a month ahead
+  domain: labour and welfare
+  premise: Employers with more than 50 staff would have to publish rosters four weeks out and pay a half-shift penalty for late changes. The chamber of commerce puts compliance at $1,900 per site per year; warehouse staff report 3 in 10 receive schedules with less than 48 hours' notice.
+- id: T294
+  title: National wage subsidy for hiring long-term unemployed workers
+  domain: labour and welfare
+  premise: Government would pay employers 50% of first-year wages, capped at €18,000, for jobseekers unemployed longer than twelve months. Supporters say it breaks the 'never worked' barrier that locks 140,000 people out of the ladder; critics say the €1.1 billion bill mostly rewards hiring that would have happened anyway.
+- id: T295
+  title: City to publish pay bands for every municipal job
+  domain: labour and welfare
+  premise: Northgate would publish the salary band, shift rules and promotion steps for all 6,200 municipal posts on a public register before each vacancy opens. Advocates argue pay secrecy widens gender and race gaps in a workforce that is 44% women; opponents warn that fixed bands make it harder to reward unusually strong performers.
+- id: T296
+  title: National earnings replacement at 70% for single parents
+  domain: labour and welfare
+  premise: Unemployment insurance would replace 70% of earnings, up to €3,400 a month, for single parents with children under twelve, for the first 180 days of a claim. Backers say current 55% replacement pushes these households deeper into arrears; opponents counter that a richer benefit shortens the job-search pressure that gets people back to work.
+- id: T297
+  title: City to fund wage costs of social enterprise cleaning firms
+  domain: labour and welfare
+  premise: The city would cover 30% of wage costs for firms that hire at least half their staff from a welfare waiting list, worth about €2.4 million across nine contracts. Supporters call it the fastest route out of benefit dependency; opponents say it lets private cleaning firms pass their labour costs onto residents.
+- id: T298
+  title: National three-month benefit top-up after prison release
+  domain: labour and welfare
+  premise: People leaving prison would receive a €900 monthly top-up for three months, plus a caseload-capped adviser, to cover the gap before their first wage. Supporters point to a 61% one-year reoffending rate among the released and unbanked; critics argue cash handouts do little without housing and that employers may discount ex-offenders anyway.
+- id: T299
+  title: City to require heat-resilience pay for outdoor workers
+  domain: labour and welfare
+  premise: Municipal contracts would pay outdoor workers a €3.10 hourly premium whenever the forecast high exceeds 32°C, affecting roughly 1,800 park, construction and street-cleaning staff a year. Supporters say heatstroke risk is a safety issue no worker should refuse to raise; contractors counter that premiums distort bids and that shaded rest schedules cost less.

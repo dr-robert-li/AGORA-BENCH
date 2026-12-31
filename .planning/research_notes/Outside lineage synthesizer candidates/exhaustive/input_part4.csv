@@ -1,0 +1,213 @@
+repo_id,params_B,created,likes,downloads,same_param_count_repos,downloads_all_same_count,top_orgs_same_count,architectures,model_type,pipeline
+RecursiveSI/flint,39.785,2026-10-21,1261,31770,16,40447,RecursiveSI:3 balllvin:2 TechnoBaptist:1,FlintForCausalLM,flint,text-generation
+RedMod/24l_half_rope_merge_4bit,20.214,2026-04-07,0,8,1,8,RedMod:1,BailingMoeV2ForCausalLM,,
+RedMod/288e_20l_exp_only_all,20.888,2026-04-24,0,12,1,12,RedMod:1,BailingMoeV2ForCausalLM,,
+RedMod/grpo_hmpo_iter19_intellect,20.214,2026-07-18,0,11,7,3747,RedMod:2 deepgrove:1 ApacheOne:1,MapleForCausalLM,,
+reinforce20001/Kimi-Linear-48B-A3B-Instruct-FP8-Block,49.126,2025-11-30,0,50,1,50,reinforce20001:1,KimiLinearForCausalLM,kimi_linear,
+reinforce20001/Kimi-Linear-48B-A3B-Instruct-FP8-Dynamic,49.152,2025-11-30,0,43,1,43,reinforce20001:1,KimiLinearForCausalLM,kimi_linear,
+reinforce20001/Kimi-Linear-48B-A3B-Instruct-NVFP4,28.512,2025-12-02,0,44,1,44,reinforce20001:1,KimiLinearForCausalLM,kimi_linear,
+RekaAI/reka-flash-3,20.905,2025-03-11,390,1514,5,1926,RekaAI:2 mrfakename:1 sail-ai:1,LlamaForCausalLM,llama,
+ReliableAI/UCCIX-Llama3.1-70B-Instruct-19122024-fixed-prompt,70.668,2025-01-14,0,5,1,5,ReliableAI:1,LlamaForCausalLM,llama,
+RESMPDEV/WukongV2-Mixtral-8x7B-V0.1,46.703,2024-05-26,5,28,5,151,CYFRAGOVPL:4 RESMPDEV:1,MixtralForCausalLM,mixtral,text-generation
+rhymes-ai/Aria,25.307,2024-09-26,638,20260,4,22532,rhymes-ai:1 m-ric:1 AbteeXAILab:1,AriaForConditionalGeneration,aria,image-text-to-text
+rhymes-ai/Aria-sequential_mlp,25.307,2024-10-17,17,62,8,657,rhymes-ai:4 Aria-UI:2 sheldonrobinson:1,AriaForConditionalGeneration,aria,image-text-to-text
+Rich-J/subnet29_upload_c00_Feb13_0,20.086,2025-02-13,0,9,1,9,Rich-J:1,LlamaForCausalLM,llama,text-generation
+RichardErkhov/01-ai_-_Yi-34B-Chat-4bits,34.912,2024-05-03,0,17,2,23,RichardErkhov:1 GrennKren:1,LlamaForCausalLM,llama,text-generation
+RichardErkhov/deepseek-ai_-_deepseek-coder-33b-base-4bits,33.857,2024-04-22,0,65,2,125,RichardErkhov:2,LlamaForCausalLM,llama,text-generation
+RichardErkhov/EleutherAI_-_gpt-neox-20b-4bits,20.866,2024-04-23,0,19,1,19,RichardErkhov:1,GPTNeoXForCausalLM,gpt_neox,text-generation
+RichardErkhov/EleutherAI_-_gpt-neox-20b-8bits,20.557,2024-04-23,0,13,1,13,RichardErkhov:1,GPTNeoXForCausalLM,gpt_neox,text-generation
+RichardErkhov/meta-llama_-_CodeLlama-34b-hf-4bits,34.263,2024-04-21,0,113,4,298,RichardErkhov:4,LlamaForCausalLM,llama,text-generation
+RichardErkhov/meta-llama_-_CodeLlama-70b-hf-4bits,70.047,2024-04-21,0,115,1,115,RichardErkhov:1,LlamaForCausalLM,llama,text-generation
+RichardErkhov/NousResearch_-_Meta-Llama-3-70B-4bits,71.623,2024-04-28,0,19,20,184,iamraymondlow:5 LlamaFinetune:2 stepenZEN:2,LlamaForCausalLM,llama,text-generation
+RichardErkhov/NousResearch_-_Nous-Hermes-2-Mixtral-8x7B-SFT-4bits,47.429,2024-04-27,0,17,2,30,RichardErkhov:2,MixtralForCausalLM,mixtral,text-generation
+ricursiveAI/Ripple-65B-Base-Preview,64.783,2026-10-14,29,1651,19,17454,schonsense:6 ricursiveAI:2 eyes-ml:2,RicursiveForCausalLM,ricursive,
+ricursiveAI/Ripple-65B-Preview-NVFP4,39.617,2026-11-04,49,7974,1,7974,ricursiveAI:1,RicursiveForCausalLM,ricursive,
+rizla/rizla-69,68.796,2024-02-24,0,29,1,29,rizla:1,LlamaForCausalLM,llama,text-generation
+rizla/rizla55b,55.286,2024-02-02,0,41,1,41,rizla:1,LlamaForCausalLM,llama,text-generation
+rmdhirr/cohesivemoetest,26.458,2025-05-23,0,8,1,8,rmdhirr:1,CohesiveMoE,cohesive-moe,
+robbyant/lingbot-video-moe-30b-a3b,30.085,2026-07-08,132,25965,2,26102,robbyant:2,,,
+robertgshaw2/llama-3-act-order,71.088,2024-10-09,0,8,6,63,stan-hua:2 robertgshaw2:1 mgoin:1,LlamaForCausalLM,llama,
+rschirem/mixtral-AbstractGenius,48.186,2024-02-25,0,12,1,12,rschirem:1,MixtralForCausalLM,mixtral,text-generation
+RyotaKadoya1993/MoE_Test,21.624,2024-04-20,0,24,1,24,RyotaKadoya1993:1,MixtralForCausalLM,mixtral,text-generation
+sagea-ai/sage-oss-40b,39.795,2025-10-16,2,31,5,1519,IQuestLab:2 sagea-ai:1 baodoo:1,SAGELoopCoderForCausalLM,sageloopcoder,text-generation
+sambanovasystems/SambaLingo-Arabic-Chat-70B,69.392,2024-04-15,3,48,3,125,sambanovasystems:3,LlamaForCausalLM,llama,text-generation
+samiyousef/Command-R-4-bit,35.495,2024-04-30,0,27,1,27,samiyousef:1,CohereForCausalLM,cohere,text-generation
+Sapnous-AI/Sapnous-VR-47B,47.392,2025-03-26,0,19,1,19,Sapnous-AI:1,SapnousT1ForCausalLM,sapnous_t1,image-text-to-text
+sarvamai/sarvam-30b,32.153,2026-03-03,240,4689,22,7033,sarvamai:2 mygitphase:2 aoxo:1,SarvamMoEForCausalLM,sarvam_moe,text-generation
+saucam/Experto-4X8B-untrained,30.579,2024-04-27,0,11,1,11,saucam:1,LlamaForCausalLM,llama,text-generation
+saucam/Hikari-4x7B,24.285,2024-03-29,2,22,1,22,saucam:1,MixtralForCausalLM,mixtral,text-generation
+Saxo/Linkbricks-Horizon-AI-Japanese-Avdvanced-V11-70B,70.554,2024-12-26,0,74,5,233,Saxo:3 bruhzair:1 sh0ck0r:1,LlamaForCausalLM,llama,text-generation
+sbintuitions/sarashina2-70b,70.13,2024-08-06,17,178,2,220,sbintuitions:1 japawblob:1,LlamaForCausalLM,llama,
+schauppi/WizardCoder-1.0-34B,33.747,2023-08-28,0,42,1,42,schauppi:1,LlamaForCausalLM,llama,text-generation
+ScienceOne-AI/S1-Omni-Image,53.959,2026-06-12,4,35,1,35,ScienceOne-AI:1,S1OmniImageModel,s1-omni-image-sharded,
+ScienceOne-AI/S1-Omni-Image-Preview,29.356,2026-02-05,2,14,1,14,ScienceOne-AI:1,S1OmniImageModel,s1-omni-image,
+scrapegoat/butterfly-tipping-point-50B,50.897,2026-08-29,0,41,2,63,scrapegoat:2,ButterflyTippingPointForCausalLM,butterfly_tipping_point,
+sebastian-salazar1/aya-expanse-32b-w8a8,34.397,2026-04-18,0,9,1,9,sebastian-salazar1:1,CohereForCausalLM,cohere,
+secemp9/Kimi-Linear-REAP-35B-NVFP4A16,20.097,2026-03-08,1,32,1,32,secemp9:1,KimiLinearForCausalLM,kimi_linear,
+selfspin/DriveWeaver-ckpt,20.388,2026-04-08,0,0,1,0,selfspin:1,,,
+senseable/moe-x33,58.942,2024-01-15,0,62,1,62,senseable:1,MixtralForCausalLM,mixtral,text-generation
+SenseLLM/ReflectionCoder-CL-34B,33.744,2024-05-28,0,9233,1,9233,SenseLLM:1,LlamaForCausalLM,llama,text-generation
+SenseLLM/ReflectionCoder-DS-33B,33.34,2024-05-28,4,9260,1,9260,SenseLLM:1,LlamaForCausalLM,llama,text-generation
+sensenova/SenseNova-U1-A3B-MoT-SFT,38.738,2026-05-04,10,66,3,214,sensenova:2 Jiahui347014527:1,NEOChatModel,neo_chat,
+ServiceNow-AI/Apriel-Voice-27B-preview,27.229,2026-10-13,104,1386,1,1386,ServiceNow-AI:1,AprielVoiceModel,aprielvoice,audio-text-to-text
+sh2orc/llama-3-Korean-Bllossom-70B-AWQ,70.829,2024-05-10,1,31,1,31,sh2orc:1,LlamaForCausalLM,llama,text-generation
+shadowWarRior/gpt-oss-20b-hqq-4bit,20.596,2025-09-03,1,15,1,15,shadowWarRior:1,GPTNeoXForCausalLMHQQ,gpt_oss,
+shanjiaz/gpt-oss-120b-nvfp4-modelopt,59.021,2025-09-24,6,36,1,36,shanjiaz:1,GptOssForCausalLM,gpt_oss,
+shanjiaz/gpt-oss-20b-nvfp4,20.636,2025-09-25,0,27,1,27,shanjiaz:1,GptOssForCausalLM,gpt_oss,
+SharryOG/Sharry,43.173,2024-05-11,0,12,1,12,SharryOG:1,LlamaForCausalLM,llama,text-generation
+shi-labs/CuMo-mixtral-8x7b,47.711,2024-05-06,3,15,1,15,shi-labs:1,LlavaMixtralForCausalLM,llava_mixtral,text-generation
+ShiftAddLLM/opt66b-3bit-acc,65.72,2024-06-22,0,13,1,13,ShiftAddLLM:1,OPTForCausalLM,opt,text-generation
+Sica-Quants-1/KoboldAI_GPT-NeoX-20B-Erebus_FP8,20.557,2024-09-13,0,16,1,16,Sica-Quants-1:1,GPTNeoXForCausalLM,gpt_neox,
+Sica-Quants-1/KoboldAI_OPT-30B-Erebus_FP8,29.978,2024-09-13,0,16,1,16,Sica-Quants-1:1,OPTForCausalLM,opt,
+Sica-Quants-1/Tenebra_PreAlpha_128g_3BIT,30.527,2023-12-14,0,23,2,39,Sica-Quants-1:2,LlamaForCausalLM,llama,text-generation
+Sica-Trim/60_Layers,53.441,2025-11-02,0,7,1,7,Sica-Trim:1,LlamaForCausalLM,llama,
+Simbaprince/DippyAI_Challenge3,72.697,2025-02-19,0,6,1,6,Simbaprince:1,LlamaForCausalLM,llama,text-generation
+SimpleTuner/cosmos3-component-generation-layers-bf16-super,31.258,2026-07-20,0,101,1,101,SimpleTuner:1,,,
+SimpleTuner/cosmos3-component-generation-layers-bf16-super-i2v,31.236,2026-07-21,0,199,1,199,SimpleTuner:1,,,
+SimpleTuner/cosmos3-component-generation-layers-bf16-super-t2i,31.236,2026-07-20,0,128,1,128,SimpleTuner:1,,,
+skt/A.X-3.1,34.671,2025-07-23,49,2781,4,2846,skt:1 OpenLLM-Korea:1 nicoboss:1,LlamaForCausalLM,llama,text-generation
+soketlabs/EKA-1,26.3,2026-11-30,117,4437,1,4437,soketlabs:1,EkaV1ForCausalLM,eka_v1,text-generation
+sosoai/hansoldeco-llama3-70b-bnb-unsloth-v0.1,72.697,2024-04-25,0,13,3,34,sosoai:1 sanjay920:1 livmonne:1,LlamaForCausalLM,llama,text-generation
+SotiriosKastanas/tiiuae-falcon-40b-instruct-4-bit-bnb,41.94,2024-06-21,0,16,1,16,SotiriosKastanas:1,FalconForCausalLM,falcon,text-generation
+sprisa/Inkling-2-Mini-oQ6e,26.389,2026-11-22,0,54,2,81,sprisa:1 tegsvenson:1,Inkling2LoopForConditionalGeneration,inkling2_loop,image-text-to-text
+srswti/axe-superveloce-jota-118b-r10-nvfp4,60.174,2026-08-19,0,18,1,18,srswti:1,LagunaForCausalLM,laguna,
+srswti/axe-superveloce-jota-118b-r15-nvfp4,56.928,2026-08-19,0,21,1,21,srswti:1,LagunaForCausalLM,laguna,
+srswti/axe-superveloce-jota-118b-r20-nvfp4,53.683,2026-08-19,0,23,1,23,srswti:1,LagunaForCausalLM,laguna,
+Ssdw1r/v3_small_test1,37.16,2026-06-15,0,10,2,12,Ssdw1r:2,DeepseekV3ForCausalLM,deepseek_v3,
+stan-hua/Meta-Llama-3.1-70B-Instruct-LC-RTN-W4A16-KV4,71.088,2024-11-05,0,6,2,12,stan-hua:2,LlamaForCausalLM,llama,
+stan-hua/Meta-Llama-3.1-70B-Instruct-LC-RTN-W8A16,70.56,2024-11-04,0,10,4,31,stan-hua:2 FabioTrindade:2,LlamaForCausalLM,llama,text-generation
+StarLiu714/MOF-deprecated,20.339,2026-02-11,0,0,2,0,StarLiu714:2,,,
+stdstu123/Lynnreal-Omni-2-flash,34.861,2026-12-08,1,78,1,78,stdstu123:1,,,
+stdstu123/Lynnreal-Omni-2-flash-3-step-distil,31.343,2026-12-08,1,82,1,82,stdstu123:1,,,
+stdstu123/LynnReal-Onmi-flash-beta-0.1,27.961,2026-09-13,6,58,1,58,stdstu123:1,,,
+stepfun-ai/Step-Audio-R1,33.487,2025-11-18,147,17,2,2210,stepfun-ai:2,StepAudio2ForCausalLM,step_audio_2,audio-text-to-text
+stepfun-ai/stepvideo-t2v-turbo,29.342,2025-02-12,99,0,4,12,stepfun-ai:1 jbilcke-hf:1 RiverHe:1,,,
+Subh23/Meta-Llama-3-70B-Instruct-4bit,72.697,2024-06-29,0,0,1,0,Subh23:1,LlamaForCausalLM,llama,text-generation
+SudoRose/Slim-Llama3.1-405B,71.144,2025-12-07,0,4,1,4,SudoRose:1,LlamaForCausalLM,llama,
+sumedh-decompute/pruned_model,71.12,2025-03-06,0,4,3,14,sumedh-decompute:3,LlamaForCausalLM,llama,
+SuperbEmphasis/Velvet-Eclipse-v0.1-3x12B-MoE,29.864,2025-04-14,2,42,1,42,SuperbEmphasis:1,MixtralForCausalLM,mixtral,
+SuperbEmphasis/Velvet-Eclipse-v0.1-4x12B-MoE-EVISCERATED,34.94,2025-04-17,0,25,1,25,SuperbEmphasis:1,MixtralForCausalLM,mixtral,
+swiss-ai/Apertus-70B-Instruct-2509,70.6,2025-09-01,193,4532,11,6281,kkaushik02:3 surelio:3 swiss-ai:2,ApertusForCausalLM,apertus,text-generation
+swiss-ai/Apertus-v1.5-70B,72.006,2026-07-24,161,3911,4,4429,swiss-ai:3 cpral:1,Apertus1p5ForConditionalGeneration,apertus1p5,image-text-to-text
+swiss-ai/Apertus-v1.5-70B-base,71.942,2026-09-23,4,130,1,130,swiss-ai:1,Apertus1p5ForConditionalGeneration,apertus1p5,image-text-to-text
+takumar24/Laguna-XS.2-NVFP4,33.443,2026-11-11,0,38,2,138,takumar24:1 deepakku-redhat:1,LagunaForCausalLM,laguna,text-generation
+tangering-ai/Clara-70B-Q4bit,72.697,2024-10-29,0,9,1,9,tangering-ai:1,LlamaForCausalLM,llama,text-generation
+taoism99/Teutonic-XXIV-5FnnkHKa-352bbfb7,24.873,2026-05-03,0,15,1,15,taoism99:1,QuasarForCausalLM,quasar,text-generation
+TareksTesting/Alkahest-V4.8-LLaMa-70B,70.554,2025-04-18,0,2,3,9,TareksTesting:2 Frostyeyes:1,LlamaForCausalLM,llama,
+Taykhoom/Evo2-40B-1M,41.118,2026-06-06,1,38,1,38,Taykhoom:1,Evo2ForCausalLM,evo2,text-generation
+Taykhoom/Evo2-40B-8K,40.331,2026-06-06,0,35,1,35,Taykhoom:1,Evo2ForCausalLM,evo2,text-generation
+TechxGenus/c4ai-command-r-v01-AWQ,37.078,2024-04-29,0,93,7,235,TechxGenus:2 IlyaGusev:2 shuyuej:2,CohereForCausalLM,cohere,text-generation
+TechxGenus/Meta-Llama-3-70B-Instruct-GPTQ,70.56,2024-04-19,15,25,60,2197,alpindale:4 federicomarcuzzi:3 FabioTrindade:3,LlamaForCausalLM,llama,text-generation
+TeeZee/NEBULA-XB-v1.0,23.818,2024-03-24,0,51,3,124,TeeZee:3,LlamaForCausalLM,llama,text-generation
+Tele-AI/T1-35B,35.435,2025-04-28,2,55,2,108,Tele-AI:2,TeleChat2ForCausalLM,telechat,
+Tele-AI/TeleChat3-36B-Thinking,36.24,2025-12-24,19,380,3,445,Tele-AI:2 FlagRelease:1,TeleChat3ForCausalLM,telechat3,
+tencent/Hy-Embodied-VLM-1.0,30.527,2026-07-14,25,577,1,577,tencent:1,HYV3VLForConditionalGeneration,hy_v3_vl,image-text-to-text
+terryyz/ds-8x6.7b-top-2-universal-evol-instruct-5e-5_bs_64_epoch_4,37.042,2024-03-28,0,11,2,22,terryyz:2,LlamaMoEUpscalingForCausalLM,llama_moe_upscaling,text-generation
+theblackcat102/Nous-Hermes-2-Mixtral-8x7B-18m-DPO-raw,29.439,2024-02-25,0,23,1,23,theblackcat102:1,MixtralForCausalLM,mixtral,text-generation
+theblackcat102/Nous-Hermes-2-Mixtral-8x7B-18m-DPO-raw-q4,29.895,2024-02-25,0,19,1,19,theblackcat102:1,MixtralForCausalLM,mixtral,text-generation
+theblackcat102/Nous-Hermes-2-Mixtral-8x7B-20m-DPO-raw,31.905,2024-02-25,0,22,1,22,theblackcat102:1,MixtralForCausalLM,mixtral,text-generation
+theblackcat102/whale-v3-base-merged,37.446,2025-01-10,0,22,2,37,theblackcat102:2,DeepseekV3ForCausalLM,deepseek_v3,text-generation
+TheBloke/8x7B-MoE-test-NOT-MIXTRAL-GPTQ,38.029,2023-12-17,2,56,1,56,TheBloke:1,MixtralForCausalLM,mixtral,text-generation
+TheBloke/Chinese-Alpaca-33B-SuperHOT-8K-GPTQ,32.772,2023-06-30,11,57,1,57,TheBloke:1,LlamaForCausalLM,llama,text-generation
+TheBloke/Chupacabra-8x7B-MoE-GPTQ,46.712,2023-12-17,1,34,10,250,TheBloke:4 orion-penner:3 DSAiLab:1,MixtralForCausalLM,mixtral,text-generation
+TheBloke/CodeLlama-34B-Instruct-GPTQ,33.747,2023-08-25,73,190,7,924,TheBloke:3 Mediocreatmybest:2 RichardErkhov:2,LlamaForCausalLM,llama,text-generation
+TheBloke/dromedary-65B-lora-GPTQ,65.292,2023-05-12,6,27,8,294,TheBloke:8,LlamaForCausalLM,llama,text-generation
+TheBloke/falcon-40b-instruct-GPTQ,41.839,2023-05-27,197,249,2,282,TheBloke:2,RWForCausalLM,RefinedWeb,text-generation
+TheBloke/galactica-30B-evol-instruct-70K-GPTQ,30.331,2023-06-17,11,80,1,80,TheBloke:1,OPTForCausalLM,opt,text-generation
+TheBloke/h2ogpt-oasst1-512-30B-GPTQ,32.533,2023-05-11,5,22,21,887,TheBloke:21,LlamaForCausalLM,llama,text-generation
+TheBloke/L2-MythoMax22b-Instruct-Falseblock-GPTQ,21.831,2023-08-21,10,26,1,26,TheBloke:1,LlamaForCausalLM,llama,text-generation
+TheBloke/LLaMA-65B-AWQ,65.286,2023-09-20,2,10,1,10,TheBloke:1,LlamaForCausalLM,llama,text-generation
+TheBloke/MAmmoTH-70B-GPTQ,68.983,2023-09-20,0,32,1,32,TheBloke:1,LlamaForCausalLM,llama,text-generation
+TheBloke/Nous-Puffin-70B-GPTQ,68.983,2023-08-24,3,24,11,227,TheBloke:6 Sica-Quants-1:2 mahihossain666:1,LlamaForCausalLM,llama,text-generation
+TheBloke/OpenAssistant-SFT-7-Llama-30B-GPTQ,32.533,2023-04-29,35,102,1,102,TheBloke:1,LlamaForCausalLM,llama,text-generation
+TheBloke/sonya-medium-x8-MoE-GPTQ,69.936,2024-01-06,3,38,1,38,TheBloke:1,MixtralForCausalLM,mixtral,text-generation
+TheBloke/Starling-LM-alpha-8x7B-MoE-GPTQ,46.712,2023-12-16,2,27,1,27,TheBloke:1,MixtralForCausalLM,mixtral,text-generation
+TheBloke/Uncensored-Frank-33b-GPTQ,32.533,2023-09-20,7,35,3,59,TheBloke:1 Sica-Quants-1:1 ZeusLabs:1,LlamaForCausalLM,llama,text-generation
+TheBloke/WizardLM-30B-GPTQ,32.533,2023-06-06,18,96,3,215,TheBloke:3,LlamaForCausalLM,llama,text-generation
+TheBloke/WizardLM-33B-V1.0-Uncensored-AWQ,32.529,2023-09-19,5,21,38,671,Nutanix:18 ContextualAI:8 TheBloke:3,LlamaForCausalLM,llama,text-generation
+TheBloke/WizardLM-Uncensored-Falcon-40B-GPTQ,41.839,2023-06-03,60,142,1,142,TheBloke:1,RWForCausalLM,RefinedWeb,text-generation
+TheDrummer/Hindsight-70B-v1,70.554,2025-05-07,11,0,3,76,CYFRAGOVPL:2 TheDrummer:1,LlamaForCausalLM,llama,
+thinkingmachines/Inkling-2-Mini,26.389,2026-11-17,4218,432732,82,491649,neutronbits:4 guibibeau:4 thinkingmachines:2,Inkling2LoopForConditionalGeneration,inkling2_loop,image-text-to-text
+Thireus/WizardLM-70B-V1.0-BF16,68.977,2023-09-19,0,13,9,329,nbalepur:2 ChenMnZ:2 Thireus:1,LlamaForCausalLM,llama,text-generation
+thnkinbtfly/llada2.0-flash-nvfp4,52.105,2026-03-04,0,13,2,30,thnkinbtfly:2,LLaDA2MoeModelLM,llada2_moe,
+thnkinbtfly/llada2.0-flash-nvfp4-mlp-only,52.961,2026-03-04,0,14,2,29,thnkinbtfly:2,LLaDA2MoeModelLM,llada2_moe,
+TigerResearch/tigerbot-70b-chat-v6,69.519,2024-03-11,2,27,2,44,TigerResearch:2,LlamaForCausalLM,llama,text-generation
+Tiiny/SmallThinker-21BA3B-Instruct,21.507,2025-07-26,113,384,1,384,Tiiny:1,,,text-generation
+tiiuae/falcon-40b,41.836,2023-05-24,2436,13662,5,13694,tiiuae:1 yujiepan:1 AIDSC:1,FalconForCausalLM,falcon,text-generation
+tiiuae/Falcon-H1-34B-Base,33.643,2025-05-01,14,875,5,5904,tiiuae:2 nicoboss:1 unsloth:1,FalconH1ForCausalLM,falcon_h1,text-generation
+TildeAI/TildeOpen-30b,30.678,2025-08-19,172,2680,12,3288,matiss:4 TildeAI:2 pazars:2,LlamaForCausalLM,llama,text-generation
+TNSA/NGen-5-20B-A3B,20.465,2026-11-07,2,287,1,287,TNSA:1,NGen5MoeForConditionalGeneration,ngen5_moe,text-generation
+TNSA/NGen-5-61B-A10B,60.666,2026-11-07,0,45,1,45,TNSA:1,NGen5MoeForConditionalGeneration,ngen5_moe,text-generation
+tokyotech-llm/Swallow-70b-instruct-hf,69.16,2023-12-11,37,156,2,215,tokyotech-llm:2,LlamaForCausalLM,llama,text-generation
+TomGrc/FusionNet_passthrough,21.201,2024-01-01,1,48,2,96,TomGrc:2,LlamaForCausalLM,llama,text-generation
+TOTORONG/Solon_MOE_22B_A17B,22.525,2026-08-29,10,38,1,38,TOTORONG:1,SolonMoEForCausalLM,solon_moe,
+Trelis/deepseek-coder-33b-instruct-function-calling-v3,33.34,2023-12-26,4,0,2,26,Trelis:1 AI4DS:1,LlamaForCausalLM,llama,text-generation
+Trelis/deepseek-llm-67b-chat-function-calling-v3,67.386,2023-12-05,8,0,1,0,Trelis:1,LlamaForCausalLM,llama,text-generation
+Treza12/Tester11,21.335,2024-09-28,0,9,3,30,Treza12:3,MixtralForCausalLM,mixtral,
+trillionlabs/Tri-21B,20.726,2025-07-19,47,5,5,536,trillionlabs:3 KnutJaegersberg:2,TrillionForCausalLM,trillion,text-generation
+trillionlabs/Tri-70B-preview-SFT,70.491,2025-08-01,43,146,3,169,trillionlabs:1 nicoboss:1 maywell:1,TrillionForCausalLM,trillion,text-generation
+Troy-Codes/Moo,38.673,2025-02-22,0,9,8,104,SuperbEmphasis:5 Troy-Codes:1 nbeerbower:1,MixtralForCausalLM,mixtral,
+ubicloud/DeepSeek-R1-Pruned-50B,49.636,2026-01-12,0,24,2,42,ubicloud:1 tfc101728:1,DeepseekV3ForCausalLM,deepseek_v3,text-generation
+UFNLP/MedGPT-oss,21.232,2026-04-22,3,25,1,25,UFNLP:1,MedGptOssModel,medgpt_oss,image-text-to-text
+Undi95/Llamix2-MLewd-4x13B,38.497,2023-12-15,66,96,1,96,Undi95:1,MixtralForCausalLM,mixtral,text-generation
+Undi95/NeMoe,21.056,2024-07-28,2,16,2,33,Undi95:1 theNovaAI:1,MixtralForCausalLM,mixtral,text-generation
+Undi95/Nethena-MLewd-Xwin-23B,22.849,2023-10-31,14,44,1,44,Undi95:1,LlamaForCausalLM,llama,text-generation
+Undi95/OpenDolphinMaid-4x7b,24.154,2024-01-14,6,15,1,15,Undi95:1,MixtralForCausalLM,mixtral,text-generation
+upstage/solar-pro-preview-pretrained,22.14,2024-08-29,62,0,3,4682,upstage:2 OpenLLM-Korea:1,SolarForCausalLM,solar,text-generation
+ura-hcmut/MixSUraV,47.027,2024-03-10,1,0,1,0,ura-hcmut:1,LlavaMixtralForCausalLM,llava_mixtral,image-text-to-text
+utter-project/EuroLLM-22B-Instruct-Preview,22.637,2025-06-09,8,1599,9,15453,utter-project:3 HostYourAI:2 laurent-maille:1,LlamaForCausalLM,llama,text-generation
+veader714/dark-champion-fork,20.922,2025-03-05,0,15,1,15,veader714:1,MixtralForCausalLM,mixtral,text-generation
+veeru2706/vritlellm-70b-clean-merged,37.402,2026-05-10,0,7,1,7,veeru2706:1,LlamaForCausalLM,llama,
+VoyagerYuan/Command-R-Plus-BNB-NF4-BF16,31.465,2024-09-11,0,9,1,9,VoyagerYuan:1,CohereForCausalLM,cohere,
+wanzhenchn/Mixtral-8x7B-Instruct-v0.1-W4A8-AWQ,23.852,2025-07-15,0,20,1,20,wanzhenchn:1,MixtralForCausalLM,mixtral,
+weblab-GENIAC/Tanuki-8x8B-dpo-v1.0,46.973,2024-08-12,41,103,1,103,weblab-GENIAC:1,TanukiForCausalLM,Tanuki,text-generation
+weblab-GENIAC/Tanuki-8x8B-vision-exp,47.428,2024-08-16,5,27,1,27,weblab-GENIAC:1,LlavaTanukiForCausalLM,llava-jp,
+Weyaxi/Nous-Hermes-2-SUS-Chat-2x34B,60.814,2024-01-03,3,51,16,47306,cloudyu:10 Weyaxi:2 TomGrc:2,MixtralForCausalLM,mixtral,text-generation
+WhaletechAI/W2-31B-A3B-dLLM-Base-preview,31.118,2026-07-24,8,0,1,0,WhaletechAI:1,,w2_dllm_moe,text-generation
+whistleroosh/deepseek-coder-33b-instruct-8bit,33.347,2024-01-20,0,0,2,63,whistleroosh:1 RichardErkhov:1,,,
+willieseun/Enron-Mixral-8x7b-instruct,48.157,2024-04-30,1,15,1,15,willieseun:1,MixtralForCausalLM,mixtral,text-generation
+win10/ERNIE-4.5-29B-A4B-PT,29.099,2025-07-24,1,48,1,48,win10:1,Ernie4_5_MoeForCausalLM,ernie4_5_moe,text-generation
+win10/RWKV7-Ling-MoE-21.58B-A9.69B,21.586,2026-09-07,1,28,1,28,win10:1,Rwkv7MoeForCausalLM,rwkv7_moe,
+winglian/chat-34b,33.744,2023-08-31,0,18,1,18,winglian:1,LlamaForCausalLM,llama,text-generation
+wjs0725/Elastic-DiT,22.153,2026-02-25,0,0,1,0,wjs0725:1,,,
+WORKINGPLACE/SPEED-BASE-2-22B,22.147,2026-10-18,0,16,1,16,WORKINGPLACE:1,MixtralForCausalLM,mixtral,
+Writer/Palmyra-56B-Instruct,56.703,2024-05-16,3,0,1,0,Writer:1,LlamaForCausalLM,llama,text-generation
+Writer/palmyra-large,20.75,2023-01-06,25,647,1,647,Writer:1,GPT2LMHeadModel,gpt2,text-generation
+WZE12345/smoothmix-wan22-i2v,20.101,2026-02-02,0,0,1,0,WZE12345:1,,,
+xaura/Affine-479jg7j,20.336,2025-08-08,0,12,4,45,xaura:2 pinkmeme:2,GptOssForCausalLM,gpt_oss,
+xDAN-AI/xDAN-L2-Chat-RL-v2,34.389,2023-12-23,4,0,3,60,BeaverAI:2 xDAN-AI:1,LlamaForCausalLM,llama,text-generation
+XiaomiRobotics/Xiaomi-Robotics-U0-FlashAR,37.509,2026-07-13,11,82,1,82,XiaomiRobotics:1,UNISFlashARForCausalLM,UNIS,any-to-any
+xieyuquan/Optimus3-32B-SFT,40.251,2025-05-22,0,0,1,0,xieyuquan:1,Optimus3ForConditionalGeneration,optimus3,text-generation
+XingChen-AGI/Xing4.0-29B-A4B,31.215,2026-09-16,695,4290,21,6523,FlagRelease:8 XingChen-AGI:3 HITSZ-TMG:2,Xing4_0ForCausalLM,xing4_0,text-generation
+XuYipei/Mixtral-4x7B-Chat-Chinese,24.346,2024-06-06,0,24,1,24,XuYipei:1,MixtralForCausalLM,mixtral,text-generation
+xverse/XVERSE-Ent-A4.2B,25.778,2025-12-29,2,105,1,105,xverse:1,XverseForCausalLM,xverse,text-generation
+xverse/XVERSE-Ent-A5.7B,36.378,2025-12-29,0,58,1,58,xverse:1,XverseForCausalLM,xverse,text-generation
+xwu-intel/DeepSeek-V4-Flash-4layers,34.0,2026-06-16,0,19,2,43,xwu-intel:2,DeepseekV4ForCausalLM,deepseek_v4,
+xwu-intel/DeepSeek-V4-Pro-MXFP4-Mixed-CT-AutoRound-4layers,71.304,2026-07-09,0,82,1,82,xwu-intel:1,DeepseekV4ForCausalLM,deepseek_v4,
+yandex/AliceAI-T5-35B-A0.6B,34.562,2026-09-10,158,6309,1,6309,yandex:1,AliceAIT5MoEForConditionalGeneration,aliceai_t5_moe,
+YanweiLi/MGM-34B,34.954,2024-03-24,9,22,4,73,YanweiLi:2 dvtoan18:2,MiniGeminiLlamaForCausalLM,,text-generation
+YanweiLi/MGM-8x7B,47.23,2024-03-25,7,21,2,45,YanweiLi:2,MiniGeminiMixtralForCausalLM,,text-generation
+yaya-sy/minixtral,37.362,2024-10-17,0,14,2,29,yaya-sy:2,MixtralForCausalLM,mixtral,
+ybelkada/Mixtral-8x7B-Instruct-v0.1-bnb-4bit,47.429,2023-12-25,59,83,16,321,RichardErkhov:4 jerryyun:3 Anwesh0127:2,MixtralForCausalLM,mixtral,text-generation
+yejingfu/q-Llama-3-70B-Euryale-v2.1-888,70.554,2024-12-05,0,6,8,39,yejingfu:5 soprasteria:1 EveC:1,LlamaForCausalLM,llama,
+YeungNLP/firefly-zephyr-6x7b-init,35.428,2023-12-19,1,15,21,9782,ibivibiv:6 Treza12:6 Na0s:3,MixtralForCausalLM,mixtral,text-generation
+Yi30/Llama-3.3-70B-Instruct-MXFP4-llmc,38.467,2025-06-27,0,15,2,23,Yi30:1 FabioTrindade2:1,LlamaForCausalLM,llama,
+yifeihe3/phi_moe_3embed_16x16_thetax,41.993,2024-10-25,0,17,1,17,yifeihe3:1,MixtralForCausalLM,mixtral,text-generation
+yifeihe3/phi_moe_embed,41.875,2024-10-14,0,16,1,16,yifeihe3:1,MixtralForCausalLM,mixtral,text-generation
+yifeihe3/phi_moe_embed_16x16,41.907,2024-10-21,0,19,1,19,yifeihe3:1,MixtralForCausalLM,mixtral,text-generation
+yifeihe3/phi_moe_separate_lora,42.131,2024-10-08,0,19,2,34,yifeihe3:2,MixtralForCausalLM,mixtral,text-generation
+yoiink/leoma-v1-5HTdZvE3YfuAaVJdsfvobBecLoxnxzK8doYZauVstUQyTH9R,23.07,2026-03-26,0,0,7,0,maximsobolev275:4 reallusion4free:2 yoiink:1,,,
+YOON1v/Apex-2.5-Preview-Base,20.99,2026-10-21,1,42,2,190,YOON1v:2,Apex3ForCausalLM,apex3,text-generation
+Yukang/LongAlpaca-70B,68.977,2023-10-09,21,64,3,110,Yukang:1 evolusion-ai:1 Junrulu:1,LlamaForCausalLM,llama,text-generation
+ZAQERIS/ZAQERIS_AXIOM,30.26,2026-11-07,1,376,1,376,ZAQERIS:1,ZaqerisAxiomForCausalLM,zaqeris_axiom,text-generation
+zechen-nlp/meditron-70b-v2-instruct,68.977,2024-06-18,0,0,2,12,zechen-nlp:2,LlamaForCausalLM,llama,text-generation
+zhangce/test,37.398,2024-05-10,0,10,1,10,zhangce:1,LlamaForCausalLM,llama,text-generation
+zhaoyuzhi/ICM-InternVL2_5-26B,25.587,2025-01-24,1,9,1,9,zhaoyuzhi:1,InternVLChatModel,internvl_chat,
+zhouxinxin/v13_2_ct_v126enc-hf57500,32.619,2026-09-03,0,12,3,36,zhouxinxin:3,MoEConformerLLMForConditionalGeneration,moeconformerllm,
+zianglih/JoyAI-LLM-Flash-MXFP8-last-6-BF16,50.567,2026-03-23,0,544,1,544,zianglih:1,DeepseekV3ForCausalLM,joyai_llm_flash,text-generation
+zlabs-digital/Hrida-Hybrid-35B,35.505,2026-11-04,4,27,1,27,zlabs-digital:1,HridaHybridForCausalLM,hrida_hybrid,
+zmi/deepseek-moe-16b-base-cali_b64xin-tile60_freq_0.5-basis-bsr-mobe,23.903,2026-08-15,0,21,1,21,zmi:1,DeepseekForCausalLM,deepseek,
+zmi/deepseek-moe-16b-base-cali_b64xin-tile80_freq_0.7-mobe,21.053,2026-09-17,0,16,1,16,zmi:1,DeepseekForCausalLM,deepseek,
+zombothe26/pan2-fp8,29.202,2026-11-11,0,3758,1,3758,zombothe26:1,,,
+Zyphra/ZAYA1-74B-preview,74.794,2026-05-05,52,1925,4,2208,Zyphra:2 trohrbaugh:2,ZayaForCausalLM,zaya,
+zzczczzc/fmhgfds,25.514,2024-05-08,0,0,12,422,AI4Chem:2 IntMeGroup:2 zzczczzc:1,,,

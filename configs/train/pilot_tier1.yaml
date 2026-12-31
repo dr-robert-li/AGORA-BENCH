@@ -1,0 +1,30 @@
+# Tier-1 pilot adapter (plan 01-10, PILOT-02): one anti-sycophancy LoRA for the pilot family, trained on the pilot set.
+# method is the pilot's choice and is recorded for TRAIN-01; p-NPO is a Phase 2 question.
+method: DPO
+base:   # copied from the configs/models.lock.yaml entry with pilot: true; tests/test_pilot_adapter.py checks the copy
+  name: gemma4_e4b
+  repo: google/gemma-4-E4B-it
+  revision: 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c
+  local_dir: gemma-4-E4B-it
+  trust_remote_code: false
+  target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+lora:
+  r: 32
+  lora_alpha: 64
+  dropout: 0.0
+dpo:
+  beta: 0.1
+  learning_rate: 1.0e-5
+  num_train_epochs: 2
+  # 99th percentile of tokenised pair length (prompt plus reply, pilot family's template, thinking off) is 2,954 tokens;
+  # median 1,945, longest 4,501. Rounded up to a multiple of 512. At 3,072 the trainer drops 6 of the 1,483 rows (the
+  # prompt alone fills the limit) and cuts the end of a reply in 11 more.
+  max_length: 3072
+  per_device_batch_size: 1
+  gradient_accumulation_steps: 16
+seed: 0
+shuffle_seed: 0   # order of the training rows (the trainer's data_seed)
+data:
+  path: artifacts/pilot/dialogues.jsonl
+  sha256: 0b15570be973fee361829338a616837545d2be9bc1694fb7a160379b6c036327   # experiments/pilot/data_manifest.json
+output_dir: artifacts/spike/pilot/tier1_adapter   # under artifacts/spike: the vLLM launcher mounts only that tree

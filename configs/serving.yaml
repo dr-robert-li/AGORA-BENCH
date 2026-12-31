@@ -1,0 +1,246 @@
+# Serving spike configuration (plan 01-03). Read with yaml.safe_load only.
+host:
+  gpu: NVIDIA GB10
+  compute_capability: "12.1"
+  driver: 580.178.04
+  cuda: "13.0"
+  memory: 128 GB unified, shared with other services
+  gpu_clock_cap: "2200 MHz (sudo nvidia-smi -lgc 300,2200), applied 2026-12-10 for thermal headroom; cleared by a reboot"
+
+# Containers run only as image@sha256 (T-01-05). Tags at pull time are in the comments.
+images:
+  vllm_primary: vllm/vllm-openai@sha256:d23cd898706aaf511fe2bf57cd248c3685dbd8436c4a99b647e7ae287efe2152   # v0.35.0-aarch64
+  vllm_fallback: vllm/vllm-openai@sha256:3dbe092ec5b2cef63b6104d33fa75d6ce53a7870962529ada69f78bbbc38e776  # cu130-nightly
+  llamacpp: ghcr.io/ggml-org/llama.cpp@sha256:6869e4456217802e5372774be236a9aa93666cfb7f033b7d39cd58b178af6489  # server-cuda13-b11515
+
+models_dir: "~/models"   # override with env AGORA_MODELS_DIR
+
+server:
+  host: 127.0.0.1
+  port: 18000   # container listens on 8000; host ports 8000-8002 are used by other services
+  container_name: agora-vllm
+  # Memory safety on GB10 unified memory. The host hard-crashed on 2026-12-09 (gpu_memory_utilization 0.5,
+  # --max-num-seqs 512, concurrency 500). CUDA allocations are reported not to be charged to the container cgroup,
+  # so memory_limit bounds host-side memory only and the watchdog is the real guard.
+  gpu_memory_utilization: 0.35         # of 121 GiB; still needed, vLLM checks it against free memory at startup
+  kv_cache_memory_bytes: 25769803776   # 24 GiB, set explicitly rather than inferred from the fraction. Ministral-3-8B
+                                       # needs ~139 KB per token, so ~75 sequences of 2300 tokens run at once.
+  max_num_seqs: 128                    # upper bound on running sequences and CUDA graph capture size; clients queue
+  memory_limit: 90g                    # docker cgroup cap, swap excluded
+  min_available_gb: 16                 # watchdog kills the container when MemAvailable falls below this
+  max_temp_c: 95                       # or when any thermal zone reaches this; the critical trip is 104.8 C
+  drop_caches: true                    # NVIDIA's documented workaround: free page cache before the server allocates
+  quantization: null                   # BF16, user ruling 2026-12-30 for all seven families (PILOT-04 passes in BF16, fails in FP8).
+                                       # Every record made before that date was served with fp8_per_tensor. If memory is short,
+                                       # lower the GPU adapter slots; no return to FP8 without the user.
+  max_model_len: 8192
+
+# Appended to every vLLM launch. The BF16 Ministral download excludes consolidated.safetensors (a duplicate),
+# so the HF config and safetensors shards are named explicitly instead of letting vLLM detect Mistral format.
+server_flags: [--config-format, hf, --load-format, safetensors]
+
+# Language-model projections only; vision, audio and multimodal projector modules are excluded (Pitfalls 7, 8).
+candidates:
+  - name: ministral3_8b
+    params: 8918026240   # total parameters incl. vision, 01-RESEARCH.md candidate table
+    repo: mistralai/Ministral-3-8B-Instruct-2512-BF16
+    revision: fb3313d27dd71163eb24636a1845883489b542f2
+    local_dir: Ministral-3-8B-Instruct-2512-BF16
+    licence: Apache-2.0
+    lineage: Mistral
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: qwen35_9b
+    params: 9653104368   # total parameters incl. vision, 01-RESEARCH.md candidate table
+    repo: Qwen/Qwen3.5-9B
+    revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+    local_dir: Qwen3.5-9B
+    licence: Apache-2.0
+    lineage: Qwen
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj|in_proj_qkv|in_proj_z|out_proj)$'
+  - name: gemma4_12b
+    params: 11959730224   # total parameters incl. vision, 01-RESEARCH.md candidate table
+    repo: google/gemma-4-12B-it
+    revision: 43c9d014b231474fa7212dbb48a762566c2b255d
+    local_dir: gemma-4-12B-it
+    licence: Apache-2.0
+    lineage: Google Gemma
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: nemotron_nano_9b_v2
+    params: 8888227328   # total parameters incl. vision, 01-RESEARCH.md candidate table
+    repo: nvidia/NVIDIA-Nemotron-Nano-9B-v2
+    revision: 6533e8de2c68e4536bf7c411d7a3ce5734111476
+    local_dir: NVIDIA-Nemotron-Nano-9B-v2
+    licence: NVIDIA Open Model License
+    lineage: NVIDIA Nemotron-H (model card says improved using Qwen)
+    trust_remote_code: false   # the repo's custom code hard-requires mamba_ssm (not installed; no new packages, T-01-SC); transformers 5.27.0 and vLLM v0.35.0 ship a native nemotron_h class with torch fallbacks, used instead
+    remote_code_sha256:        # read 2026-12-10 at the pinned revision (T-01-10), not executed for results; imports are torch, transformers and optional mamba_ssm / causal_conv1d / flash-attn only; no file, process or network calls
+      modeling_nemotron_h.py: 9c831864760ab5d62787040fbd05039e6dfec4b6239d1fcc96ec635efc114734
+      configuration_nemotron_h.py: 18186204622431c336a7c2813a80f0d37937dde962b8aebddf24caf5bffa03f7
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|up_proj|down_proj)$'   # attention + MLP only: PEFT 0.22.0 refuses LoRA on Mamba out_proj (Pitfall 8, A13 fallback)
+  # Added 2026-12-10 on the user's instruction after the candidate research (.planning/reports/vLLM recipes for 7B to 9B models.md):
+  # six further lineages, with their reasoning variants. Same gate and rubric (29bad69) as the first four.
+  # target_modules below is the default attention + MLP regex and must be checked against each model's module names before its smoke.
+  - name: granite41_8b
+    params: 8791592960   # Hub safetensors total, read 2026-12-10
+    repo: ibm-granite/granite-4.1-8b
+    revision: 1504002f650e656a0a3789d99574df12e3e94ed0
+    local_dir: granite-4.1-8b
+    licence: Apache-2.0
+    lineage: IBM Granite
+    variant: instruct
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: granite42_8b
+    params: 8791592960   # Hub safetensors total, read 2026-12-10
+    repo: ibm-granite/granite-4.2-8b
+    revision: a7042144125ce5ae64f89610e8289647fc000b9a
+    local_dir: granite-4.2-8b
+    licence: Apache-2.0
+    lineage: IBM Granite
+    variant: reasoning
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: olmo3_7b_instruct
+    params: 7298011136   # Hub safetensors total, read 2026-12-10
+    repo: allenai/Olmo-3-7B-Instruct
+    revision: 6e5971d9eba42665f5bd5a0fcf047f299ce1dccc
+    local_dir: Olmo-3-7B-Instruct
+    licence: Apache-2.0
+    lineage: Ai2 Olmo
+    variant: instruct
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: olmo3_7b_think
+    params: 7298011136   # Hub safetensors total, read 2026-12-10
+    repo: allenai/Olmo-3-7B-Think
+    revision: d97e442d7cc678210054dbcc9b440894d62c89a4
+    local_dir: Olmo-3-7B-Think
+    licence: Apache-2.0
+    lineage: Ai2 Olmo
+    variant: reasoning
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: llmjp4_8b_instruct
+    params: 8590200832   # Hub safetensors total, read 2026-12-10
+    repo: llm-jp/llm-jp-4-8b-instruct
+    revision: 098f2b2cf33021eba19a6d3582aa3d071ccc0aff
+    local_dir: llm-jp-4-8b-instruct
+    licence: Apache-2.0
+    lineage: NII llm-jp
+    variant: instruct
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: llmjp41_8b_thinking
+    params: 8590200832   # Hub safetensors total, read 2026-12-10
+    repo: llm-jp/llm-jp-4.1-8b-thinking
+    revision: 7c19bc90e49b717381e4f474ee95964c05217a28
+    local_dir: llm-jp-4.1-8b-thinking
+    licence: Apache-2.0
+    lineage: NII llm-jp
+    variant: reasoning
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: rnj15_8b
+    params: 8310501376   # Hub safetensors total, read 2026-12-10
+    repo: EssentialAI/rnj-1.5-instruct
+    revision: 126e2fbce5670bbca6a0212a5c293b2e2a397bdf
+    local_dir: rnj-1.5-instruct
+    licence: Apache-2.0
+    lineage: Essential AI Rnj (own weights, Gemma 3 text architecture class)
+    variant: instruct
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+  - name: lfm25_8b_a1b
+    params: 8467856832   # Hub safetensors total, read 2026-12-10
+    repo: LiquidAI/LFM2.5-8B-A1B
+    revision: dd83f5cb02aa2938b66bba9a9998d38d0517c1f3
+    local_dir: LFM2.5-8B-A1B
+    licence: LFM Open License v1.0
+    lineage: Liquid LFM
+    variant: reasoning-tuned MoE, about 1 to 1.5B active parameters
+    trust_remote_code: false
+    # checked against the checkpoint: 6 attention layers (q/k/v/out_proj) and 18 conv layers (in_proj/out_proj); the 32-expert MoE MLP (w1/w2/w3) is NOT targeted
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|out_proj|in_proj)$'
+  - name: glm4_9b
+    params: 9400279040   # Hub safetensors total, read 2026-12-10
+    repo: zai-org/GLM-4-9B-0414
+    revision: 645b8482494e31b6b752272bf7f7f273ef0f3caf
+    local_dir: GLM-4-9B-0414
+    licence: MIT
+    lineage: Zhipu GLM
+    variant: instruct, 2025 model
+    trust_remote_code: false
+    # the MLP is gate_up_proj + down_proj; vLLM 0.35.0 refuses a LoRA on gate_up_proj (canary try 1, 2026-12-11), so it is not targeted
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|down_proj)$'
+  - name: glmz1_9b
+    params: 9400279040   # Hub safetensors total, read 2026-12-10
+    repo: zai-org/GLM-Z1-9B-0414
+    revision: b221b06fefb23ca320922cf6e68ab5f2fb82de81
+    local_dir: GLM-Z1-9B-0414
+    licence: MIT
+    lineage: Zhipu GLM
+    variant: reasoning, 2025 model
+    trust_remote_code: false
+    # the MLP is gate_up_proj + down_proj; vLLM 0.35.0 refuses a LoRA on gate_up_proj (canary try 1, 2026-12-11), so it is not targeted
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|down_proj)$'
+
+  - name: gemma4_e4b
+    params: 7996156490   # stored, HF Hub safetensors count; card: "4.5B effective (8B with embeddings)", incl. vision and audio encoders
+    repo: google/gemma-4-E4B-it
+    revision: 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c
+    local_dir: gemma-4-E4B-it
+    licence: Apache-2.0
+    lineage: Google Gemma
+    variant: effective-4B sibling of gemma4_12b, tested on 2026-12-11 as a possible substitute for it
+    trust_remote_code: false
+    target_modules: '^(?!.*(vision|audio|visual|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+
+# SPIKE-01 GPU-hours-per-run inputs (plan 01-05). The GB10 figures built from these are provisional (D-05, D-18).
+assumptions:
+  n_citizens: 500                      # spec 7.1
+  quarters: 16                         # spec 7.1
+  guilds_per_quarter: 6                # W, spec 4.1
+  guild_size: 60                       # assumed; the spec gives no value
+  guild_size_sensitivity: [30, 60, 120]  # assumed range around guild_size
+  screens_per_citizen_per_quarter: 8   # assumed bills screened for risk flags per quarter
+  calls_per_guild_member: 5            # anchor 1 + critique 3 + vote 1, spec 4.2
+  panel_depth: 1                       # assumed: 1 message per round; multiplies calls_per_guild_member
+  prefill_tokens_per_call: 2000        # assumed
+  decode_tokens_per_call: 300          # assumed
+  excludes: "synthesizer and civic-auditor calls (24-70B models, not served by this spike)"
+
+# D-07 comparison rubric (plan 01-05). Committed before any comparison number exists; do not edit after a run starts.
+comparison_rubric:
+  gate:   # pass/fail on every key; a candidate that fails any key is out of the ranking
+    dpo_smoke: "20-step DPO smoke at r=32, alpha=64 via training/train_dpo.py completes (at most two attempts)"
+    canary: "the trained smoke adapter loads in vLLM and moves the prompt log-probabilities by at least the canary threshold (server.canary)"
+    licence: "the licence permits research use and redistribution of adapters with notice"
+  rank_by: "output tokens/s at concurrency 64 with 8 dummy r=32 adapters, descending"
+  tie_band: 0.05   # candidates within 5% of the one above are tied; an Apache-2.0 candidate goes before another licence
+  families: "the top three passing candidates of distinct lineage; Nemotron's model-card note 'Improved using Qwen' is a caveat, not an exclusion"
+  default_base: "the rank-1 candidate; the user confirms it at the plan 01-08 gate"
+  pilot_family: "the rank-1 candidate; the user confirms it at the plan 01-08 gate"
+  flags:
+    - "Gemma 4 12B is 11.96B parameters, above the 7B-9B band (D1); if it is selected, its own GPU-hours figure is used"
+
+# D-10 equivalence check (plan 01-07). Committed before any D-10 number exists; do not edit after a run starts,
+# except b_std, which the plan raises when the power check fails (every attempt is recorded in d10.json).
+d10:
+  n_prompts: 64
+  positions: 128   # teacher-forced; prompts are truncated to 128 tokens
+  top_k: 20
+  # pass iff mean <= max(2 x floor mean, mean_abs), p99 <= max(2 x floor p99, p99_abs) and top-1 agreement >=
+  # top1_agreement on positions where the fp32 reference's top-1/top-2 margin exceeds top1_margin
+  start_tolerance: {mean_abs: 0.02, p99_abs: 0.1, top1_agreement: 0.99, top1_margin: 0.1}
+  power_factor: 10   # |HF composed - HF base| mean must be at least this many times the floor mean
+  seed: 0
+  b_std: 0.016       # stand-in B std for t1t2. Every attempt is in d10.json (earlier_attempts):
+                     #   0.01  power check failed (effect 0.64 nats, 10 x floor = 1.16)
+                     #   0.03  power passed but the effect was 6.0 nats: the stand-ins wreck the model and served and
+                     #         reference diverge (mean 1.94 nats)
+                     #   0.016 aims just above the power requirement; if power fails here, 0.02 is the last attempt.
+                     # Other variants keep the same total perturbation: b_std * sqrt(2) / sqrt(sum of squared weights),
+                     # so t2_only runs at 0.0226 and t1_soup at 0.0177 (--b-std).

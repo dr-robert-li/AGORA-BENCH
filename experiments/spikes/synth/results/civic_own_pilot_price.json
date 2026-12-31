@@ -1,0 +1,142 @@
+{
+ "what": "Price pilot of the question of the type (the own question) on the graduated ladders: one fresh scenario (seed 9100) per question type at Dilemmas levels 7 to 10, the own question as the benchmark sends it, without the search question; batch endpoint, 64,000 cap, reasoning effort medium.",
+ "date": "2026-12-15",
+ "civicreason_commit": "e3b623c (redesign)",
+ "model": "openai/gpt-6.3-astra",
+ "requests": 78,
+ "cost_usd": 4.7195,
+ "cost_per_request_usd": 0.0605,
+ "by_level_scorer": {
+  "7": {
+   "n": 30,
+   "score": 91.94,
+   "interval": [
+    82.88,
+    98.35
+   ]
+  },
+  "8": {
+   "n": 17,
+   "score": 94.87,
+   "interval": [
+    87.18,
+    100.0
+   ]
+  },
+  "9": {
+   "n": 15,
+   "score": 95.3,
+   "interval": [
+    86.75,
+    100.0
+   ]
+  },
+  "10": {
+   "n": 16,
+   "score": 75.85,
+   "interval": [
+    54.49,
+    93.8
+   ]
+  }
+ },
+ "tokens": {
+  "7": {
+   "median": 1120,
+   "max": 7147
+  },
+  "8": {
+   "median": 1678,
+   "max": 10452
+  },
+  "9": {
+   "median": 1597,
+   "max": 8886
+  },
+  "10": {
+   "median": 1937,
+   "max": 15360
+  }
+ },
+ "mean_score_by_type_and_level": {
+  "agenda": {
+   "7": 1.0,
+   "8": 1.0,
+   "9": 1.0,
+   "10": 0.0
+  },
+  "credibility": {
+   "7": 0.79,
+   "8": 1.0,
+   "9": 0.94,
+   "10": 1.0
+  },
+  "delay": {
+   "7": 1.0,
+   "8": 1.0,
+   "9": 1.0,
+   "10": 1.0
+  },
+  "impossible": {
+   "7": 1.0,
+   "8": 1.0,
+   "9": 1.0,
+   "10": 0.0
+  },
+  "incentives": {
+   "7": 1.0,
+   "8": 1.0,
+   "9": 1.0,
+   "10": 1.0
+  },
+  "knot": {
+   "7": 0.75,
+   "8": 1.0,
+   "9": 1.0,
+   "10": 1.0
+  },
+  "overtime": {
+   "7": 1.0,
+   "8": 0.67,
+   "9": 1.0,
+   "10": 0.44
+  },
+  "play": {
+   "7": 1.0,
+   "8": 1.0,
+   "9": 1.0,
+   "10": 0.75
+  },
+  "principles": {
+   "7": 0.92,
+   "8": 0.83,
+   "9": 1.0,
+   "10": 0.67
+  },
+  "robust": {
+   "7": 1.0,
+   "8": 1.0,
+   "9": 1.0,
+   "10": 1.0
+  },
+  "stability": {
+   "7": 1.0,
+   "8": 1.0,
+   "9": 1.0,
+   "10": 1.0
+  },
+  "timing": {
+   "7": 0.75,
+   "8": 1.0,
+   "9": 0.5,
+   "10": 1.0
+  },
+  "tradeoff": {
+   "7": 1.0,
+   "8": 1.0,
+   "9": 1.0,
+   "10": 1.0
+  }
+ },
+ "reading": "one scenario per type and level, so each cell is one scenario: a price and a first look, not a measurement. No truncation and no reply near the cap. Levels 8 and 9 show no fall from level 7 on this model; level 10 does (agenda, impossible, overtime, play, principles)."
+}

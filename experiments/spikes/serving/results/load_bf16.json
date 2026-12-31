@@ -1,0 +1,576 @@
+{
+ "provisional": true,
+ "runs": [
+  {
+   "candidate": "gemma4_e4b",
+   "slots": 20,
+   "started": "2026-12-30T00:06:45+10:00",
+   "failed": true,
+   "error": " 2.23it/s]\n 24%|\u2588\u2588\u258d       | 490/2000 [08:30<12:01,  2.09it/s]\n 25%|\u2588\u2588\u258d       | 491/2000 [08:31<12:35,  2.00it/s]\n 25%|\u2588\u2588\u258d       | 492/2000 [08:32<12:58,  1.94it/s]\n 25%|\u2588\u2588\u258d       | 493/2000 [08:32<12:16,  2.05it/s]\n 25%|\u2588\u2588\u258d       | 494/2000 [08:32<10:55,  2.30it/s]\n 25%|\u2588\u2588\u258d       | 495/2000 [08:33<11:45,  2.13it/s]\n 25%|\u2588\u2588\u258d       | 496/2000 [08:33<12:21,  2.03it/s]\n 25%|\u2588\u2588\u258d       | 497/2000 [08:34<11:49,  2.12it/s]\n 25%|\u2588\u2588\u258d       | 498/2000 [08:34<09:22,  2.67it/s]\n 25%|\u2588\u2588\u258d       | 499/2000 [08:35<17:17,  1.45it/s]\n 25%|\u2588\u2588\u258c       | 500/2000 [08:36<14:25,  1.73it/s]\n 25%|\u2588\u2588\u258c       | 501/2000 [08:36<11:14,  2.22it/s]\n 25%|\u2588\u2588\u258c       | 502/2000 [08:36<10:06,  2.47it/s]\n 25%|\u2588\u2588\u258c       | 503/2000 [08:37<10:14,  2.44it/s]\n 25%|\u2588\u2588\u258c       | 504/2000 [08:37<08:13,  3.03it/s]\n 25%|\u2588\u2588\u258c       | 505/2000 [08:38<15:05,  1.65it/s]\n 25%|\u2588\u2588\u258c       | 506/2000 [08:38<11:43,  2.12it/s]\n 25%|\u2588\u2588\u258c       | 507/2000 [08:38<09:19,  2.67it/s]\n 25%|\u2588\u2588\u258c       | 508/2000 [08:38<07:41,  3.23it/s]\n 25%|\u2588\u2588\u258c       | 509/2000 [09:05<3:21:54,  8.12s/it]\n 26%|\u2588\u2588\u258c       | 510/2000 [09:05<2:23:32,  5.78s/it]\n 26%|\u2588\u2588\u258c       | 511/2000 [09:05<1:41:34,  4.09s/it]\n 26%|\u2588\u2588\u258c       | 512/2000 [09:05<1:12:09,  2.91s/it]\n 26%|\u2588\u2588\u258c       | 513/2000 [09:06<53:53,  2.17s/it]  \n 26%|\u2588\u2588\u258c       | 514/2000 [09:06<38:53,  1.57s/it]\n 26%|\u2588\u2588\u258c       | 515/2000 [09:07<32:21,  1.31s/it]\n 26%|\u2588\u2588\u258c       | 516/2000 [09:07<25:22,  1.03s/it]\n 32%|\u2588\u2588\u2588\u258f      | 644/2000 [09:07<00:26, 51.00it/s]\n 41%|\u2588\u2588\u2588\u2588      | 815/2000 [09:07<00:08, 138.82it/s]",
+   "minutes": 11.9,
+   "host": {
+    "min_mem_available_gb": 16.506999969482422,
+    "max_temp_c": 94.1,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": "2026-12-30T00:18:38+10:00 killed agora-vllm: temperature 95000 mC at or above 95000"
+   },
+   "valid": false,
+   "disturbed": "Another project's CPU job started at 00:08:51 during this run; processor 77 percent busy on average from 00:10 to 00:20 (sar), 23 percent idle. Same GPU power as the FP8 run (44 W) but about 9 C hotter; stopped by the watchdog at 95 C. To be repeated under the same limits."
+  },
+  {
+   "candidate": "qwen35_9b",
+   "slots": 20,
+   "started": "2026-12-30T00:20:38+10:00",
+   "failed": true,
+   "error": "50<28:56,  1.01s/it]\n 14%|\u2588\u258d        | 285/2000 [08:51<33:58,  1.19s/it]\n 14%|\u2588\u258d        | 286/2000 [08:52<30:41,  1.07s/it]\n 14%|\u2588\u258d        | 287/2000 [08:53<28:46,  1.01s/it]\n 14%|\u2588\u258d        | 288/2000 [08:54<33:46,  1.18s/it]\n 14%|\u2588\u258d        | 289/2000 [08:55<30:35,  1.07s/it]\n 14%|\u2588\u258d        | 290/2000 [08:56<28:41,  1.01s/it]\n 15%|\u2588\u258d        | 291/2000 [08:58<33:35,  1.18s/it]\n 15%|\u2588\u258d        | 292/2000 [08:58<30:22,  1.07s/it]\n 15%|\u2588\u258d        | 293/2000 [08:59<28:33,  1.00s/it]\n 15%|\u2588\u258d        | 294/2000 [09:01<33:44,  1.19s/it]\n 15%|\u2588\u258d        | 295/2000 [09:02<30:26,  1.07s/it]\n 15%|\u2588\u258d        | 296/2000 [09:03<28:38,  1.01s/it]\n 15%|\u2588\u258d        | 297/2000 [09:04<33:39,  1.19s/it]\n 15%|\u2588\u258d        | 298/2000 [09:05<30:29,  1.08s/it]\n 15%|\u2588\u258d        | 299/2000 [09:06<28:33,  1.01s/it]\n 15%|\u2588\u258c        | 300/2000 [09:07<33:36,  1.19s/it]\n 15%|\u2588\u258c        | 301/2000 [09:08<30:25,  1.07s/it]\n 15%|\u2588\u258c        | 302/2000 [09:09<28:30,  1.01s/it]\n 15%|\u2588\u258c        | 303/2000 [09:11<33:28,  1.18s/it]\n 15%|\u2588\u258c        | 304/2000 [09:12<30:17,  1.07s/it]\n 15%|\u2588\u258c        | 305/2000 [09:12<28:29,  1.01s/it]\n 15%|\u2588\u258c        | 306/2000 [09:14<33:19,  1.18s/it]\n 15%|\u2588\u258c        | 307/2000 [09:15<30:08,  1.07s/it]\n 15%|\u2588\u258c        | 308/2000 [09:16<28:21,  1.01s/it]\n 15%|\u2588\u258c        | 309/2000 [09:17<33:20,  1.18s/it]\n 16%|\u2588\u258c        | 310/2000 [09:18<30:08,  1.07s/it]\n 16%|\u2588\u258c        | 311/2000 [09:19<27:09,  1.04it/s]\n 20%|\u2588\u2588        | 406/2000 [09:19<00:38, 41.40it/s]\n 40%|\u2588\u2588\u2588\u2588      | 807/2000 [09:19<00:04, 260.64it/s]",
+   "minutes": 12.3,
+   "host": {
+    "min_mem_available_gb": 16.193687438964844,
+    "max_temp_c": 90.1,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": "2026-12-30T00:32:59+10:00 killed agora-vllm: MemAvailable 16652068 kB below 16777216"
+   },
+   "note": "Stopped by the watchdog at the 16 GiB floor; steady at 17 GB available before that. About 3 GB of that was used by another project's 20 client processes, so 20 slots are marginal, not impossible, on a quiet host."
+  },
+  {
+   "candidate": "gemma4_e4b",
+   "slots": 10,
+   "started": "2026-12-30T00:35:00+10:00",
+   "failed": false,
+   "completed": 2000,
+   "request_throughput": 1.1666418279330122,
+   "tokens_per_s": {
+    "output": 349.9925483799036,
+    "total": 2683.276204245928
+   },
+   "latency_ms": {
+    "e2el_p50": 369756.20146340225,
+    "e2el_p95": 761380.8990027056,
+    "ttft_p50": 284681.30828801077,
+    "ttft_p95": 671492.7095139748
+   },
+   "gpu_hours_per_run": {
+    "guild_size_30": 18.67,
+    "guild_size_60": 22.1,
+    "guild_size_120": 28.95
+   },
+   "adapters": {
+    "count": 35,
+    "ranks": {
+     "64": 5,
+     "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 10
+   },
+   "quantization": null,
+   "failed_requests": 0,
+   "minutes": 31.0,
+   "host": {
+    "min_mem_available_gb": 31.824264526367188,
+    "max_temp_c": 93.1,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "gpu_hours_ratio_to_fp8_20_slots": 1.133
+  },
+  {
+   "candidate": "qwen35_9b",
+   "slots": 10,
+   "started": "2026-12-30T01:41:06+10:00",
+   "failed": false,
+   "completed": 2000,
+   "request_throughput": 0.7127813138560348,
+   "tokens_per_s": {
+    "output": 213.83439415681045,
+    "total": 1639.39702186888
+   },
+   "latency_ms": {
+    "e2el_p50": 592489.3487915397,
+    "e2el_p95": 1363696.4846559914,
+    "ttft_p50": 451978.1169105554,
+    "ttft_p95": 1219189.2069527411
+   },
+   "gpu_hours_per_run": {
+    "guild_size_30": 30.55,
+    "guild_size_60": 36.17,
+    "guild_size_120": 47.39
+   },
+   "adapters": {
+    "count": 35,
+    "ranks": {
+     "64": 5,
+     "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 10
+   },
+   "quantization": null,
+   "failed_requests": 0,
+   "minutes": 49.8,
+   "host": {
+    "min_mem_available_gb": 22.916671752929688,
+    "max_temp_c": 80.7,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "gpu_hours_ratio_to_fp8_20_slots": 0.813
+  },
+  {
+   "candidate": "gemma4_e4b",
+   "slots": 5,
+   "started": "2026-12-30T03:19:08+10:00",
+   "failed": false,
+   "completed": 2000,
+   "request_throughput": 1.1321374416401444,
+   "tokens_per_s": {
+    "output": 339.64123249204334,
+    "total": 2603.9161157723324
+   },
+   "latency_ms": {
+    "e2el_p50": 388510.0189259974,
+    "e2el_p95": 820239.1894532365,
+    "ttft_p50": 329529.0432170732,
+    "ttft_p95": 755534.6014203504
+   },
+   "gpu_hours_per_run": {
+    "guild_size_30": 19.24,
+    "guild_size_60": 22.77,
+    "guild_size_120": 29.84
+   },
+   "adapters": {
+    "count": 35,
+    "ranks": {
+     "64": 5,
+     "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 5
+   },
+   "quantization": null,
+   "failed_requests": 0,
+   "minutes": 31.9,
+   "host": {
+    "min_mem_available_gb": 36.991127014160156,
+    "max_temp_c": 79.9,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "gpu_hours_ratio_to_fp8_20_slots": 1.167
+  },
+  {
+   "candidate": "qwen35_9b",
+   "slots": 5,
+   "started": "2026-12-30T05:14:52+10:00",
+   "failed": false,
+   "completed": 2000,
+   "request_throughput": 0.698901113680992,
+   "tokens_per_s": {
+    "output": 209.6703341042976,
+    "total": 1607.4725614662816
+   },
+   "latency_ms": {
+    "e2el_p50": 605429.3400705792,
+    "e2el_p95": 1349536.8126402493,
+    "ttft_p50": 519112.12317144964,
+    "ttft_p95": 1218228.3065386931
+   },
+   "gpu_hours_per_run": {
+    "guild_size_30": 31.16,
+    "guild_size_60": 36.88,
+    "guild_size_120": 48.33
+   },
+   "adapters": {
+    "count": 35,
+    "ranks": {
+     "64": 5,
+     "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 5
+   },
+   "quantization": null,
+   "failed_requests": 0,
+   "minutes": 50.7,
+   "host": {
+    "min_mem_available_gb": 27.472854614257812,
+    "max_temp_c": 80.0,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "gpu_hours_ratio_to_fp8_20_slots": 0.829
+  },
+  {
+   "candidate": "gemma4_e4b",
+   "precision": "bf16",
+   "slots": 20,
+   "started": "2026-12-30T07:55:21+10:00",
+   "failed": false,
+   "completed": 2000,
+   "request_throughput": 1.126505680891622,
+   "tokens_per_s": {
+    "output": 337.9517042674866,
+    "total": 2590.9630660507305
+   },
+   "latency_ms": {
+    "e2el_p50": 332438.4066789644,
+    "e2el_p95": 829584.0094816522,
+    "ttft_p50": 223604.66355551034,
+    "ttft_p95": 727998.407330201
+   },
+   "gpu_hours_per_run": {
+    "guild_size_30": 19.33,
+    "guild_size_60": 22.88,
+    "guild_size_120": 29.98
+   },
+   "adapters": {
+    "count": 35,
+    "ranks": {
+     "64": 5,
+     "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 20
+   },
+   "quantization": null,
+   "failed_requests": 0,
+   "minutes": 32.2,
+   "host": {
+    "min_mem_available_gb": 25.63851547241211,
+    "max_temp_c": 89.9,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "gpu_hours_ratio_to_fp8_20_slots": 1.173
+  },
+  {
+   "candidate": "ministral3_8b",
+   "precision": "bf16",
+   "slots": 10,
+   "started": "2026-12-30T10:12:09+10:00",
+   "failed": true,
+   "error": "000 [45:36<29:03,  3.05s/it]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1430/2000 [45:37<22:55,  2.41s/it]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1431/2000 [45:38<18:07,  1.91s/it]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1432/2000 [45:39<16:30,  1.74s/it]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1433/2000 [45:40<12:47,  1.35s/it]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1434/2000 [45:40<09:48,  1.04s/it]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1435/2000 [45:43<16:07,  1.71s/it]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1436/2000 [45:44<12:29,  1.33s/it]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1437/2000 [45:44<09:07,  1.03it/s]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1438/2000 [45:44<06:46,  1.38it/s]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1439/2000 [45:44<05:33,  1.68it/s]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1440/2000 [45:45<04:59,  1.87it/s]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1441/2000 [45:45<05:22,  1.74it/s]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1442/2000 [45:46<06:06,  1.52it/s]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1443/2000 [45:47<07:04,  1.31it/s]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1444/2000 [45:47<05:44,  1.61it/s]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1445/2000 [45:58<34:31,  3.73s/it]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1446/2000 [47:39<5:02:40, 32.78s/it]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1447/2000 [47:39<3:32:26, 23.05s/it]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1448/2000 [47:42<2:34:56, 16.84s/it]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 1449/2000 [47:45<1:58:00, 12.85s/it]\n 72%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e  | 1450/2000 [47:50<1:36:36, 10.54s/it]\n 73%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e  | 1451/2000 [47:52<1:11:33,  7.82s/it]\n 73%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e  | 1452/2000 [47:59<1:09:02,  7.56s/it]\n 73%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e  | 1453/2000 [48:02<57:55,  6.35s/it]  \n 73%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e  | 1454/2000 [48:04<44:12,  4.86s/it]\n 73%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e  | 1455/2000 [48:04<31:47,  3.50s/it]\n 73%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e  | 1456/2000 [48:05<25:16,  2.79s/it]\n 73%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e  | 1457/2000 [48:06<20:51,  2.31s/it]",
+   "minutes": 51.0,
+   "host": {
+    "min_mem_available_gb": 21.55978012084961,
+    "max_temp_c": 94.8,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": "2026-12-30T11:03:07+10:00 killed agora-vllm: temperature 95400 mC at or above 95000"
+   },
+   "cpu_idle_pct": 76.8
+  },
+  {
+   "candidate": "llmjp4_8b_instruct",
+   "precision": "bf16",
+   "slots": 10,
+   "started": "2026-12-30T11:11:37+10:00",
+   "failed": false,
+   "completed": 2000,
+   "request_throughput": 0.5483237376327488,
+   "tokens_per_s": {
+    "output": 164.49712128982463,
+    "total": 1261.1445965553223
+   },
+   "latency_ms": {
+    "e2el_p50": 808739.2975224648,
+    "e2el_p95": 1681439.9146892247,
+    "ttft_p50": 672989.2812210601,
+    "ttft_p95": 1535878.4154768335
+   },
+   "gpu_hours_per_run": {
+    "guild_size_30": 39.72,
+    "guild_size_60": 47.01,
+    "guild_size_120": 61.6
+   },
+   "adapters": {
+    "count": 35,
+    "ranks": {
+     "64": 5,
+     "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 10
+   },
+   "quantization": null,
+   "failed_requests": 0,
+   "minutes": 63.4,
+   "host": {
+    "min_mem_available_gb": 27.554481506347656,
+    "max_temp_c": 82.1,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "cpu_idle_pct": 86.2,
+   "gpu_hours_ratio_to_fp8_20_slots": 1.142
+  },
+  {
+   "candidate": "glm4_9b",
+   "precision": "bf16",
+   "slots": 10,
+   "started": "2026-12-30T12:19:35+10:00",
+   "failed": false,
+   "completed": 2000,
+   "request_throughput": 0.5352949970998458,
+   "tokens_per_s": {
+    "output": 160.58849912995376,
+    "total": 1231.1784933296456
+   },
+   "latency_ms": {
+    "e2el_p50": 800063.9550840715,
+    "e2el_p95": 1848968.6392889707,
+    "ttft_p50": 624747.579151066,
+    "ttft_p95": 1647065.0255326298
+   },
+   "gpu_hours_per_run": {
+    "guild_size_30": 40.68,
+    "guild_size_60": 48.16,
+    "guild_size_120": 63.1
+   },
+   "adapters": {
+    "count": 35,
+    "ranks": {
+     "64": 5,
+     "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 10
+   },
+   "quantization": null,
+   "failed_requests": 0,
+   "minutes": 64.8,
+   "host": {
+    "min_mem_available_gb": 33.49056625366211,
+    "max_temp_c": 82.2,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "cpu_idle_pct": 86.4,
+   "gpu_hours_ratio_to_fp8_20_slots": 1.102
+  },
+  {
+   "candidate": "nemotron_nano_9b_v2",
+   "precision": "bf16",
+   "slots": 10,
+   "started": "2026-12-30T13:28:54+10:00",
+   "failed": true,
+   "error": "\u2588\u2588\u2588\u2588\u2588\u2588\u258d | 1690/2000 [48:09<14:12,  2.75s/it]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d | 1691/2000 [48:10<10:26,  2.03s/it]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d | 1692/2000 [48:10<07:48,  1.52s/it]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d | 1693/2000 [48:11<05:59,  1.17s/it]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d | 1694/2000 [48:11<04:41,  1.09it/s]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d | 1695/2000 [48:11<03:47,  1.34it/s]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d | 1696/2000 [48:12<03:09,  1.61it/s]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d | 1697/2000 [48:12<02:41,  1.87it/s]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d | 1698/2000 [48:12<02:22,  2.13it/s]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d | 1699/2000 [48:13<02:07,  2.36it/s]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1700/2000 [48:13<01:57,  2.55it/s]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1701/2000 [48:13<01:49,  2.72it/s]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1702/2000 [48:13<01:44,  2.84it/s]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1703/2000 [48:14<01:39,  2.99it/s]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1704/2000 [48:14<01:37,  3.05it/s]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1705/2000 [48:14<01:34,  3.13it/s]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1706/2000 [48:15<01:31,  3.21it/s]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1707/2000 [48:15<01:29,  3.28it/s]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1708/2000 [48:15<01:27,  3.32it/s]\n 85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1709/2000 [48:16<01:26,  3.37it/s]\n 86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1710/2000 [48:17<02:26,  1.97it/s]\n 86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1711/2000 [48:18<03:53,  1.24it/s]\n 86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1712/2000 [48:20<04:53,  1.02s/it]\n 86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1713/2000 [48:21<05:36,  1.17s/it]\n 86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1714/2000 [48:23<05:59,  1.26s/it]\n 86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1715/2000 [48:24<06:18,  1.33s/it]\n 86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1716/2000 [48:25<06:30,  1.37s/it]\n 86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1717/2000 [48:27<06:38,  1.41s/it]\n 86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 1718/2000 [48:28<06:46,  1.44s/it]",
+   "minutes": 52.3,
+   "host": {
+    "min_mem_available_gb": 36.492637634277344,
+    "max_temp_c": 94.5,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": "2026-12-30T14:21:09+10:00 killed agora-vllm: temperature 95200 mC at or above 95000"
+   },
+   "cpu_idle_pct": 80.5
+  },
+  {
+   "candidate": "granite41_8b",
+   "precision": "bf16",
+   "slots": 10,
+   "started": "2026-12-30T14:29:40+10:00",
+   "failed": true,
+   "error": "', 'v_soup_0_4_50', 'v_soup_0_4_75', 'v_soup_1_2_25', 'v_soup_1_2_50', 'v_soup_1_2_75', 'v_soup_1_3_25', 'v_soup_1_3_50', 'v_soup_1_3_75', 'v_soup_1_4_25', 'v_soup_1_4_50', 'v_soup_1_4_75', 'v_soup_2_3_25', 'v_soup_2_3_50', 'v_soup_2_3_75', 'v_soup_2_4_25', 'v_soup_2_4_50', 'v_soup_2_4_75', 'v_soup_3_4_25', 'v_soup_3_4_50', 'v_soup_3_4_75'], lora_assignment='round-robin', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))\n(MainProcess pid=376) INFO 12-30 04:32:38 [utils.py:88] Sampling input_len from [2000, 2000] and output_len from [300, 300]\nWARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.\nStarting initial single prompt test run...\nSkipping endpoint ready check.\nStarting main benchmark run...\nTraffic request rate: inf\nBurstiness factor: 1.0 (Poisson process)\nMaximum request concurrency: 500\n\n  0%|          | 0/2000 [00:00<?, ?it/s]\n  0%|          | 1/2000 [02:03<68:34:32, 123.50s/it]\n  8%|\u258a         | 170/2000 [02:03<15:33,  1.96it/s]  \n 17%|\u2588\u258b        | 339/2000 [02:03<05:50,  4.74it/s]",
+   "minutes": 5.4,
+   "host": {
+    "min_mem_available_gb": 16.341331481933594,
+    "max_temp_c": 94.0,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": "2026-12-30T14:35:06+10:00 killed agora-vllm: temperature 95100 mC at or above 95000"
+   },
+   "cpu_idle_pct": 7.3
+  },
+  {
+   "candidate": "ministral3_8b",
+   "precision": "bf16",
+   "slots": 10,
+   "started": "2026-12-30T14:41:24+10:00",
+   "failed": false,
+   "completed": 2000,
+   "request_throughput": 0.52308189500792,
+   "tokens_per_s": {
+    "output": 156.92456850237602,
+    "total": 1203.089927763901
+   },
+   "latency_ms": {
+    "e2el_p50": 830755.0053515006,
+    "e2el_p95": 1722260.6166970683,
+    "ttft_p50": 695966.4108010475,
+    "ttft_p95": 1565398.7674983568
+   },
+   "gpu_hours_per_run": {
+    "guild_size_30": 41.63,
+    "guild_size_60": 49.28,
+    "guild_size_120": 64.57
+   },
+   "adapters": {
+    "count": 35,
+    "ranks": {
+     "64": 5,
+     "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 10
+   },
+   "quantization": null,
+   "failed_requests": 0,
+   "minutes": 66.5,
+   "host": {
+    "min_mem_available_gb": 25.563331604003906,
+    "max_temp_c": 84.6,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "cpu_idle_pct": 86.3,
+   "gpu_hours_ratio_to_fp8_20_slots": 1.098
+  },
+  {
+   "candidate": "nemotron_nano_9b_v2",
+   "precision": "bf16",
+   "slots": 10,
+   "started": "2026-12-30T15:54:24+10:00",
+   "failed": false,
+   "completed": 2000,
+   "request_throughput": 0.5861212582297842,
+   "tokens_per_s": {
+    "output": 175.83637746893527,
+    "total": 1348.0791869891327
+   },
+   "latency_ms": {
+    "e2el_p50": 738888.4434109787,
+    "e2el_p95": 1638776.2344801682,
+    "ttft_p50": 564198.9399249433,
+    "ttft_p95": 1467268.4281435213
+   },
+   "gpu_hours_per_run": {
+    "guild_size_30": 37.16,
+    "guild_size_60": 43.98,
+    "guild_size_120": 57.63
+   },
+   "adapters": {
+    "count": 35,
+    "ranks": {
+     "64": 5,
+     "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 10
+   },
+   "quantization": null,
+   "failed_requests": 0,
+   "minutes": 60.5,
+   "host": {
+    "min_mem_available_gb": 39.54948043823242,
+    "max_temp_c": 84.4,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "cpu_idle_pct": 86.3,
+   "gpu_hours_ratio_to_fp8_20_slots": 1.143
+  },
+  {
+   "candidate": "granite41_8b",
+   "precision": "bf16",
+   "slots": 10,
+   "started": "2026-12-30T17:01:26+10:00",
+   "failed": true,
+   "error": "it/s]\n 41%|\u2588\u2588\u2588\u2588\u258f     | 826/2000 [29:46<05:54,  3.31it/s]\n 41%|\u2588\u2588\u2588\u2588\u258f     | 827/2000 [29:47<09:04,  2.15it/s]\n 41%|\u2588\u2588\u2588\u2588\u258f     | 828/2000 [29:48<11:11,  1.75it/s]\n 41%|\u2588\u2588\u2588\u2588\u258f     | 829/2000 [29:48<10:49,  1.80it/s]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 830/2000 [30:02<1:29:18,  4.58s/it]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 831/2000 [30:09<1:38:16,  5.04s/it]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 832/2000 [30:16<1:54:09,  5.86s/it]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 833/2000 [30:23<2:01:40,  6.26s/it]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 834/2000 [30:28<1:50:42,  5.70s/it]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 835/2000 [30:29<1:22:07,  4.23s/it]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 836/2000 [30:29<1:00:10,  3.10s/it]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 837/2000 [30:30<44:53,  2.32s/it]  \n 42%|\u2588\u2588\u2588\u2588\u258f     | 838/2000 [30:30<32:19,  1.67s/it]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 839/2000 [30:30<23:29,  1.21s/it]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 840/2000 [30:30<18:14,  1.06it/s]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 841/2000 [30:30<13:41,  1.41it/s]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 842/2000 [30:32<16:33,  1.17it/s]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 843/2000 [30:32<15:09,  1.27it/s]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 844/2000 [30:32<11:31,  1.67it/s]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 845/2000 [30:35<23:42,  1.23s/it]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 846/2000 [30:36<19:12,  1.00it/s]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 847/2000 [30:37<19:26,  1.01s/it]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 848/2000 [30:37<14:28,  1.33it/s]\n 42%|\u2588\u2588\u2588\u2588\u258f     | 849/2000 [30:37<11:10,  1.72it/s]\n 42%|\u2588\u2588\u2588\u2588\u258e     | 850/2000 [30:38<16:21,  1.17it/s]\n 43%|\u2588\u2588\u2588\u2588\u258e     | 851/2000 [30:39<15:44,  1.22it/s]\n 43%|\u2588\u2588\u2588\u2588\u258e     | 852/2000 [30:42<28:10,  1.47s/it]\n 43%|\u2588\u2588\u2588\u2588\u258e     | 853/2000 [30:45<37:43,  1.97s/it]\n 43%|\u2588\u2588\u2588\u2588\u258e     | 854/2000 [30:46<31:19,  1.64s/it]",
+   "minutes": 33.9,
+   "host": {
+    "min_mem_available_gb": 20.618854522705078,
+    "max_temp_c": 84.6,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "cpu_idle_pct": 86.2,
+   "invalid": "stopped at 854 of 2000 by our own test suite: tests/test_d10.py::test_d10_rerun restarted the server (2026-12-30 17:35); not a result about the model"
+  },
+  {
+   "candidate": "ministral3_8b",
+   "precision": "bf16",
+   "slots": 20,
+   "started": "2026-12-30T22:26:05+10:00",
+   "failed": false,
+   "completed": 2000,
+   "request_throughput": 0.4966594892121301,
+   "tokens_per_s": {
+    "output": 148.99784676363902,
+    "total": 1142.3183151663668
+   },
+   "latency_ms": {
+    "e2el_p50": 786522.5696285488,
+    "e2el_p95": 1792185.1914329454,
+    "ttft_p50": 624447.9841704015,
+    "ttft_p95": 1635384.5361271757
+   },
+   "gpu_hours_per_run": {
+    "guild_size_30": 43.85,
+    "guild_size_60": 51.9,
+    "guild_size_120": 68.01
+   },
+   "adapters": {
+    "count": 35,
+    "ranks": {
+     "64": 5,
+     "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 20
+   },
+   "quantization": null,
+   "failed_requests": 0,
+   "minutes": 70.0,
+   "host": {
+    "min_mem_available_gb": 18.58159637451172,
+    "max_temp_c": 81.0,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "cpu_idle_pct": 86.4,
+   "gpu_hours_ratio_to_fp8_20_slots": 1.156
+  },
+  {
+   "candidate": "granite41_8b",
+   "precision": "bf16",
+   "slots": 10,
+   "started": "2026-12-31T04:15:21+10:00",
+   "failed": false,
+   "completed": 2000,
+   "request_throughput": 0.4713939282460877,
+   "tokens_per_s": {
+    "output": 141.41817847382632,
+    "total": 1084.2060349660019
+   },
+   "latency_ms": {
+    "e2el_p50": 908892.368220957,
+    "e2el_p95": 2008872.9690780514,
+    "ttft_p50": 788083.9880190324,
+    "ttft_p95": 1876368.9157566754
+   },
+   "gpu_hours_per_run": {
+    "guild_size_30": 46.2,
+    "guild_size_60": 54.68,
+    "guild_size_120": 71.66
+   },
+   "adapters": {
+    "count": 35,
+    "ranks": {
+     "64": 5,
+     "96": 30
+    },
+    "max_lora_rank": 128,
+    "max_loras": 10
+   },
+   "quantization": null,
+   "failed_requests": 0,
+   "minutes": 73.6,
+   "host": {
+    "min_mem_available_gb": 20.31848907470703,
+    "max_temp_c": 79.1,
+    "max_gpu_mhz": 2190.0,
+    "watchdog_kill": null
+   },
+   "cpu_idle_pct": 86.2,
+   "gpu_hours_ratio_to_fp8_20_slots": 1.057
+  }
+ ]
+}

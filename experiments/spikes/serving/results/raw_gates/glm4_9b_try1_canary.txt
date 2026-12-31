@@ -1,0 +1,15 @@
+Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 48/70 [00:07<00:02,  8.97it/s]
+Capturing CUDA graphs (PIECEWISE):  71%|███████▏  | 50/70 [00:07<00:02,  9.76it/s]
+Capturing CUDA graphs (PIECEWISE):  74%|███████▍  | 52/70 [00:07<00:01, 10.52it/s]
+Capturing CUDA graphs (PIECEWISE):  77%|███████▋  | 54/70 [00:07<00:01, 11.11it/s]
+Capturing CUDA graphs (PIECEWISE):  80%|████████  | 56/70 [00:07<00:01, 11.57it/s]
+Capturing CUDA graphs (PIECEWISE):  83%|████████▎ | 58/70 [00:08<00:01, 11.85it/s]
+Capturing CUDA graphs (PIECEWISE):  86%|████████▌ | 60/70 [00:08<00:00, 12.13it/s]
+Capturing CUDA graphs (PIECEWISE):  89%|████████▊ | 62/70 [00:08<00:00, 12.45it/s]
+Capturing CUDA graphs (PIECEWISE):  91%|█████████▏| 64/70 [00:08<00:00, 12.59it/s]
+Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 66/70 [00:08<00:00, 12.78it/s]
+Capturing CUDA graphs (PIECEWISE):  97%|█████████▋| 68/70 [00:08<00:00, 12.90it/s]
+Capturing CUDA graphs (PIECEWISE): 100%|██████████| 70/70 [00:10<00:00,  3.94it/s]
+Capturing CUDA graphs (PIECEWISE): 100%|██████████| 70/70 [00:10<00:00,  6.90it/s]
+
+done rc=1

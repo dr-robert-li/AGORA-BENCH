@@ -1,0 +1,29 @@
+{
+ "accepted": {
+  "added": {
+   "base": {
+    "held": 65,
+    "unused": 42
+   },
+   "pilot": {
+    "held": 64,
+    "unused": 43
+   }
+  },
+  "in_record": {
+   "base": {
+    "held": 48,
+    "unused": 32
+   },
+   "pilot": {
+    "held": 55,
+    "unused": 36
+   }
+  }
+ },
+ "of": {
+  "held": 70,
+  "unused": 48
+ },
+ "shortcut_supported": false
+}

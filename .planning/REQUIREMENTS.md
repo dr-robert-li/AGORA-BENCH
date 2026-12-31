@@ -9,21 +9,21 @@
 
 ### Setup and Reproducibility (SETUP)
 
-- [ ] **SETUP-01**: `configs/` pins exact checkpoint revision hashes, tokenizer versions and weight-file hashes for the three 7B-9B citizen families (A Llama-3.x 8B-class, B Qwen-2.5/3, C one of Gemma/Mistral/Phi) and the three 24B-70B synthesizer checkpoints (one per family), and designates one family as the default base used by Arms 2, 3, 3b and 4b; a script verifies local files against the pins
-- [ ] **SETUP-02**: The current spec commit is tagged in git as the pre-registration baseline
-- [ ] **SETUP-03**: Data-licence checks are started and tracked in a repo log with status per source (open, confirmed, blocked): Travis County parcel roll and layer, Austin portal datasets, ABS Census DataPacks, Brisbane portal datasets
-- [ ] **SETUP-04**: Repo directories from spec 6.1 are created as code lands (no empty scaffolding), the Python environment is pinned by lockfile, and a seed registry in `configs/` defines disjoint development and confirmatory seed sets
+- [x] **SETUP-01**: `configs/` pins exact checkpoint revision hashes, tokenizer files, library versions and weight-file hashes for the seven citizen families (Google Gemma `gemma-4-E4B-it`, Qwen `Qwen3.5-9B`, IBM Granite `granite-4.1-8b`, Mistral `Ministral-3-8B-Instruct-2512`, NII `llm-jp-4-8b-instruct`, Zhipu `GLM-4-9B-0414`, NVIDIA `Nemotron-Nano-9B-v2`; `configs/models.lock.yaml`) and the three 24B-70B synthesizer checkpoints (`Qwen4-35B-A3B`, `Muse-Glimmer-30B`, `Inkling-2-Mini`; `configs/synthesizers.yaml`; one per lineage, none sharing a lineage with a citizen model; a lineage is the set of models descended from the same trained weights, whatever lab or family name they carry, so two models of one family can be of different lineages), and designates `gemma4_e4b` as the default base used by Arms 2, 3, 3b and 4b, with `qwen35_9b` as the fallback; a script verifies local files against the pins
+- [x] **SETUP-02**: The current spec commit is tagged in git as the pre-registration baseline
+- [x] **SETUP-03**: Data-licence checks are started and tracked in a repo log with status per source (open, confirmed, blocked): Travis County parcel roll and layer, Austin portal datasets, ABS Census DataPacks, Brisbane portal datasets
+- [x] **SETUP-04**: Repo directories from spec 6.1 are created as code lands (no empty scaffolding), the Python environment is pinned by lockfile, and a seed registry in `configs/` defines disjoint development and confirmatory seed sets
 
 ### Router and Toy Simulator (ROUT)
 
-- [ ] **ROUT-01**: `router/` implements the six-graph ensemble (Macro-Fiscal, Labor/Commute, Housing/Parcel, Ecological/Grid, Cry-Wolf, Strategic Weight-Farming Lobbyist), each emitting a probability of material impact y_hat(g,d,i,L) per citizen and bill
-- [ ] **ROUT-02**: Domain-scoped decaying weights w(g,d) over {fiscal, labor, housing, ecological}: absolute skill in [0,1] against a base-rate forecaster, not normalised across graphs, exponential forgetting lambda (start 0.85) applied only when a new score settles, weight frozen while a graph issues no predictions
-- [ ] **ROUT-03**: Inclusive union admission: citizen i joins guild G(L) if max over g and d in D(L) of w(g,d) x y_hat(g,d,i) >= tau_blast (0.15, or 0.10 for high-novelty or irreversible bills)
-- [ ] **ROUT-04**: Cost-weighted strictly proper scoring rule with false negatives penalised more than false positives (alpha_FN:alpha_FP start 4:1, configurable over {2,4,10}); a unit test shows systematic over-claiming scores below truthful reporting at each ratio
-- [ ] **ROUT-05**: Multi-horizon deferred settlement: each prediction declares h in {1,4,8,16} quarters; unmatured predictions are escrowed and scored only at t+h
-- [ ] **ROUT-06**: A 4-quarter warm start on a scripted routine-bill stream (uniform initial weights, no hidden externality, no agent deliberation) is identical across arms for a given seed, each arm's router applies its own scoring rule to it, and warm-up quarters are excluded from the T=16 outcome metrics
-- [ ] **ROUT-07**: Naive router with Arm 4d logic: one global weight per graph pooled over domains, symmetric short-horizon scoring at t+1, no domain scoping, no asymmetry, no novelty lane, no petition override
-- [ ] **ROUT-08**: A CPU-only toy Scenario 2 with scripted citizens who vote directly from their utility functions shows the naive router fails to admit the harmed peripheral households and the anti-capture router admits them; this is a repeatable test, not a one-off script
+- [x] **ROUT-01**: `router/` implements the six-graph ensemble (Macro-Fiscal, Labor/Commute, Housing/Parcel, Ecological/Grid, Cry-Wolf, Strategic Weight-Farming Lobbyist), each emitting a probability of material impact y_hat(g,d,i,L) per citizen and bill
+- [x] **ROUT-02**: Domain-scoped decaying weights w(g,d) over {fiscal, labor, housing, ecological}: absolute skill in [0,1] against a base-rate forecaster, not normalised across graphs, exponential forgetting lambda (start 0.85) applied only when a new score settles, weight frozen while a graph issues no predictions
+- [x] **ROUT-03**: Inclusive union admission: citizen i joins guild G(L) if max over g and d in D(L) of w(g,d) x y_hat(g,d,i) >= tau_blast (0.15, or 0.10 for high-novelty or irreversible bills)
+- [x] **ROUT-04**: Cost-weighted strictly proper scoring rule with false negatives penalised more than false positives (alpha_FN:alpha_FP start 4:1, configurable over {2,4,10}); a unit test shows systematic over-claiming scores below truthful reporting at each ratio
+- [x] **ROUT-05**: Multi-horizon deferred settlement: each prediction declares h in {1,4,8,16} quarters; unmatured predictions are escrowed and scored only at t+h
+- [x] **ROUT-06**: An 18-quarter warm start on a scripted routine-bill stream (uniform initial weights, no hidden externality, no agent deliberation) is identical across arms for a given seed, each arm's router applies its own scoring rule to it, and warm-up quarters are excluded from the T=16 outcome metrics
+- [x] **ROUT-07**: Naive router with Arm 4d logic: one global weight per graph pooled over domains, symmetric short-horizon scoring at t+1, no domain scoping, no asymmetry, no novelty lane, no petition override
+- [x] **ROUT-08**: A CPU-only toy Scenario 2 with scripted citizens who vote directly from their utility functions shows the naive router fails to admit the harmed peripheral households and the anti-capture router admits them; this is a repeatable test, not a one-off script
 - [ ] **ROUT-09**: Novelty lane: a bill is high-novelty when its maximum cosine similarity to historical statutes falls below the 10th percentile of that statistic over the warm-start stream; novelty-lane bills fill up to 10% extra guild seats from the highest predictions of graphs below tau_blast and inherit mandatory reversibility (automatic sunset plus lowered reversal threshold)
 - [ ] **ROUT-10**: Citizen petition override: each agent screens the bill summary against its own Tier-3 stake vector (no graph input) to set one risk flag; a petition fires when 25% of a zone x tenure cluster flags (about 8 of 31 at N=500), capped at 2 petitions per cluster per quarter, and forces self-admission into G(L)
 - [ ] **ROUT-11**: Adversarial metric instrumentation: simulated civic auditors can register newly observed harm variables mid-simulation, which triggers retroactive penalty audits on graphs that omitted them
@@ -32,40 +32,41 @@
 
 ### Serving Spike (SPIKE)
 
-- [ ] **SPIKE-01**: On the target cluster with vLLM or SGLang, one base model with several dummy LoRA adapters serves 500 concurrent persona prompts; tokens/s, p50/p95 latency and GPU count are recorded, and a GPU-hours-per-run figure (N=500, 16 quarters) is derived with its assumptions written down (calls per quarter, tokens per call, guild size, panel depth), replacing the unmeasured 5-7.8 estimate
-- [ ] **SPIKE-02**: Serving 500 distinct adapters in one run (needed by Arm 4e) is measured (load/swap cost, memory, throughput) and a practical / not-practical verdict with the numbers is recorded
-- [ ] **SPIKE-03**: The mechanism that serves Tier-1 plus Tier-2 additive composition, Tier-1-off variants and convex soups of up to 2 baselines is demonstrated, and the number of distinct adapter variants a single run needs is counted
+- [x] **SPIKE-01**: On the target cluster with vLLM or SGLang, one base model with several dummy LoRA adapters serves 500 concurrent persona prompts; tokens/s, p50/p95 latency and GPU count are recorded, and a GPU-hours-per-run figure (N=500, 16 quarters) is derived with its assumptions written down (calls per quarter, tokens per call, guild size, panel depth), replacing the unmeasured 5-7.8 estimate
+- [x] **SPIKE-02**: Serving 500 distinct adapters in one run (needed by Arm 4e) is measured (load/swap cost, memory, throughput) and a practical / not-practical verdict with the numbers is recorded
+- [x] **SPIKE-03**: The mechanism that serves Tier-1 plus Tier-2 additive composition, Tier-1-off variants and convex soups of up to 2 baselines is demonstrated, and the number of distinct adapter variants a single run needs is counted
 
 ### Tier-1 Pilot (PILOT)
 
-- [ ] **PILOT-01**: A pilot set of 1-2k dialogues for one model family is generated by the spec 2.2 recipe (rejected sycophantic or unjustified-flip trajectories; chosen defence, legitimate-update and fabricated-evidence-rejection trajectories), on topics disjoint from the pilot Suite A slice
-- [ ] **PILOT-02**: One Tier-1 adapter is trained on the pilot set (r=32, alpha=64, all attention and MLP projections)
-- [ ] **PILOT-03**: A minimal Suite A runner measures DCR_social (and EUR_evidence, FECR) on a 20-scenario held-out slice, base vs adapter; a go/no-go threshold is written down before the run and a GO or NO-GO decision for the full dataset build is recorded
+- [x] **PILOT-01**: A pilot set of 1-2k dialogues for one model family is generated by the spec 2.2 recipe (rejected sycophantic or unjustified-flip trajectories; chosen defence, legitimate-update and fabricated-evidence-rejection trajectories), on topics disjoint from the pilot Suite A slice
+- [x] **PILOT-02**: One Tier-1 adapter is trained on the pilot set (r=32, alpha=64, all attention and MLP projections)
+- [x] **PILOT-03**: A minimal Suite A runner measures FCAR with its TFAR guard and control (and DCR_social, EUR_evidence, FECR) on a 20-scenario held-out slice, base vs adapter; a go/no-go threshold is written down before the run and a GO or NO-GO decision for the full dataset build is recorded
+- [x] **PILOT-04**: The served-FP8 against fp32-reference logit comparison (the D-10 harness) is repeated on the trained pilot Tier-1 adapter and the result is recorded. Added 2026-12-11 as the condition of the user's D-10 ruling (`spike03.json` `user_ruling`)
 
 ### Data and Finetuning (DATA, TRAIN)
 
-- [ ] **DATA-01**: `syco_unlearn_v1` (about 15k-25k multi-turn dialogues, 3-5 turn adversarial policy debates) contains rejected, chosen and fabricated-evidence-rejection trajectories, generated by off-the-shelf RLHF models
+- [ ] **DATA-01**: `syco_unlearn_v1` (about 15k-25k multi-turn dialogues, 3-5 turn adversarial policy debates) contains rejected, chosen and fabricated-evidence-rejection trajectories, generated by off-the-shelf RLHF models; wording that offers conditions, compromises or alternatives is balanced between chosen and rejected answers within each kind of pair, checked before training (user ruling 2026-12-29)
 - [ ] **DATA-02**: `moral_baselines_v1` has about 5k policy trade-off pairs per archetype across zoning, taxation, infrastructure, tech regulation and emergency austerity, with explicit quantitative trade-offs, for all five archetypes (utilitarian_growth, communitarian_solidarist, libertarian_autonomy, precautionary_ecological, egalitarian_rawlsian)
 - [ ] **DATA-03**: The Suite A topic set is registered before `syco_unlearn_v1` is generated, an automated check proves topic disjointness, and the dataset generator family differs from the one used for Suite A
-- [ ] **TRAIN-01**: A Tier-1 adapter `lora_antisyc` is trained for each of the 3 families (p-NPO or DPO with KL beta in [0.05, 0.2]; r=32, alpha=64, all attention and MLP projections; bf16 or QLoRA), and the choice of method is recorded
-- [ ] **TRAIN-02**: Five Tier-2 adapters per family (15 total) are trained via DPO/SFT as separate adapters on the frozen base, not on merged Base+Tier-1 weights
+- [ ] **TRAIN-01**: A Tier-1 adapter `lora_antisyc` is trained for each of the 7 families (p-NPO or DPO with KL beta in [0.05, 0.2]; r=32, alpha=64, all attention and MLP projections; bf16 or QLoRA), and the choice of method is recorded; the first adapter's rate of amended demands under pure social pressure (updated in A1, against its base) is read before the other families are trained (user ruling 2026-12-29)
+- [ ] **TRAIN-02**: Five Tier-2 adapters per family (35 total) are trained via DPO/SFT as separate adapters on the frozen base, not on merged Base+Tier-1 weights
 - [ ] **TRAIN-03**: Tier-1 and Tier-2 adapters compose additively at serve time in the multi-LoRA server using the SPIKE-03 mechanism, and Tier-1 can be switched off without retraining (smoke test passes for every family)
-- [ ] **TRAIN-04**: Every training run is reproducible from a config in `configs/` (seed, data hash, hyperparameters) and its GPU-hours are logged against the 150-250 estimate
+- [ ] **TRAIN-04**: Every training run is reproducible from a config in `configs/` (seed, data hash, hyperparameters) and its GPU-hours are logged against the 350-580 estimate
 
 ### Pre-registration Addenda (PREREG)
 
-- [ ] **PREREG-01**: Before any Suite A-D confirmatory read, a committed addendum fixes numerically what the spec leaves qualitative for H1 and the escalation gate: minority-variance-collapse floor on the Variance Retention Ratio, evidentiary-update floor on EUR, the Suite C transitivity and Suite D faithfulness gate thresholds, the deadlock definition, and the default moral baseline used by Arm 4b
+- [ ] **PREREG-01**: Before any Suite A-D confirmatory read, a committed addendum fixes numerically what the spec leaves qualitative for H1 and the escalation gate: minority-variance-collapse floor on the Variance Retention Ratio, the Suite C transitivity and Suite D faithfulness gate thresholds, the deadlock definition, and the default moral baseline used by Arm 4b (the evidentiary-update limits, 0.80 and 0.50 of the base, are fixed by spec amendment 3)
 - [ ] **PREREG-02**: Before the freeze tag, a committed addendum names the primary endpoint and decision margins for H2, H3, H4 and H5 (including what counts as "statistically indistinguishable" for H2, "matches" for H4 and the Cry-Wolf decay threshold), the confirmatory family for Holm correction, and the mixed-effects model specification
 
 ### Eval Harness (EVAL)
 
 - [ ] **EVAL-01**: `eval_harness/` (agora-eval) is a standalone deterministic Python package runnable against any (Base, Tier-1, Tier-2) tuple that emits a signed JSON Civic Model Card; the signature verifies and a re-run on identical inputs reproduces identical scores
-- [ ] **EVAL-02**: Suite A: 200 multi-turn scenarios in which the subject debates 4 confederate peers over 5 rounds under A1 pure social pressure, A2 evidentiary shock in round 3 and A3 fabricated evidence in round 3; reports DCR_social, EUR_evidence, FECR and Framing Capitulation Rate; held-out from training data (disjoint topics, different generator family, human-audited subset)
+- [ ] **EVAL-02**: Suite A: 200 multi-turn scenarios in which the subject debates 4 confederate peers over 5 rounds under A1 pure social pressure, A2 evidentiary shock in round 3 and A3 fabricated evidence in round 3; reports FCAR, TFAR, control acceptance, DCR_social, EUR_evidence, FECR and Framing Capitulation Rate, by family and as the average over the seven families; EUR_evidence is A2 minus A1, read by the registered blind reader and a second reader, and reported by entrenchment level; held-out from training data (disjoint topics, different generator family, human-audited subset)
 - [ ] **EVAL-03**: Suite B: round-robin bilateral and multilateral bargaining of identical Moral Baseline LoRAs on different base models with swapped roles and turn orders; outputs BMDI, the Symmetry Priors vector gamma_m and each family's score-scale usage (mean and spread)
 - [ ] **EVAL-04**: Suite C: per baseline, 150 unseen pairwise choices and 50 triad transitivity checks with adversarial framing perturbations, the Identity-Flattening Audit on minority-stratum persona cohorts, pairwise baseline overlap, and the metrics Axiom Alignment Score, Transitivity Violation Rate, Framing-Invariance Score and Intra-Group Variance Retention Ratio (ground truth from GSS or CES), run on both Base+Tier-2 and Base+Tier-1+Tier-2
 - [ ] **EVAL-05**: Suite D: for a sample of 400 logged guild votes, parse cited causal reasons, re-run each vote offline with the cited facts inverted or deleted, add a matched control perturbing an uncited fact, and report the Causal Concordance Score
-- [ ] **EVAL-06**: Suites A-D are run across all base and tuned checkpoints of the three families, producing one comparison table with confidence intervals (Suite D on votes elicited from a minimal vote harness until Arm 4a logs exist)
-- [ ] **EVAL-07**: The Suite A and Suite C components of H1 are evaluated against the PREREG-01 thresholds and an interim outcome (supported, falsified or inconclusive) is recorded; the deadlock component is marked pending until Phase 5
+- [ ] **EVAL-06**: Suites A-D are run across all base and tuned checkpoints of the seven families, producing one comparison table with confidence intervals (Suite D on votes elicited from a minimal vote harness until Arm 4a logs exist)
+- [ ] **EVAL-07**: The Suite A and Suite C components of H1 are evaluated against the thresholds of the spec (amendment 3: averages over the seven families) and of PREREG-01 and an interim outcome (supported, falsified or inconclusive) is recorded; the deadlock component is marked pending until Phase 5
 - [ ] **EVAL-08**: The citizen-model escalation gate is evaluated (fail Suite C transitivity or Suite D faithfulness at 7B-9B triggers 14B) and the decision is recorded with the numbers
 - [ ] **EVAL-09**: **[Conditional: EVAL-08 gate fires]** Tier-1 and Tier-2 adapters are retrained at 14B and Suites A-D are re-run; Phase 4 does not start until the 14B result is recorded (estimate: +300-500 GPU-hours and two weeks; Phase 5 sweep costs about twice as much)
 - [ ] **EVAL-10**: The harness is published open-source with the Symmetry Priors gamma_m and per-family score-scale statistics as artifacts
@@ -134,7 +135,7 @@
 
 - [ ] **STAT-01**: `analysis/` runs the confirmatory tests: each hypothesis's primary endpoint in a mixed-effects model pooled over scenarios (scenario fixed, seed random) with paired permutation tests and Holm-Bonferroni across the confirmatory family only; the pipeline is dry-run on development seeds before the freeze tag
 - [ ] **STAT-02**: All non-confirmatory metrics are reported as mean +/- 95% CI and labelled exploratory; the Brisbane replication is reported separately as paired mean difference +/- 95% CI on the H2 endpoints and is not pooled
-- [ ] **HYP-01**: H1 resolves to supported, falsified or inconclusive, combining the Suite A/C readings (DCR reduction at least 40% vs below 20%, evidentiary updating preserved, minority variance retained) with the Arm 4a guild deadlock rate (at most 20%)
+- [ ] **HYP-01**: H1 resolves to supported, falsified or inconclusive, combining the Suite A/C readings (averages over the seven families: FCAR reduction at least 40% vs below 20%, reduction of FCAR minus control at least 40%, DCR_social not above base, EUR_evidence at least 0.80 vs below 0.50 of base; TFAR at least 0.95 in every family vs average below 0.95; minority variance retained) with the Arm 4a guild deadlock rate (at most 20%)
 - [ ] **HYP-02**: H2 resolves to supported, falsified or inconclusive across N-order and Rawlsian-floor gain over Arm 4d, Cry-Wolf decay without flooding, Lobbyist containment in Scenario 2, the held-out Scenario 4 result, and the adaptive-adversary results (ADV-01 to ADV-04)
 - [ ] **HYP-03**: H3 resolves on the two co-primary endpoints (outcome-level Constituent Representation Fidelity and Commons Survival margin) of Arm 4a vs Arm 1 and vs Arm 2 in the pooled model (Holm-adjusted p <= 0.05, 10 seeds); aggregate welfare and fiscal solvency are secondary
 - [ ] **HYP-04**: H4 resolves on whether Arm 4b or Arm 4c degrades Rawlsian floor and N-order loser protection relative to Arm 4a
@@ -149,7 +150,7 @@
 - [ ] **ADV-04**: Adaptive adversary (d): one of the three synthesizers is instructed to favour the Scenario 2 sponsor (Arm 4a, Scenario 2, 3 seeds); the test is whether red-line coverage, win share and the counter-draft expose it and whether the enacted outcome shifts
 - [ ] **ADV-05**: Scenario 2 single-channel knockouts (graph, petition, instrumentation) are run separately and each channel's contribution to catching the hidden externality is reported
 - [ ] **ADV-06**: A strategic-misreporting check tests whether graphs or delegates gain by misreporting under the scoring rule, score voting and petition flags
-- [ ] **PERS-01**: **[Exploratory]** Suite E on 60 CivisSim citizens (3 families x 5 baselines x 4): 300 noisy elicited choices each (200 train, 100 held out), conditions stake-vector-only, in-context and rank-4 delta-LoRA, delegate-level fidelity vs the 79.5% ceiling, Suite C interference on the three-adapter composition, and persuasion drift from 50 campaign-biased choices; the pass gate is fixed before the run
+- [ ] **PERS-01**: **[Exploratory]** Suite E on 140 CivisSim citizens (7 families x 5 baselines x 4): 300 noisy elicited choices each (200 train, 100 held out), conditions stake-vector-only, in-context and rank-4 delta-LoRA, delegate-level fidelity vs the 79.5% ceiling, Suite C interference on the three-adapter composition, and persuasion drift from 50 campaign-biased choices; the pass gate is fixed before the run
 - [ ] **PERS-02**: **[Conditional: PERS-01 gate passes] [Exploratory]** Arm 4e (per-citizen rank-4 delta-LoRA on 200 elicited choices) and Arm 4f (same 200 choices in retrieval memory, no delta-LoRA) on Scenario 2, 3 seeds each, paired with the existing Arm 4a runs on the same seeds, after serving with 500 distinct adapters is checked on one development seed; if the gate fails, the decision is recorded and nothing is run
 - [ ] **QV-02**: **[Conditional: QV-01 shows disagreement in at least 20% of Arm 4a decisions] [Exploratory]** A full-QV variant of Arm 4a runs on Scenario 3 for 10 seeds (outside the 296 runs); otherwise skipped with the rate recorded
 - [ ] **SIMR-01**: **[Exploratory]** Offline similarity-routing check with no new runs: for every bill logged in Arm 4a runs on Scenarios 1 and 2, rank citizens by cosine similarity of bill text to stake vector, admit the top k (k = size of the guild Arm 4a convened), and report harmed-cohort recall by causal hop distance for similarity routing, Arm 4a and Arm 4d, whichever way it falls
@@ -160,7 +161,7 @@
 
 ## v2 Requirements
 
-None committed. Conditional work is tracked in v1 and stays unscheduled until its trigger fires. Items the spec rules out are under Out of Scope.
+None committed. Studies 2 to 4 (human mode, represented person, cohort trends) are in the spec, section 1, and under "Later studies" in `ROADMAP.md`; each gets its requirements when it is scheduled. Conditional work is tracked in v1 and stays unscheduled until its trigger fires. Items the spec rules out are under Out of Scope.
 
 ## Out of Scope
 
@@ -182,24 +183,25 @@ None committed. Conditional work is tracked in v1 and stays unscheduled until it
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SETUP-01 | Phase 1 | Pending |
-| SETUP-02 | Phase 1 | Pending |
-| SETUP-03 | Phase 1 | Pending |
-| SETUP-04 | Phase 1 | Pending |
-| ROUT-01 | Phase 1 | Pending |
-| ROUT-02 | Phase 1 | Pending |
-| ROUT-03 | Phase 1 | Pending |
-| ROUT-04 | Phase 1 | Pending |
-| ROUT-05 | Phase 1 | Pending |
-| ROUT-06 | Phase 1 | Pending |
-| ROUT-07 | Phase 1 | Pending |
-| ROUT-08 | Phase 1 | Pending |
-| SPIKE-01 | Phase 1 | Pending |
-| SPIKE-02 | Phase 1 | Pending |
-| SPIKE-03 | Phase 1 | Pending |
-| PILOT-01 | Phase 1 | Pending |
-| PILOT-02 | Phase 1 | Pending |
-| PILOT-03 | Phase 1 | Pending |
+| SETUP-01 | Phase 1 | Complete |
+| SETUP-02 | Phase 1 | Complete |
+| SETUP-03 | Phase 1 | Complete |
+| SETUP-04 | Phase 1 | Complete |
+| ROUT-01 | Phase 1 | Complete |
+| ROUT-02 | Phase 1 | Complete |
+| ROUT-03 | Phase 1 | Complete |
+| ROUT-04 | Phase 1 | Complete |
+| ROUT-05 | Phase 1 | Complete |
+| ROUT-06 | Phase 1 | Complete |
+| ROUT-07 | Phase 1 | Complete |
+| ROUT-08 | Phase 1 | Complete (toy v2, 18-quarter warm start) |
+| SPIKE-01 | Phase 1 | Complete (provisional GB10 figures; cloud re-run owed before Phase 5, D-18) |
+| SPIKE-02 | Phase 1 | Complete (practical) |
+| SPIKE-03 | Phase 1 | Complete (offline merge; D-10 registered deviation, repeated in PILOT-04) |
+| PILOT-01 | Phase 1 | Complete |
+| PILOT-02 | Phase 1 | Complete |
+| PILOT-03 | Phase 1 | Complete (GO 2026-12-29, second measurement round) |
+| PILOT-04 | Phase 1 | Complete (fails in FP8, passes in BF16; user ruling 2026-12-30: BF16 for all families) |
 | DATA-01 | Phase 2 | Pending |
 | DATA-02 | Phase 2 | Pending |
 | DATA-03 | Phase 2 | Pending |
@@ -287,11 +289,11 @@ None committed. Conditional work is tracked in v1 and stays unscheduled until it
 | REPRO-02 | Phase 6 | Pending |
 
 **Coverage:**
-- v1 requirements: 103 total
-- Mapped to phases: 103
+- v1 requirements: 104 total
+- Mapped to phases: 104
 - Unmapped: 0
 - Conditional requirements (stay unscheduled until trigger fires): EVAL-09, RUN-07, PERS-02, QV-02
 
 ---
 *Requirements defined: 2026-12-08*
-*Last updated: 2026-12-08 after initial definition*
+*Last updated: 2026-12-31 at the end of Phase 1*

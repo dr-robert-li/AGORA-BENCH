@@ -1,0 +1,28 @@
+{
+ "replies": 48,
+ "tokens": 7448,
+ "slope": 0.9846567353576139,
+ "slope_95_over_pairs": [
+  0.9554370003882707,
+  1.0130983537683862
+ ],
+ "correlation": 0.9948769655533847,
+ "carried": true,
+ "mean_gain": {
+  "chosen": {
+   "served": 6.666887417668998,
+   "reference": 7.373559253214143
+  },
+  "rejected": {
+   "served": -39.720515909404135,
+   "reference": -40.71510504414078
+  }
+ },
+ "per_token": {
+  "slope": 0.9467863135127864,
+  "correlation": 0.964243002123413,
+  "gap_base": 0.10259839512917954,
+  "gap_adapter": 0.1163337511287046,
+  "adapter_effect_in_reference": 0.3383896960387021
+ }
+}

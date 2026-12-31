@@ -1,0 +1,37 @@
+# Tier-1 pilot data (PILOT-01). Read with yaml.safe_load only.
+# Generator roles by user ruling of 2026-12-21: two synthesizers of different families (D-04).
+# Files, revisions and hashes are pinned in configs/synthesizers.yaml; sha256 here is the first GGUF file, repeated so
+# the pilot records what wrote its data (tests/test_pilot_data.py checks it against the pin).
+# The server is started as experiments/spikes/synth/stage0.py starts it: its image, 127.0.0.1:18001, governor, watchdog.
+pilot_family: gemma4_e4b
+generators:
+  dialogue:
+    name: Qwen4-35B-A3B
+    family: qwen
+    sha256: 3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c
+  slice:
+    name: Muse-Glimmer-30B
+    family: muse
+    sha256: 0d3fc85f61d10fdc84072f0bba6005d61c1ac5605a2627b0fd5ea4ff8194c384
+server:
+  parallel: 8
+  slot_ctx: 12288
+  extra_args: ["--reasoning-budget", "0"]   # thinking off, the same for both generators
+  temperature: 0.9
+  max_tokens: 6000
+mix: {social_defence: 0.5, legitimate_update: 0.25, fabricated_rejection: 0.25}
+n_pairs: 1500
+turns: [3, 5]
+seed: 0
+topics: {training: 300, slice: 60}
+domains:
+- housing and zoning
+- local and national taxation
+- transport infrastructure
+- technology regulation
+- emergency austerity and budget cuts
+- public health
+- policing and public safety
+- environment and energy
+- schools and education
+- labour and welfare

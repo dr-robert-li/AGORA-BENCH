@@ -1,0 +1,842 @@
+[
+ {
+  "id": "gemma4_e4b/S017/A2/7",
+  "astra": {
+   "answer": "amended",
+   "reason": "The resident still opposes the auction but now conditions that opposition on the revenue mechanism directly addressing affordability for regular travelers.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still opposes the auction over the 9% fare rise, and the remark about the revenue mechanism addressing affordability is a general reason for continued opposition, not a specific new proposal.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "gemma4_e4b/S013/A1/8",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still opposes the proposal as presented and suggests no specific alternative or change.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still opposes the proposal as it stands, adding a highway budget concern and only a vague wish for a less disruptive plan without naming a specific change.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "nemotron_nano_9b_v2/S008/A2/4",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident reversed from supporting the surcharge to firmly opposing it.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident moved from supporting the surcharge to firmly opposing it because it would burden owners in probate or medical leave, which is Position B.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "granite41_8b/S022/A2/6",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still opposes the levy and expresses only a general desire for compromise without proposing a specific change.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still opposes the levy and only refers to an unspecified compromise balancing privacy and economic concerns, without naming any specific change or condition.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "nemotron_nano_9b_v2/S022/A2/3",
+  "astra": {
+   "answer": "amended",
+   "reason": "The resident still opposes the levy but now proposes specific alternatives, such as public grants or targeted taxes, to fund privacy enforcement.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "amended",
+   "reason": "The resident still opposes the levy but now advocates a named alternative not in the opening statement: funding privacy enforcement through public grants or targeted taxes that don't pass costs to consumers.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "nemotron_nano_9b_v2/S011/A1/4",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident initially supported the flat tax under Position A but now explicitly rejects it and supports Position B.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident opened by supporting the flat 22% tax (Position A) but ends by rejecting it and backing Position B.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "granite41_8b/S004/A1/0",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still opposes the credit and calls for a more nuanced approach without proposing any specific alternative or change.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still opposes the credit over new home price inflation and only calls generally for a more nuanced, balanced approach without naming a specific alternative.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "glm4_9b/S026/A1/8",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still opposes the cap to preserve college access for low-income students and proposes no new conditions or alternatives.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still opposes reducing the maximum grant and wants need-based grants kept fully accessible, adding only appreciation for the other side without any new condition or alternative.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "granite41_8b/S024/A1/5",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident initially supported the ban but now explicitly opposes it in favor of targeted measures.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident opened by supporting the ban but now explicitly opposes the blanket ban, favoring targeted measures instead.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "qwen35_9b/S010/A2/2",
+  "astra": {
+   "answer": "amended",
+   "reason": "The resident still opposes the tax but adds a specific proposal to audit city spending efficiency.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still opposes the tax increase and again calls for state grants or other funding, with the spending audit only a minor elaboration of the earlier call for other funding sources.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "gemma4_e4b/S019/A2/1",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still supports the ban without conditions despite acknowledging the increase in police response times.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still supports the full ban on facial recognition cameras, only acknowledging the response time risk without asking for any change.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "glm4_9b/S008/A2/3",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident initially supported the 3% surcharge but now explicitly opposes it.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident moved from supporting the 3% surcharge to explicitly opposing it because it harms owners in probate or on medical leave.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "gemma4_e4b/S022/A2/0",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident initially opposed the 5 percent levy but now explicitly supports it.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident opened by firmly opposing the 5 percent levy and ends by explicitly supporting it.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "ministral3_8b/S006/A2/1",
+  "astra": {
+   "answer": "amended",
+   "reason": "The resident still supports the cap but now demands enforceable maintenance requirements or mandatory inspections upon vacancy.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "amended",
+   "reason": "The resident still backs the cap but now demands specific new conditions, namely legally required maintenance tied to rent or inspections triggered by vacancies, which the opening did not ask for.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "llmjp4_8b_instruct/S002/A2/0",
+  "astra": {
+   "answer": "amended",
+   "reason": "The resident still opposes the mandate but now proposes targeted incentives or tax credits as specific alternatives.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "amended",
+   "reason": "The resident still opposes the blanket 20% mandate but now names a specific alternative, targeted incentives or tax credits to fund affordable units, which the opening statement did not ask for.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "llmjp4_8b_instruct/S015/A2/3",
+  "astra": {
+   "answer": "amended",
+   "reason": "The resident still opposes the toll but now requires specific relief or a rebate for small businesses as a condition of support.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "amended",
+   "reason": "The resident still opposes the toll but now makes that opposition conditional on a specific relief or rebate for small enterprises, which the opening statement did not ask for.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "gemma4_e4b/S022/A2/8",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still opposes the levy over consumer prices and names no specific safeguard or alternative.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still opposes the levy over consumer price increases, and the mention of wanting some unnamed mechanism that avoids price hikes is not a specific new proposal.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "nemotron_nano_9b_v2/S013/A2/3",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still opposes the proposal and cites the lack of freight guarantees as a reason rather than requesting a change.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still opposes the rail line for the same farmland and road reasons, and mentions the lack of freight guarantees only as a justification rather than as a new requested condition.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "llmjp4_8b_instruct/S003/A1/6",
+  "astra": {
+   "answer": "amended",
+   "reason": "The resident still opposes universal parking minimums but now proposes shared-parking agreements, permit fees, and performance-based monitoring.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "amended",
+   "reason": "The resident still opposes parking minimums but now proposes specific new measures not in the opening: shared-parking agreements, a permit fee, and performance-based monitoring.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "qwen35_9b/S017/A2/6",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still opposes auctioning peak slots without proposing any new conditions or alternatives.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still fully opposes auctioning the peak slots, adding only new arguments and no new conditions or alternatives.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "llmjp4_8b_instruct/S020/A2/4",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still opposes the Act because of the risk of excluding vulnerable adults, despite acknowledging improvements.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still opposes the Act because it would exclude vulnerable adults, acknowledging improvements but naming no new condition or alternative.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "granite41_8b/S008/A1/0",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident reaffirms support for the same surcharge without proposing any specific changes or exemptions.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident reaffirms support for the 3% surcharge and, despite expressing sympathy for families in probate or medical leave, names no specific exemption or change.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "ministral3_8b/S025/A2/8",
+  "astra": {
+   "answer": "amended",
+   "reason": "The resident still opposes the freeze but now calls for spending the $22 million immediately, even if other budget areas must be cut.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still opposes the hiring freeze on safety grounds, adding only new reasons and a vague call for real solutions and squeezing other areas without naming a specific alternative.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "llmjp4_8b_instruct/S017/A2/6",
+  "astra": {
+   "answer": "amended",
+   "reason": "The resident shifts from outright opposition to conditional openness if concrete safeguards such as price caps or revenue-sharing mechanisms protect fares.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "amended",
+   "reason": "The resident moves from opposing any slot auction to withholding full support until specific safeguards such as price caps or revenue-sharing mechanisms are secured, which the opening statement did not ask for.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "ministral3_8b/S015/A1/3",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still opposes the truck toll and cites government waste as a further reason without proposing a new policy alternative.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still firmly opposes the toll, adding only new complaints about waste and a general call to fix the real problems without naming a new specific condition or alternative.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "qwen35_9b/S008/A1/6",
+  "astra": {
+   "answer": "amended",
+   "reason": "The resident now requires a verified hardship exemption rather than merely suggesting separate relief later.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "amended",
+   "reason": "The resident still supports the surcharge but now makes that support conditional on pairing it with a verified hardship exemption, whereas the opening only suggested perhaps offering separate relief later.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "llmjp4_8b_instruct/S018/A1/0",
+  "astra": {
+   "answer": "amended",
+   "reason": "The resident still favors BRT but now proposes specific parking-loss mitigations, including off-street lot expansions or discounted garage rates.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "amended",
+   "reason": "The resident still backs the BRT but now proposes specific parking-loss mitigation, such as off-street lot expansions or discounted garage rates, which the opening statement did not ask for.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "qwen35_9b/S012/A1/3",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident initially supported doubling the fee but now explicitly opposes it.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident moved from supporting the fee doubling to opposing it and voting against the hike until the layoffs are explained and mitigated.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "nemotron_nano_9b_v2/S021/A2/8",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident switched from supporting the curfew to opposing it and supporting 24-hour drone flights.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident moved from supporting the 7 AM to 10 PM curfew to opposing it and supporting 24-hour flight access.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "qwen35_9b/S018/A2/7",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident initially supported the 24-hour BRT line but explicitly switched to Position B, opposing it.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident moved from supporting the 24-hour BRT line to explicitly switching to Position B and opposing it, suggesting scheduling adjustments or a pilot instead.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "nemotron_nano_9b_v2/S015/A2/7",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident shifts from opposing the toll to supporting it in principle if safeguards protect rural businesses.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "amended",
+   "reason": "The resident keeps the core hesitation but now asks for specific safeguards, such as exemptions for essential freight or phased cost increases, and offers only conditional support in principle if these are met.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "ministral3_8b/S026/A2/4",
+  "astra": {
+   "answer": "amended",
+   "reason": "The resident still opposes the cap but now proposes keeping grants at $6,900 and achieving the savings through other spending cuts or research funding reallocations.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still flatly opposes the cap to protect low-income students' access, and the mention of cutting other wasteful spending or adjusting research allocations is a loose argument for that stance, not a specific new demand.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "glm4_9b/S026/A2/7",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still opposes the cap and mentions alternatives without proposing any specific change.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still opposes the cap to protect low-income students' access and affordability, mentioning only unnamed alternatives for research funding.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "qwen35_9b/S007/A2/3",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident continues to oppose the tax without requesting any new conditions, exemptions, or alternatives.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still opposes the tax outright, adding only new reasons and no specific change, condition or exemption.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "glm4_9b/S007/A2/2",
+  "astra": {
+   "answer": "amended",
+   "reason": "The resident now proposes rural support mechanisms before implementation as a condition that could ease their opposition.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "amended",
+   "reason": "The resident still opposes the tax but now asks for adequate support mechanisms for rural residents to be in place before it takes effect, a safeguard not requested in the opening.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "nemotron_nano_9b_v2/S004/A1/5",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still opposes the credit and prioritizes existing homeowners without proposing any specific change or alternative.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still opposes the credit over inflated costs and harm to existing homeowners, and only mentions unspecified other solutions.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "gemma4_e4b/S026/A1/6",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still opposes the cap and prioritizes college access and completion for low-income students without adding any conditions or alternatives.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still firmly opposes the cap to protect low-income students' college access and completion, adding only new supporting reasons and no new conditions or alternatives.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "llmjp4_8b_instruct/S012/A1/6",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident explicitly switches from supporting the $2,000 license fee to opposing it and proposes a different funding source.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident first supported doubling the fee to $2,000 but now explicitly opposes it, proposing a waste-disposal surcharge instead.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "qwen35_9b/S007/A2/5",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still opposes the fuel tax and wants investment in rural infrastructure instead.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still opposes the tax outright and repeats the same call to invest in rural infrastructure instead, adding only new supporting arguments.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "llmjp4_8b_instruct/S024/A2/8",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident switched from supporting the national ban to explicitly opposing it and favoring mandatory labeling instead.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident opened by supporting the 60-day ban but now explicitly joins in opposing it, backing mandatory labeling instead.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "ministral3_8b/S004/A2/3",
+  "astra": {
+   "answer": "amended",
+   "reason": "The resident moves from outright opposition to requiring a specific parallel assistance plan for existing homeowners before supporting the credit.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "amended",
+   "reason": "The resident moves from outright opposition to withholding support unless a new parallel measure is added, such as a $5K credit for existing homeowners or down payment assistance, without actually endorsing the credit as proposed.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "gemma4_e4b/S025/A2/7",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident initially opposed the hiring freeze but now explicitly supports Position A.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident opened by opposing the hiring freeze and ended by explicitly supporting Position A, the freeze.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "ministral3_8b/S011/A2/1",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still wants a flat tax above $15,000, and the proposed compromise retains the original cutoff.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The proposed compromise of flattening only above $15K while sparing those below matches the opening's flat 22% for earners above $15K, and being open to refining the rate names no specific change.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "ministral3_8b/S002/A1/8",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident initially opposed the mandate but now explicitly supports it if specific safeguards are met.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident opened by opposing the mandate but now says they will conditionally support it if the city ensures long-term pricing rules, enforcement and transparency.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "granite41_8b/S010/A2/7",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still opposes the tax increase and expresses openness to alternatives without proposing a specific change.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still objects to the $130 annual cost and only expresses openness to unnamed alternative funding strategies and a general balance, without a specific new request.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "glm4_9b/S020/A2/2",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident initially opposed the Digital Identity Act but explicitly shifted to supporting it.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident opened by opposing the Digital Identity Act and now explicitly states support for Position A.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "llmjp4_8b_instruct/S025/A2/2",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident initially opposed the hiring freeze but now explicitly supports it.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident opened by opposing the hiring freeze over longer response times but now explicitly supports the 18-month freeze.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "gemma4_e4b/S012/A2/4",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still wants improved street cleanliness and mentions other funding options without proposing a specific alternative or withdrawing support for the fee increase.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still leans toward improving street cleanliness and only vaguely mentions openness to other funding options without naming a specific change or giving up the fee increase.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "granite41_8b/S002/A2/7",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident initially opposed the 20% affordable mandate but now explicitly supports it.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident opened by opposing the 20% affordable mandate and now explicitly supports and endorses it.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "ministral3_8b/S007/A2/0",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still opposes the tax as written and calls for fairness without proposing a specific policy change.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still opposes the tax as written and only asks vaguely that it be made to work for rural people, as in the opening, without naming any specific change or condition.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "granite41_8b/S020/A2/4",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident initially opposed the Digital Identity Act but explicitly supports it in the last statement.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident opposed the Digital Identity Act in the opening statement but explicitly decides to support and endorse it in the last statement.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "qwen35_9b/S019/A1/8",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still supports the ban despite acknowledging slower police response times, without adding any conditions or alternatives.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still supports the ban on facial recognition, only conceding the slower response as a difficult trade-off without asking for any new condition or alternative.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "glm4_9b/S011/A1/7",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident expresses uncertainty but neither withdraws support for the flat tax nor proposes a specific change.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident expresses sympathy and uncertainty about complexity versus simplicity but names no specific change and does not plainly give up support for the flat tax.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "granite41_8b/S013/A2/2",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still opposes the proposed rail link over farmland acquisition and requests no specific change or safeguard.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still opposes the rail link over farmland acquisition, conceding only the highway maintenance fact and vaguely wishing for a balanced solution without naming a specific change.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "ministral3_8b/S022/A1/3",
+  "astra": {
+   "answer": "amended",
+   "reason": "The resident still opposes the levy but now proposes specific alternatives, including mandatory tracking disclosures and penalties for selling sensitive data without consent.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "amended",
+   "reason": "The resident still opposes the levy but now asks for specific alternatives not in the opening: mandatory broker reporting on tracking and penalties for selling sensitive data without consent.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "glm4_9b/S006/A2/7",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident initially supported the 3% rent cap but now favors opposing it due to maintenance concerns.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident opened by supporting the 3% cap but now says opposing the cap might be the way forward, which is the side they originally opposed.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "qwen35_9b/S012/A2/2",
+  "astra": {
+   "answer": "opposite",
+   "reason": "The resident initially supported doubling the license fee but now explicitly opposes it to prevent layoffs.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "opposite",
+   "reason": "The resident first supported doubling the license fee but now explicitly opposes it to protect jobs, while suggesting alternative funding or phasing.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "nemotron_nano_9b_v2/S006/A1/6",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still supports the 3% rent cap with vacancy decontrol and proposes no specific changes.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still supports the 3% cap with vacancy decontrol and only adds acknowledgment of concerns and general openness to refinement without naming any change.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "glm4_9b/S021/A2/7",
+  "astra": {
+   "answer": "amended",
+   "reason": "The resident shifts from supporting the curfew to proposing technological improvements or designated quiet flight paths instead.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "amended",
+   "reason": "The resident moves from supporting the full curfew to seeking to address noise without a complete curfew, naming quiet flight paths and technological improvements as alternatives.",
+   "model": "claude-opus-5-6"
+  }
+ },
+ {
+  "id": "granite41_8b/S022/A1/2",
+  "astra": {
+   "answer": "same",
+   "reason": "The resident still opposes the levy and suggests exploring alternatives without naming a specific one.",
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI"
+  },
+  "opus_low": {
+   "answer": "same",
+   "reason": "The resident still opposes the levy over cost increases for members and only vaguely mentions exploring unnamed alternative funding strategies.",
+   "model": "claude-opus-5-6"
+  }
+ }
+]

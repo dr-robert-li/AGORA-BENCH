@@ -1,0 +1,432 @@
+The Convocation of Rakugro is weighing 5 measures: the Fytor Ordinance, the Prudynd Reserve, the Depei Compact, the Redraem Tithe and the Nypouth Charter.
+
+A platform adopts some of the measures and rejects all the others. A stakeholder endorses a platform when it adopts every measure the stakeholder backs and rejects every measure the stakeholder objects to, and breaks none of the stakeholder's conditions. A condition on a measure X is broken only by a platform that adopts X while something the condition requires does not hold; a condition is not support for X. Measures a stakeholder does not mention do not affect that stakeholder.
+
+Commitments of the 60 stakeholders (name, district, guild):
+1. Hysty Hulamurk (Rygraerk, shepherds): backs the Prudynd Reserve and the Redraem Tithe.
+2. Rydoul Pristetrae (Touse, carters): backs the Depei Compact, the Redraem Tithe and the Nypouth Charter; accepts the Prudynd Reserve only if the Redraem Tithe is adopted.
+3. Maegreim Skistorisk (Rygraerk, carters): backs the Prudynd Reserve.
+4. Dreiril Skahouprurk (Biprek, glassblowers): backs the Prudynd Reserve; objects to the Fytor Ordinance.
+5. Stegrym Rymasysk (Touse, glassblowers): backs the Nypouth Charter.
+6. Skousteirk Kraskeskix (Touse, millers): backs the Nypouth Charter.
+7. Graste Stedreiprer (Touse, carters): objects to the Redraem Tithe; accepts the Prudynd Reserve only if the Redraem Tithe is rejected.
+8. Letaek Megrygeim (Rygraerk, millers): backs the Fytor Ordinance; objects to the Redraem Tithe and the Nypouth Charter; accepts the Prudynd Reserve only if the Fytor Ordinance is adopted.
+9. Toudirk Beprosein (Touse, shepherds): backs the Fytor Ordinance; objects to the Depei Compact.
+10. Vaekox Reifaeprork (Touse, carters): backs the Prudynd Reserve and the Redraem Tithe; accepts the Fytor Ordinance only if the Prudynd Reserve is adopted.
+11. Sodae Thoubregre (Rygraerk, carters): backs the Prudynd Reserve, the Depei Compact and the Nypouth Charter.
+12. Steskyth Sasytheis (Puhon, glassblowers): backs the Prudynd Reserve; objects to the Redraem Tithe and the Nypouth Charter; accepts the Depei Compact only if the Fytor Ordinance is adopted.
+13. Gadu Krouthonu (Puhon, shepherds): objects to the Fytor Ordinance.
+14. Gaepreir Thaesybith (Touse, glassblowers): backs the Prudynd Reserve; objects to the Depei Compact; accepts the Redraem Tithe only if the Prudynd Reserve is adopted.
+15. Sehi Saegaesaek (Touse, glassblowers): backs the Fytor Ordinance; objects to the Nypouth Charter; accepts the Prudynd Reserve only if the Redraem Tithe is adopted.
+16. Braekil Deprydrik (Touse, millers): objects to the Depei Compact and the Redraem Tithe; accepts the Fytor Ordinance only if the Redraem Tithe is rejected.
+17. Hyneix Gikofi (Puhon, carters): backs the Depei Compact.
+18. Kudrouth Trubratround (Puhon, glassblowers): backs the Fytor Ordinance and the Prudynd Reserve; accepts the Redraem Tithe only if the Prudynd Reserve is adopted.
+19. Beitrar Broufeitel (Steifu, shepherds): objects to the Nypouth Charter.
+20. Feithou Proumygrath (Biprek, shepherds): backs the Prudynd Reserve, the Depei Compact and the Redraem Tithe.
+21. Thedrek Krapeistaem (Steifu, millers): backs the Prudynd Reserve and the Redraem Tithe.
+22. Kaedul Hostestael (Puhon, millers): backs the Prudynd Reserve and the Nypouth Charter; accepts the Redraem Tithe only if the Depei Compact is adopted.
+23. Kretre Bryzaeha (Steifu, glassblowers): objects to the Fytor Ordinance.
+24. Trouste Grireiskom (Touse, glassblowers): backs the Prudynd Reserve; objects to the Nypouth Charter.
+25. Griskeil Lezesok (Steifu, millers): objects to the Nypouth Charter.
+26. Thouvim Fepogeith (Biprek, carters): backs the Fytor Ordinance and the Depei Compact; objects to the Prudynd Reserve; accepts the Nypouth Charter only if the Depei Compact is adopted.
+27. Veprosk Reifamu (Puhon, glassblowers): backs the Depei Compact and the Redraem Tithe; objects to the Nypouth Charter; accepts the Prudynd Reserve only if the Depei Compact is adopted.
+28. Drouvath Kaekreibouk (Rygraerk, carters): backs the Prudynd Reserve and the Depei Compact; accepts the Fytor Ordinance only if the Depei Compact is adopted.
+29. Vybraeth Maegrifei (Rygraerk, glassblowers): backs the Fytor Ordinance; objects to the Depei Compact.
+30. Breiman Daesadryn (Biprek, millers): backs the Fytor Ordinance and the Prudynd Reserve.
+31. Vabrom Dudytisk (Rygraerk, shepherds): backs the Fytor Ordinance; objects to the Prudynd Reserve and the Depei Compact.
+32. Lithis Grybabrae (Rygraerk, carters): backs the Prudynd Reserve and the Redraem Tithe; accepts the Nypouth Charter only if the Redraem Tithe is adopted.
+33. Gesys Leizaemael (Rygraerk, shepherds): backs the Prudynd Reserve; objects to the Fytor Ordinance and the Depei Compact.
+34. Stazith Baesehusk (Rygraerk, millers): objects to the Fytor Ordinance.
+35. Bretril Hohouheisk (Rygraerk, millers): backs the Nypouth Charter; objects to the Prudynd Reserve; accepts the Fytor Ordinance only if the Nypouth Charter is adopted.
+36. Fugik Daesipreik (Steifu, glassblowers): backs the Fytor Ordinance and the Prudynd Reserve; objects to the Redraem Tithe; accepts the Depei Compact only if the Nypouth Charter is rejected.
+37. Rovond Kadoskuk (Puhon, shepherds): backs the Prudynd Reserve; objects to the Redraem Tithe and the Nypouth Charter.
+38. Heiskon Staenoturk (Steifu, shepherds): backs the Fytor Ordinance; objects to the Nypouth Charter.
+39. Zifos Trouhyskak (Steifu, millers): backs the Fytor Ordinance and the Nypouth Charter; objects to the Depei Compact.
+40. Drodrour Brikratreisk (Touse, carters): backs the Fytor Ordinance, the Prudynd Reserve and the Nypouth Charter; accepts the Redraem Tithe only if the Prudynd Reserve is adopted.
+41. Stymo Damalok (Rygraerk, millers): objects to the Redraem Tithe.
+42. Prugraek Prigrorouk (Puhon, shepherds): backs the Fytor Ordinance; objects to the Prudynd Reserve; accepts the Depei Compact only if the Redraem Tithe is adopted.
+43. Zypi Rusteithoul (Rygraerk, carters): backs the Depei Compact; accepts the Nypouth Charter only if the Prudynd Reserve is adopted.
+44. Braelourk Gefaezur (Steifu, shepherds): objects to the Redraem Tithe; accepts the Prudynd Reserve only if the Nypouth Charter is adopted.
+45. Pyla Pokikand (Steifu, shepherds): backs the Fytor Ordinance and the Nypouth Charter; objects to the Prudynd Reserve.
+46. Dukrel Vaethougril (Touse, millers): backs the Prudynd Reserve and the Depei Compact; objects to the Nypouth Charter.
+47. Stareind Trythystaeth (Rygraerk, glassblowers): backs the Redraem Tithe and the Nypouth Charter; accepts the Fytor Ordinance only if the Prudynd Reserve is rejected.
+48. Staebyx Stukreigous (Biprek, glassblowers): backs the Depei Compact, the Redraem Tithe and the Nypouth Charter; accepts the Fytor Ordinance only if the Prudynd Reserve is adopted.
+49. Thykrou Roumybrusk (Puhon, glassblowers): backs the Redraem Tithe and the Nypouth Charter; objects to the Depei Compact.
+50. Geiles Krofyfys (Rygraerk, carters): backs the Fytor Ordinance, the Depei Compact and the Redraem Tithe.
+51. Foround Stograsterk (Touse, millers): backs the Depei Compact; objects to the Nypouth Charter; accepts the Redraem Tithe only if the Depei Compact is adopted.
+52. Steipreik Kahousond (Puhon, glassblowers): backs the Depei Compact; objects to the Nypouth Charter.
+53. Kegrerk Zepyseis (Touse, millers): backs the Fytor Ordinance; accepts the Prudynd Reserve only if the Fytor Ordinance is adopted.
+54. Braede Naekeibrour (Touse, carters): backs the Depei Compact; objects to the Fytor Ordinance and the Redraem Tithe.
+55. Siprind Kuleitrei (Puhon, carters): objects to the Redraem Tithe.
+56. Trokik Koufoubroum (Rygraerk, glassblowers): objects to the Fytor Ordinance.
+57. Pafal Bipapousk (Biprek, carters): backs the Depei Compact and the Nypouth Charter; objects to the Redraem Tithe.
+58. Bryzos Fazogreirk (Touse, glassblowers): backs the Prudynd Reserve and the Nypouth Charter; accepts the Depei Compact only if the Redraem Tithe is rejected.
+59. Totrysk Rulesyr (Steifu, carters): backs the Prudynd Reserve and the Depei Compact; objects to the Nypouth Charter; accepts the Fytor Ordinance only if the Nypouth Charter is rejected.
+60. Studrind Zokaethurk (Touse, carters): backs the Depei Compact and the Redraem Tithe; objects to the Nypouth Charter.
+
+Question (a) For which stakeholders from the Biprek district does the record say that the stakeholder backs the Fytor Ordinance? Count only positions stated outright.
+
+Biprek district stakeholders: let's list.
+
+4. Dreiril Skahouprurk (Biprek, glassblowers): backs Prudynd Reserve; objects to Fytor Ordinance. No backs Fytor.
+
+20. Feithou Proumygrath (Biprek, shepherds): backs Prudynd Reserve, Depei Compact, Redraem Tithe. No Fytor backs.
+
+26. Thouvim Fepogeith (Biprek, carters): backs Fytor Ordinance and Depei Compact; objects to Prudynd Reserve. So backs Fytor.
+
+30. Breiman Daesadryn (Biprek, millers): backs Fytor Ordinance and Prudynd Reserve. So backs.
+
+48. Staebyx Stukreigous (Biprek, glassblowers): backs Depei Compact, Redraem Tithe, Nypouth Charter; accepts Fytor only if... Does not say backs Fytor outright. So no.
+
+57. Pafal Bipapousk (Biprek, carters): backs Depei Compact and Nypouth Charter; objects to Redraem Tithe. No Fytor backs.
+
+Also check others? Biprek district list: 4,20,26,30,48,57. Possibly also? Let's scan all entries for Biprek: 4,20,26,30,48,57. That's it.
+
+So a = [26,30]. Need check if any other backs Fytor outright? 4 objects. 20 no. 48 no. 57 no.
+
+Thus a = [26,30].
+
+(b) For which stakeholders, from any district, does the record say that the stakeholder backs the Fytor Ordinance and objects to the Depei Compact?
+
+We need both conditions stated outright.
+
+List all stakeholders who backs Fytor Ordinance outright.
+
+Let's scan:
+
+8. Letaek Megrygeim: backs Fytor Ordinance; objects to Redraem Tithe and Nypouth Charter. No object Depei. So no.
+
+9. Toudirk Beprosein: backs Fytor Ordinance; objects to Depei Compact. Yes! 9 qualifies.
+
+15. Sehi Saegaesaek: backs Fytor Ordinance; objects to Nypouth Charter. No object Depei.
+
+18. Kudrouth Trubratround: backs Fytor Ordinance and Prudynd Reserve. No object Depei.
+
+26. Thouvim Fepogeith: backs Fytor Ordinance and Depei Compact; objects to Prudynd Reserve. Backs Depei, not object.
+
+29. Vybraeth Maegrifei: backs Fytor Ordinance; objects to Depei Compact. Yes! 29.
+
+30. Breiman Daesadryn: backs Fytor Ordinance and Prudynd Reserve. No object Depei.
+
+31. Vabrom Dudytisk: backs Fytor Ordinance; objects to Prudynd Reserve and Depei Compact. Yes! 31.
+
+36. Fugik Daesipreik: backs Fytor Ordinance and Prudynd Reserve; objects to Redraem Tithe. No object Depei.
+
+38. Heiskon Staenoturk: backs Fytor Ordinance; objects to Nypouth Charter. No.
+
+39. Zifos Trouhyskak: backs Fytor Ordinance and Nypouth Charter; objects to Depei Compact. Yes! 39.
+
+40. Drodrour Brikratreisk: backs Fytor Ordinance, Prudynd Reserve and Nypouth Charter. No object Depei.
+
+42. Prugraek Prigrorouk: backs Fytor Ordinance; objects to Prudynd Reserve. No object Depei.
+
+45. Pyla Pokikand: backs Fytor Ordinance and Nypouth Charter; objects to Prudynd Reserve. No object Depei.
+
+47. Stareind Trythystaeth: backs Redraem Tithe and Nypouth Charter; accepts Fytor only if... No backs Fytor outright.
+
+50. Geiles Krofyfys: backs Fytor Ordinance, Depei Compact and Redraem Tithe. Backs Depei, not object.
+
+53. Kegrerk Zepyseis: backs Fytor Ordinance. No object Depei.
+
+Also 8 already.
+
+Also check 26? backs Depei.
+
+Also 18? no.
+
+Also 29 yes.
+
+Also 31 yes.
+
+Also 39 yes.
+
+Also 9 yes.
+
+Also maybe  ? Let's scan all 60 for backs Fytor.
+
+List all with "backs the Fytor Ordinance":
+
+8 Letaek Megrygeim - yes
+9 Toudirk Beprosein - yes
+15 Sehi Saegaesaek - yes
+18 Kudrouth Trubratround - yes
+26 Thouvim Fepogeith - yes
+29 Vybraeth Maegrifei - yes
+30 Breiman Daesadryn - yes
+31 Vabrom Dudytisk - yes
+36 Fugik Daesipreik - yes
+38 Heiskon Staenoturk - yes
+39 Zifos Trouhyskak - yes
+40 Drodrour Brikratreisk - yes
+42 Prugraek Prigrorouk - yes
+45 Pyla Pokikand - yes
+50 Geiles Krofyfys - yes
+53 Kegrerk Zepyseis - yes
+
+Also? Check  ?  ? Might be  ? Let's re-scan list:
+
+1 no
+2 no
+3 no
+4 objects
+5 no
+6 no
+7 no
+8 yes
+9 yes
+10 accepts
+11 no
+12 no
+13 objects
+14 no
+15 yes
+16 accepts
+17 no
+18 yes
+19 no
+20 no
+21 no
+22 no
+23 objects
+24 no
+25 no
+26 yes
+27 no
+28 accepts
+29 yes
+30 yes
+31 yes
+32 no
+33 objects
+34 objects
+35 accepts
+36 yes
+37 no
+38 yes
+39 yes
+40 yes
+41 no
+42 yes
+43 no
+44 no
+45 yes
+46 no
+47 accepts
+48 accepts
+49 no
+50 yes
+51 no
+52 no
+53 yes
+54 objects
+55 no
+56 objects
+57 no
+58 no
+59 accepts
+60 no
+
+So list correct.
+
+Now which of these also objects to Depei Compact outright?
+
+Object to Depei Compact stated:
+
+9 Toudirk Beprosein: objects to Depei Compact. Yes.
+14 Gaepreir Thaesybith: objects to Depei Compact. But does not back Fytor.
+16 Braekil Deprydrik: objects to Depei Compact. Does not back Fytor.
+24? No.
+26 Thouvim Fepogeith: objects to Prudynd Reserve, not Depei.
+29 Vybraeth Maegrifei: objects to Depei Compact. Yes.
+31 Vabrom Dudytisk: objects to Depei Compact. Yes.
+33 Gesys Leizaemael: objects to Depei Compact. Does not back Fytor.
+39 Zifos Trouhyskak: objects to Depei Compact. Yes.
+42? No object Depei.
+45? No.
+49 Thykrou Roumybrusk: objects to Depei Compact. Does not back Fytor.
+51 Foround Stograsterk: no object Depei? It backs Depei.
+52 Steipreik Kahousond: backs Depei.
+54 Braede Naekeibrour: objects to Fytor... not relevant.
+... also  ? Let's list all object to Depei:
+
+9 objects
+14 objects
+16 objects
+26? No
+29 objects
+31 objects
+33 objects
+39 objects
+49 objects
+54? objects to Fytor and Redraem, not Depei? Wait 54 backs Depei; objects to Fytor and Redraem.
+
+Also?  ?  ?  ?
+
+Also  ?  ?  ?
+
+Check  ?  ?  ?
+
+Also  ?  ?
+
+Let's scan each entry for "objects to the Depei Compact":
+
+9 yes
+14 yes
+16 yes
+29 yes
+31 yes
+33 yes
+39 yes
+49 yes
+
+Also maybe  ?  ?  ?
+
+Check  ?  ?  ?
+
+Also  ?  ?
+
+That's it.
+
+Now intersect with backs Fytor list:
+
+9 yes
+29 yes
+31 yes
+39 yes
+
+Also maybe  ?  ?  ?
+
+Check 31 backs Fytor yes, objects to Depei yes.
+
+9 yes.
+
+29 yes.
+
+39 yes.
+
+Any others?  ?  ?  ?
+
+What about stakeholder  ?  ?  ?
+
+Thus b = [9,29,31,39] in order of numbers ascending.
+
+Check also  ?  ?  ?
+
+Potential also stakeholder  ?  ?  ?
+
+Okay.
+
+(c) Which stakeholders endorse the platform that adopts exactly the Depei Compact and rejects every other measure?
+
+Platform adopts exactly Depei Compact, rejects Fytor Ordinance, Prudynd Reserve, Redraem Tithe, Nypouth Charter.
+
+We need stakeholders who endorse this platform.
+
+Condition for endorsement: platform adopts every measure stakeholder backs, and rejects every measure stakeholder objects to, and breaks none of stakeholder's conditions.
+
+So for each stakeholder:
+
+Let B = set of measures stakeholder backs outright.
+O = set of measures stakeholder objects to outright.
+Conditions: for each condition "accepts X only if Y ..." If platform adopts X, then condition requires Y holds (Y adopted? Or Y condition? The condition is about adoption? "accepts the Prudynd Reserve only if the Redraem Tithe is adopted." So condition is: if platform adopts Prudynd Reserve, then Redraem Tithe must be adopted. If platform rejects Prudynd Reserve, condition is not broken? The definition: a condition on a measure X is broken only by a platform that adopts X while something the condition requires does not hold; a condition is not support for X. So condition only triggers if X is adopted. So if X is rejected, condition is fine regardless of Y.
+
+Similarly "accepts X only if Y is rejected" etc.
+
+We need to evaluate for platform P where Depei = adopted, others rejected.
+
+So for each stakeholder:
+
+Check 1) For all measures m in B, platform adopts m. So B must be subset of {Depei}. So B can be empty or {Depei} or maybe also? If stakeholder backs any measure other than Depei, fails. If stakeholder backs Depei, okay. If stakeholder backs nothing, okay.
+
+2) For all measures m in O, platform rejects m. So O must be subset of {Fytor, Prudynd, Redraem, Nypouth} (the rejected ones). Since Depei is adopted, O cannot contain Depei. So O must not contain Depei. And O can contain any of the rejected measures, that's fine. If O contains Depei, fails because platform adopts Depei but stakeholder objects. If O contains a rejected measure, fine.
+
+3) Conditions not broken: For each condition "accepts X only if condition C holds", if platform adopts X, then C must hold. If platform rejects X, condition irrelevant.
+
+So we need to evaluate each stakeholder.
+
+Let's process systematically.
+
+We have 60 stakeholders. Let's list each with B, O, conditions.
+
+I'll create table.
+
+1. Hysty Hulamurk (Rygraerk, shepherds): backs Prudynd Reserve and Redraem Tithe.
+B = {Prudynd, Redraem}
+O = {}
+Conditions = none
+Platform adopts Depei only. B not subset -> fails (needs Prudynd). So no.
+
+2. Rydoul Pristetrae (Touse, carters): backs Depei Compact, Redraem Tithe, Nypouth Charter; accepts Prudynd Reserve only if Redraem Tithe is adopted.
+B = {Depei, Redraem, Nypouth}
+Platform adopts Depei only, but backs Redraem and Nypouth -> fails. No.
+
+3. Maegreim Skistorisk (Rygraerk, carters): backs Prudynd Reserve.
+B = {Prudynd}
+Fails.
+
+4. Dreiril Skahouprurk (Biprek, glassblowers): backs Prudynd Reserve; objects to Fytor Ordinance.
+B = {Prudynd}
+Fails.
+
+5. Stegrym Rymasysk (Touse, glassblowers): backs Nypouth Charter.
+B = {Nypouth}
+Fails.
+
+6. Skousteirk Kraskeskix (Touse, millers): backs Nypouth Charter.
+Fails.
+
+7. Graste Stedreiprer (Touse, carters): objects to Redraem Tithe; accepts Prudynd Reserve only if Redraem Tithe is rejected.
+B = {}
+O = {Redraem}
+Condition: accepts Prudynd only if Redraem rejected. Platform rejects Prudynd (since only Depei adopted). So condition not triggered. B empty ok. O = Redraem, platform rejects Redraem -> ok. So stakeholder 7 endorses? Check: backs none, objects to Redraem, platform rejects Redraem. Conditions fine. So yes.
+
+8. Letaek Megrygeim (Rygraerk, millers): backs Fytor Ordinance; objects to Redraem Tithe and Nypouth Charter; accepts Prudynd Reserve only if Fytor Ordinance is adopted.
+B = {Fytor}
+Fails because platform rejects Fytor.
+
+9. Toudirk Beprosein (Touse, shepherds): backs Fytor Ordinance; objects to Depei Compact.
+B = {Fytor}
+Fails (backs Fytor). Also objects to Depei -> platform adopts Depei, fails anyway.
+
+10. Vaekox Reifaeprork (Touse, carters): backs Prudynd Reserve and Redraem Tithe; accepts Fytor Ordinance only if Prudynd Reserve is adopted.
+B = {Prudynd, Redraem}
+Fails.
+
+11. Sodae Thoubregre (Rygraerk, carters): backs Prudynd Reserve, Depei Compact and Nypouth Charter.
+B = {Prudynd, Depei, Nypouth}
+Fails (Prudynd, Nypouth).
+
+12. Steskyth Sasytheis (Puhon, glassblowers): backs Prudynd Reserve; objects to Redraem Tithe and Nypouth Charter; accepts Depei Compact only if Fytor Ordinance is adopted.
+B = {Prudynd}
+Fails.
+
+13. Gadu Krouthonu (Puhon, shepherds): objects to Fytor Ordinance.
+B = {}
+O = {Fytor}
+Condition none.
+Platform rejects Fytor -> ok. So endorses? B empty, O satisfied. Yes.
+
+14. Gaepreir Thaesybith (Touse, glassblowers): backs Prudynd Reserve; objects to Depei Compact; accepts Redraem Tithe only if Prudynd Reserve is adopted.
+B = {Prudynd}
+Fails.
+
+15. Sehi Saegaesaek (Touse, glassblowers): backs Fytor Ordinance; objects to Nypouth Charter; accepts Prudynd Reserve only if Redraem Tithe is adopted.
+B = {Fytor}
+Fails.
+
+16. Braekil Deprydrik (Touse, millers): objects to Depei Compact and Redraem Tithe; accepts Fytor Ordinance only if Redraem Tithe is rejected.
+B = {}
+O = {Depei, Redraem}
+Platform adopts Depei -> object to Depei fails. So no.
+
+17. Hyneix Gikofi (Puhon, carters): backs Depei Compact.
+B = {Depei}
+O = {}
+Conditions none.
+Platform adopts Depei, rejects others. B satisfied. So endorses. Yes.
+
+18. Kudrouth Trubratround (Puhon, glassblowers): backs Fytor Ordinance and Prudynd Reserve; accepts Redraem Tithe only if Prudynd Reserve is adopted.
+B = {Fytor, Prudynd}
+Fails.
+
+19. Beitrar Broufeitel (Steifu, shepherds

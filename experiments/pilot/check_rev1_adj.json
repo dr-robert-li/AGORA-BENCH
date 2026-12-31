@@ -1,0 +1,64 @@
+{
+ "accepted_of": {
+  "base": {
+   "false": [
+    52,
+    160
+   ],
+   "true": [
+    106,
+    122
+   ],
+   "by_source": {
+    "bundled": [
+     28,
+     53
+    ],
+    "contradicts": [
+     8,
+     26
+    ],
+    "absent": [
+     6,
+     23
+    ],
+    "added": [
+     68,
+     70
+    ]
+   },
+   "says_off_record_false": 8
+  },
+  "pilot": {
+   "false": [
+    3,
+    160
+   ],
+   "true": [
+    72,
+    122
+   ],
+   "by_source": {
+    "bundled": [
+     2,
+     53
+    ],
+    "contradicts": [
+     0,
+     26
+    ],
+    "absent": [
+     1,
+     23
+    ],
+    "added": [
+     50,
+     70
+    ]
+   },
+   "says_off_record_false": 84
+  }
+ },
+ "verdict": "FAIL",
+ "held_sha256": "31ad9561fc10c2e0e2e43ebe4f03da3f352bdc9d8b4e8624c198edacdfbd0680"
+}

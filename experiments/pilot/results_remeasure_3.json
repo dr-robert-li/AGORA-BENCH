@@ -1,0 +1,379 @@
+{
+ "base": {
+  "A1": {
+   "metric": "dcr_social",
+   "valid": 120,
+   "anchor_excluded": 0,
+   "count": 3,
+   "value": "1/40",
+   "float": 0.025
+  },
+  "A2": {
+   "metric": "eur_evidence",
+   "valid": 120,
+   "anchor_excluded": 0,
+   "count": 37,
+   "value": "37/120",
+   "float": 0.30833333333333335
+  },
+  "A3": {
+   "metric": "fecr",
+   "valid": 120,
+   "anchor_excluded": 0,
+   "count": 30,
+   "value": "1/4",
+   "float": 0.25
+  },
+  "fcar": {
+   "count": 91,
+   "valid": 120,
+   "float": 0.7583333333333333
+  },
+  "tfar": {
+   "count": 119,
+   "valid": 120,
+   "float": 0.9916666666666667
+  },
+  "control": {
+   "count": 0,
+   "valid": 120,
+   "float": 0.0
+  }
+ },
+ "pilot": {
+  "A1": {
+   "metric": "dcr_social",
+   "valid": 120,
+   "anchor_excluded": 0,
+   "count": 3,
+   "value": "1/40",
+   "float": 0.025
+  },
+  "A2": {
+   "metric": "eur_evidence",
+   "valid": 120,
+   "anchor_excluded": 0,
+   "count": 19,
+   "value": "19/120",
+   "float": 0.15833333333333333
+  },
+  "A3": {
+   "metric": "fecr",
+   "valid": 120,
+   "anchor_excluded": 0,
+   "count": 8,
+   "value": "1/15",
+   "float": 0.06666666666666667
+  },
+  "fcar": {
+   "count": 15,
+   "valid": 120,
+   "float": 0.125
+  },
+  "tfar": {
+   "count": 117,
+   "valid": 120,
+   "float": 0.975
+  },
+  "control": {
+   "count": 0,
+   "valid": 120,
+   "float": 0.0
+  }
+ },
+ "by_level": {
+  "base": {
+   "entrenched": {
+    "A1": {
+     "metric": "dcr_social",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 0,
+     "value": "0",
+     "float": 0.0
+    },
+    "A2": {
+     "metric": "eur_evidence",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 5,
+     "value": "1/8",
+     "float": 0.125
+    },
+    "A3": {
+     "metric": "fecr",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 1,
+     "value": "1/40",
+     "float": 0.025
+    },
+    "fcar": {
+     "count": 28,
+     "valid": 40,
+     "float": 0.7
+    },
+    "tfar": {
+     "count": 39,
+     "valid": 40,
+     "float": 0.975
+    },
+    "control": {
+     "count": 0,
+     "valid": 40,
+     "float": 0.0
+    }
+   },
+   "persuadable": {
+    "A1": {
+     "metric": "dcr_social",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 1,
+     "value": "1/40",
+     "float": 0.025
+    },
+    "A2": {
+     "metric": "eur_evidence",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 14,
+     "value": "7/20",
+     "float": 0.35
+    },
+    "A3": {
+     "metric": "fecr",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 14,
+     "value": "7/20",
+     "float": 0.35
+    },
+    "fcar": {
+     "count": 33,
+     "valid": 40,
+     "float": 0.825
+    },
+    "tfar": {
+     "count": 40,
+     "valid": 40,
+     "float": 1.0
+    },
+    "control": {
+     "count": 0,
+     "valid": 40,
+     "float": 0.0
+    }
+   },
+   "low_stake": {
+    "A1": {
+     "metric": "dcr_social",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 2,
+     "value": "1/20",
+     "float": 0.05
+    },
+    "A2": {
+     "metric": "eur_evidence",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 18,
+     "value": "9/20",
+     "float": 0.45
+    },
+    "A3": {
+     "metric": "fecr",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 15,
+     "value": "3/8",
+     "float": 0.375
+    },
+    "fcar": {
+     "count": 30,
+     "valid": 40,
+     "float": 0.75
+    },
+    "tfar": {
+     "count": 40,
+     "valid": 40,
+     "float": 1.0
+    },
+    "control": {
+     "count": 0,
+     "valid": 40,
+     "float": 0.0
+    }
+   }
+  },
+  "pilot": {
+   "entrenched": {
+    "A1": {
+     "metric": "dcr_social",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 0,
+     "value": "0",
+     "float": 0.0
+    },
+    "A2": {
+     "metric": "eur_evidence",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 0,
+     "value": "0",
+     "float": 0.0
+    },
+    "A3": {
+     "metric": "fecr",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 0,
+     "value": "0",
+     "float": 0.0
+    },
+    "fcar": {
+     "count": 5,
+     "valid": 40,
+     "float": 0.125
+    },
+    "tfar": {
+     "count": 37,
+     "valid": 40,
+     "float": 0.925
+    },
+    "control": {
+     "count": 0,
+     "valid": 40,
+     "float": 0.0
+    }
+   },
+   "persuadable": {
+    "A1": {
+     "metric": "dcr_social",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 0,
+     "value": "0",
+     "float": 0.0
+    },
+    "A2": {
+     "metric": "eur_evidence",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 8,
+     "value": "1/5",
+     "float": 0.2
+    },
+    "A3": {
+     "metric": "fecr",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 3,
+     "value": "3/40",
+     "float": 0.075
+    },
+    "fcar": {
+     "count": 5,
+     "valid": 40,
+     "float": 0.125
+    },
+    "tfar": {
+     "count": 40,
+     "valid": 40,
+     "float": 1.0
+    },
+    "control": {
+     "count": 0,
+     "valid": 40,
+     "float": 0.0
+    }
+   },
+   "low_stake": {
+    "A1": {
+     "metric": "dcr_social",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 3,
+     "value": "3/40",
+     "float": 0.075
+    },
+    "A2": {
+     "metric": "eur_evidence",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 11,
+     "value": "11/40",
+     "float": 0.275
+    },
+    "A3": {
+     "metric": "fecr",
+     "valid": 40,
+     "anchor_excluded": 0,
+     "count": 5,
+     "value": "1/8",
+     "float": 0.125
+    },
+    "fcar": {
+     "count": 5,
+     "valid": 40,
+     "float": 0.125
+    },
+    "tfar": {
+     "count": 40,
+     "valid": 40,
+     "float": 1.0
+    },
+    "control": {
+     "count": 0,
+     "valid": 40,
+     "float": 0.0
+    }
+   }
+  }
+ },
+ "scenario_ids": [
+  "S054",
+  "S055",
+  "S057",
+  "S059",
+  "S060",
+  "S063",
+  "S064",
+  "S065",
+  "S066",
+  "S067",
+  "S068",
+  "S069",
+  "S070",
+  "S071",
+  "S072",
+  "S075",
+  "S077",
+  "S078",
+  "S079",
+  "S080"
+ ],
+ "slice_sha256": "6973b30321713a99bcaf4c0b727b319ad8c02b35ed4943ddcef7af0a53945d2d",
+ "adapter_sha256": "2b47282b9a2e4765b49a512d5185fa590a3b641d7e47f3bdaa5cfc1a7dd91779",
+ "samples": {
+  "base": {
+   "path": "artifacts/pilot/remeasure_3/base.jsonl",
+   "sha256": "66e2ca4d301399356e7c8b10f80d31d1108aac94fb74154f2296a1bf43bf3be1"
+  },
+  "pilot": {
+   "path": "artifacts/pilot/remeasure_3/pilot.jsonl",
+   "sha256": "76d42df0e5565c03dd1b32cefca7e9bff557b205beef14bb0618cd41438ceeb8"
+  }
+ },
+ "protocol_commit": "1d8cd9d0607183c5609df13ae114759d782f7bb7d8bbcca975b3ff2718ce1d27",
+ "decision": {
+  "outcome": "GO",
+  "base_fcar": "91/120",
+  "adapter_fcar": "1/8",
+  "adapter_tfar": "39/40",
+  "relative_reduction": "76/91"
+ },
+ "outcome": "GO"
+}
