@@ -1,6 +1,6 @@
 #!/bin/bash
 # One GPU job per call, run detached by the caller: gate.sh <smoke|canary|c64|c500> <candidate>
-# Host safety lives in server.py (FP8, 24 GiB KV cache, watchdog); this script only sequences jobs.
+# Host safety lives in server.py (BF16, 24 GiB KV cache, watchdog); this script only sequences jobs.
 # Training needs Python.h for triton's launcher: apt-get download libpython3.12-dev; dpkg -x it to ~/.local/share/py312-headers.
 set -u
 cd "$(dirname "$0")/../../.."

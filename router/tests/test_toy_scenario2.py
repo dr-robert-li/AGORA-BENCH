@@ -7,8 +7,11 @@ The 0.64 and 0.36 lines are written here as literals (D-13) so that editing a pa
 """
 import hashlib
 import json
+import os
 import subprocess
+from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
+from itertools import product
 
 import pytest
 import yaml
@@ -27,9 +30,21 @@ def params(version):
     return load_params(VERSIONS[version][0])
 
 
-@lru_cache(maxsize=None)
-def run(seed, arm, version):
+def _simulate(seed, arm, version):
     return run_scenario(seed, ARMS[arm], params(version))
+
+
+@lru_cache(maxsize=None)
+def _all_runs():
+    """All 40 runs start at once in worker processes; they are independent, and each depends only on its seed."""
+    pool = ProcessPoolExecutor(min(8, len(os.sched_getaffinity(0))))
+    runs = {key: pool.submit(_simulate, *key) for key in sorted(product(DEV_SEEDS, ARMS, VERSIONS), key=lambda k: k[2], reverse=True)}  # long v2 runs first
+    pool.shutdown(wait=False)
+    return runs
+
+
+def run(seed, arm, version):
+    return _all_runs()[seed, arm, version].result()
 
 
 def quarters(version):
@@ -38,8 +53,8 @@ def quarters(version):
 
 
 def test_seed0_tracer():
-    for factory in (anti_capture, naive):
-        first, second = run_scenario(0, factory), run_scenario(0, factory)
+    for arm, factory in ARMS.items():
+        first, second = run_scenario(0, factory), run(0, arm, "v1")  # here and in a worker process: the same result
         for key in ("q5_admission", "q7_admission"):
             assert isinstance(first[key], float) and 0.0 <= first[key] <= 1.0
         assert first == second

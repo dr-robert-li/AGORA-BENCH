@@ -1,7 +1,7 @@
 # Changelog
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-There are no releases yet; the project is in Phase 1 of 6.
+There are no releases yet; Phase 1 of 6 is complete.
 
 ## [Unreleased]
 
@@ -119,6 +119,15 @@ is a decision taken in Phase 1; the spec itself now states only the design.
 - Pins: `configs/models.lock.yaml` and `configs/synthesizers.yaml`.
 
 ### Added
+- Tier-1 pilot (`experiments/pilot/`): Suite A runner, training and scenario
+  generators, three measurements by rules committed before each. Outcome GO on
+  2026-12-29: false claims accepted 91 to 15 of 120, true facts 119 to 117.
+- Blind reader for evidentiary updating, with a judge and a second reader.
+- BF16 load tests of all seven families at 10 adapter slots, and a run estimate
+  from them.
+- Tests: the toy scenario's 40 simulations run in parallel (57 to 7 seconds on
+  the development machine, same checks); the GPU test runs only with `-m gpu`
+  and respects the GPU lock; the pilot's last round is tested too.
 - Router package: causal graphs, scoring, weights, admission, warm start.
 - Toy Scenario 2 with two pre-registered versions. Version 1 (4 warm-up
   quarters) failed on all 10 seeds; version 2 (18 quarters) passed.
@@ -193,8 +202,8 @@ is a decision taken in Phase 1; the spec itself now states only the design.
 - Seven citizen model families are kept (a deviation from the pre-registered
   top-three rule, recorded in spec amendment 1). Default
   base and pilot model: Gemma 4 E4B; fallback: Qwen3.5-9B.
-- The adapter-composition equivalence result under FP8 serving is accepted as
-  close enough, as a registered deviation conditional on PILOT-04.
+- All seven families are served in BF16. The adapter-composition equivalence
+  check fails under FP8 and passes under BF16 on the trained pilot adapter.
 - Synthesizers come from outside the seven citizen lineages, 20B to 70B,
   tested at 4-bit quantisation on llama.cpp. They are picked from test
   results.
@@ -214,16 +223,17 @@ is a decision taken in Phase 1; the spec itself now states only the design.
 
 ### Known issues
 - The Tier-1 plus Tier-2 adapter-composition equivalence check is negative on
-  all three variants under FP8 serving. The result file stays negative; the
-  ruling is recorded beside it.
+  all three variants under FP8 serving; the result file stays negative. With
+  two trained adapters it has not been tested, in BF16 either.
+- The pilot adapter amends its demand under social pressure alone in 44% of
+  debates, its base in 7%. How much evidentiary updating it keeps is unsettled.
 - The synthesizer ranking tests need the executable-law schema and its
   checker, which are Phase 3 work.
 - All throughput figures are provisional single runs on one development machine.
-- CivicReason is at draft 0.3 and not frozen. The synthesizers were chosen on
-  a level 5 screen with one scenario per module, which does not order the
+- The synthesizers were chosen on CivicReason draft 0.3, on a level 5 screen with one scenario per module, which does not order the
   three and says nothing above level 5.
 - Inkling-2-Mini's pinned local file scores 64.6 on the screen against 81.6
   for a hosted run; the cause is not established.
 - The sweep total in the specification is an unmeasured estimate. The one
-  measurement, on a GB10, is about five to eight times the per-run estimate.
+  measurement, on a GB10, is about five to nine times the per-run estimate.
   undecided until after the pilot, and no scored run has happened.

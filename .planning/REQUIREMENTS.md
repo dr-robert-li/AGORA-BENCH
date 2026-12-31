@@ -296,4 +296,4 @@ None committed. Studies 2 to 4 (human mode, represented person, cohort trends) a
 
 ---
 *Requirements defined: 2026-12-08*
-*Last updated: 2026-12-08 after initial definition*
+*Last updated: 2026-12-31 at the end of Phase 1*

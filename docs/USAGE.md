@@ -14,7 +14,7 @@ fidelity benchmark.
 ```bash
 uv sync
 uv run pytest router -q                     # router and toy scenario
-uv run pytest -q                            # all non-GPU tests
+uv run pytest -q                            # all tests except the GPU one
 uv run python -m router.toy.world --help    # toy Scenario 2 (two pre-registered versions)
 uv run python -m experiments.spikes.persona.probe items   # regenerate the probe items (deterministic)
 ```
@@ -28,8 +28,8 @@ Prerequisites:
 - model checkpoints downloaded to `models_dir` at the revisions pinned there
 - `uv sync --group train` for training
 
-The server settings in `configs/serving.yaml` (quantisation, cache size, memory
-floor, temperature limit) were set after the development machine ran out of
+The server settings in `configs/serving.yaml` (BF16, cache size, memory floor,
+temperature limit) were set after the development machine ran out of
 memory once and overheated once. Do not start the container by hand; use
 `server.py`, and run one GPU job at a time.
 
@@ -43,12 +43,30 @@ MAX_LORAS=20 bash experiments/spikes/serving/gate.sh c500 <candidate>
 # rank the candidates under the pre-registered rubric
 uv run python -m experiments.spikes.serving.bench rank --rubric-commit <sha>
 
+# BF16 load test of one family with 10 adapters on the GPU (about an hour), then the run estimate
+flock artifacts/spike/gpu.lock uv run python -m experiments.spikes.serving.load_bf16 <candidate> 10
+uv run python -m experiments.spikes.serving.bench estimate --families <candidates> --bf16-slots 10 --out <file>
+
+# the GPU test; it restarts the model server
+uv run --group train pytest tests/test_d10.py -m gpu -q
+
 # persona-fidelity baseline for one candidate (starts and stops the server itself)
 uv run python -m experiments.spikes.persona.probe run <candidate>
 ```
 
 `<candidate>` is a `name` from the `candidates` list in `configs/serving.yaml`.
 Long jobs should be run detached with their output under `artifacts/spike/logs/`.
+
+## Tier-1 pilot
+
+The pilot is finished; its thresholds, results and reasoning are in
+`experiments/pilot/DECISION.md`. The parts Phase 2 reuses:
+
+```bash
+uv run --group train python -m training.train_dpo --help      # DPO training from a config in configs/train/
+uv run python -m eval_harness.suite_a --help                  # Suite A debates against a running server
+bash scripts/backup_runs.sh                                   # save raw runs to the private dataset
+```
 
 ## Checking a chat model (standalone)
 
@@ -118,7 +136,7 @@ time.
 ## CivicReason (Stage 0 supplement)
 
 [CivicReason](https://github.com/dr-robert-li/CivicReason) is a separate
-repository, at draft 0.3. It needs Python 3.10 or later and no packages. Its
+repository. This project's results used its draft 0.3. It needs Python 3.10 or later and no packages. Its
 own `README.md` and `civicreason/SPEC.md` are the reference for its options,
 caps and output, including runs against hosted models.
 
@@ -171,6 +189,8 @@ an interrupted run leaves the old file in place.
 | Output | Location | Tracked |
 |---|---|---|
 | gate results and ranking | `experiments/spikes/serving/results/` | yes |
+| pilot thresholds, results and decision | `experiments/pilot/` | yes |
+| full pilot transcripts | `artifacts/pilot/`, private dataset | no |
 | persona probe scores and per-answer logs | `experiments/spikes/persona/results/` | yes |
 | synthesizer candidate checks (`stage0_<name>.json`; first runs kept as `first_run_<name>.json`) | `experiments/spikes/synth/results/` | yes |
 | CivicReason results per model (`civic_<name>.json`, `civic_levels.csv`, `civic_modules.csv`, `throughput_<name>.json`) | `experiments/spikes/synth/results/` | yes |

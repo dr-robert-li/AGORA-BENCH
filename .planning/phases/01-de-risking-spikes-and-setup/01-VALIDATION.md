@@ -19,10 +19,10 @@ created: "2026-12-09"
 | Property | Value |
 |----------|-------|
 | **Framework** | pytest 9.x (plain parametrised tests) |
-| **Config file** | none — Wave 0 adds `[tool.pytest.ini_options]` to `pyproject.toml` with markers `gpu` and `slow` |
-| **Quick run command** | `uv run --group router pytest router tests -q -m "not gpu and not slow"` |
-| **Full suite command** | `uv run --group router pytest -q` (GPU tests need the `serve` / `train` groups on the GB10) |
-| **Estimated runtime** | ~30 seconds (quick, CPU only) |
+| **Config file** | `[tool.pytest.ini_options]` in `pyproject.toml`, marker `gpu` |
+| **Quick run command** | `uv run --group router pytest -q` (leaves out the GPU test) |
+| **Full suite command** | the same, plus `uv run --group train pytest -m gpu -q` on the GB10 when no job uses the server |
+| **Estimated runtime** | 10 to 25 seconds, depending on cores |
 
 ---
 

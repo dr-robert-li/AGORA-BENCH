@@ -23,7 +23,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 | Phase 5: Freeze and Full Ablation Sweep | spec Phase 4 |
 | Phase 6: Stress-Testing, Analysis and Manuscript | spec Phase 5 |
 
-- [ ] **Phase 1: De-risking Spikes and Setup** - CPU toy router and simulator, serving-throughput spike, Tier-1 pilot go/no-go, pinned checkpoints, pre-registration tag, licence checks started
+- [x] **Phase 1: De-risking Spikes and Setup** - CPU toy router and simulator, serving-throughput spike, Tier-1 pilot go/no-go, pinned checkpoints, pre-registration tag, licence checks started
 - [ ] **Phase 2: Data and Finetuning** - `syco_unlearn_v1`, `moral_baselines_v1`, Tier-1 and Tier-2 LoRAs for 7 families, additive serve-time composition
 - [ ] **Phase 3: Eval-Harness Validation** - `agora-eval` Suites A-D with signed Civic Model Cards, interim H1 readings, Symmetry Priors, 14B escalation gate, open-source release
 - [ ] **Phase 4: Simulator, Router and Guild Engine Build** - Austin CivisSim, full anti-capture router, guild state machine, all arms and metrics, Brisbane bundle, licence checks complete
@@ -165,7 +165,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 (decimal insert
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. De-risking Spikes and Setup | 12/12 | Verification, then merge | - |
+| 1. De-risking Spikes and Setup | 12/12 | Complete | 2026-12-31 |
 | 2. Data and Finetuning | 0/TBD | Not started | - |
 | 3. Eval-Harness Validation | 0/TBD | Not started | - |
 | 4. Simulator, Router and Guild Engine Build | 0/TBD | Not started | - |

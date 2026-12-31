@@ -3,13 +3,13 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: De-risking Spikes and Setup
 status: executing
-stopped_at: "01-11 complete; phase verification, then merge (user)"
+stopped_at: "Phase 1 complete and merged; next: discuss and plan Phase 2"
 last_updated: "2026-12-31T06:00:00.000Z"
 last_activity: 2026-12-31
-last_activity_desc: Plan 01-11 closed (pilot GO, BF16 serving)
+last_activity_desc: Phase 1 verified and merged into main
 progress:
   total_phases: 6
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 12
   completed_plans: 12
   percent: 100
@@ -26,10 +26,10 @@ See: .planning/PROJECT.md
 
 ## Current Position
 
-Phase: 01 (De-risking Spikes and Setup) — EXECUTING
+Phase: 01 (De-risking Spikes and Setup) — COMPLETE; next 02 (Data and Finetuning)
 Plan: 12 of 12 complete
-Status: Phase verification, then merge into main (user)
-Last activity: 2026-12-31 — Plan 01-11 closed (pilot GO, BF16 serving, spec amendment 5)
+Status: Phase 1 verified (5 of 5) and merged into main
+Last activity: 2026-12-31 — Phase 1 merged (pilot GO, BF16 serving, spec amendment 5)
 
 Progress (Phase 1 plans): [██████████] 100%
 
@@ -92,5 +92,5 @@ Spec gaps and judgment calls to confirm at plan time:
 ## Session Continuity
 
 Last session: 2026-12-31
-Stopped at: plan 01-11: all seven families load tested in BF16 at 10 slots; seven-family run 43.05 GPU-h (run_estimate_bf16.json), in the spec as amendment 5 (tag prereg-amendment-5). 01-11-SUMMARY written. Phase verification passed 5 of 5 (01-VERIFICATION.md). Waits for the user: confirm the GO, the four open rules of plan 01-12, the merge. Nine optional runs at 20 and 5 slots stay queued behind CivicReason's last GPU turn until the user decides (artifacts/spike/load_queue.sh, logs load_all.log and load_queue.log)
+Stopped at: Phase 1 complete and merged into main (user approval 2026-12-31). No job of ours is running; the nine optional load tests at 20 and 5 slots were dropped by the user, 10 slots is the setting for all families. Next: Phase 2 on its own branch, starting with its discussion and plan. Open with the user: push to GitHub (branch, main, tags)
 Resume file: .planning/phases/01-de-risking-spikes-and-setup/01-11-SUMMARY.md (the checkpoint's last version is in git, commit b3ba588)

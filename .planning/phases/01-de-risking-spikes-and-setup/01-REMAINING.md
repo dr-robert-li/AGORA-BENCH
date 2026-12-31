@@ -65,8 +65,8 @@ registered deviation (2026-12-11); SPIKE-02 verdict practical.
 |---|---|---|
 | F1 | Check the five success criteria of ROADMAP.md against what is in the repository | first pass 2026-12-29: evidence found for all five, 239 router tests and 64 others pass, 1 skipped (needs a running server); the formal check is F3 |
 | F2 | Licence log: a status for each of the four data sources (criterion 5 asks for a status, not a confirmation) | done 2026-12-29: all four sources have a status, all `open` (no terms read by a named person yet) |
-| F3 | Phase verification, summaries for 01-09 to 01-11, STATE.md and ROADMAP.md | done 2026-12-31: 5 of 5 criteria, 19 of 19 requirements, no blocking gap (`01-VERIFICATION.md`); three points wait for the user |
-| F4 | Merge `gsd/phase-01-de-risking-spikes-and-setup` into main | needs the user |
+| F3 | Phase verification, summaries for 01-09 to 01-11, STATE.md and ROADMAP.md | done 2026-12-31: 5 of 5 criteria, 19 of 19 requirements, no blocking gap (`01-VERIFICATION.md`); GO confirmed by the user, plan 01-12 rules closed (one handed to CivicReason) |
+| F4 | Merge `gsd/phase-01-de-risking-spikes-and-setup` into main | approved by the user and merged 2026-12-31 |
 
 ## Order
 
